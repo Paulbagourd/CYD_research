@@ -1,0 +1,489 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{cite} 
+\usepackage{amsmath,amssymb,amsfonts} 
+\usepackage{algorithmic} 
+\usepackage{graphicx} 
+\usepackage{textcomp} 
+\usepackage{array} 
+\usepackage{multirow} 
+\usepackage{booktabs} 
+\usepackage{longtable} 
+\usepackage{tabularx} 
+\usepackage{enumitem} 
+\usepackage{xcolor} 
+\usepackage{float} 
+\usepackage[hidelinks]{hyperref}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X} \providecommand{\PARstart}[2]{\textbf{#1}#2} \newcommand{\headeretal}{\textit{et al.}}
+
+\begin{document}
+
+\title{Machine-Learning-Enabled Technology Monitoring: A Comprehensive Survey}
+
+\author{Paul Bagourd and Julian Jang-Jaccard }
+
+\markboth{Bagourd \headeretal: ML-Enabled Technology Monitoring}{Bagourd \headeretal: ML-Enabled Technology Monitoring}
+
+\maketitle
+
+\begin{abstract}
+Technology monitoring aims to turn large, heterogeneous innovation corpora (papers, patents, web and policy traces) into evidence about emergence, growth, convergence, and readiness. Recent systems increasingly replace ad hoc indicator dashboards with machine-learning pipelines that couple representation learning (text encoders and embeddings), temporal forecasting (sequence models), and relational reasoning (co-occurrence, citation, and semantic graphs). This survey organizes the field around (i) monitoring objectives and decision layers; (ii) data modalities and representations; and (iii) model families spanning indicator-based forecasting, extreme multi-label classification, temporal graph learning, and LLM-assisted extraction. We provide a unified task taxonomy, connect common methods to their core mathematical operators, and summarize evaluation protocols and reproducibility constraints across domains. The result is a reference architecture and a set of open problems that clarify how to build monitoring pipelines that are both predictive and traceable for decision support.
+\end{abstract}  
+
+\begin{IEEEkeywords}
+Technology monitoring, emerging topics, bibliometrics
+\end{IEEEkeywords}
+
+\section{Introduction}
+\subsection{Technology monitoring as a co-dependent system}
+Technology monitoring is a co-dependent system made of inter-dependent subtasks listed below. Each task has its own purpose, but needs to be defined in a meaningful way relative to the other tasks. Misalignment across these tasks undermines statistical stability, decision relevance, and perceived performance. This section summarizes the alignment scheme with quantitative examples.
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Choosing the data source:} data to look at a priori (patents, bibliometric indicators, investments, funding calls, etc)
+    \item \textbf{Feature construction:} This can be by using a suitable representation: text, time series, graphs, tensors, often after some data manipulation: normalisation per categories, changes relative to past data, truncations, etc...
+    \item \textbf{Identifying trends:} technology convergence, global evolution, hypes, maturity.
+    \item \textbf{Predicting trends:} select model, loss, architecture.
+    \item \textbf{Deciding/evaluating:} thresholds, top-$K$ rankings, visualisations that reflect the intended use.
+\end{enumerate}
+Each tasks needs dedicated definitions and methods but must stay aligned in a meaningful way. For instance, there is often a trade-off between indicator complexity and predictability. As indicators become more sophisticated (e.g., scale-invariant $\Delta\log(x)$ or composite emergence scores), they can become harder to predict than simpler absolute levels $x_t$: the former introduce multiplicative noise, heteroscedasticity, and rarer events. Any gain in conceptual precision should be weighed against modeling difficulty and data requirements. modifying the data relative to the past can be a meaningful manipulation towards emerging technologies detection, but it often naturally turn the prediction task into a more difficult problem,  requiring to use a suitable model, if possible.
+\subsection{Problem Statement}
+Given corpora $\mathcal{C}$ of scholarly texts, patents, and policy documents, along with heterogeneous metadata $\mathcal{M}$ (citations, affiliations, funding), technology monitoring seeks a function $f:\mathcal{C}\times\mathcal{M}\rightarrow \mathbb{R}^k$ whose outputs quantify emergence, growth, convergence, or risk for $k$ technology units. ML-based technology monitoring replaces handcrafted heuristics with models that learn $f$ from historical data.
+
+\subsection{Technology monitoring at the dawn of AI}
+Throughout this survey, we will investigate how machine learning (ML) has become the central engine powering technology monitoring workflows that must keep pace with rapidly evolving research and innovation ecosystems. Early technology monitoring was qualitative: emergence was narrated by experts and tracked via milestone checklists. The rise of digital corpora introduced quantitative but ad hoc indicators-publication/patent time series, bursty keyword counts, co-word graphs, TF-IDF and LDA trajectories-that did not generalize well across domains or capture genuine cross-domain emergence. We will illustrate how more sophisticated ML tools enhance the technology monitoring framework in this new AI era.
+
+\subsection{Survey Organization}
+We begin with data sources, data preparation, and indicator/representation choices, then articulate technology monitoring objectives and the decision/evaluation layer that links objectives to decision surfaces and metrics. Section~\ref{sec:preml} revisits pre-ML technology monitoring baselines, Section~\ref{sec:dl} reviews neural and hybrid model families.
+
+\section{Area of use}
+This section states the monitoring goals explicitly and links each goal to the papers that operationalize it.
+
+\subsection{Early Identification of Emerging Technologies}
+One recurrent technology monitoring application is spotting nascent technologies before they are widely visible. Weak signals can take several forms: lexical signals such as a new technical term appearing for the first time, growth signals such as a sharp year-to-year jump in publications or patents, network signals such as a fresh link between two previously separate fields, and attention signals such as a sudden rise in policy or media mentions. Dolamic \headeretal\ \cite{dolamic2024automated} make this concrete by combining patent and arXiv mention growth with novelty over recent years and Wikipedia pageview shifts to rank early-stage technologies. Guo \headeretal\ \cite{hong2025lateral} take Wanfang topic time series and a topic co-occurrence graph and predict the next-period popularity for each topic, which supports short-horizon trend tracking. Ghaemmaghami \headeretal\ \cite{ghaemmaghami20xx} similarly extract AI-related keywords from papers and patents, then score each topic on growth, novelty, collaboration, and impact to produce an early-emergence ranking. Yang \headeretal\ \cite{yang2024emergingindex} and Liang \headeretal\ \cite{liang2021combining} treat the goal as predicting which topics will cross an emergence threshold by forecasting indicator trajectories built from scholarly corpora and bibliographic networks, using signals such as growth, acceleration, citation influence, and centrality. Ebadi \headeretal\ \cite{ebadi2023weak} focus on weak signals in hypersonics by flagging rare technical phrases that start to spread across authors and venues before they become mainstream. Network-wise, Science4Cast \cite{krenn2023forecastai}, Gu \& Krenn \cite{ren2025forecasting}, and Krenn \& Zeilinger \cite{franco2025semantic} forecast which concept pairs will become connected, so they can flag likely future combinations.  Maillart \headeretal\ \cite{maillart2026conceptual} use OpenAlex quantum-computing concept networks and citation lineages to forecast how a concept pair will diffuse over the next five years, separating within-field consolidation from cross-domain spread.
+
+\subsection{Technology classification}
+The monitoring goal here is to keep large document collections consistently indexed so downstream dashboards and trend indicators stay aligned over time. In practice, a technology monitoring study needs each paper or patent to be assigned to a stable set of topics or classes so that growth curves, rankings, and maps are comparable across years. Haghighian Roudsari \headeretal\ \cite{haghighian2022patentnet} address this by classifying patents into IPC/CPC labels at scale, which keeps patent portfolios organized and comparable. Solanki \headeretal\ \cite{solanki2024attentionxml} tackle the same need for scholarly corpora by assigning large taxonomies of OpenAlex concepts, enabling consistent topic tagging even when the label space is huge. A related task is to evaluate the substantive quality of innovation portfolios rather than just counting outputs. Schmitt \headeretal\ \cite{schmitt2025quality} consolidate patent-quality indicators such as forward citations, patent family size, and claim counts into a structured framework. This supports monitoring that distinguishes high-impact portfolios from low-value noise and helps policy or corporate teams focus on quality rather than volume.
+
+\subsection{Technology mapping}
+The aim here is to build readable maps of a field so analysts can see its main subfields, how they relate, and how they evolve over time. This matters because decision makers need a shared picture of the landscape before choosing where to invest, what to watch, or which areas are converging. TrendNets \cite{torres2019trendnets} build yearly co-word maps and separate stable background structure from bursty edges, which highlights where new thematic clusters appear or merge. Daim \headeretal\ \cite{daim2024cybertech} map the cybersecurity domain by combining co-word clusters, co-citation networks, and actor centrality, yielding an interpretable view of leading topics, institutions, and shifts in emphasis. Benz \headeretal\ \cite{benz2025mapping} compare LDA and BERTopic to show how topic boundaries depend on representation choice: LDA tends to form broader clusters around frequent co-occurring terms, while BERTopic splits the space into finer semantic subfields, which changes how the map is read and which emerging niches are visible.
+
+\subsection{Detecting technological convergence}
+Another relevant application is detecting technological convergence, which is when two or more domains begin to fuse by sharing concepts, methods, or applications. For example, cryptography becomes embedded in blockchain systems or AI methods become core to cybersecurity workflows. Sternfeld \headeretal\ \cite{sternfeld2025semantic} achieve this by tracking new cross-domain links in a paper and patent graph and flagging bridge concepts that connect previously separate clusters, which is a direct signal of convergence. Tavazzi \headeretal\ \cite{tavazzi2025encryption} achieve convergence monitoring by measuring how close encryption subfields are over time using keyword, citation, and co-authorship proximity; a sustained rise in proximity means the fields are converging, and forecasting that trajectory tests whether the convergence is likely to persist.
+
+\subsection{Detecting cross-domain transfers}
+Technology monitoring also attempts to detect cross-domain transfer, which is knowledge moving from one domain to another with a lag, such as a topic that appears in papers first and later shows up in patents or standards. Liu \headeretal\ \cite{liu2024evolutionpaths} focuses on cross-domain transfer by aligning paper and patent topic paths and measuring the lag between them. When a topic cluster appears in science and later reappears in patents, that lag is evidence of cross-domain transfer and knowledge inheritance. Kaegi \headeretal\ \cite{kaegi2025webmine} monitor science--industry linkages by extracting collaborations from web announcements, expanding the view beyond co-patenting.
+
+\subsection{Technological readiness assessment}
+The objective is to assess technology lifecycle stage and readiness for deployment using standard readiness measures. A common yardstick is the Technology Readiness Level (TRL) scale, which ranges from basic principles observed to a proven system in operational use. A technology readiness assessment (TRA) formalizes this by identifying critical technologies, reviewing evidence such as lab prototypes, integration tests, or field demonstrations, and assigning TRL levels with explicit criteria. The GAO Technology Readiness Assessment Guide \cite{gao2020tra} provides practical definitions and evidence requirements for each TRL, along with a structured assessment process. In technology monitoring, readiness metrics complement emergence and trend signals by indicating whether a promising topic is still exploratory or close to deployment, which is essential for investment timing and policy decisions.
+
+\subsection{Societal assessment}
+Beyond technical forecasting, technology monitoring also supports public policy, risk governance, and societal decision-making. In this setting, the objective is not to predict a single technological outcome, but to assess how observed trajectories relate to broader societal goals and constraints. Monitoring outputs are used to evaluate whether technological activity follows mission priorities and public goals, whether regulatory frameworks, standards, and coordination mechanisms keep pace with maturation or convergence, and whether public research investments generate coherent and durable impact rather than fragmented activity. These uses position technology monitoring as an evidence layer for strategic foresight, mission design, and policy decisions, where the emphasis is on traceable justification rather than purely predictive performance.
+
+
+\subsection{Governance and CAS frameworks}
+To support societal assessment objectives, several studies adopt governance-oriented and complex adaptive system (CAS) perspectives that provide an interpretive layer for technology monitoring outputs. These contributions do not define operational models or predictive mappings from data to outcomes. Instead, they offer conceptual frameworks for understanding how observed indicators arise from institutional dynamics and feedback mechanisms.
+
+Innovation Studies Utrecht \cite{utrecht2025innovation} frame scientific and technological evolution as a complex adaptive system in which researchers, funders, and policy actors co-adapt through feedback loops. Empirically, this work combines qualitative evidence (e.g., interviews and institutional analysis) with descriptive quantitative signals such as bibliometrics and collaboration patterns. The focus is on diagnosing coordination, responsiveness, and misalignment within innovation systems, motivating adaptive dashboards that evolve as governance conditions change rather than static, model-driven forecasts.
+
+Burmaoglu \headeretal\ \cite{rodriguez2025roots} provide an evolutionary synthesis of technology emergence based on variation--selection--retention mechanisms operating across multiple levels, including inventors, firms, and policy institutions. In this framework, emergence reflects shifting selection pressures rather than intrinsic technological fitness alone. For technology monitoring, this implies that growth, diffusion, or convergence indicators should be interpreted as \emph{selection signatures} shaped by incentives, regulation, and institutional support. Such perspectives complement quantitative monitoring pipelines by clarifying plausible causal mechanisms behind observed trends and by grounding societal assessment in an explicit theory of multi-level adaptation.
+
+
+\subsection{Governance Diagnostics (qualitative CAS)} Utrecht's study \cite{utrecht2025innovation} combines qualitative interviews with bibliometrics to assess how institutional strategies shape emergent fields. Innovation Studies Utrecht \cite{utrecht2025innovation} frames technology evolution as a complex adaptive system. Rather than specifying formal models, it focuses on how institutions, researchers, and policy interact through feedback loops: funding priorities shape research agendas, research outputs shift collaboration and institutional strategies, and governance then adapts to observed outcomes. The treatment stresses adaptive monitoring and iterative dashboards over static, model-heavy analytics, arguing that governance should remain responsive to emergent patterns in science systems. 
+
+\subsection{Complex Adaptative System (CAS) framework} Burmaoglu \cite{rodriguez2025roots} synthesize evolutionary theory (variation–selection–retention, multi-level selection) to explain how technological variants emerge, are selected, and retained across inventor, firm, and policy layers, arguing that incentives steer which trajectories persist. They argue that emergence is shaped not just by the fitness of individual artifacts but by incentives and selection pressures that differ across layers, such as inventor-level creativity, firm-level portfolio choices, and policy-level funding and regulation. The paper synthesizes evolutionary theory to explain how technological variants emerge, are selected, and retained, emphasizing that feedback between layers conditions which trajectories persist.
+
+\section{Data Source}
+\subsection{Scholarly papers}
+Scholarly papers provide time-stamped records of scientific activity; key fields include titles and abstracts, authors and affiliations, venue and year, keywords or subject codes, and reference lists, while full text is useful but often restricted by licensing.
+
+\subsubsection{Web of Science and Scopus}
+Web of Science and Scopus offer high-quality citation and affiliation metadata, but access is gated by institutional licenses that can impose limits on volume or refresh cadence. Automated harvesting can be constrained and coverage of fast-moving or niche venues may be incomplete. Record depth covers citation indexing, author names, titles, subject keywords, abstracts, journal or conference titles, author affiliations, and publication years. Format coverage spans journal articles, reviews, editorials, conference proceedings, and book series records.
+
+\subsubsection{OpenAlex}
+OpenAlex is an open scholarly metadata index built from harvested bibliographic records and publisher metadata, organized into works, authors, institutions, venues, and concepts. It is multi-disciplinary and global in scope, with a free API and periodic data dumps. It was created by the OurResearch team as an open successor to the Microsoft Academic Graph and has rapidly expanded in recent years. The corpus size changes continuously and is approximately 2.9$\times 10^8$ works as of February 2026. Because coverage is still expanding, data trustworthiness is an open question and users report uneven metadata quality and possible gaps in newer venues. Record depth captures titles, abstracts, author lists, affiliation links, concept tags, venue metadata, publication dates, and citation links. Format coverage includes journal articles, conference papers, preprints, and other scholarly works indexed by Crossref or partner sources.
+
+\subsubsection{Crossref}
+Crossref is a cross-publisher metadata registry built from DOI deposits by participating publishers. It is multi-disciplinary and global, but limited to content with DOI registration. It provides stable paper identifiers and metadata, which make it possible to de-duplicate sources and track outputs across venues via Digital Object Identifiers (DOIs). The corpus size changes continuously and is approximately 1.8$\times 10^8$ works as of February 2026. Record depth includes DOIs, titles, author lists, publication dates, publisher metadata, and reference lists when deposited. Format coverage includes journal articles, conference proceedings, books, and datasets registered with Crossref.
+
+\subsubsection{Semantic Scholar}
+Semantic Scholar is a scholarly search and metadata platform built by ingesting and normalizing publications from multiple sources. It is multi-disciplinary with a strong STEM emphasis. It provides abstracts, citation links, and topic tags that can be used to build topic time series or citation graphs. The corpus size changes continuously; as of February 2026, the Semantic Scholar Academic Graph (S2AG) contained approximately 2.3$\times 10^8$ paper records. Record depth contains titles, abstracts, author lists, affiliations, citation links, and topic tags. Format coverage includes journal and conference papers, preprints, and selected book chapters.
+
+\subsubsection{PubMed and PubMed Central}
+PubMed is a biomedical literature index built from journal submissions curated by the National Library of Medicine, while PubMed Central is its open full-text archive. Scope is biomedical and life sciences. PubMed provides high-quality metadata, and PubMed Central provides open full text for the subset of PubMed records that are deposited as open access. The corpus size changes continuously and is approximately 4.0$\times 10^7$ PubMed records and 1.2$\times 10^7$ PubMed Central records as of February 2026. Record depth spans titles, abstracts, MeSH terms, author lists, affiliations, and publication dates; PubMed Central adds full text and structured sections. Format coverage includes biomedical journal articles and related life-science publications.
+
+\subsubsection{arXiv}
+arXiv is an open preprint repository built from author submissions, primarily in physics, mathematics, computer science, and related fields. It provides early-stage preprints via the Open Archives Initiative Protocol for Metadata Harvesting (OAI-PMH) and an export API, which allows technology monitoring systems to ingest fast-moving results months before journal publication and monitor emerging topics in near real time. The corpus size changes continuously and is approximately 2.9$\times 10^6$ submissions as of February 2026. The trade-off is that arXiv has no peer review and its metadata consistency can vary across submissions. Record depth lists titles, abstracts, author lists, subject categories, submission dates, and PDF links. Format coverage is primarily preprints.
+
+\subsection{Patents}
+Patents are often the earliest public signal that a technology is moving from research into protectable applications, so they are crucial for technology monitoring when the goal is to see what firms are actually building. They generally describe what the invention claims to do, who is behind it, and how it connects to prior art. More concretely, they contain titles and abstracts giving topic cues, claims describing the technical scope, assignees and inventors revealing the organizations and people driving the work, International Patent Classification (IPC) and Cooperative Patent Classification (CPC) codes placing the invention in a standardized taxonomy, filing and publication dates anchor timing, and citations showing how knowledge flows between inventions. Many technology monitoring pipelines also track patent family size and legal status to infer how aggressively a technology is being commercialized and protected.
+
+\subsubsection{USPTO PatentsView}
+PatentsView is built from United States Patent and Trademark Office data and provides an open API and bulk files. Scope is US patent grants and applications across all technology areas classified with IPC and CPC. Record depth includes assignees, inventors, citations, classifications, and legal status. As of February 2026, it contains approximately 15--16 million records.
+
+\subsubsection{EPO Open Patent Services}
+The European Patent Office Open Patent Services (EPO OPS) provides access to European patent bibliographic data and legal status. Scope is European and international filings with CPC and IPC harmonization. Record depth includes bibliographic metadata, classifications, citations, and legal status fields. As of February 2026, it contains approximately 140 million records.
+
+\subsubsection{WIPO Patentscope}
+World Intellectual Property Organization Patentscope provides global coverage of Patent Cooperation Treaty applications with translations where available. Scope is international, with IPC and CPC fields and multilingual abstracts. Record depth includes bibliographic metadata, applicants, classifications, and publication history. As of February 2026, it contains approximately 115 million records.
+
+\subsubsection{Lens.org}
+Lens.org is an aggregator built by integrating data from multiple patent offices and open datasets. Scope is multi-jurisdictional and multi-disciplinary, with added linkages to scholarly works. Record depth includes bibliographic metadata, classifications, citations, and assignee information. As of February 2026, it contains approximately 127 million records.
+
+\subsubsection{Google Patents}
+Google Patents aggregates patent documents from multiple national and regional patent offices into a single searchable platform. Its coverage is multi-jurisdictional and multi-disciplinary, spanning major patent authorities worldwide. Records typically include bibliographic metadata, patent classifications, citation links, and full-text descriptions and claims when available, with machine-translated abstracts and claims for non-English documents. As of February~2026, the collection contains approximately 87 million patent documents.
+
+
+\subsection{Investments and corporate activity}
+Investment data show market validation and where firms commit resources, which helps infer which technologies are expected to gain traction in the near future. Typical data include funding rounds, investors, valuations, acquisition events, corporate parents, and sector tags. M\&A data add timing and deal-size signals that indicate consolidation or strategic pivots. These datasets are often proprietary and require paid access or institutional licenses.
+
+Common sources include Crunchbase for broad startup and funding coverage, PitchBook for detailed PE and VC deal terms, and regional aggregators such as Dealroom or Tracxn. Access is usually through APIs or data exports under license. Data quality varies by region and company stage, so normalization of company names, sector labels, and duplicate deal records is essential before building indicators.
+
+\subsubsection{Crunchbase}
+Crunchbase provides broad startup and funding coverage with a people and organization graph and frequent updates. It is useful for early-stage signal tracking, but paywalled tiers limit access, sector tags are inconsistent across firms, and many deal terms or valuations are missing, with stronger coverage in the US and Europe.
+
+\subsubsection{PitchBook}
+PitchBook offers deep private equity, venture capital, and M\&A detail, including deal terms, valuations, and investor syndicates. It supports more precise investment signals, but access is expensive and licensed, sector taxonomies are opaque, and smaller deals can appear with reporting lag, limiting reproducibility in open workflows.
+
+\subsubsection{Other private-market datasets (CB Insights, Dealroom, Tracxn)}
+These sources are useful for cross-checking coverage and for regional strengths, but methodology differences make counts non-comparable, tagging can be noisy, and paywalls and uneven historical backfill are common.
+
+\subsubsection{Corporate rosters}
+Science--industry linkage work also leverages corporate rosters such as CSMAR, which tracks Chinese listed firms, to characterize firms appearing in web-mined linkage events and co-patents \cite{kaegi2025webmine}. This complements scholarly and patent signals with firm-level attributes.
+
+\subsection{Industry reports, surveys, and media}
+Industry reports and surveys provide narrative context, market sizing, and practitioner assessments that do not appear in academic or patent data. These sources include analyst reports, sector surveys, and government advisories. They are usually accessed through licensed PDFs, web portals, or mailing lists, and they often require manual curation or document-level text extraction.
+
+Media and web content add early signals and public attention shifts. This includes news articles, corporate blogs, and institutional announcements. Access is typically via news APIs, RSS feeds (standardized update streams that publish new items as they appear), or targeted scraping. Because coverage is noisy, technology monitoring pipelines often rely on keyword filters and de-duplication before extracting trends. Almahmoud \headeretal\ \cite{almah2025cyber} explicitly draw on news articles and blogs, government advisories, Elsevier research documents via the Elsevier API, and social signals from the Twitter API, along with Python APIs used for collection, to track cyber threat and mitigation trends. M\"uhlroth \headeretal\ \cite{muehlroth2023signals} use web news to separate weak signals from noise, and Kaegi \headeretal\ \cite{kaegi2025webmine} mine institutional announcements to uncover science--industry linkages that do not appear in patent data.
+
+\subsection{Other data sources beyond the scope of this survey}
+While the survey centers on scholarly, patent, investment, and media sources, several other datasets are meaningful but are not used directly in the papers reviewed here.\\ Public funding calls and grant awards show which directions governments are steering and how budgets shift. These are accessed through public grant databases such as National Science Foundation Award Search (NSF), the Community Research and Development Information Service (CORDIS), and the National Institutes of Health Research Portfolio Online Reporting Tools Expenditures and Results (NIH RePORTER). The core fields are program area, award amount, institution, and start date.
+
+Standards drafts and open-source repositories reveal when designs begin to stabilize and when implementation effort accumulates. Standards are accessed through International Organization for Standardization and International Electrotechnical Commission portals (ISO and IEC) or Internet Engineering Task Force Requests for Comments archives (IETF RFCs). Open-source activity is accessed through platform APIs and includes commits, releases, contributors, and dependency graphs. These signals indicate readiness for interoperability and diffusion into products.
+
+Regulatory filings and guidance expose adoption constraints and compliance trajectories. Access is typically via regulator portals or bulk document feeds. The relevant fields are product type, filing date, clearance status, and regulatory category, which are useful for tracking when a technology crosses from research into deployable applications.
+\section{Data preprocessing}
+\noindent
+Feature construction translates raw, heterogeneous data into measurable signals of emergence, growth, convergence, and maturity. This section describes how inputs are cleaned, normalized, and transformed into representations and indicators suitable for downstream modeling.
+
+
+\subsection{Data Cleaning}
+To make data sources comparable, several cleaning tasks are generally performed.
+First, entity resolution and de-duplication ensure that the same author, firm, or funder is not counted multiple times. This includes merging author name variants and institution aliases, de-duplicating records across sources using DOI and title matching, and normalizing assignee names through corporate rollups. In bibliographic and patent data in particular, classification systems such as International Patent Classification (IPC) and Cooperative Patent Classification (CPC) must be mapped to consistent aggregation levels, and patent families must be collapsed to avoid counting the same invention multiple times. Claim text often requires parsing to separate background material from novelty-bearing content.
+Second, time stamps are aligned so that trends are computed over consistent windows (e.g., distinguishing application dates, publication dates, and grant dates rather than mixing them).
+Third, normalization across regions and systems (classification schemes, currencies, policy categories) brings indicators onto comparable scales.
+These cleaned inputs form the common base for the indicators and model architectures discussed next.
+
+\subsection{Data Manipulation}
+Preprocessing choices directly affect indicator stability and interpretability.
+Statistical manipulations include category-wise normalization to mitigate field-size effects, de-trending to remove long-term baselines, differencing or $\Delta \log$ transforms to surface relative change, and truncation or winsorization to curb extreme outliers. Temporal design choices, such as window length and overlap, set the cadence at which emergence can be detected.
+These manipulations must remain consistent with the representation and task to avoid injecting artifacts that models may incorrectly interpret as emergence.
+
+\noindent
+Classical pipelines often construct features from publication and patent volumes, citation impact, and collaboration breadth (cf.\ \cite{dolamic2024automated,liu2024evolutionpaths}). Growth and acceleration features are commonly computed using finite differences,
+\begin{equation}
+g_t = \frac{c_t - c_{t-1}}{c_{t-1}}, \qquad a_t = g_t - g_{t-1},
+\end{equation}
+where $c_t$ denotes the number of documents or citations in time window $t$.
+In practice, smoothing or pseudocounts are required when $c_{t-1}=0$ to ensure numerical stability.
+Additional engineered features such as co-classification ratios and co-invention rates capture early convergence signals, particularly in patent data.
+
+\subsection{Emergence Scoring}
+A recurrent question in technology monitoring is how technology emergence can be defined and measured quantitatively.
+Most approaches combine signals of novelty, growth, and cross-domain interaction into scalar scores or embed them into dynamical models.
+A concrete example is provided by Dolamic \headeretal\ \cite{dolamic2024automated}, who compute an emergence score as a weighted combination of four indicators: novelty, growth, impact, and coherence, derived from open patents, arXiv abstracts, and Wikipedia pageviews.
+Novelty is defined as the recency-weighted share of yearly mentions over the past decade; growth is obtained by fitting simple curve families to yearly mention counts; impact applies the same curve-fitting and slope-based scoring to a smoothed Wikipedia pageview time series to quantify public attention growth; and coherence measures whether a technology is consistently embedded within curated Wikipedia category structures.
+These indicators are aggregated into a single emergence score and further combined across Wikidata-linked subclasses to rank technology classes.
+Such scores should be understood as operational definitions of emergence, whose weighting schemes and indicator choices reflect methodological assumptions rather than ontological claims.
+
+
+
+\section{Classical models}
+\label{sec:preml} Before neural models, technology monitoring relied on handcrafted indicators and statistical text mining. Two pillars dominated: bibliometric indicators and unsupervised topic extraction.
+
+\subsection{Bag-of-words with TF--IDF weighting}
+Bag-of-words models represent documents as unordered collections of terms, ignoring syntax and word order, and encode them as fixed-length vectors over a vocabulary.
+This simplicity makes them scalable and well suited to scanning large corpora for shifts in vocabulary usage and co-occurrence patterns.
+
+TF--IDF (term frequency–inverse document frequency) reweights these vectors to emphasize terms that are frequent within a document but rare across the corpus.
+For a term $t$ in document $d$, a common formulation is
+\[
+\mathrm{tfidf}(t,d) = \mathrm{tf}(t,d)\,\log\frac{N}{\mathrm{df}(t)},
+\]
+where $\mathrm{tf}(t,d)$ is the term frequency in $d$, $\mathrm{df}(t)$ the number of documents containing $t$, and $N$ the total number of documents.
+
+In technology monitoring (technology monitoring), TF--IDF vectors make documents from news, reports, or publications directly comparable across time windows.
+They help surface terms that are unusually salient in a given period rather than globally frequent, which is useful for early signal scouting and weak-signal detection.
+M\"uhlroth \headeretal\ \cite{muehlroth2023signals} use TF--IDF on web news combined with Ward hierarchical clustering, mutual-information ranking, and expert validation to separate strong innovation signals from noisy background streams.
+
+
+\subsection{Latent Dirichlet Allocation (LDA)}
+Latent Dirichlet Allocation (LDA) is a generative probabilistic model that represents each document as a mixture of latent topics, and each topic as a distribution over words.
+Unlike hard clustering, documents can express multiple topics with different proportions, which makes LDA well suited to heterogeneous and evolving corpora.
+
+Formally, each document $d$ has topic proportions
+\[
+\boldsymbol{\theta}_d \sim \mathrm{Dirichlet}(\boldsymbol{\alpha}),
+\]
+and each topic $k$ has a word distribution
+\[
+\boldsymbol{\phi}_k \sim \mathrm{Dirichlet}(\boldsymbol{\beta}).
+\]
+Each word token is generated by first sampling a topic from $\boldsymbol{\theta}_d$ and then a word from the corresponding $\boldsymbol{\phi}_k$.
+Inference estimates the latent topic distributions and document–topic mixtures from observed word counts, typically via variational methods or Gibbs sampling.
+
+In technology monitoring (technology monitoring), LDA is attractive because it is transparent, computationally efficient, and effective in low-label regimes.
+Topics correspond to interpretable word distributions, while document-level topic proportions provide low-dimensional representations that can be aggregated over time.
+By applying LDA to time-sliced corpora, one can track the evolution of topic prevalence, detect topic birth and decline, and study structural changes in knowledge production.
+
+Liu \headeretal\ \cite{liu2024evolutionpaths} apply LDA to paper and patent corpora partitioned into temporal slices, then align topics across time and across streams by matching topic centroids using cosine similarity.
+Zipf analysis is used to separate core vocabulary from rare or transient terms, and topic trajectories are visualized with theme-river plots to reveal splits, merges, paper-to-patent lags, and inheritance patterns.
+This illustrates how LDA serves as a foundational, interpretable baseline for studying technological evolution before introducing more complex graph-based or neural models.
+
+\subsection{Relational graphs}
+Relational graphs are the primary graph representation used in technology monitoring.
+They model knowledge-related objects as nodes and empirical relationships between them as edges, without assuming explicit semantic typing or ontological structure.
+Nodes may correspond to keywords, concepts, documents, technologies, or actors, while edges typically encode statistical associations such as co-occurrence, co-citation, or co-classification.
+This representation is intentionally lightweight and is designed to capture evolving structure in large, heterogeneous corpora.
+\newline
+As a remark, relational graphs should not be confused with \emph{knowledge graphs} in the strict semantic sense.
+Knowledge graphs are built around typed relations between entities, often expressed as subject--predicate--object triples and intended to support querying, logical inference, or symbolic reasoning.
+By contrast, relational graphs in technology monitoring are data-driven abstractions: edges reflect observed interactions or correlations rather than explicit semantic claims.
+In this survey, we therefore reserve the term \emph{knowledge graph} for the semantic setting and use \emph{relational graph} for the empirical graph structures described here.
+Many technology monitoring systems rely on relational graphs because they offer a pragmatic balance between interpretability, scalability, and data availability.
+For instance, TrendNets \cite{torres2019trendnets} work with dynamic co-word graphs built from document streams. Keywords are extracted from texts and linked when they appear in the same document within a given time window. Edge weights reflect how often terms co-occur, and the graph evolves over time as new documents arrive. TrendNets separate stable, slowly evolving associations from short-lived bursts in these links. For technology monitoring, this makes emerging signals visible as sudden increases in specific term–term connections, while long-standing background structure is filtered out.
+
+Daim \headeretal\ \cite{daim2024cybertech} build several relational graphs to map and rank cybersecurity technologies. Their core representation is a co-word network where keywords are connected when they appear together in papers or patents. They complement this with citation-based graphs and co-classification graphs built from CPC and IPC codes, where links indicate shared citations or shared patent classes. Clustering these graphs yields interpretable technology domains, while centrality measures highlight influential topics and actors. Tracking how clusters and key nodes change over time reveals shifts in focus and growing convergence between subfields.
+
+Science4Cast \cite{krenn2023forecastai} construct a large temporal concept graph from arXiv AI and machine learning papers. Concepts extracted from each paper become nodes, and an edge connects two concepts when they are used together in the same paper during a given year. As concepts are repeatedly combined, edges accumulate weight and form time-stamped trajectories. This representation is particularly useful for technology monitoring because it directly captures new conceptual combinations. The appearance or rapid strengthening of an edge signals emerging convergence, and forecasting which links will form next becomes a natural way to anticipate future research directions.
+
+Triple-based semantic graphs \cite{sternfeld2025semantic} also appear in technology monitoring, but are often used in a relational rather than symbolic way. Entities such as technologies, methods, or organizations are linked by extracted relations, and monitoring focuses on changes in graph structure rather than on logical reasoning. New links, growing subgraphs, or sudden increases in connectivity can trigger alerts. This allows typed relations to improve interpretability while keeping the analysis scalable.
+
+Across these examples, relational graphs serve as a simple but powerful abstraction for tracking how technologies, concepts, and actors connect and evolve over time, and for supporting downstream tasks such as cluster detection and link forecasting, as discussed later in Section~\ref{graphkrenn}.
+
+
+\subsection{Information-theoretic system diagnostics}
+A distinct line of classical technology monitoring focuses on \emph{institutional coordination} rather than on individual technologies or topics. The Triple Helix framework \cite{leydesdorff2003mutual} conceptualizes innovation as arising from interactions between universities, industry, and government. To make these interactions measurable in bibliometric and patent data, they are operationalized through three observable dimensions: organization type ($O$), technology domain ($T$), and geography ($G$), where geography serves as a proxy for where institutional coordination is realized.
+
+Publications or patents are counted across combinations of $(G,T,O)$ and normalized to form a joint probability distribution. Shannon entropy measures how dispersed activity is along each dimension (e.g., concentration vs.\ spread across regions or organization types), while joint entropies measure how structured their combinations are. The core indicator is the configurational (interaction) information
+\[
+\begin{aligned}
+I(G;T;O) &= H(G) + H(T) + H(O) \\
+&\quad - H(G,T) - H(G,O) - H(T,O) + H(G,T,O),
+\end{aligned}
+\]
+which evaluates whether knowing two dimensions reduces uncertainty about the third.
+
+Negative values indicate \emph{synergy}, meaning that specific technologies are systematically associated with specific organization types in specific regions, signaling coordinated innovation systems. Values near zero indicate weak coupling. In technology monitoring, Triple Helix indicators are used as system-level diagnostics to assess the coherence or fragmentation of institutional innovation structures over time, rather than to forecast technological growth or emergence.
+
+
+
+\subsection{Ensemble Methods}
+Ensemble models combine multiple base predictors into a single, stronger estimator by aggregating their outputs. They are commonly grouped into three families: bagging, boosting, and stacking.
+
+Bagging builds a collection of models in parallel on bootstrap samples drawn with replacement from the training set. Each model is trained on a slightly different empirical distribution, and their predictions are averaged or voted to form the final output. This aggregation reduces estimator variance and stabilizes predictions in noisy settings. Random Forests are the canonical bagging-based method, combining many decorrelated decision trees.
+
+Boosting builds models sequentially, where each new model is trained to correct the errors made by the current ensemble. At each step, higher weight is assigned to previously mispredicted samples, and the final predictor is a weighted sum of all weak learners. This procedure reduces bias and allows the ensemble to approximate complex decision boundaries. XGBoost and LightGBM are widely used boosting frameworks based on gradient descent in function space.
+
+Stacking combines heterogeneous base models by training a secondary model on their outputs. Base learners are first trained independently, and their predictions form a new feature space on which a meta-model learns how to optimally combine them. This allows different inductive biases to be exploited simultaneously.
+
+In technology monitoring, ensemble methods are attractive because they are robust to noisy indicators, heterogeneous feature scales, and nonlinear interactions, while requiring limited feature engineering. Moreover, tree-based ensembles provide feature-importance measures that help explain why a topic, technology, or link is flagged as emerging or anomalous.
+
+For instance, Krenn \headeretal\ \cite{krenn2023forecastai}\label{graphkrenn} (Science4Cast) compute graph heuristics per candidate pair (common neighbors, Adamic-Adar/Jaccard, preferential attachment, resource allocation, degree/temporal counts), label positives as edges appearing in the future slice and negatives as sampled non-edges, then train a gradient-boosted tree/XGBoost-style classifier (logistic regression baseline) to predict future links; feature+boosting yields higher AUC on link prediction.\\ Maillart \headeretal\ (2026 submission) track how ideas in the quantum computing domain spread and consolidate. They use the OpenAlex Quantum Computer concept tree from 1990--2023 and build yearly co-occurrence graphs, keeping only concept pairs that appear together in at least five papers per year. For each pair, they follow citations looking backward (what the pair draws from) and forward (what builds on it) to capture how diffusion evolves. The prediction targets are four intuitive diffusion outcomes over the next five years: how much the pair reinforces itself (endogenous weight), how much it spreads into other domains (exogenous diffusion), the balance between the two, and whether diffusion is concentrated or diversified (diffusion entropy). A LightGBM model is trained on 28 distributional/diversity features of the upstream citation environment, tuned with Bayesian Optuna (20 trials) per target. Results: exogenous diffusion $R^2\!\approx\!0.78$, diffusion entropy $R^2\!\approx\!0.69$, endo/exo ratio $R^2\!\approx\!0.47$ (held-out); endogenous reinforcement is near-unpredictable ($R^2\!\approx\!0.02$); SHAP highlights heterogeneity/entropy as key drivers.\\ Tavazzi \headeretal\ \cite{tavazzi2025encryption} quantify technological convergence in encryption by building proximity scores from three signals: shared keywords, citation links, and co-authorship patterns across OpenAlex subfields. Each signal produces a time series of how close two subfields are, which they smooth and interpolate to track whether the fields are moving closer together or drifting apart. A random-forest model then forecasts future proximity, and the results are visualized as proximity graphs to show which encryption areas are converging, such as blockchain with public-key cryptography.\\
+
+\subsection{Regression}
+Curve-based indicator pipelines remain common in open-data technology monitoring. The idea is to fit a simple trend curve to an indicator series (e.g., mentions per year) and summarize the direction and strength of growth with a small set of parameters. This is easy to interpret, robust when data are sparse, and requires no training labels. A common framing is the S-curve, where technologies pass through emergence, acceleration, and maturity phases. As examples, logistic or Gompertz curves provide a quantitative way to summarize those phases for monitoring dashboards. Extending this curve-fiiting approach, Dolamic \headeretal\ \cite{dolamic2024automated} fit four curve families (linear, quadratic, Gaussian, exponential) in Table \ref{tab:growth_scores} to yearly mention counts for each technology in USPTO PatentsView (6.6M patents) and arXiv ($\approx$1.4M abstracts), select the best-$R^2$ model, and take its sign/slope as a growth score. They run the same fitting on 3-month-smoothed Wikipedia Pageviews to capture public attention, add a recency-weighted novelty share over the past 10 years, and a coherence flag for curated Wikipedia tech categories. A heuristic weighted sum of these four indicators yields an emergence score; Wikidata subclasses/instances are aggregated via the maximum class score. The result is high-precision but low-recall alerts compared to market reports, favoring early signals over coverage.
+
+\begin{table}[H]
+\centering \caption{Curve families and model scores used in \cite{dolamic2024automated}} \label{tab:growth_scores}
+    \begin{tabular}{@{}lll@{}}
+\toprule Model & Direction & Model score \\ \midrule Exponential & increase / decrease & $\pm 1.00$ \\ Quadratic   & increase / decrease & $\pm 0.75$ \\ Linear      & increase / decrease & $\pm 0.25$ \\ Gaussian    & increase / decrease & $\pm 0.05$ \\ None fits   & --- & $0.00$ \\ \bottomrule
+    \end{tabular}
+    \end{table}
+
+
+\section{AI Models}
+\label{sec:dl} In the following, we group AI models by modeling family.
+
+\subsection{Feed-forward neural networks}
+Feed-forward networks are the simplest deep models: they read a set of indicators and immediately produce an output without keeping a memory of earlier steps. We can think of them as a flexible curve that maps a short window of recent values stacked together ("indicator snapshot") to a score, label, or next-step estimate. This makes them easy to train, fast to run, and relatively interpretable compared with more complex sequence models. More precisely, a feed-forward neural network is memoryless and maps a single input vector to an output:
+\begin{equation}
+y = f(Wx).
+\end{equation}
+It treats each input independently, which is appropriate when order is not central to the task.
+\begin{figure}[H]
+\centering \includegraphics[width=0.7\linewidth]{Images/FFN.png} \caption{Feed-forward neural network.} \label{fig:ffn}
+\end{figure}
+In technology monitoring, many signals are already distilled into structured indicators (growth, acceleration, centrality, co-occurrence counts), so a lightweight nonlinear model can learn cross-indicator interactions without requiring large text encoders. Canonical examples include the perceptron and its multilayer extension, the MLP, as well as NNARs. An NNAR (neural network autoregressive) is a specific type of MLP used with lagged inputs for autoregressive prediction tied to time series. An NNAR uses lagged values of a time series as inputs to a feed-forward network:
+\begin{equation}
+y_t = \mathrm{NN}(y_{t-1}, y_{t-2}, \dots, y_{t-p}).
+\end{equation}
+It is a nonlinear autoregressive model without internal state, so temporal dependence is explicit in the lagged inputs rather than stored in memory. Liang \headeretal\ \cite{liang2021combining} include an NNAR as a non-recurrent baseline to test whether simple autoregressive indicator windows already capture topic momentum.  In this study, the NNAR is trained on nine indicator time series per candidate topic (frequency, growth, acceleration, citations, author/venue/institution counts, centrality, popularity), where each indicator is computed over the set of papers containing that topic term in the CS/biomed corpora.\\ Gu \& Krenn \cite{ren2025forecasting} train a 6-layer feed-forward network on engineered temporal/citation graph features for candidate concept pairs, which are pairs of concepts that are not yet linked or are weakly linked in the current graph sampled from a 21M+ paper concept graph. A paper concept graph is a network where nodes are scientific concepts extracted from papers and edges indicate that two concepts co-appear in the same paper or are linked via citations across papers, with edges time-stamped to track when links emerge. The objective is to forecast which pairs will become high-impact links. An MLP is a good fit here because the inputs are already distilled into structured, low-dimensional graph features (counts, centralities, temporal statistics), so a feed-forward model can capture nonlinear interactions among those indicators without requiring heavy graph message passing. The training is supervised with binary cross-entropy on future/high-impact link labels.\\ In the same line of thought, Krenn \& Zeilinger \cite{franco2025semantic} build SEMNET, semantic graph from 750k APS+arXiv physics papers, with 6k+ concepts and time-stamped co-appearances. They train a 4-layer feed-forward network on 17 handcrafted graph features for each candidate concept pair to predict which new links are likely to form. After scoring pairs, they re-rank them using intuitive graph signals: how rare the pair has been so far, whether the edge would bridge different parts of the network, and how surprising the link is relative to a simple null model. This filtering helps surface novel or high-impact concept pairings from a very large search space.
+
+\subsection{Long Short-Term Memory}
+Long Short-Term Memory (LSTM) models are a type of recurrent neural network (RNN) built to read sequences and keep track of what happened earlier in the sequence, which is important when technology signals unfold over many time steps. An RNN processes a sequence $\{x_t\}_{t=1}^T$ by maintaining a hidden state that carries information forward in time:
+\begin{equation}
+h_t = f(Wx_t + Uh_{t-1}), \qquad y_t = g(h_t).
+\end{equation}
+The key property is that outputs depend on both the current input and the accumulated past through $h_t$, which makes RNNs suitable for ordered data. Instead of only seeing a single snapshot, an LSTM carries a running "memory cell" forward and uses gates to control it: a forget gate drops outdated information, an input gate decides what new information to store, and an output gate decides what part of the memory to expose at each step: (example, might delete it)
+\begin{align}
+f_t &= \sigma(W_f x_t + U_f h_{t-1}),\\ i_t &= \sigma(W_i x_t + U_i h_{t-1}),\\ \tilde{c}_t &= \tanh(W_c x_t + U_c h_{t-1}),\\ c_t &= f_t \odot c_{t-1} + i_t \odot \tilde{c}_t,\\ o_t &= \sigma(W_o x_t + U_o h_{t-1}),\\ h_t &= o_t \odot \tanh(c_t).
+\end{align}
+This gating lets LSTMs retain or discard information as needed, alleviating vanishing-gradient issues in vanilla RNNs and capturing both short-term bursts and long-term trends in indicators such as growth, citations, or centrality, without losing older context. This is useful when slow-moving trajectories (e.g., gradual topic rise) and fast shocks (e.g., sudden citation spikes) both matter. LSTMs read the full indicator time series and retain a hidden memory so earlier values can influence later predictions.\\
+\begin{figure}[H]
+\centering \includegraphics[width=0.7\linewidth]{Images/LSTM.png} \caption{Long short-term memory architecture.} \label{fig:lstm}
+\end{figure}
+Liang \headeretal\ \cite{liang2021combining} model emerging-topic prediction as a two-step pipeline built on nine bibliometric indicator sequences per term (i.e., a candidate topic keyword or phrase) (frequency, growth, acceleration, average citations, author/venue/institution counts, centrality, popularity) in CS and biomed corpora. First, an LSTM reads each term’s indicator sequence across years to produce a forward-looking popularity estimate for the next observation window, so it can use the direction, speed, and acceleration of change rather than just a single year’s value. Second, they intersect those high-popularity candidates with novelty cues (low historical frequency or high acceleration) to isolate genuinely emerging topics rather than merely popular ones, yielding a practical watchlist of emerging research topics.\\ Yang \headeretal\ \cite{yang2024emergingindex} use an LSTM to monitor how research topics evolve over time by forecasting a single emergence signal rather than raw counts. The LSTM is relevant here because the inputs are three-year indicator sequences and the task predicts two years ahead; emergence often depends on lagged effects (e.g., growth today influenced by past network expansion or citation impact), which a sequence model can retain without collapsing everything into one snapshot. They first define an emerging indicator that combines how new a topic is with how much impact and growth it is showing. To compute the inputs, they build heterogeneous bibliographic networks for PubMed Central topics (neoplasms, metabolism) and extract three time-series feature families: a temporal feature capturing topic age/novelty, network size measuring the scale of related entities, and network impact reflecting citation influence. The LSTM reads each topic’s feature sequence and outputs a future emerging indicator value, which is then used to rank topics and flag those likely to become emerging research directions in the near term.
+
+\subsection{Transformers for Language Modeling}
+Transformers replace recurrent state propagation of former RNNs with self-attention, where each token forms a query that scores all tokens (keys) to produce normalized weights for mixing their values, and build representations by stacking attention and position-wise feed-forward layers. Unlike RNNs, which pass information sequentially through a hidden state, self-attention lets each token directly access all others in one step, enabling global context and long-range dependencies without recursion. Given a sequence $\{x_t\}_{t=1}^T$, self-attention computes weights
+\begin{equation}
+\alpha_{ij} = \mathrm{softmax}_j\left(\mathrm{sim}(x_i, x_j)\right),
+\end{equation}
+for some similarity function $sim$, so each position $i$ aggregates information from all positions $j$ in parallel. A Transformer layer then applies a feed-forward network to each position independently, and multiple such layers are stacked to build increasingly abstract representations. Order is injected through positional encodings rather than through temporal recursion, so sequence structure is modeled without step-by-step state updates.
+
+\subsubsection{BERT}
+BERT, which stands for Bidirectional Encoder Representations from Transformers, is a Transformer encoder built from stacked self-attention and feed-forward layers. A Transformer encoder repeatedly applies self-attention and a position-wise feed-forward network to produce contextualized token representations. It can be used to support the extraction of structure from text, such as entities, relations, embeddings, or quality cues. This structure can then be handed off to simpler downstream steps such as clustering, scoring, or indicator aggregation. This hybrid style is attractive in technology monitoring because it can unlock rich signals from unstructured documents while keeping the overall framework interpretable and controllable. Additionally, it avoids the data and compute demands of training fully end-to-end neural systems on large policy or patent corpora. \newline Song \headeretal\ \cite{song2023ett} use a BERT-centered pipeline to detect emerging patent topics from structured patent text. The model reads each field (title, technical novelty, application, advantage) and converts it into a 768-d embedding so that patents can be compared by meaning rather than just shared keywords. A component-mapping network then learns a field-alignment transform so embeddings from different fields are comparable on the same semantic scale (i.e., a distance in the mapped space reflects similar meaning across title vs. novelty vs. application), and uses that mapped space to compute pairwise similarity (e.g., cosine) to connect patents that are semantically close, yielding a patent--patent similarity graph. Louvain clustering groups similar patents into candidate topics. These clusters are treated as topic candidates and tracked for emergence, giving analysts a concrete map of fast-forming patent themes in 100k+ USPTO nanotechnology patents (2008--2022).\\ Ghaemmaghami \headeretal\ \cite{ghaemmaghami20xx} detect emerging AI topics by using BERT to extract and normalize keywords from papers and patents, then turning those keywords into indicator scores for growth, novelty, collaboration, and technological impact. These indicator scores are combined into an emergence score that ranks AI topics, giving analysts a simple, interpretable way to surface emerging themes across publication and patent streams.\\ Benz \headeretal\ \cite{benz2025mapping} compare LDA topic models to BERTopic on 34k Swiss biology articles. LDA groups documents by shared word distributions, which tends to produce broader, more stable topics defined by frequent co-occurring terms. BERTopic represents each document with BERT-based semantic embeddings and then clusters those embeddings to form topics, so topics reflect semantic similarity rather than raw term overlap. This can split a broad LDA topic into finer, context-specific subtopics or merge terms that are semantically similar even when they do not share many exact words. In practice, both yield a similar big-picture map of the field, but LDA tends to blend gene/species terms with methods into one broad topic, while BERTopic is more likely to separate a method-focused cluster from a biology-focused cluster because it keys on semantic context rather than raw co-occurrence.\\ Haghighian Roudsari \headeretal\ \cite{haghighian2022patentnet} evaluate multi-label patent classification on USPTO-2M and M-patent datasets, which provide titles, abstracts, and full text paired with IPC/CPC labels. They fine-tune pretrained language models (PLM) (BERT, XLNet, RoBERTa, ELECTRA) for large label-set classification and compare against CNN/RNN baselines with various embeddings. These PLMs are chosen over large generative LLMs because they are optimized for supervised classification and scale more efficiently for high-throughput tagging. Since patents contain long, technical, and context-dependent language, the PLM captures nuanced semantics and long-range dependencies that help assign multiple, fine-grained IPC/CPC codes from a single document. As a result, XLNet achieves state-of-the-art precision/recall/F1, coverage error, and LRAP, showing that PLM fine-tuning outperforms earlier deep text models for automated patent tagging at scale.\\ Ebadi \headeretal\ \cite{ebadi2023weak} use a pre-trained BERT model (a general language model trained on large corpora before being applied to this domain) to extract rare, contextual terms from 1985--2020 hypersonics publications, then score them with weak-signal metrics in sliding windows. Here, a rare contextual term is a technical phrase that appears infrequently overall but carries strong meaning in its local context (e.g., a niche method or component that co-occurs with specific domain cues). Because BERT produces context-sensitive embeddings, it can surface these low-frequency but technically distinctive terms instead of relying only on raw term counts. They compute visibility $\mathrm{DoV}_t = (f_t - f_{t-1})/\max(1,f_{t-1})$ on term frequency, diffusion $\mathrm{DoD}_t = u_t / n_t$ where $u_t$ is the number of distinct authors or venues using the term and $n_t$ is the total number of authors or venues in the window, and longevity as the share of consecutive windows in which the term appears. Scores are recomputed each window to track rare terms gaining traction. There is no forecasting head, only scoring/monitoring, and flagged terms were later validated by experts as mainstream.\\
+\subsubsection{LLMs}
+Schmitt \headeretal\ \cite{schmitt2025quality} use GPT-4 to support a systematic literature review on patent-quality indicators rather than to score individual patents directly. The LLM screens titles/abstracts for relevance, then helps extract and organize indicators reported in the literature (e.g., forward citations, patent family size, number of claims) into a structured framework spanning economic, legal, and technological dimensions. The LLM is useful here because it can scale consistent screening and extraction across thousands of papers, producing a consolidated indicator map that can later be used for dashboards and patent-quality monitoring.\\ Kaegi \headeretal\ \cite{kaegi2025webmine} scrape university and CAS news, filter for collaboration cues, apply fuzzy matching and GPT-based entity extraction, then compare web-mined links to CNIPA co-patent ties and CSMAR firm attributes to expose non-patent knowledge transfer channels such as visits, donations, recruitment, or teaching.\\ Sternfeld \headeretal\ \cite{sternfeld2025semantic} use LLM-extracted triples to turn papers and patents into a time-evolving technology knowledge graph, which is directly useful for technology monitoring because it makes cross-domain links explicit and traceable. The LLM converts text into (subject, relation, object) triples; noun-stapling consolidates near-duplicate entities so the graph is not fragmented by spelling variants; and time-sliced graphs capture how relationships between concepts strengthen or newly appear over years. Convergence is then scored with deterministic graph metrics—edge-weight growth to flag rapidly strengthening links and bridging centrality to highlight concepts that connect previously separate clusters—so analysts can spot emerging cross-field combinations without training a heavy end-to-end GNN.
+
+\subsection{AttentionXML and XR-Transformer}
+Extreme multi-label classification (XMLC) is designed for situations where each document can have many labels drawn from a huge taxonomy, which is common for patent classes or topic taxonomies. AttentionXML and XR-Transformer are built specifically for this: they take a document representation and directly rank the most likely labels, rather than trying to generate text. This makes them useful because they can quickly assign a small, accurate set of labels from thousands of possibilities, enabling large-scale tagging of papers or patents for downstream monitoring. \newline We now present the model formulation. Let $X$ be the document space (e.g., title+abstract) and $Y=\{1,\dots,L\}$ the label set with $L\gg 1$. Both AttentionXML and XR-Transformer implement a scoring function $f:X\rightarrow\mathbb{R}^{|Y|}$, where $f(x)=(s_1(x),\dots,s_L(x))$ and prediction is $\hat{Y}_k(x)=\mathrm{TopK}_\ell\, s_\ell(x)$. The key is that $f$ is not computed exhaustively; it is approximated by hierarchical label pruning. Label hierarchies are built offline by embedding labels (e.g., centroids of documents assigned to each label) and recursively clustering them (typically balanced $k$-means), yielding a tree $T$ whose leaves contain small label subsets. Each node $v$ corresponds to a label subset $Y_v\subset Y$; children partition the parent label set.
+
+AttentionXML trains a local classifier at each node, $g_v:X\rightarrow\mathbb{R}^{|\mathrm{children}(v)|}$, and uses node-specific attention over the input to decide which children to keep. Inference traverses the tree top-down, retaining the top-$k$ children at each node; a label score is the sum (or log-product) of node scores along its path, $s_\ell(x)=\sum_{v\in\mathrm{path}(\ell)} g_v(x)$. XR-Transformer keeps the same tree traversal but replaces the local attention modules with Transformer-based scoring: a document representation $h(x)$ is computed by a Transformer and compared to child/label embeddings at each node (e.g., via similarity or cross-attention), improving semantic expressiveness while preserving $O(\log L)$ traversal.
+
+Solanki \headeretal\ \cite{solanki2024attentionxml} compare these XMLC models with LLM classifiers adapted via LoRA on an OpenAlex Computer Science benchmark. Their findings indicate that LoRA fine-tuning narrows the gap, and that the trade-off is task-dependent (precision vs.\ coverage vs.\ latency), rather than a single dominant approach.\\
+
+
+\subsection{Graph Attention Networks (GATs)}
+
+Graph Attention Networks (GATs) are neural message-passing models that learn adaptive, node-specific aggregation weights over graph neighborhoods. They extend Graph Convolutional Networks (GCNs) by relaxing the assumption that all neighbors contribute equally to a node’s representation. While GCNs perform a fixed, normalized averaging over neighbors, treating nodes in graphs as pixels in images, GATs assign learned attention weights that quantify the relative importance of each neighbor.
+
+Formally, let $x_i \in \mathbb{R}^d$ denote the input features of node $i$ and
+$z_i = W x_i$, where $W$ is a learnable linear transformation. Attention coefficients
+are computed as
+\[
+\alpha_{ij} =
+\frac{\exp\!\left( a^\top [z_i \,\Vert\, z_j] \right)}
+{\sum_{k \in \mathcal{N}(i)} \exp\!\left( a^\top [z_i \,\Vert\, z_k] \right)}.
+\]
+Node embeddings are then obtained by aggregating transformed neighbor features:
+\[
+h_i = \sigma\!\left( \sum_{j \in \mathcal{N}(i)} \alpha_{ij} z_j \right).
+\]
+This mechanism is particularly useful in technology monitoring, where only a small subset of co-occurrences or citations typically carries strong signals of emergence or convergence.
+
+\medskip
+\noindent
+In temporal graphs, edges are augmented with timestamps $t_{ij}$ and the objective is to compute time-dependent node embeddings. Temporal graph attention models extend standard attention mechanisms by incorporating temporal information, enabling the model to distinguish recent, persistent, or transient interactions.
+
+\subsubsection{Decoupled temporal--structural attention}
+Guo \headeretal\ \cite{hong2025lateral} propose a Temporal Graph Attention Network (T-GAT) that explicitly separates temporal modeling from graph structure in topic trend forecasting. Temporal dynamics are modeled independently using a Temporal Convolutional Network (TCN) applied to each topic’s popularity time series, capturing short-range trends and abrupt changes before structural influence is applied. Structural information is handled separately through multi-head graph attention applied to a static topic co-occurrence graph, where attention weights reweight neighbor influence before the final regression stage.
+
+This decoupling avoids forcing a single mechanism to jointly learn temporal evolution and structural relevance, leading to smoother temporal representations and more stable optimization. In particular, the use of multi-head attention mitigates sensitivity to noisy or dominant neighbors by averaging multiple attention subspaces, which stabilizes learning and improves robustness across training runs. Empirically, this design yields better forecasting accuracy than LSTM-based temporal graph baselines on the WFtopic dataset, especially for short-term trend prediction.
+
+
+\medskip
+\noindent
+\subsubsection{Coupled temporal–structural attention}
+
+Xu \headeretal\ \cite{xu2020tgat} introduce the Temporal Graph Attention Network (TGAT), which injects continuous time differences $\Delta t = t - t_{ij}$ directly into the attention computation through a functional time encoding $\phi(\Delta t)$. Attention coefficients are computed from node representations at the previous layer together with the time encoding:
+Attention coefficients are first computed by combining structural information
+with continuous-time encodings:
+\[
+\alpha_{ij}^{(\ell)}(t) \propto
+\exp\!\Big(
+a^\top \big[
+W h_i^{(\ell-1)}(t)
+\,\Vert\,
+W h_j^{(\ell-1)}(t_{ij})
+\,\Vert\,
+\phi(t - t_{ij})
+\big]
+\Big).
+\]
+
+Node embeddings are then updated via attention-weighted aggregation to obtain
+time-conditioned representations:
+\[
+h_i^{(\ell)}(t) =
+\sigma\!\left(
+\sum_{j \in \mathcal{N}_t(i)}
+\alpha_{ij}^{(\ell)}(t)
+\, W h_j^{(\ell-1)}(t_{ij})
+\right).
+\]
+
+
+By injecting time into the attention mechanism itself, TGAT produces intrinsically time-conditioned node embeddings. Stacked TGAT layers support temporal link prediction and dynamic node classification without discretizing time into bins, allowing smooth modeling of irregular interaction intervals. 
+
+Overall, temporal graph attention models replace uniform aggregation and recurrent memory with selective attention over neighbors and time. This framing treats evolving graphs as collections of time-stamped relational events, yielding interpretable, time-aware embeddings well suited for forecasting trajectories and identifying the specific links driving technological emergence or convergence.
+
+\subsection{Other models}
+
+Beyond sequence-based and graph-based architectures, recent work has begun to explore more general-purpose models that integrate perception, reasoning, and action. Overall, agentic and video-based LLMs represent a shift toward general-purpose, interactive systems rather than approaches tied to a single task or information media.
+
+\subsubsection{Video-based models}
+
+Video-based and multimodal LLMs extend attention mechanisms to joint representations of text, images, audio, and video, enabling reasoning over spatiotemporal perceptual streams rather than purely symbolic sequences or graphs. This line of work is closely related to multimodal perception in computer vision and machine listening, where research emphasizes robustness, uncertainty handling, and privacy-aware sensing. 
+
+The connection to technology monitoring depends strongly on the data modality. For scientometrics-style technology monitoring based on publications, patents, and topic graphs, video-based models play at most an indirect role. They become more relevant when technology monitoring is broadened to include multimedia signals such as demonstrations, open-source video streams, or operational footage, where multimodal perception can serve as an upstream sensing layer that complements text- and graph-based analytical pipelines.
+
+\subsubsection{Agent-based models}
+Agent-based systems built around large language models extend standard LLMs by embedding them in closed-loop control architectures that include tool use, memory, and decision policies. Rather than producing a single prediction from fixed inputs, these systems iteratively observe, reason, act, and update internal state. While promising for autonomous analysis or adaptive monitoring, such agentic systems are not yet fully formalized or systematically evaluated within standard forecasting or indicator-based frameworks. Existing assessments rely on limited experimental evidence and lack sufficient theoretical standback.
+
+A principled way to frame and monitor these systems is provided by cross-entropy game formulations, such as the XentLab framework \cite{hongler2025xent}. By treating an LLM as a probabilistic model over strings and defining tasks as composable games built from signed cross-entropy objectives, XentLab provides a concrete and formal basis for evaluating agent behavior across interaction traces rather than isolated outputs. This enables systematic comparison of agent capabilities, robustness, and failure modes as models, prompts, or toolchains evolve over time. Unlike traditional agent-based evaluation approaches, XentLab does not rely on auxiliary judge models or external preference signals, but instead derives objectives directly from the probabilistic structure of the evaluated model itself. From this perspective, monitoring is cast as an interactive optimization process rather than a static inference problem, with explicit objectives and constraints that remain stable as underlying models change. Importantly, this approach is orthogonal to architectural choices: attention-based Transformers provide the representational substrate, while monitoring agents and cross-entropy games specify how such models are deployed, evaluated, and tracked within complex technology monitoring pipelines.
+
+\section{Open Challenges and Discussion}
+\label{sec:open} Attempts to formalize emergence remain fragmented despite advanced AI tools: definitions are often ad hoc and tied to specific purposes or visions. Lightweigt models maintain interpretability, but deep models require explanation tools without which it might not be clear what meaningful data is actually driving some predictions or analysis outcomes. Visualization and metrics provide partial answers, yet a better traceability for policy decisions is unresolved. The difficulty of defining and detecting emergent technologies suggests the need for a new paradigm to understand complex adaptive systems with AI, paired with agentic systems. We argue for upstream consolidation into a general information-theoretic view, with downstream visualizations tailored to different semantic aspects in real time.
+
+\section{Conclusion}
+Investigating the technology monitoring literature, we catalog the landscape of technology monitoring methods from data collection up to model design. The resulting framework provides mathematical detail for state of the art methods and higlights the need for more modern approaches towards building next-generation technology monitoring platforms tied to the need of today's technological progress.
+
+\begin{thebibliography}{00}
+\bibitem{dolamic2024automated} L.~Dolamic, J.~Jang-Jaccard, A.~Mermoud, and V.~Lenders, ``Automated identification of emerging technologies: Open data approach,'' in \emph{Joint Workshop of EEKE 2024 and AI+Informetrics}, 2024.
+\bibitem{yang2024emergingindex} Z.~Yang \textit{et al.}, ``A deep learning-based method for predicting the emerging degree of research topics using emerging index,'' \emph{Scientometrics}, vol.~129, pp.~4021--4042, 2024.
+\bibitem{song2023ett} B.~Song, C.~Luan, and D.~Liang, ``Identification of emerging technology topics (ETTs) using BERT-based model and semantic analysis,'' \emph{Scientometrics}, vol.~128, pp.~5883--5904, 2023.
+\bibitem{ebadi2023weak} A.~Ebadi, A.~Auger, and Y.~Gauthier, ``Detecting emerging technologies and their evolution using deep learning and weak signal analysis,'' 2023.
+\bibitem{liang2021combining} Z.~Liang, J.~Mao, K.~Lu, Z.~Ba, and G.~Li, ``Combining deep neural network and bibliometric indicator for emerging research topic prediction,'' \emph{Inf. Process. Manag.}, vol.~58, 2021.
+\bibitem{ren2025forecasting} X.~Gu and M.~Krenn, ``Forecasting high-impact research topics via machine learning on evolving knowledge graphs,'' 2025.
+\bibitem{krenn2023forecastai} M.~Krenn \textit{et al.}, ``Forecasting the future of artificial intelligence with machine learning-based link prediction in an exponentially growing knowledge network,'' 2023.
+\bibitem{franco2025semantic} M.~Krenn and A.~Zeilinger, ``Predicting Research Trends with Semantic and Neural Networks with an application in Quantum Physics,'' 2025.
+\bibitem{liu2024evolutionpaths} P.~Liu, W.~Zhou, L.~Feng, J.~Wang, and K.-Y.~Lin, ``Mapping and comparing the technology evolution paths of scientific papers and patents: an integrated approach for forecasting technology trends,'' \emph{Scientometrics}, vol.~129, pp.~1975--2005, 2024.
+\bibitem{sternfeld2025semantic} A.~Sternfeld, A.~Kucharavy, D.~P. David, A.~Mermoud, J.~Jang-Jaccard, and N.~Monnet, ``Monitoring Transformative Technological Convergence Through Semantic Entity Triple Graphs,'' 2025.
+\bibitem{ghaemmaghami20xx} A.~Ghaemmaghami, A.~Schiffauerova, and A.~Ebadi, ``Detecting Emerging Technologies in Artificial Intelligence Scientific Ecosystem Using an Indicator-based Model,'' n.d.
+\bibitem{torres2019trendnets} M.~Katsurai and S.~Ono, ``TrendNets: mapping emerging research trends from dynamic co-word networks via sparse representation,'' \emph{Scientometrics}, vol.~121, pp.~1583--1598, 2019.
+\bibitem{xu2020tgat} D.~Xu, C.~Ruan, E.~Korpeoglu, S.~S. Kumar, and K.~Achan, ``Inductive representation learning on temporal graphs,'' \emph{ICLR}, 2020.
+\bibitem{leydesdorff2003mutual} L.~Leydesdorff, ``The mutual information of university--industry--government relations: An indicator of the Triple Helix dynamics,'' \emph{Scientometrics}, vol.~58, no.~2, pp.~445--467, 2003.
+\bibitem{leysdesdorff2025cas} C.~S.~Wagner, ``International science collaboration as a complex adaptive system in the work of Loet Leydesdorff,'' 2025.
+\bibitem{utrecht2025innovation} G.~Heimeriks, ``Governing science as a complex adaptive system,'' 2025.
+\bibitem{rodriguez2025roots} S.~Burmaoglu, O.~Sartenaer, A.~Porter, and M.~Li, ``Analysing the theoretical roots of technology emergence: an evolutionary perspective,'' 2025.
+\bibitem{dahia2024emergent} S.~S.~Dahia and C.~Szabo, ``Detecting Emergent Behavior in Complex Systems: A Machine Learning Approach,'' in \emph{Proc. ACM SIGSIM-PADS}, 2024.
+\bibitem{hong2025lateral} Z.~Guo, M.~Lu, and J.~Han, ``Temporal Graph Attention Network for Spatio-Temporal Feature Extraction in Research Topic Trend Prediction,'' 2025.
+\bibitem{maillart2026conceptual} T.~Maillart, T.~Chataing, J.~Jang-Jaccard, D.~Dosu, P.~Bagourd, and A.~Mermoud, ``Forecasting conceptual diffusion in science,'' 2026, arXiv preprint.
+\bibitem{solanki2024attentionxml} B.~Solanki, N.~Ostapuk, L.~Dolamic, A.~Mermoud, and P.~Cudr{\'e}-Mauroux, ``AttentionXML vs LLMs: an empirical evaluation of extreme multi-label classification techniques,'' in \emph{IEEE BigData}, 2024.
+\bibitem{tavazzi2025encryption} A.~Tavazzi, D.~Percia~David, J.~Jang-Jaccard, and A.~Mermoud, ``Measuring technological convergence in encryption technologies with proximity indices,'' 2025.
+\bibitem{benz2025mapping} P.~Benz, C.~Pradier, D.~Kozlowski, N.~S. Shokida, and V.~Larivi{\`e}re, ``Mapping the unseen in practice: comparing LDA and BERTopic for navigating topic spaces,'' 2025.
+\bibitem{haghighian2022patentnet} A.~H.~Roudsari, J.~Afshar, W.~Lee, and S.~Lee, ``PatentNet: multi-label classification of patent documents using deep learning based language understanding,'' \emph{Scientometrics}, vol.~127, pp.~207--231, 2022.
+\bibitem{schmitt2025quality} V.~J. Schmitt \textit{et al.}, ``Disentangling patent quality: using a large language model for patent-quality monitoring,'' \emph{Scientometrics}, 2025.
+\bibitem{daim2024cybertech} T.~Daim, H.~Yalcin, and A.~Mermoud, ``Monitoring cybersecurity technology through the years: a technology mining approach through bibliometrics and patent analysis,'' \emph{J. Cyber Security Technology}, 2024.
+\bibitem{kaegi2025webmine} A.~Kaegi, C.~Storz, T.~ten Brink, and N.~Zou, ``Web mining science--industry linkages: extending typologies and rethinking knowledge transfer,'' \emph{Scientometrics}, 2025.
+\bibitem{almah2025cyber} Z.~Almahmoud, P.~D. Yoo, E.~Damiani, and C.~Y. Yeun, ``Forecasting cyber threats and pertinent mitigation technologies,'' \emph{Technol. Forecast. Soc. Change}, 2025.
+\bibitem{muehlroth2023signals} C.~M{\"u}hlroth, L.~K{\"o}lbl, and M.~Grottke, ``Innovation signals: leveraging machine learning to separate noise from news,'' \emph{Scientometrics}, vol.~128, pp.~2649--2676, 2023.
+\bibitem{gao2020tra} U.S. Government Accountability Office, ``Technology Readiness Assessment Guide: Best Practices for Evaluating the Readiness of Technology for Use in Acquisition Programs and Projects,'' GAO-20-48G, 2020.
+\bibitem{openalexcoverage} ``Reference Coverage Analysis of OpenAlex compared to Web of Science and Scopus,'' n.d.
+\bibitem{hongler2025xent}.~Hongler and A.~Emil,``Xent Games: A Minimal Cross-Entropy Framework for Large Language Models,''
+n.d.
+\end{thebibliography}
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+

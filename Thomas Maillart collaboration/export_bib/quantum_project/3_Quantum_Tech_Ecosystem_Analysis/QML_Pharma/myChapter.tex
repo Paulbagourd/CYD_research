@@ -1,0 +1,157 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% %% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \documentclass[graybox]{svmult}
+% %
+% %% choose options for [] as required from the list
+% %% in the Reference Guide
+% %
+% \usepackage{mathptmx}       % selects Times Roman as basic font
+% \usepackage{helvet}         % selects Helvetica as sans-serif font
+% \usepackage{courier}        % selects Courier as typewriter font
+% \usepackage{type1cm}        % activate if the above 3 fonts are
+%                              % not available on your system
+% %
+% \usepackage{makeidx}         % allows index generation
+% \usepackage{graphicx}        % standard LaTeX graphics tool
+% %                             % when including figure files
+% \usepackage{multicol}        % used for the two-column index
+% \usepackage[bottom]{footmisc}% places footnotes at page bottom
+% %
+% %% see the list of further useful packages
+% %% in the Reference Guide
+% %
+% %\makeindex             % used for the subject index
+% %                       % please use the style svind.ist with
+% %                       % your makeindex program
+% %
+% %%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% \begin{document}
+
+\title{Perspective from Roche on Use Cases of Quantum Computing in Drug Discovery}
+% Use \titlerunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+\author{Yvonna Li}
+% Use \authorrunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+
+% First Author
+\institute{{Yvonna Li} \at{Roche, Basel, Switzerland}, \email{yvonna.li@roche.com}}
+
+\maketitle
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Your text goes here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{abstract}
+{Hoffmann La-Roche (Roche) is a world-leading biotech company. Any technology with the potential to significantly impact the pharmaceutical industry in one or more key processes warrants close inspection for relevance and timeline to impact. Quantum Computing (QC) is one topic which has promised to revolutionize the field of chemistry simulation since its inception. Since then many more quantum algorithms with applications beyond chemistry simulation have been proposed, including machine learning and optimization. At the same time, quantum hardware has seen steady progress every year with growing system size and gate accuracy. 
+This chapter aims to give an overview of how the team in Roche has tackled the mission of gauging the potential impact of QC on the pharma industry given the constant progress made in quantum hardware and software. The work starts with a general introduction in the drug discovery process, a summary of how the QC team works to deliver on its mission, and moves to outline the high level findings from the team including three concrete use cases with a focus on the quantum machine learning effort before closing with comments on the future directions.}
+\end{abstract}
+
+\section{Introduction}
+Roche has two divisions, pharmaceutical and diagnostics, and three independent research and early development departments within the pharma division, each with different focus in terms of therapeutic area and expertise. pRED, standing for Pharma R\&D, has its headquarter in Basel and currently operates in 7 therapeutic areas. The mandate of pRED is to develop first in class and best of care medicines for patients by being at the cutting edge of science and technology.  
+
+
+\begin{figure}
+\includegraphics[scale=0.45]{3_Quantum_Tech_Ecosystem_Analysis/QML_Pharma/images/roche pharma structure.png}
+\center
+\caption{Roche pharma structure with 3 independent R\&D engines and shared global late stage and commercial process \citePharma{pRED_page}.}
+\label{pharma_structure}
+\end{figure}
+
+
+\subsection{Overview of the Drug Discovery Process}
+Drug discovery is a long process with the lofty goal to deliver life changing treatments, which comes with the associated risks. From the start of the process, i.e. identification of a therapeutic target, to successful approval by the health authorities, it can take over 10 years to bring one medicine to market. During this process, many molecules are screened and tested repeatedly for efficacy and safety. 
+
+At the highest level, the start of the drug discovery process begins with pre-clinical research, then moves to be tested in humans in clinical trials, before ending in approval for commercialization. The pre-clinical phase begins with target selection, which aims to establish a therapeutic hypothesis, i.e. a a causal link between a disease state, and a target which is usually a protein in the human body. 
+%Given a specific disease state, such as headache, target selection aims to find a protein which can modulate the headache effectively. 
+Having identified the target protein, the next step is to look for the right molecule which can modulate the behaviour of the said protein, i.e. effectively inhibit or amplify its function. This step is called lead identification.
+
+Once there is enough evidence that a molecule, or in many cases a number of molecules, can modulate the target with reasonable effectiveness and specificity, we can start testing for efficacy and safety in humans, which leads to the next stage in the pipeline, clinical development. Within each phase of clinical development, there is a specific set of criteria that the molecule needs to fulfill, such as safety of different doses of the molecule, efficacy in a small group of patients, and comparison the molecule to the standard of care. Once a molecule passes phase 3 and successfully reaches its endpoint, which is usually statistically significant superiority over standard of care, approval by the respective local health authority for commercialization of this molecule is applied for. 
+%Phase 0 is an optional, exploratory step where specific biomarkers, or pharmacokinetic characteristics are tested.
+% need to Cite?: 
+
+\begin{figure}
+\includegraphics[scale=0.475]{3_Quantum_Tech_Ecosystem_Analysis/QML_Pharma/images/drug discovery process.png}
+\center
+\caption{High level overview of the pharma pipeline: from target identification to clinical trials \citePharma{drug_rd}.}
+\label{drug_discovery}
+\end{figure}
+
+%need to find citation
+
+\section{Mission of the QC Team}
+The drug discovery process is highly time consuming and risky where the industry average time to market and success rate are in constant decline. It is widely acknowledged that the overall productivity in the industry has been in decline over the last decades where more and more time and resources are required to successfully bring new medicines to patients \citePharma{drug_challenge}. This decline in productivity is ultimately transferred into a burden on the society and the patients who are in need. Therefore any progress to make parts of the pipeline more efficient can translate into big gains in terms of cost and time saved.  
+
+
+Working under the umbrella of pRED, the QC team was tasked with the mission to investigate the potential impact that QC could have on the drug discovery process. In order to investigate whether this technology will be able to meet the needs of the pharma industry, business analysis is conducted to generate an overview of the various algorithms used in drug discovery that could benefit from QC, together with a survey of the QC field for available solutions.  Putting the two aspects of business analysis and industry landscape together provides a comprehensive perspective to inform internal decision making. 
+
+\subsection{Strategic Approach}
+Given the clear mandate to assess time to impact, many options are available to help answer the question. Driven by curiosity and diligence, a decision was taken by the team to tackle the challenge within the team, instead of relying on consulting services to perform business analysis and landscape the industry. The team took on the challenge with the mindset of looking beyond the hype that shrouds the technology and draw conclusions based on scientific evidence. 
+
+Given that quantum computing is a discipline that currently still lies largely outside the expertise of the biotech industry, 
+the team has approached the problem from the following aspects: education on basics of quantum computing, collaboration with the academia and with partners in the industry, and general engagement in the QC community. Given the intellectually challenging nature of the topic, the team had first to educate themselves on the basic principles and mechanisms of QC which enable quantum algorithms to scale differently compared to classical computing. Coming from diverse backgrounds including computer science, bioinformatics and physics, each team member was encouraged to pursue their own learning path. The group held regular forums to share back the learnings and updates. 
+
+At the same time the team started to leverage external expertise to complement their capacity and skillset. Two master students from the University of Oxford worked with the team on topics of quantum chemistry simulation and machine learning, which led to two publications \cite{master_1, master_2}. In addition to academic collaborations, the team attended various industry conferences that brought academics, industry representatives, and different commercial entities together. While academic labs spearhead scientific breakthroughs in algorithmic and hardware development, commercial entities, both in the form of start ups and big tech companies, lead the race to scale up quantum solutions. 
+
+After a period of analysis and exploration, the team’s efforts consolidated around the development of use cases where concrete impact of QC is expected. Benchmark datasets and classical solutions were also developed with each use case in order to measure current developments against state of the art (SOTA) classical solutions and generate quantum resource estimates required to achieve quantum advantage. In order to bridge the gap between what is theoretically possible and the practical application of QC, the team collaborated with both academic and industry partners to push the envelope in algorithmic development as well as simulation of quantum circuits and execution on quantum hardware.  
+
+\section{Pharma Relevant Use Cases}
+Since the inception of QC as a discipline, there have been a wealth of algorithms, including the famous Shor’s algorithm for prime factorization and Grover’s algorithm for unstructured search, which have solid mathematical proof for exponential and polynomial scalability advantage compared to classical solutions. However, many of these algorithms with guaranteed scalability require fault tolerant quantum hardware, which in term calls for error correction and millions of physical qubits. While quantum hardware has moved from purely academic apparatus into the realm of noisy intermediate scale quantum (NISQ) with a moderate number of qubits and level of gate accuracy, fault tolerant algorithms could be out of reach for a while yet. 
+
+Between now and the advent of fault tolerant machines, many efforts are made to design algorithms suitable for NISQ machines which often do not come with proof of scalability \cite{nisq_algo}. These are coined heuristic algorithms and famous examples include variational quantum eigensolver, and quantum approximate optimization algorithm. While considering which algorithm would be relevant for the pharma industry, at least two dimensions are considered, the first being potential for impact and the second being technical feasibility.
+  
+\begin{figure}
+\includegraphics[scale=0.5]{3_Quantum_Tech_Ecosystem_Analysis/QML_Pharma/images/impact vs feasibility.png}
+\caption{Impact vs feasilibity assessment matrix. Fault tolerant algorithms map well into the long term goals while current NISQ applications have the potential to move from PoC into short term goals.}
+\label{impact_feasilibility}
+\end{figure}
+
+After surveying the field for available solutions, the team has identified three areas of application where quantum algorithms hold promise to deliver an advantage: chemistry simulation, optimization, and machine learning. Each area of application does not only offer promising algorithms for both fault tolerant and NISQ machines, these three topics are also highly relevant for the pharma industry. At a very high level, accurate and efficient chemistry simulation plays an important role in preclinical research, especially in lead identification where the goal is to find the right molecule that binds the target protein with high specificity. One effort in this direction can be found in \citePharma{protein_ligand} which is one of the first works to be published where actual quantum hardware was used to rank the binding energy of molecules to a pharma relevant target.
+
+In the space of optimization, the potential for impact is quite broad since optimization algorithms are deployed throughout the drug discovery process, as well as other global functions such as finance, supply chain and logistics. A particularly impactful use case can be found in the preclinical space, namely target identification where the goal is to predict the 3D structure of a protein given its sequence of amino acids. One formulation of this problem aims to optimize the potential function of the protein based on the geometry of the each atoms in relation to each other the sequence. Two works have been published on this topic with different approaches, one working with fault tolerant algorithm \citePharma{antibody_loop} and the other with NISQ friendly algorithm \citePharma{peptide_sampling}.
+
+
+
+\begin{figure}
+\includegraphics[scale=0.45]{3_Quantum_Tech_Ecosystem_Analysis/QML_Pharma/images/three use cases.png}
+\center
+\caption{Three pharma relevant areas of application and corresponding use case.}
+\label{use_cases}
+\end{figure}
+
+
+\subsection{Case Study: Quantum Machine Learning}
+The third area of application that is particularly relevant for the pharma industry is Machine Learning (ML). Particularly with the rise of Deep Learning (DL), many tasks can be done with near-human if not superhuman levels of performance, including image classification and text comprehension. 
+%need to find citation? https://gluebenchmark.com/leaderboard/
+In contrast to the ubiquity of ML and DL and their impact across different industries is a cautious realism regarding the exact type of advantage QC can deliver for ML \citePharma{read_fineprint}, especially in competition to GPU technology where the bar is set ever higher. However, the need remains to find more efficient solutions as both model size and the demand for DL continues to grow.
+
+To find out whether QC can make a difference in ML, medical image classification was chosen to benchmark progress. This use case has broad scope of impact, especially in clinical development where medical imaging serves as an indispensable tool for patient evaluation. Image analysis is also a field where classical DL has proven to excel with plenty of publicly available dataset and SOTA results. Furthermore, advances made in medical imaging could transfer to other data modality such as text, where the predominant architecture such as transformers are shared. 
+
+To address this challenge, different approaches are available, including works that leverage fault tolerant linear algebraic algorithms to speed up feedforward networks \citePharma{feedford_nn}. In another work, components of the convolutional neural network such as the convolutional kernel and pooling operation are analyzed and shown to scale favorably under certain constraints such as translation invariance \citePharma{qcnn}. Yet another work looks into the attention mechanism used in the transformer architecture and finds efficient ways to implement it on NISQ machines \citePharma{qtransformer}.
+
+
+\section{Trends and Future Directions}
+Given the continuous investment and developments made in the field of quantum hardware where different technological platforms compete for the next breakthrough in compute capacity and the high level of uncertainty in time of delivery of these technological roadmaps, the space requires careful monitoring in order to stay abreast of the latest developments and adjust the timeline of expected impact according calculated quantum resource estimates.
+
+One particular challenge for the adoption of QC technology in during this NISQ era is to find the right match between algorithm and application where QC provides a clear advantage. One example comes from \citePharma{qtransformer} where polynomial speed up is theoretically guaranteed for the attention mechanism, but no practical speed up can be observed at the current scale of available hardware. Another example comes from \citePharma{peptide_sampling} where the proposed NISQ algorithm failed to provide convincing results for a relatively small system of up to 20 qubits. 
+
+From previous efforts in designing and testing different quantum algorithms in the 3 areas of application, the team has gained insights into the current system scale and obtained realistic estimates of the quantum resources required to achieve impact for specific use cases, which serve as ready benchmarks for assessing new developments in both hardware and software. 
+While there is potential in the NISQ era to move PoC use cases into the upper right quadrant of the impact-feasibility map (Figure \ref{use_cases}) by continued effort to improve the suitability heuristic algorithms for the given problem statements, current results do not yet demonstrate quantum advantage given the available quantum resources. Most value remains to be unlocked in the long term as the hardware industry strives toward fault tolerant solutions.
+%While the hardware industry progresses, new and adapted versions of quantum algorithms are being published daily. For heuristic algorithms developed for NISQ machines,  
+
+One final aspect of consideration for the pharma industry is to continue to engage in the general discussion and guide the QC community in developing industry-relevant solutions. By building close ties to the QC ecosystem, the team will be able to scale up and engage with the most suitable partners when the right moment of opportunity comes.    
+
+
+\section*{About the Author(s)}
+Yvonna Yun Li is a senior data scientist in the department of Research and Early Developing in Roche Pharma. Her role within Roche focuses on data science and image analysis. Trained in the intersection of engineering and computer science, she is particularly interested in quantum computing with its counter-intuitive wackiness and promise to revolutionize the field of computing. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystylePharma{unsrt}
+\bibliographyPharma{3_Quantum_Tech_Ecosystem_Analysis/QML_Pharma/myChapter_ref}
+%% to cite use: ~\cite{}

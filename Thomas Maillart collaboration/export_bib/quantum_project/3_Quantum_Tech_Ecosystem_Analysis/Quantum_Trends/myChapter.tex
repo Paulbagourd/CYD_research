@@ -1,0 +1,239 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \documentclass[graybox]{svmult}
+% %
+% %% choose options for [] as required from the list
+% %% in the Reference Guide
+% %
+% \usepackage{mathptmx}       % selects Times Roman as basic font
+% \usepackage{helvet}         % selects Helvetica as sans-serif font
+% \usepackage{courier}        % selects Courier as typewriter font
+% \usepackage{type1cm}        % activate if the above 3 fonts are
+%                              % not available on your system
+% %
+% \usepackage{makeidx}         % allows index generation
+% \usepackage{graphicx}        % standard LaTeX graphics tool
+% %                             % when including figure files
+% \usepackage{multicol}        % used for the two-column index
+% \usepackage{comment}
+% \usepackage[bottom]{footmisc}% places footnotes at page bottom
+% %
+% %% see the list of further useful packages
+% %% in the Reference Guide
+% %
+% %\makeindex             % used for the subject index
+% %                       % please use the style svind.ist with
+% %                       % your makeindex program
+% %
+% %%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% \begin{document}
+
+\title{Analysis of Quantum Trends in Open Software Repositories and Financial News}
+% Use \titlerunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+\author{Thomas Berkane, Evgueni Rousselot and Julian Jang-Jaccard%, Loïc Maréchal, Alain Mermoud
+}
+% Use \authorrunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+
+% First Author
+\institute{{Thomas Berkane} \at{Cyber-Defence Campus, armasuisse, Lausanne, Switzerland}, \email{thomas.berkane@ar.admin.ch}
+\and {Evgueni Rousselot} \at{Cyber-Defence Campus, armasuisse, Lausanne, Switzerland}, \email{evgueni.rousselot@ar.admin.ch}
+\and {Julian Jang-Jaccard} \at{Cyber-Defence Campus, armasuisse, Lausanne, Switzerland}, \email{julian.jang-jaccard@ar.admin.ch}
+%\and {Loïc Maréchal} \at{HEC, Lausanne, Switzerland}, \email{loic.marechal@unil.ch}
+%\and {Alain Mermoud} \at{Cyber-Defence Campus, Lausanne, Switzerland}, \email{alain.mermoud@ar.admin.ch}
+}
+
+\maketitle
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Your text goes here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introduction}
+Emerging data sources such as open software platforms like GitHub and financial newspapers can play a pivotal role in tracking trends in newly emerging technologies such as quantum. GitHub's strength lies in its vibrant developer community, where contributors share knowledge, exchange ideas, and collaborate on projects \citeQtrend{kalliamvakou2014promises}. By monitoring these projects, individuals can stay informed about the latest advancements, challenges, and innovative solutions in technologies that impact fields like cybersecurity.
+
+Complementing this, financial newspaper headlines provide a strategic perspective on quantum technology trends. Unlike technology news, financial news captures market sentiments, perceived value, and economic implications, often serving as early indicators of disruptive innovations. These insights reveal how quantum technologies are perceived by investors and industries, shedding light on their market expectations and relevance to critical sectors like defence. Together, GitHub and financial newspapers offer a comprehensive approach to understanding emerging technologies, bridging practical innovation with economic and strategic contexts.
+
+\section{Analysis}
+
+In our study, we employed two complementary methods to monitor trends in quantum technologies: the GitHub REST API\footnote{https://docs.github.com/en/rest?apiVersion=2022-11-28} and the financial information platform Refinitiv Eikon\footnote{https://eikon.refinitiv.com/}. Guided by consultations with quantum experts, we identified 17 quantum topics from two primary branches of quantum technologies, selected for their substantial potential to significantly impact cyber defence capabilities, as outlined in Table \ref{tab:qt_topics}.
+
+To investigate open-source developments, we utilized the GitHub REST API to search for repositories pushed since January 1, 2023. The search criteria targeted repository names, descriptions, or README contents containing these identified quantum topics. This search process was executed twice, on November 16 and November 29, 2023, to capture any changes over time, such as the number of repositories and other characteristics. After the second run, we identified a total of 195 repositories relevant to quantum technologies, which were then used for further analysis. Concurrently, we used Refinitiv Eikon, a widely recognized news aggregation tool popular in the finance sector, to collect quantum-related news headlines spanning January 2017 to October 2023. Together, these approaches provided a dual perspective on the practical development and broader strategic landscape of quantum technologies.
+
+\begin{table}[ht]
+  \centering
+  \caption{Quantum topics.}
+  \begin{tabular}{|p{3cm}|p{8cm}|}
+    \hline
+    \textbf{Areas} & \textbf{Topics} \\
+    \hline
+    Quantum Computing & Qubits, Quantum Coherence Times, Quantum Gate, Quantum Circuit, Quantum Control Electronics, Quantum Error Correction, Quantum Processor Cooling, Quantum Computations, Quantum Algorithms, Quantum Simulators, Quantum Emulation, Quantum Optimization, Quantum Annealing \\
+    \hline
+    Quantum Communication &  Quantum Entanglement, Quantum Key Distribution, Quantum Cryptography, Quantum Encryption \\
+    \hline
+  \end{tabular}
+  \label{tab:qt_topics}
+\end{table}
+
+\section{Insights from GitHub}
+
+\subsection{Based on Stars}
+In the context of GitHub, the "stars" for a repository represent the number of users who have marked the repository as interesting or noteworthy by clicking the "Star" button \citeQtrend{borges2018s}. The sheer quantity of stars becomes an indicator of popularity, reflecting the level of interest and recognition a technology has garnered.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=1\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Quantum_Trends/img/top10bystar.pdf}
+  \caption{Top 10 repositories by stars.}
+  \label{fig:top_10_by_stars}
+\end{figure}
+
+The results shown in Fig. \ref{fig:top_10_by_stars} display the Top 10 repositories based on the highest number of stars, offering the following insights.
+\begin{itemize}
+
+\item It is evident that a substantial segment of the developer community is presently immersed in acquiring knowledge about the concepts and theories associated with quantum technologies. This observation aligns with speculations from various reports \citeQtrend{gambetta2020ibm, reding2020science, vasconcelos2020quantum} indicating that the majority of quantum technologies are still in an early stage of development. Six of the top 10 repositories (e.g., cv-video-courses, Quantum, awesome-quantum-machine-learning, computer-science-resources, awesome-quantum-computing) are dedicated to providing quantum learning materials.
+\item The developer community demonstrates a keen interest in quantum algorithm and simulation development, as evidenced by the popularity of quantum development kits such as QuantumKatas and qiskit, ranking 2nd and 3rd, respectively.
+\item There is a clear indication of growing interest in the advancement of low-level control for quantum circuit development - a crucial building block to unlock the full potential promised by quantum technologies. This interest is reflected in the popularity of Cirq at the fourth place among the GitHub repositories.
+\end{itemize}
+
+\begin{comment}
+\subsection{Insights Based on Keywords}
+Each GitHub repository usually contains a README file that serves as an introduction, offering a comprehensive overview of its purpose, features, and usage \cite{prana2019categorizing}. Analyzing README files within GitHub repositories provides valuable insights from a technology monitoring perspective. By inspecting these files, we can gain insights into the project's objectives, functionalities, and the problems it aims to address. 
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=1\textwidth]{img/top_10_keywords_in_readme.png}
+  \caption{Top 10 Keywords in READMEs}
+  \label{fig:top_10_by_readme}
+\end{figure}
+
+The outcomes in Fig. \ref{fig:top_10_by_readme} offer a concise overview of the Top 10 keywords extracted from README files. This snapshot provides insights into the predominant themes and priorities within the developer community.
+
+\begin{itemize}
+\item The presence of keywords such as "license" signifies a commitment to open-source principles, fostering transparency and collaboration among developers. 
+\item Robust and accessible "documentation" and "example" emerge as key focuses, recognizing the complexity of quantum technologies and the need for clear guidelines to aid developers in understanding and utilizing quantum technologies effectively.
+%\item Keywords like "installation" and "code" underscore an emphasis on user-friendly experiences, suggesting that the quantum computing community prioritizes straightforward setup processes and maintains an active codebase. 
+\item The prevalence of "python" as a keyword reflects the language's central role in quantum development.
+\item The specific focus on "quantum computing" as a keyword reaffirms the dedication of these projects to advancing the field. 
+\end{itemize}
+
+\end{comment}
+
+\subsection{Github Trends}
+We conducted a time-series analysis of repositories exhibiting the highest growth rate in terms of number of stars (based on the relative growth rate).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=1\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Quantum_Trends/img/top10fastestgrowing.pdf}
+  \caption{Top 10 fastest growing repositories (based on the relative growth rate of stars).}
+  \label{fig:top_10_fastest_growing}
+\end{figure}
+
+Based on the results shown in Fig. \ref{fig:top_10_fastest_growing}, it is evident that an increasing number of quantum projects are emerging, each addressing different aspects of quantum technologies.
+
+\begin{itemize}
+\item As exemplified by a catalyst, the project with the highest growth rate, a growing number of projects are anticipated to focus on developing tools capable of compiling and executing both classical and quantum-based computing. This aligns with industry speculations \citeQtrend{krelina2021quantum}, reinforcing the notion that future quantum computing implementations will integrate computing farms alongside classical computers, resulting in a hybrid system.
+\item Customized quantum developments are on the rise in various industries, notably in finance, as demonstrated by quantQ, which ranked second in growth rate.
+\item There is a substantial number of ongoing developer projects, like oqs-provider and sphincsplus, dedicated to quantum-safe cryptography (QSC). Solutions for QSC are anticipated to take effect sooner compared to other quantum technologies due to the well-understood vulnerability of current classical cryptography within the community \citeQtrend{reding2020science, krelina2021quantum}. 
+\item Projects related to quantum simulation, as seen in SeQUeNCe and simulated-bifurcation-algorithm, are expected to continue growing, serving as crucial tools to assess the capabilities of quantum technologies.
+\end{itemize}
+
+\section{Insights from Financial Newspaper}
+
+\subsection{Topic Coverage}
+We conducted an analysis of trends and growth patterns, examining the frequency of coverage for quantum topics over time. This included identifying any notable spikes (or declines) and an overall assessment of the trajectory.
+\begin{figure}[ht]
+  \centering
+\includegraphics[width=1.0\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Quantum_Trends/img/all_keywords.png}
+  \caption{Growth patterns over last 7 years (2017-2023).}
+  \label{fig:growth_pattern}
+\end{figure}
+
+The results depicted in Fig. \ref{fig:growth_pattern} illustrate the growth pattern of quantum topics mentioned in news headlines. From this graph, we derive the following insights.
+
+\begin{itemize}
+\item 
+There is a significant upward growth rate in the quantum topics mentioned in news headlines - approximately averaging 250\% growth every 2 years. This trend illustrates the robust and growing interest in quantum technologies within the financial market over the years.
+\item We observe a significant spike in interest each time a quantum breakthrough is achieved. For instance:
+\begin{itemize}
+\item 
+
+The surge in 2019 may be attributed to the moment when Google AI Quantum claimed Quantum Supremacy \citeQtrend{arute2019quantum}, demonstrating that quantum computers could solve certain problems exponentially faster than the best classical computers.
+\item In 2020, researchers at Yale University \citeQtrend{campagne2020quantum} demonstrated a new error correction method crucial for preserving quantum states and ensuring the reliability of quantum computations. This method addresses the persistent challenges posed by noise and errors, which have been significant obstacles to the advancement of quantum \citeQtrend{vasconcelos2020quantum}.
+\item 
+The surge in mid-2022 may be due to the demonstration of an experimental realization of fault-tolerant quantum \citeQtrend{postler2022demonstration}, proving that quantum scalability is possible, bringing the full potential of quantum computing one step closer.
+\end{itemize}
+\end{itemize}
+
+\subsection{Top Quantum Topics}
+
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=1.0\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Quantum_Trends/img/bar2.pdf}
+  \caption{Top most mentioned quantum topics.}
+  \label{fig:top_topics}
+\end{figure}
+As shown in Fig. \ref{fig:top_topics}, the top 5 most mentioned quantum topics are related to quantum communications (i.e., quantum\_cryptography, quantum\_communication, quantum\_key\_distribution, quantum\_entanglement, quantum\_internet). This indicates a heightened focus on securing and advancing communication technologies within the financial sector. The prominent mention of quantum cryptography and key distribution reflects a strategic interest in leveraging quantum technologies to support the security of financial transactions and communications, especially in response to the potential threat quantum computers pose to conventional cryptographic methods \citeQtrend{orus2019quantum,reding2020science}. This emphasis on quantum communication topics reflects a recognition within the financial industry of the pivotal role quantum technologies can play in safeguarding communication networks and ensuring the integrity of sensitive financial data
+\citeQtrend{egger2020quantum, krelina2021quantum}.
+
+\subsection{Topic Correlations}
+We analyzed how quantum topics are related to each other by using cosine similarity, a method that measures how closely their content is connected in news headlines. To enhance the semantic understanding of each topic, we incorporated text descriptions of the relevant topics from Wikipedia.
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=1\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Quantum_Trends/img/heatmap6.png}
+  \caption{Topic correlation using cosine similarity.}
+  \label{fig:topic_relation}
+\end{figure}
+
+Here are a few insights we derived from analyzing Fig. \ref{fig:topic_relation}
+
+\begin{itemize}
+\item With the highest correlation score of 0.76 between quantum\_cryptography and quantum\_key\_distribution, it is evident that there is a strong interest in quantum cryptography as a means of protection from potential quantum attacks, where quantum key distribution (QKD) appears to be perceived as a practical implementation of this interest.
+
+\item The second and third highest correlations, at 0.72 and 0.62 respectively, between quantum\_algorithms and quantum\_machine\_learning, in conjunction with quantum\_computing, indicate a keen interest in quantum speedup. This interest enables financial markets to process vast amounts of data rapidly and accurately, optimizing investment decisions and facilitating risk analysis - a task traditionally considered one of the most challenging aspects of the finance sector \cite{whitepaper}.
+\end{itemize}
+
+\subsection{News Headline Trends}
+Analyzing the trends in quantum finance within news headlines reveals several key insights.
+\begin{itemize}
+\item The concentration of the top 5 most mentioned quantum topics around quantum communications suggests that the financial sector recognizes the immediate value of quantum security in its efforts to strengthen protection against potential quantum threats.
+
+\item The increasing number of news headlines related to quantum entanglement and quantum internet suggests a growing interest in futuristic communication technologies. Quantum entanglement, where particles share states across any distance, is theorized to offer instantaneous correlation \citeQtrend{krelina2021quantum}. This feature has been proposed as a means to enhance secure communication, as any attempt to intercept or eavesdrop could disturb the entangled particles, potentially alerting users to security breaches. Similarly, the concept of a quantum internet, based on entangled quantum bits (qubits) \citeQtrend{krelina2021quantum}, aims to enable secure and efficient quantum information transmission on a larger scale. While these technologies hold promise, their practical implementation and impact on secure communications remain areas of ongoing exploration.
+
+\item There is a steady increase in interest in quantum algorithms and quantum machine learning, reflecting their potential to address complex computational challenges. Quantum algorithms are theorized to solve certain problems more efficiently than classical counterparts, which could enable faster and more accurate analyses of large datasets, optimization of investment strategies, and improvements in risk management \citeQtrend{whitepaper}. The integration of quantum computing with machine learning techniques, referred to as quantum machine learning, is suggested to offer advantages over classical methods by uncovering hidden patterns and providing more precise predictions in financial data. The financial sector appears to be exploring these technologies as a means to potentially gain a competitive edge through faster and better-informed decision-making, although practical benefits remain under active investigation.
+\end{itemize}
+
+\section{Recommendation}
+The observed trends in quantum technologies suggest several avenues for further exploration. In the realm of security, the growing emphasis on quantum-safe cryptography (QSC) highlights the need to address vulnerabilities in classical cryptographic systems. Projects such as oqs-provider and sphincsplus exemplify the push toward securing communications in anticipation of potential quantum threats. Similarly, advancements in quantum communication technologies, including quantum entanglement and quantum internet, could revolutionize secure communication networks. These technologies enhance data transmission security by detecting any interception attempts, making them particularly relevant for sectors handling sensitive information, such as defence, finance, and healthcare. Exploring and adopting these innovations should be a priority to reinforce security frameworks against future threats.
+
+Quantum simulation tools, such as SeQUeNCe and simulated-bifurcation-algorithm, are also attracting interest for their potential to evaluate and advance quantum capabilities. These tools may play a pivotal role in testing and refining quantum systems, offering valuable insights into their practical applications in areas like defence modeling and optimization. Similarly, the rising focus on quantum algorithms and quantum machine learning presents opportunities to enhance analytical capabilities. 
+
+A critical area for development is hybrid computing systems, exemplified by projects like Catalyst. These systems integrate classical and quantum computing, reflecting an anticipated shift toward hybrid architectures. Such systems could offer flexible, scalable solutions by leveraging the strengths of both computing paradigms. Investing in hybrid computing could enable defence organizations to prepare for future computational demands, ensuring they remain agile and capable in an era of technological convergence.
+
+While still in its early stages, strategic investments in quantum computing infrastructure could open opportunities for advanced modeling and simulations. These might include simulating complex cybersecurity scenarios to explore vulnerabilities or conducting war gaming and strategy simulations that could offer deeper insights into potential outcomes of military operations \citeQtrend{krelina2021quantum}. Although the field is still developing, exploring these possibilities may position the defence sector to benefit from future quantum breakthroughs.
+
+\section{Conclusion}
+In conclusion, this study demonstrates the value of leveraging diverse data sources, such as open software platforms and financial news, to monitor and analyze trends in quantum technologies. By examining GitHub repositories and financial headlines, the research highlights the growing interest and innovation in areas like quantum-safe cryptography, hybrid computing systems, and quantum communication technologies. While these advancements hold promise for potential impacts across sectors, including defence and finance, their practical applications remain in the early development stages. 
+
+\section*{About the Authors}
+Thomas Berkhane was a research intern with the Technology Monitoring Team at the Cyber-Defence Campus. He is currently pursuing his engineering career at Harvard University.
+\\
+\\
+Evgueni Rousselot was a research intern with the Technology Monitoring Team at the Cyber-Defence Campus. He is currently pursuing his studies at EPFL, Switzerland.
+\\
+\\
+Dr. Julian Jang-Jaccard is the Science Lead for the Technology Monitoring Team at the Cyber-Defence Campus. Previously, she was an Associate Professor and Head of the Cybersecurity Laboratory at Massey University, New Zealand, and a pioneering member of the Cybersecurity Research team at CSIRO, Australia. At CSIRO, she developed practical cybersecurity solutions for leading Australian banks and telecommunications companies. She has published over 100 papers in prestigious venues, including IEEE and ACM, and received numerous multimillion-dollar research awards while collaborating with top ICT companies and universities worldwide. Dr. Jang-Jaccard holds M.Sc. and Ph.D. degrees from The University of Sydney, Australia, in 2002 and 2007, respectively.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyleQtrend{unsrt}
+\bibliographyQtrend{3_Quantum_Tech_Ecosystem_Analysis/Quantum_Trends/myChapter_ref}
+
+%% to cite use: ~\cite{}

@@ -1,0 +1,678 @@
+title,openalex_id
+Artificial intelligence and machine learning for quantum technologies,https://openalex.org/W4313462484
+Quantum feedback control with a transformer neural network architecture,https://openalex.org/W4405030295
+Model-Free Quantum Control with Reinforcement Learning,https://openalex.org/W3158332310
+Automatic re-calibration of quantum devices by reinforcement learning,https://openalex.org/W4394906615
+Scaling Qubit Readout with Hardware Efficient Machine Learning Architectures,https://openalex.org/W4380875523
+Enhanced measurement of neutral-atom qubits with machine learning,https://openalex.org/W4401330370
+Learning high-accuracy error decoding for quantum processors,https://openalex.org/W4404566610
+Efficient learning of quantum noise,https://openalex.org/W3105820062
+Simultaneous discovery of quantum error correction codes and encoders with a noise-aware reinforcement learning agent,https://openalex.org/W4404978924
+"Learning to Decode the Surface Code with a Recurrent, Transformer-Based Neural Network",https://openalex.org/W4387560522
+Quantum Circuit Optimization with AlphaTensor,https://openalex.org/W4392120713
+Compiler Optimization for Quantum Computing Using Reinforcement Learning,https://openalex.org/W4386763898
+The generative quantum eigensolver (GQE) and its application for ground state search,https://openalex.org/W4391013485
+"Compiler for Distributed Quantum Computing: a Reinforcement Learning
+  Approach",https://openalex.org/W4396243562
+SCIM MILQ: An HPC Quantum Scheduler,https://openalex.org/W4406261867
+Artificial Intelligence for Quantum Computing,https://openalex.org/W4404450770
+"Quantum Annealing-Based Algorithm for Efficient Coalition Formation
+  Among LEO Satellites",https://openalex.org/W4402387244
+Quantum Error Mitigation,https://openalex.org/W4302012806
+Error mitigation with Clifford quantum-circuit data,https://openalex.org/W3214850722
+Digital zero noise extrapolation for quantum error mitigation,https://openalex.org/W3108564514
+A practical introduction to tensor networks: Matrix product states and projected entangled pair states,https://openalex.org/W3099497510
+Noise-induced barren plateaus in variational quantum algorithms,https://openalex.org/W3148001159
+"Quantum Optimization: Potential, Challenges, and the Path Forward",https://openalex.org/W4389469953
+"Quantum Optimization: Potential, Challenges, and the Path Forward",https://openalex.org/W4389750777
+Noisy intermediate-scale quantum algorithms,https://openalex.org/W4213212652
+Demonstration of a Scaling Advantage for a Quantum Annealer over Simulated Annealing,https://openalex.org/W3124368734
+Performance of a quantum annealer on range-limited constraint satisfaction problems,https://openalex.org/W4297779810
+Benchmarking a quantum annealing processor with the time-to-target metric,https://openalex.org/W1885741951
+<i>Colloquium</i>: Quantum annealing and analog quantum computation,https://openalex.org/W174492123
+A Quantum Algorithm for Finding the Minimum,https://openalex.org/W2153887174
+Training Variational Quantum Algorithms Is NP-Hard,https://openalex.org/W3199543116
+A Practitioner's Guide to Quantum Algorithms for Optimisation Problems,https://openalex.org/W4376632621
+Quantum technology for military applications,https://openalex.org/W3211557186
+A study of heuristic guesses for adiabatic quantum computation,https://openalex.org/W2078536001
+A Quantum Approximate Optimization Algorithm,https://openalex.org/W1568345435
+Quantum gradient descent for linear systems and least squares,https://openalex.org/W2607956695
+Quantum Algorithm for Data Fitting,https://openalex.org/W1981783889
+Quantum algorithm for linear regression,https://openalex.org/W2594860211
+Determining the proton content with a quantum computer,https://openalex.org/W3109311724
+Quantum Algorithm for High Energy Physics Simulations,https://openalex.org/W2929504094
+Simulating Collider Physics on Quantum Computers Using Effective Field Theories,https://openalex.org/W4226104431
+Machine Learning in the Search for New Fundamental Physics,https://openalex.org/W4308608517
+The Future of High Energy Physics Software and Computing,https://openalex.org/W4306294772
+Machine learning and LHC event generation,https://openalex.org/W4225743392
+Quantum Simulation for High-Energy Physics,https://openalex.org/W4367841521
+Quantum Gate Pattern Recognition and Circuit Optimization for Scientific Applications,https://openalex.org/W3194905711
+A quantum algorithm to efficiently sample from interfering binary trees,https://openalex.org/W3013481035
+Defense Applications of Mathematical Programs with Optimization Problems in the Constraints,https://openalex.org/W2131355929
+Optimisation Model of Military Simulation System Maintenance,https://openalex.org/W3026642332
+Optimizing Military Capital Planning,https://openalex.org/W2154272649
+Event Generators for High-Energy Physics Experiments,https://openalex.org/W4221148127
+PYTHIA 6.4 physics and manual,https://openalex.org/W2258584306
+Towards a variational Jordan–Lee–Preskill quantum algorithm,https://openalex.org/W3201182100
+Quantum Algorithms for Quantum Field Theories,https://openalex.org/W1982899292
+The aircraft routing problem with refueling,https://openalex.org/W2130804557
+A military maintenance planning and scheduling problem,https://openalex.org/W2038491226
+Annealing-Based Quantum Computing for Combinatorial Optimal Power Flow,https://openalex.org/W4292971287
+Scaling advantage over path-integral Monte Carlo in quantum simulation of geometrically frustrated magnets,https://openalex.org/W3132390317
+What is the Computational Value of Finite-Range Tunneling?,https://openalex.org/W3105506151
+Supply chain logistics with quantum and classical annealing algorithms,https://openalex.org/W4360612589
+Adiabatic Quantum Simulation of Quantum Chemistry,https://openalex.org/W2053275122
+"Quantum annealing versus classical solvers: Applications, challenges and
+  limitations for optimisation problems",https://openalex.org/W4403882971
+"An Analysis of Quantum Annealing Algorithms for Solving the Maximum
+  Clique Problem",https://openalex.org/W4399694218
+Readiness of Quantum Optimization Machines for Industrial Applications,https://openalex.org/W3100295372
+Quantum annealing and computation: challenges and perspectives,https://openalex.org/W4311288459
+Solving a Higgs optimization problem with quantum annealing for machine learning,https://openalex.org/W2767121113
+A Review of Machine Learning Classification Using Quantum Annealing for Real-World Applications,https://openalex.org/W3179067837
+Challenges and opportunities in quantum optimization,https://openalex.org/W4403834027
+Perspectives of quantum annealing: methods and implementations,https://openalex.org/W3014405689
+Using quantum annealing to design lattice proteins,https://openalex.org/W4391776223
+Solving the resource constrained project scheduling problem with quantum annealing,https://openalex.org/W4400884281
+Quantum annealing versus classical machine learning applied to a simplified computational biology problem,https://openalex.org/W3101987896
+Matter–wave interference of particles selected from a molecular library with masses exceeding 10 000 amu,https://openalex.org/W2140537813
+Quantum supremacy using a programmable superconducting processor,https://openalex.org/W3101479050
+Quantum computational supremacy,https://openalex.org/W2754797405
+Quantum algorithms: A survey of applications and end-to-end complexities,https://openalex.org/W4387390353
+Practical quantum advantage in quantum simulation,https://openalex.org/W4288051764
+Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer,https://openalex.org/W3111297213
+How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits,https://openalex.org/W3154892646
+Quantum amplitude amplification and estimation,https://openalex.org/W2121981260
+A fast quantum mechanical algorithm for database search,https://openalex.org/W2084652510
+Quantum Algorithm for Linear Systems of Equations,https://openalex.org/W1492999010
+Variational quantum algorithms,https://openalex.org/W3189250281
+Parameterized quantum circuits as machine learning models,https://openalex.org/W3101122608
+A variational eigenvalue solver on a photonic quantum processor,https://openalex.org/W2161685427
+Hierarchical quantum classifiers,https://openalex.org/W3098662938
+A case study of variational quantum algorithms for a job shop scheduling problem,https://openalex.org/W3196615270
+Unsupervised Machine Learning on a Hybrid Quantum Computer,https://openalex.org/W2774424698
+Quantum approximate optimization of non-planar graph problems on a planar superconducting processor,https://openalex.org/W3129110052
+Quantum versus classical generative modelling in finance,https://openalex.org/W3111502663
+Quantum Computing in the NISQ era and beyond,https://openalex.org/W2781738013
+Architecture for a large-scale ion-trap quantum computer,https://openalex.org/W2074117827
+A quantum engineer's guide to superconducting qubits,https://openalex.org/W2950805899
+The Physical Implementation of Quantum Computation,https://openalex.org/W2158605123
+Nuclear Induction,https://openalex.org/W4235425095
+Quantum Computation and Quantum Information,https://openalex.org/W2990961515
+Defining Standard Strategies for Quantum Benchmarks,https://openalex.org/W4323323733
+Noise spectroscopy through dynamical decoupling with a superconducting flux qubit,https://openalex.org/W1992629111
+Decoherence benchmarking of superconducting qubits,https://openalex.org/W3104780784
+Experimental Characterization of Crosstalk Errors with Simultaneous Gate Set Tomography,https://openalex.org/W3216580634
+Benchmarking quantum logic operations relative to thresholds for fault tolerance,https://openalex.org/W4387959152
+Demonstration of qubit operations below a rigorous fault tolerance threshold with gate set tomography,https://openalex.org/W2583795980
+Gate Set Tomography,https://openalex.org/W3203215919
+"Classical simulation of quantum computation, the gottesman-Knill theorem, and slightly beyond",https://openalex.org/W2949864545
+General Framework for Randomized Benchmarking,https://openalex.org/W3093093080
+Randomized benchmarking of quantum gates,https://openalex.org/W2170620327
+Scalable and Robust Randomized Benchmarking of Quantum Processes,https://openalex.org/W1532834996
+Characterizing quantum gates via randomized benchmarking,https://openalex.org/W2017477211
+Efficient Measurement of Quantum Gate Error by Interleaved Randomized Benchmarking,https://openalex.org/W2079099822
+Statistical analysis of randomized benchmarking,https://openalex.org/W2907653880
+Robust characterization of leakage errors,https://openalex.org/W3102429237
+Dynamics of Transmon Ionization,https://openalex.org/W4226401025
+Resolving catastrophic error bursts from cosmic rays in large arrays of superconducting qubits,https://openalex.org/W3156619533
+Validating quantum computers using randomized model circuits,https://openalex.org/W2903516100
+Complexity-Theoretic Foundations of Quantum Supremacy Experiments,https://openalex.org/W3197658015
+A volumetric framework for quantum computer benchmarks,https://openalex.org/W3100494702
+Benchmarking Quantum Processor Performance at Scale,https://openalex.org/W4388650951
+Measuring the capabilities of quantum computers,https://openalex.org/W4206310632
+Demonstrating Scalable Randomized Benchmarking of Universal Gate Sets,https://openalex.org/W4388668271
+Characterizing quantum supremacy in near-term devices,https://openalex.org/W2482126025
+Characterizing large-scale quantum computers via cycle benchmarking,https://openalex.org/W3099175659
+Going Beyond Bell’s Theorem,https://openalex.org/W2154434103
+"Quality, Speed, and Scale: three key attributes to measure the performance of near-term quantum computers",https://openalex.org/W4286893599
+MQT Bench: Benchmarking Software and Design Automation Tools for Quantum Computing,https://openalex.org/W4384934446
+Application-Oriented Performance Benchmarks for Quantum Computing,https://openalex.org/W4393752180
+Application-Oriented Performance Benchmarks for Quantum Computing,https://openalex.org/W3202692017
+"Quantum Algorithm Exploration using Application-Oriented Performance
+  Benchmarks",https://openalex.org/W4391871603
+"Benchmarking Quantum Coprocessors in an Application-Centric, Hardware-Agnostic, and Scalable Way",https://openalex.org/W3168735052
+Optimization Applications as Quantum Performance Benchmarks,https://openalex.org/W4319452607
+Suppressing quantum errors by scaling a surface code logical qubit,https://openalex.org/W4285598031
+Hartree-Fock on a superconducting qubit quantum computer,https://openalex.org/W3103438630
+Unimon qubit,https://openalex.org/W4309046665
+Benchmarking a neutral-atom quantum computer,https://openalex.org/W4391053049
+Logical quantum processor based on reconfigurable atom arrays,https://openalex.org/W4389373471
+High-fidelity parallel entangling gates on a neutral-atom quantum computer,https://openalex.org/W4387542025
+Benchmarking an 11-qubit quantum computer,https://openalex.org/W2924182316
+Benchmarking a trapped-ion quantum computer with 29 algorithmic qubits,https://openalex.org/W4385750388
+A Race-Track Trapped-Ion Quantum Processor,https://openalex.org/W4389892080
+Implementing Fault-tolerant Entangling Gates on the Five-qubit Code and the Color Code,https://openalex.org/W4300133379
+Non-Abelian topological order and anyons on a trapped-ion processor,https://openalex.org/W4391809311
+Evidence for the utility of quantum computing before fault tolerance,https://openalex.org/W4380627387
+Fast and converged classical simulations of evidence for the utility of quantum computing before fault tolerance,https://openalex.org/W4390959369
+Efficient Tensor Network Simulation of IBM’s Eagle Kicked Ising Experiment,https://openalex.org/W4391132757
+Efficient tensor network simulation of IBM's largest quantum processors,https://openalex.org/W4387158538
+A quantum-classical cloud platform optimized for variational hybrid algorithms,https://openalex.org/W3101119252
+Towards Quantum Advantage in Financial Market Risk using Quantum Gradient Algorithms,https://openalex.org/W3215871645
+End-To-End Resource Analysis for Quantum Interior-Point Methods and Portfolio Optimization,https://openalex.org/W4388629082
+Quantum logic with spin qubits crossing the surface code threshold,https://openalex.org/W4206313080
+99.92%-Fidelity cnot Gates in Solids by Noise Filtering,https://openalex.org/W4317434385
+Low-Overhead Fault-Tolerant Quantum Error Correction with the Surface-GKP Code,https://openalex.org/W4210810680
+Quantum error correction of a qubit encoded in grid states of an oscillator,https://openalex.org/W3060960901
+What Randomized Benchmarking Actually Measures,https://openalex.org/W2601605887
+Randomized benchmarking with gate-dependent noise,https://openalex.org/W3103203353
+"Re-examining the quantum volume test: Ideal distributions, compiler optimizations, confidence intervals, and scalable resource estimations",https://openalex.org/W3208153744
+Quantum Hamiltonian Descent,https://openalex.org/W4323076598
+"The Cost of Emulating a Small Quantum Annealing Problem in the
+  Circuit-Model",https://openalex.org/W4392271575
+SimuQ: A Framework for Programming Quantum Hamiltonian Simulation with Analog Compilation,https://openalex.org/W4323566629
+Frame-Based Filter-Function Formalism for Quantum Characterization and Control,https://openalex.org/W3184633469
+"Limitations to Dynamical Error Suppression and Gate-Error Virtualization
+  from Temporally Correlated Nonclassical Noise",https://openalex.org/W4400516980
+Algebraic Reduction of Hidden Markov Models,https://openalex.org/W4377692738
+Exact Model Reduction for Continuous-Time Open Quantum Dynamics,https://openalex.org/W4405174018
+Theory of Quantum Error Correction for General Noise,https://openalex.org/W2087256203
+"SPAM-Robust Multi-axis Quantum Noise Spectroscopy in Temporally
+  Correlated Environments",https://openalex.org/W4391988254
+Quantum Computing in the Cloud: Analyzing job and machine characteristics,https://openalex.org/W4206256481
+General fixed points of quasi-local frustration-free quantum semigroups: from invariance to stabilization,https://openalex.org/W2962791449
+Information-preserving structures: A general framework for quantum zero-error information,https://openalex.org/W1997472636
+On model reduction for quantum dynamics: symmetries and invariant subspaces,https://openalex.org/W1994195283
+Numerical Optimization,https://openalex.org/W4301014524
+Quandary: An open-source C++ package for high-performance optimal control of open quantum systems,https://openalex.org/W3207110613
+Monotonically convergent optimization in quantum control using Krotov's method,https://openalex.org/W3104320935
+A randomized benchmarking suite for mid-circuit measurements,https://openalex.org/W4388818593
+Multilevel Monte Carlo methods,https://openalex.org/W2014945091
+Sparse grids,https://openalex.org/W4255975175
+MLIR: Scaling Compiler Infrastructure for Domain Specific Computation,https://openalex.org/W3122286897
+A Stochastic Collocation Method for Elliptic Partial Differential Equations with Random Input Data,https://openalex.org/W1983156129
+Quancorde: Boosting fidelity with Quantum Canary Ordered Diverse Ensembles,https://openalex.org/W4327773918
+The Heisenberg Representation of Quantum Computers,https://openalex.org/W1923824182
+Dynamical decoupling for superconducting qubits: A performance survey,https://openalex.org/W4389728678
+CAFQA: A Classical Simulation Bootstrap for Variational Quantum Algorithms,https://openalex.org/W4312060074
+Optimal Clifford Initial States for Ising Hamiltonians,https://openalex.org/W4390874803
+Probabilistic error cancellation with sparse Pauli–Lindblad models on noisy quantum processors,https://openalex.org/W4375859090
+Error Mitigation for Universal Gates on Encoded Qubits,https://openalex.org/W4226197274
+Efficient Variational Quantum Simulator Incorporating Active Error Minimization,https://openalex.org/W3103872322
+Error Mitigation for Short-Depth Quantum Circuits,https://openalex.org/W2562526363
+Optimization Applications as Quantum Performance Benchmarks,https://openalex.org/W4400737701
+Open hardware solutions in quantum technology,https://openalex.org/W4392135697
+Quantum Error Mitigation as a Universal Error Reduction Technique: Applications from the NISQ to the Fault-Tolerant Quantum Computing Eras,https://openalex.org/W4221051274
+Zero Noise Extrapolation on Logical Qubits by Scaling the Error Correction Code Distance,https://openalex.org/W4389159486
+Realization of Real-Time Fault-Tolerant Quantum Error Correction,https://openalex.org/W3181660950
+Single-shot error mitigation by coherent Pauli checks,https://openalex.org/W4386827836
+Extending quantum probabilistic error cancellation by noise scaling,https://openalex.org/W3213056870
+"Demonstration of logical qubits and repeated error correction with
+  better-than-physical error rates",https://openalex.org/W4394006177
+"Benchmarking logical three-qubit quantum Fourier transform encoded in
+  the Steane code on a trapped-ion quantum computer",https://openalex.org/W4394839177
+Towards scalable bosonic quantum error correction,https://openalex.org/W3098523025
+Qadence: a differentiable interface for digital-analog programs,https://openalex.org/W4391047051
+A Quantum Solution for Efficient Use of Symmetries in the Simulation of Many-Body Systems,https://openalex.org/W2915557007
+Quantum error correction architecture for qudit stabilizer codes,https://openalex.org/W3158576136
+Impact of time-correlated noise on zero-noise extrapolation,https://openalex.org/W4308481723
+Testing Platform-Independent Quantum Error Mitigation on Noisy Quantum Computers,https://openalex.org/W4385834269
+Volumetric Benchmarking of Error Mitigation with Qermit,https://openalex.org/W4384205086
+Mitiq: A software package for error mitigation on noisy quantum computers,https://openalex.org/W4292229444
+"Toward the real-time evolution of gauge-invariant <mml:math xmlns:mml=""http://www.w3.org/1998/Math/MathML"" display=""inline""><mml:msub><mml:mi mathvariant=""double-struck"">Z</mml:mi><mml:mn>2</mml:mn></mml:msub></mml:math> and <mml:math xmlns:mml=""http://www.w3.org/1998/Math/MathML"" display=""inline""><mml:mi>U</mml:mi><mml:mo stretchy=""false"">(</mml:mo><mml:mn>1</mml:mn><mml:mo stretchy=""false"">)</mml:mo></mml:math> quantum link models on noisy intermediate-scale quantum hardware with error …",https://openalex.org/W4308883770
+Optimized SWAP networks with equivalent circuit averaging for QAOA,https://openalex.org/W4285030876
+Superstaq: Deep Optimization of Quantum Programs,https://openalex.org/W4389168526
+"Efficient Generation of Multi-partite Entanglement between Non-local
+  Superconducting Qubits using Classical Feedback",https://openalex.org/W4393300579
+Uniformly decaying subspaces for error-mitigated quantum computation,https://openalex.org/W4392425949
+Bosonic Qiskit,https://openalex.org/W4296957641
+"Quantum Digital Simulation of Cavity Quantum Electrodynamics: Insights
+  from Superconducting and Trapped Ion Quantum Testbeds",https://openalex.org/W4394591408
+Engineering the Quantum Scientific Computing Open User Testbed,https://openalex.org/W3182744063
+Autonomous quantum error correction of Gottesman-Kitaev-Preskill states,https://openalex.org/W4387797396
+Decoherence-Free Subspaces for Quantum Computation,https://openalex.org/W2017964195
+Error mitigation increases the effective quantum volume of quantum computers,https://openalex.org/W4221147891
+Increasing the Measured Effective Quantum Volume with Zero Noise Extrapolation,https://openalex.org/W4382603288
+Average circuit eigenvalue sampling on NISQ devices,https://openalex.org/W4393064009
+Unified approach to data-driven quantum error mitigation,https://openalex.org/W3185958304
+SupermarQ: A Scalable Quantum Benchmark Suite,https://openalex.org/W4280566442
+Iterative compilation,https://openalex.org/W2914907802
+VAQEM: A Variational Approach to Quantum Error Mitigation,https://openalex.org/W4280557388
+QuantumNAS: Noise-Adaptive Search for Robust Quantum Circuits,https://openalex.org/W3186461170
+Pulse-level noisy quantum circuits with QuTiP,https://openalex.org/W4206951734
+Introduction to Quantum Gate Set Tomography,https://openalex.org/W2222960877
+Multiqubit spectroscopy of Gaussian quantum noise,https://openalex.org/W2518420053
+Averaged circuit eigenvalue sampling,https://openalex.org/W3192636247
+Classical symmetries and the Quantum Approximate Optimization Algorithm,https://openalex.org/W3205061038
+Clifford-based Circuit Cutting for Quantum Simulation,https://openalex.org/W4380881148
+Minimal noise subsystems,https://openalex.org/W55647749
+Error mitigation extends the computational reach of a noisy quantum processor,https://openalex.org/W2923370183
+Direct Collocation for Quantum Optimal Control,https://openalex.org/W4389162420
+Deterministic and Bayesian Characterization of Quantum Computing Devices,https://openalex.org/W4382319347
+Quantum error mitigation,https://openalex.org/W4389672456
+Dynamical Decoupling of Open Quantum Systems,https://openalex.org/W2003132673
+"Review of Decoherence‐Free Subspaces, Noiseless Subsystems, and Dynamical Decoupling",https://openalex.org/W1877184193
+Simulation of quantum circuits by low-rank stabilizer decompositions,https://openalex.org/W3106326670
+Stabilizer Codes and Quantum Error Correction,https://openalex.org/W4394672652
+Quantum error correction for quantum memories,https://openalex.org/W1984021697
+Improving Zero-noise Extrapolation for Quantum-gate Error Mitigation using a Noise-aware Folding Method,https://openalex.org/W4391212412
+Improved quantum error correction with randomized compiling,https://openalex.org/W4385256364
+Randomized compiling in fault-tolerant quantum computation,https://openalex.org/W4382319374
+Error-mitigated simulation of quantum many-body scars on quantum computers with pulse-level control,https://openalex.org/W4226287649
+Error Mitigation and Quantum-Assisted Simulation in the Error Corrected Regime,https://openalex.org/W4226513294
+Towards a layered architecture for error mitigation in quantum computation,https://openalex.org/W4292387542
+Dynamically generated decoherence-free subspaces and subsystems on superconducting qubits,https://openalex.org/W4401010153
+Qubit Noise Spectroscopy for Non-Gaussian Dephasing Environments,https://openalex.org/W2310671108
+Non-Gaussian noise spectroscopy with a superconducting qubit sensor,https://openalex.org/W2920676194
+Two-Qubit Spectroscopy of Spatiotemporally Correlated Quantum Noise in Superconducting Qubits,https://openalex.org/W2995021456
+Purification of Noisy Entanglement and Faithful Teleportation via Noisy Channels,https://openalex.org/W2062258079
+Fault-Tolerant Postselected Quantum Computation: Threshold Analysis,https://openalex.org/W158761020
+Noise tailoring for scalable quantum computation via randomized compiling,https://openalex.org/W2268604949
+Risk-sensitive optimal control of quantum systems,https://openalex.org/W2000271940
+A survey of iterative learning control,https://openalex.org/W2041242313
+Software Mitigation of Crosstalk on Noisy Intermediate-Scale Quantum Computers,https://openalex.org/W3000698183
+High-Fidelity Software-Defined Quantum Logic on a Superconducting Qudit,https://openalex.org/W3030552721
+Quantum Crosstalk Robust Quantum Control,https://openalex.org/W4388857527
+Demonstration of Algorithmic Quantum Speedup for an Abelian Hidden Subgroup Problem,https://openalex.org/W4391009557
+Exponentially tighter bounds on limitations of quantum error mitigation,https://openalex.org/W4400985662
+Fundamental limits of quantum error mitigation,https://openalex.org/W4286981833
+Quantum error correction below the surface code threshold,https://openalex.org/W4405183524
+Investing in the Quantum Future : State of Play and Way Forward for Quantum Venture Capital,https://openalex.org/W4389217234
+Defining Best Practices for Quantum Benchmarks,https://openalex.org/W4389159536
+Krotov: A Python implementation of Krotov's method for quantum optimal control,https://openalex.org/W2916864215
+Optimized Quantum Compilation for Near-Term Algorithms with OpenPulse,https://openalex.org/W3098546081
+Report for the ASCR Workshop on Basic Research Needs in Quantum Computing and Networking,https://openalex.org/W4392621448
+Aquila: QuEra's 256-qubit neutral-atom quantum computer,https://openalex.org/W4381586998
+Many-body physics with individually controlled Rydberg atoms,https://openalex.org/W3103634851
+High-fidelity entanglement and detection of alkaline-earth Rydberg atoms,https://openalex.org/W3110166686
+Quantum information with Rydberg atoms,https://openalex.org/W2158000927
+Free-Space Lossless State Detection of a Single Trapped Atom,https://openalex.org/W2004754798
+Long-range interacting quantum systems,https://openalex.org/W3197724152
+Fast Quantum Gates for Neutral Atoms,https://openalex.org/W2014586701
+Dipole Blockade and Quantum Information Processing in Mesoscopic Atomic Ensembles,https://openalex.org/W2042458092
+Observation of collective excitation of two individual atoms in the Rydberg blockade regime,https://openalex.org/W2066655722
+Observation of Rydberg blockade between two atoms,https://openalex.org/W2067812234
+Demonstration of a Neutral Atom Controlled-NOT Quantum Gate,https://openalex.org/W2134477962
+Entanglement of Two Individual Neutral Atoms Using Rydberg Blockade,https://openalex.org/W2050330900
+Crystallization in Ising quantum magnets,https://openalex.org/W2208487111
+Tunable two-dimensional arrays of single Rydberg atoms for realizing quantum Ising models,https://openalex.org/W2415554263
+Ultracold atomic gases in optical lattices: mimicking condensed matter physics and beyond,https://openalex.org/W1963988846
+Ultracold dipolar gases in optical lattices,https://openalex.org/W3102692477
+Quantum Kibble–Zurek mechanism and critical dynamics on a programmable Rydberg simulator,https://openalex.org/W2890999059
+Probing the Quench Dynamics of Antiferromagnetic Correlations in a 2D Quantum Ising Spin System,https://openalex.org/W3098535699
+Quantum phases of matter on a 256-atom programmable quantum simulator,https://openalex.org/W3180039530
+Generation and manipulation of Schrödinger cat states in Rydberg atom arrays,https://openalex.org/W2967948480
+Quantum optimization of maximum independent set using Rydberg atom arrays,https://openalex.org/W2889426946
+Integrating quantum computing resources into scientific HPC ecosystems,https://openalex.org/W4400253437
+Any-To-Any Connected Cavity-Mediated Architecture for Quantum Computing with Trapped Ions or Rydberg Arrays,https://openalex.org/W3203141358
+Obstacles to Variational Quantum Optimization from Symmetry Protection,https://openalex.org/W2980835754
+A study of the optimization problem on the combination of sectionalizing switches in power grid with quantum annealing,https://openalex.org/W4376653402
+Approaching Collateral Optimization for NISQ and Quantum-Inspired Computing (May 2023),https://openalex.org/W4386699397
+Adapting Quantum Approximation Optimization Algorithm (QAOA) for Unit Commitment,https://openalex.org/W3215244880
+Warm-starting quantum optimization,https://openalex.org/W3088409280
+Quantum simulation of battery materials using ionic pseudopotentials,https://openalex.org/W4383822293
+Simulating key properties of lithium-ion batteries with a fault-tolerant quantum computer,https://openalex.org/W4297217627
+Modeling Singlet Fission on a Quantum Computer,https://openalex.org/W4379928549
+Resource-efficient quantum algorithm for protein folding,https://openalex.org/W3131450627
+Drug design on quantum computers,https://openalex.org/W4392369852
+Quantum computing for finance,https://openalex.org/W4383879098
+Quantum Computing for Finance: State-of-the-Art and Future Prospects,https://openalex.org/W3098181014
+Quantum Computing in Supply Chain Management State of the Art and Research Directions,https://openalex.org/W4294018970
+Application of quantum optimization techniques (QUBO method) to cargo logistics on ships and airplanes,https://openalex.org/W3195262041
+AI & Quantum Computing for Finance & Insurance,https://openalex.org/W4256680426
+Quantum Computing in Insurance Capital Modelling,https://openalex.org/W4318485277
+Quantum Computation by Adiabatic Evolution,https://openalex.org/W3215460652
+Evidence of Scaling Advantage for the Quantum Approximate Optimization Algorithm on a Classically Intractable Problem,https://openalex.org/W4385644466
+"Quantum advantage for combinatorial optimization problems, Simplified",https://openalex.org/W4312225592
+Algorithms for quantum computation: discrete logarithms and factoring,https://openalex.org/W2168676717
+Classical benchmarking of zero noise extrapolation beyond the exactly-verifiable regime,https://openalex.org/W4383047575
+Towards large-scale quantum optimization solvers with few qubits,https://openalex.org/W4391013664
+Optimization by Decoded Quantum Interferometry,https://openalex.org/W4406024425
+Provably Trainable Rotationally Equivariant Quantum Machine Learning,https://openalex.org/W4401170191
+Reflection equivariant quantum neural networks for enhanced image classification,https://openalex.org/W4385828772
+Quantum Chemistry in the Age of Quantum Computing,https://openalex.org/W3099200606
+Adversarial Machine Learning at Scale,https://openalex.org/W2963389226
+Adversarial Robustness Guarantees for Quantum Classifiers,https://openalex.org/W4398156458
+Quantum computing for transport network design problems,https://openalex.org/W4385350611
+Quantum adversarial machine learning,https://openalex.org/W3102320711
+Vulnerability of quantum classification to adversarial perturbations,https://openalex.org/W2943955321
+Quantum noise protects quantum classifiers against adversaries,https://openalex.org/W3012697779
+Demonstration of quantum advantage in machine learning,https://openalex.org/W3101925575
+Quantum autoencoders for efficient compression of quantum data,https://openalex.org/W3105870134
+Quantum machine learning,https://openalex.org/W2559394418
+Challenges and opportunities in quantum machine learning,https://openalex.org/W4296126438
+Towards quantum enhanced adversarial robustness in machine learning,https://openalex.org/W4378212147
+Drastic Circuit Depth Reductions with Preserved Adversarial Robustness by Approximate Encoding for Quantum Machine Learning,https://openalex.org/W4401581512
+Provably Trainable Rotationally Equivariant Quantum Machine Learning,https://openalex.org/W4388650837
+Benchmarking adversarially robust quantum machine learning at scale,https://openalex.org/W4381997526
+Quantum Transfer Learning with Adversarial Robustness for Classification of High‐Resolution Image Datasets,https://openalex.org/W4402722724
+Quantum advantage in learning from experiments,https://openalex.org/W3216228299
+Humans can decipher adversarial images,https://openalex.org/W3106224614
+Adversarial Attacks and Defenses in Deep Learning,https://openalex.org/W2997532515
+Robust data encodings for quantum classifiers,https://openalex.org/W3009313620
+Non-Unitary Quantum Machine Learning,https://openalex.org/W4399144156
+Experimental quantum adversarial learning with programmable superconducting qubits,https://openalex.org/W4310155627
+Hybrid Quantum–Classical Generative Adversarial Network for High-Resolution Image Generation,https://openalex.org/W4387042027
+Radio Signal Classification by Adversarially Robust Quantum Machine Learning,https://openalex.org/W4389768122
+Quanvolutional neural networks: powering image recognition with quantum circuits,https://openalex.org/W3007475506
+A rigorous and robust quantum speed-up in supervised machine learning,https://openalex.org/W3182433019
+Towards Deep Learning Models Resistant to Adversarial Attacks,https://openalex.org/W4293846201
+Reliable evaluation of adversarial robustness with an ensemble of diverse parameter-free attacks,https://openalex.org/W3009542902
+Explaining and Harnessing Adversarial Examples,https://openalex.org/W1945616565
+Data compression for quantum machine learning,https://openalex.org/W4300979811
+"The computational power of random quantum circuits in arbitrary
+  geometries",https://openalex.org/W4399424699
+Experimental comparison of two quantum computing architectures,https://openalex.org/W2586874551
+Quantum computation with quantum dots,https://openalex.org/W2103282498
+Quantum computing with semiconductor spins,https://openalex.org/W2965951814
+The germanium quantum information route,https://openalex.org/W3136468255
+A four-qubit germanium quantum processor,https://openalex.org/W3139356564
+Universal control of a six-qubit quantum processor in silicon,https://openalex.org/W4297473634
+A flexible 300 mm integrated Si MOS platform for electron- and hole-spin qubits exploration,https://openalex.org/W3136318404
+Qubits made by advanced semiconductor manufacturing,https://openalex.org/W4221121036
+A new FDSOI spin qubit platform with 40nm effective control pitch,https://openalex.org/W4226396584
+Spin Qubits in Silicon FinFET Devices,https://openalex.org/W4317794243
+Review of performance metrics of spin qubits in gated semiconducting nanostructures,https://openalex.org/W3178263290
+Cryo-CMOS for quantum computing,https://openalex.org/W2585884280
+A hole spin qubit in a fin field-effect transistor above 4 kelvin,https://openalex.org/W4214911578
+Anisotropic exchange interaction of two hole-spin qubits,https://openalex.org/W4396673154
+Coherent Manipulation of Coupled Electron Spins in Semiconductor Quantum Dots,https://openalex.org/W2087965200
+An addressable quantum dot qubit with fault-tolerant control-fidelity,https://openalex.org/W2047639422
+Sweet-spot operation of a germanium hole spin qubit with highly anisotropic noise sensitivity,https://openalex.org/W4397009420
+Assessment of the errors of high-fidelity two-qubit gates in silicon quantum dots,https://openalex.org/W4401973659
+"Interfacing spin qubits in quantum dots and donors—hot, dense, and coherent",https://openalex.org/W2591036338
+Operating semiconductor quantum processors with hopping spins,https://openalex.org/W4400974588
+Two-qubit silicon quantum processor with operation fidelity exceeding 99%,https://openalex.org/W3217600686
+Trapped-ion quantum computing: Progress and challenges,https://openalex.org/W3100843411
+Advancements in Superconducting Microwave Cavities and Qubits for Quantum Information Systems,https://openalex.org/W4366552076
+Cavity-mediated iSWAP oscillations between distant spins,https://openalex.org/W4405194669
+Microwave Photon-Mediated Interactions between Semiconductor Qubits,https://openalex.org/W3105434202
+Resonant Microwave Mediated Interactions Between Distant Electron Spins,https://openalex.org/W3158422906
+Strong spin-photon coupling in silicon,https://openalex.org/W2767838051
+A coherent spin–photon interface in silicon,https://openalex.org/W2761331534
+Coherent spin–photon coupling using a resonant exchange qubit,https://openalex.org/W2767445834
+Strong hole-photon coupling in planar Ge for probing charge degree and strongly correlated states,https://openalex.org/W4404644471
+All-Microwave Control and Dispersive Readout of Gate-Defined Quantum Dot Qubits in Circuit Quantum Electrodynamics,https://openalex.org/W2767208414
+Semiconductor spin qubits,https://openalex.org/W4380590907
+The SpinBus architecture for scaling spin qubits with electron shuttling,https://openalex.org/W4399537080
+Coherent control of macroscopic quantum states in a single-Cooper-pair box,https://openalex.org/W3102004576
+Millisecond Coherence in a Superconducting Qubit,https://openalex.org/W3138004811
+"Methods to achieve near-millisecond energy relaxation and dephasing
+  times for a superconducting transmon qubit",https://openalex.org/W4402118464
+Surpassing millisecond coherence in on chip superconducting quantum memories by optimizing materials and circuit design,https://openalex.org/W4396544828
+Fast Readout and Reset of a Superconducting Qubit Coupled to a Resonator with an Intrinsic Purcell Filter,https://openalex.org/W4221148816
+Charge-insensitive qubit design derived from the Cooper pair box,https://openalex.org/W1963734567
+Josephson Persistent-Current Qubit,https://openalex.org/W2020018917
+Accurate control of Josephson phase qubits,https://openalex.org/W1982708455
+Fluxonium: Single Cooper-Pair Circuit Free of Charge Offsets,https://openalex.org/W2063513958
+Fluxonium: An Alternative Qubit Platform for High-Fidelity Operations,https://openalex.org/W3217592682
+High fidelity two-qubit gates on fluxoniums using a tunable coupler,https://openalex.org/W4308590534
+"High-Fidelity, Frequency-Flexible Two-Qubit Fluxonium Gates with a Transmon Coupler",https://openalex.org/W4387015250
+Towards understanding two-level-systems in amorphous solids: insights from quantum circuits,https://openalex.org/W3103909051
+Electric field spectroscopy of material defects in transmon qubits,https://openalex.org/W2974034461
+Interacting two-level defects as sources of fluctuating high-frequency noise in superconducting circuits,https://openalex.org/W1912652904
+Tunable Coupling Scheme for Implementing High-Fidelity Two-Qubit Gates,https://openalex.org/W2795017070
+"High-Fidelity Controlled- <mml:math xmlns:mml=""http://www.w3.org/1998/Math/MathML"" display=""inline""><mml:mi>Z</mml:mi></mml:math> Gate with Maximal Intermediate Leakage Operating at the Speed Limit in a Superconducting Quantum Processor",https://openalex.org/W3049321256
+Realizing repeated quantum error correction in a distance-three surface code,https://openalex.org/W4281479206
+Realization of High-Fidelity CZ Gate Based on a Double-Transmon Coupler,https://openalex.org/W4404572367
+Technology and Performance Benchmarks of IQM's 20-Qubit Quantum Computer,https://openalex.org/W4405662348
+Alternating-bias assisted annealing of amorphous oxide tunnel junctions,https://openalex.org/W4401517142
+Laser-annealing Josephson junctions for yielding scaled-up superconducting quantum processors,https://openalex.org/W3193824531
+3D integrated superconducting qubits,https://openalex.org/W3103709718
+Entanglement across separate silicon dies in a modular superconducting qubit device,https://openalex.org/W3203556933
+Modular superconducting-qubit architecture with a multichip tunable coupler,https://openalex.org/W4399170636
+Surface codes: Towards practical large-scale quantum computation,https://openalex.org/W2030867075
+Low-overhead fault-tolerant quantum computing using long-range connectivity,https://openalex.org/W3205637696
+High-threshold and low-overhead fault-tolerant quantum memory,https://openalex.org/W4393234688
+"Fault-tolerant resource estimation using graph-state compilation on a
+  modular superconducting architecture",https://openalex.org/W4399554020
+Quantum Simulators: Architectures and Opportunities,https://openalex.org/W2995027688
+Quantum Computer Systems for Scientific Discovery,https://openalex.org/W3129777548
+Demonstration of Two-Atom Entanglement with Ultrafast Optical Pulses,https://openalex.org/W2756443744
+Fault-tolerant control of an error-corrected qubit,https://openalex.org/W3203972939
+Fault-Tolerant One-Bit Addition with the Smallest Interesting Colour Code,https://openalex.org/W4386876244
+Large-scale modular quantum-computer architecture with atomic memory and photonic interconnects,https://openalex.org/W2043500043
+Demonstration of a small programmable quantum computer with atomic qubits,https://openalex.org/W2415710521
+Demonstration of a Fundamental Quantum Logic Gate,https://openalex.org/W1966533239
+Quantum Computations with Cold Trapped Ions,https://openalex.org/W2067763535
+Quantum computations on a topologically encoded qubit,https://openalex.org/W2009916095
+A quantum information processor with trapped ions,https://openalex.org/W3105532923
+Experimental Repetitive Quantum Error Correction,https://openalex.org/W1992359860
+Demonstration of fault-tolerant universal quantum gate operations,https://openalex.org/W3216176305
+Compact Ion-Trap Quantum Computing Demonstrator,https://openalex.org/W3124127657
+Entangling logical qubits with lattice surgery,https://openalex.org/W3119028457
+Assessing the Progress of Trapped-Ion Processors Towards Fault-Tolerant Quantum Computation,https://openalex.org/W2612103180
+Realization of a scalable Shor algorithm,https://openalex.org/W1635919617
+Fast quantum logic gates with trapped-ion qubits,https://openalex.org/W2757228964
+Topological Quantum Distillation,https://openalex.org/W2013754283
+Entangling Four Logical Qubits Beyond Break-even in a Nonlocal Code,https://openalex.org/W4403868944
+Two-bit gates are universal for quantum computation,https://openalex.org/W1993248778
+Integrated optical multi-ion quantum logic,https://openalex.org/W3099689784
+Post-Quantum Cryptography,https://openalex.org/W4396928036
+Security Evaluation Criteria,https://openalex.org/W4406256927
+Status report on the final round of the NIST lightweight cryptography standardization process,https://openalex.org/W4312225702
+Quantum Security Analysis of AES,https://openalex.org/W2951744129
+Post-Quantum Cryptography: Current state and quantum mitigation,https://openalex.org/W3185288957
+Security in quantum cryptography,https://openalex.org/W3128474234
+Post-quantum cryptography,https://openalex.org/W1513904472
+The Exact Price for Unconditionally Secure Asymmetric Cryptography,https://openalex.org/W1585844421
+Recommendation for Key Management Part 3: Application-Specific Key Management Guidance,https://openalex.org/W2625329361
+Long-range QKD without trusted nodes is not possible with current technology,https://openalex.org/W4295222502
+A single quantum cannot be cloned,https://openalex.org/W2049471987
+Communication by EPR devices,https://openalex.org/W2107914128
+Quantum repeaters: From quantum networks to the quantum internet,https://openalex.org/W4389990376
+Quantum Repeaters: The Role of Imperfect Local Operations in Quantum Communication,https://openalex.org/W2092105345
+Quantum repeaters based on atomic ensembles and linear optics,https://openalex.org/W2086947442
+Heralded entanglement distribution between two absorptive quantum memories,https://openalex.org/W3164162707
+Telecom-heralded entanglement between multimode solid-state quantum memories,https://openalex.org/W3165269198
+Effects of detector efficiency mismatch on security of quantum cryptosystems,https://openalex.org/W2011682372
+Hacking commercial quantum cryptography systems by tailored bright illumination,https://openalex.org/W2013622559
+Full-field implementation of a perfect eavesdropper on a quantum cryptography system,https://openalex.org/W2143255200
+Security of quantum key distribution with imperfect devices,https://openalex.org/W1585033983
+Loss-tolerant quantum cryptography with imperfect sources,https://openalex.org/W2014913039
+Side-Channel-Free Quantum Key Distribution,https://openalex.org/W1984760921
+Measurement-Device-Independent Quantum Key Distribution,https://openalex.org/W2020272675
+Device-independent quantum key distribution secure against collective attacks,https://openalex.org/W2139071790
+Toward a Photonic Demonstration of Device-Independent Quantum Key Distribution,https://openalex.org/W4288051251
+Experimental quantum key distribution certified by Bell's theorem,https://openalex.org/W4288052217
+A device-independent quantum key distribution system for distant users,https://openalex.org/W4288052074
+Realization of a multinode quantum network of remote solid-state qubits,https://openalex.org/W3153423942
+Designing quantum networks using preexisting infrastructure,https://openalex.org/W3029111604
+A method for obtaining digital signatures and public-key cryptosystems,https://openalex.org/W4232836212
+RSA Factoring Challenge,https://openalex.org/W1561770151
+A Review and Comparison of AI-enhanced Side Channel Analysis,https://openalex.org/W4220818465
+Power Side-Channel Attack Analysis: A Review of 20 Years of Study for the Layman,https://openalex.org/W3026248346
+Eliminating timing side-channel leaks using program repair,https://openalex.org/W2963047853
+Highly Efficient Algorithms for AES Key Retrieval in Cache Access Attacks,https://openalex.org/W2349411859
+Quantum networks with neutral atom processing nodes,https://openalex.org/W4386802086
+Quantum internet: A vision for the road ahead,https://openalex.org/W2897264299
+Quantum cryptography and its application frontiers,https://openalex.org/W4392499047
+Practical challenges in quantum key distribution,https://openalex.org/W3104620226
+The black paper of quantum cryptography: Real implementation problems,https://openalex.org/W2591579911
+Many a Mickle Makes a Muckle: A Framework for Provably Quantum-Secure Hybrid Key Exchange,https://openalex.org/W3006099173
+Everlasting Secure Key Agreement with performance beyond QKD in a Quantum Computational Hybrid security model,https://openalex.org/W4295253473
+Quantum Advantage in Cryptography,https://openalex.org/W4318817188
+The debate over QKD: A rebuttal to the NSA's objections,https://openalex.org/W4385436338
+Non-malleable extractors and symmetric key cryptography from weak secrets,https://openalex.org/W2140805804
+Modified BB84 quantum key distribution protocol robust to source imperfections,https://openalex.org/W4367292474
+Quantum Limits in Optical Communications,https://openalex.org/W3098985050
+The security of practical quantum key distribution,https://openalex.org/W2121213780
+Advances in device-independent quantum key distribution,https://openalex.org/W4321275966
+Security of device-independent quantum key distribution protocols: a review,https://openalex.org/W4322767342
+Overcoming the rate–distance limit of quantum key distribution without quantum repeaters,https://openalex.org/W2799278992
+Twin-field quantum key distribution with optical injection locking and phase encoding on-chip,https://openalex.org/W4402271947
+Decoy State Quantum Key Distribution,https://openalex.org/W2047463679
+Long-term performance of the SwissQuantum quantum key distribution network in a field environment,https://openalex.org/W1988838064
+Development of quantum communication technologies in SK telecom,https://openalex.org/W2086863701
+Fast single-photon detectors and real-time key distillation enable high secret-key-rate quantum key distribution systems,https://openalex.org/W4323669919
+"An integrated space-to-ground quantum communication network over 4,600 kilometres",https://openalex.org/W3118428022
+Secure Quantum Key Distribution over 421 km of Optical Fiber,https://openalex.org/W2849152050
+Robustness of quantum key distribution with discrete and continuous variables to channel noise,https://openalex.org/W2259494643
+Reply to 'Discrete and continuous variables for measurement-device-independent quantum cryptography',https://openalex.org/W1055916921
+Efficient decoy-state quantum key distribution with quantified security,https://openalex.org/W3098953081
+Background noise of satellite-to-ground quantum key distribution,https://openalex.org/W2019543890
+High-rate quantum key distribution exceeding 110 Mb s–1,https://openalex.org/W4360977772
+Simple 2.5 GHz time-bin quantum key distribution,https://openalex.org/W3099562605
+Generation of <b>−</b>10.7 dB unbiased entangled states of light,https://openalex.org/W3149157911
+Continuous variable quantum key distribution with modulated entangled states,https://openalex.org/W1982882865
+Squeezing-enhanced quantum key distribution over atmospheric channels,https://openalex.org/W3010797186
+Simple and loss-tolerant free-space quantum key distribution using a squeezed laser,https://openalex.org/W4221087084
+Unidimensional continuous-variable quantum key distribution using squeezed states,https://openalex.org/W2890734811
+Quantum Information Theory,https://openalex.org/W4297944615
+Exact solution for the quantum and private capacities of bosonic dephasing channels,https://openalex.org/W4362664131
+Machine learning aided carrier recovery in continuous-variable quantum key distribution,https://openalex.org/W3006818553
+Continuous-Variable Quantum Key Distribution Over 60 km Optical Fiber With Real Local Oscillator,https://openalex.org/W4281896470
+High key rate continuous-variable quantum key distribution with a real local oscillator,https://openalex.org/W2784442235
+Fundamental rate-loss tradeoff for optical quantum key distribution,https://openalex.org/W2087526127
+Converse Bounds for Private Communication Over Quantum Channels,https://openalex.org/W3106117517
+Energy-constrained two-way assisted private and quantum capacities of quantum channels,https://openalex.org/W2782726531
+Self-coherent phase reference sharing for continuous-variable quantum key distribution,https://openalex.org/W2372557991
+Generating the Local Oscillator “Locally” in Continuous-Variable Quantum Key Distribution Based on Coherent Detection,https://openalex.org/W3101716043
+Performance of continuous variable quantum key distribution system at different detector bandwidth,https://openalex.org/W3017734477
+Tomographic quantum cryptography,https://openalex.org/W2089249644
+Security proof for quantum key distribution using qudit systems,https://openalex.org/W2027722854
+Key rates for quantum key distribution protocols with asymmetric noise,https://openalex.org/W3006062519
+Optimality of Gaussian Attacks in Continuous-Variable Quantum Cryptography,https://openalex.org/W2001505783
+High-speed Gaussian-modulated continuous-variable quantum key distribution with a local local oscillator based on pilot-tone-assisted phase compensation,https://openalex.org/W3092172119
+Achieving the ultimate end-to-end rates of lossy quantum communication networks,https://openalex.org/W4308393931
+Experimental investigation of high-dimensional quantum key distribution protocols with twisted photons,https://openalex.org/W2808654082
+Unconditional Optimality of Gaussian Attacks against Continuous-Variable Quantum Key Distribution,https://openalex.org/W2119291831
+Extremality of Gaussian Quantum States,https://openalex.org/W2057574680
+de Finetti Representation Theorem for Infinite-Dimensional Quantum Systems and Applications to Quantum Cryptography,https://openalex.org/W1979872943
+Continuous-Variable Quantum Key Distribution Protocols Over Noisy Channels,https://openalex.org/W2155398473
+Simple Proof of Security of the BB84 Quantum Key Distribution Protocol,https://openalex.org/W2071764857
+Continuous Variable Quantum Cryptography Using Coherent States,https://openalex.org/W2105027281
+Quantum key distribution using gaussian-modulated coherent states,https://openalex.org/W1977148550
+Simple analysis of security of the BB84 quantum key distribution protocol,https://openalex.org/W3017019421
+Quantum cryptography: Public key distribution and coin tossing,https://openalex.org/W2015179126
+High-detection efficiency and low-timing jitter with amorphous superconducting nanowire single-photon detectors,https://openalex.org/W3100452289
+Experimental Error Filtration for Quantum Communication Over Highly Noisy Channels,https://openalex.org/W2145761365
+Fundamental limits of repeaterless quantum communications,https://openalex.org/W2273682834
+SECURITY OF QUANTUM KEY DISTRIBUTION,https://openalex.org/W2995235436
+Experimental quantum key distribution with simulated ground-to-satellite photon losses and processing limitations,https://openalex.org/W2204400744
+Testing quantum devices: Practical entanglement verification in bipartite optical systems,https://openalex.org/W2044821473
+Virtual entanglement and reconciliation protocols for quantum cryptography with continuous variables,https://openalex.org/W2164685126
+"Distributing Secret Keys with Quantum Continuous Variables: Principle, Security and Implementations",https://openalex.org/W1910706370
+Security of Continuous-Variable Quantum Key Distribution via a Gaussian de Finetti Reduction,https://openalex.org/W2584442059
+Improvement of continuous-variable quantum key distribution systems by using optical preamplifiers,https://openalex.org/W3102464097
+Finite-size analysis of a continuous-variable quantum key distribution,https://openalex.org/W1983266622
+Analysis of imperfections in practical continuous-variable quantum key distribution,https://openalex.org/W2009593842
+MadQCI: a heterogeneous and scalable SDN-QKD network deployed in production facilities,https://openalex.org/W4402134375
+Composable Security Proof for Continuous-Variable Quantum Key Distribution with Coherent States,https://openalex.org/W1996704313
+Pilot-multiplexed continuous-variable quantum key distribution with a real local oscillator,https://openalex.org/W2783948779
+A balanced homodyne detector for high-rate Gaussian-modulated coherent-state quantum key distribution,https://openalex.org/W1987141930
+Experimental study on the Gaussian-modulated coherent-state quantum key distribution over standard telecommunication fibers,https://openalex.org/W1965584211
+Long-distance continuous-variable quantum key distribution by controlling excess noise,https://openalex.org/W2417452006
+Continuous-variable measurement-device-independent quantum key distribution: Composable security against coherent attacks,https://openalex.org/W2805171157
+Distillation of secret key and entanglement from quantum states,https://openalex.org/W3103277421
+Quantum Cryptography Protocols Robust against Photon Number Splitting Attacks for Weak Laser Pulse Implementations,https://openalex.org/W2110033949
+Continuous-Variable Quantum Cryptography is Secure against Non-Gaussian Attacks,https://openalex.org/W2169307034
+Tight bound on the coherent-state quantum key distribution with heterodyne detection,https://openalex.org/W2032171323
+Local oscillator fluctuation opens a loophole for Eve in practical continuous-variable quantum-key-distribution systems,https://openalex.org/W1980226452
+Quantum hacking of a continuous-variable quantum-key-distribution system using a wavelength attack,https://openalex.org/W2089350264
+Feasibility assessment for practical continuous variable quantum key distribution over the satellite‐to‐Earth channel,https://openalex.org/W3105035909
+Practical Security Analysis of Reference Pulses for Continuous-Variable Quantum Key Distribution,https://openalex.org/W2992913252
+Preventing calibration attacks on the local oscillator in continuous-variable quantum key distribution,https://openalex.org/W2081810236
+Quantum cryptography based on Bell’s theorem,https://openalex.org/W2051051926
+Quantum hacking on quantum key distribution using homodyne detection,https://openalex.org/W2077802478
+Rate compatible reconciliation for continuous-variable quantum key distribution using Raptor-like LDPC codes,https://openalex.org/W3154434139
+Long-Distance Continuous-Variable Quantum Key Distribution over 202.81 km of Fiber,https://openalex.org/W3000532170
+Improvement of self-referenced continuous-variable quantum key distribution with quantum photon catalysis,https://openalex.org/W2948658930
+Self-Referenced Continuous-Variable Quantum Key Distribution Protocol,https://openalex.org/W1962416004
+Progress in satellite quantum key distribution,https://openalex.org/W2734851509
+Continuous‐Variable Quantum Key Distribution with Gaussian Modulation—The Theory of Practical Implementations,https://openalex.org/W3106153372
+Kalman filter-based phase estimation of continuous-variable quantum key distribution without sending local oscillator,https://openalex.org/W2944370460
+High-speed continuous-variable quantum key distribution without sending a local oscillator,https://openalex.org/W2415952269
+PROPER: an optical propagation library for IDL,https://openalex.org/W1995902566
+Noise and Security Analysis of Trusted Phase Noise Continuous Variable Quantum Key Distribution using a Local Local Oscillator,https://openalex.org/W2971122243
+Continuous-Variable Quantum Key Distribution with a Real Local Oscillator and without Auxiliary Signals,https://openalex.org/W4288268100
+Suppressing excess noise for atmospheric continuous-variable quantum key distribution via adaptive optics approach,https://openalex.org/W3081626196
+Reference pulse attack on continuous variable quantum key distribution with local local oscillator under trusted phase noise,https://openalex.org/W2901723320
+Feasibility of satellite-to-ground continuous-variable quantum key distribution,https://openalex.org/W3120872084
+Continuous-Variable Quantum Key Distribution Over Air Quantum Channel With Phase Shift,https://openalex.org/W3006860150
+Quantum-limited measurements of optical signals from a geostationary satellite,https://openalex.org/W2508820067
+Atmospheric effects on continuous-variable quantum key distribution,https://openalex.org/W2798255646
+Influence of relativistic effects on satellite-based clock synchronization,https://openalex.org/W1504090781
+Effects of gravity on continuous-variable quantum key distribution,https://openalex.org/W2886735256
+Spacetime effects on satellite-based quantum communications,https://openalex.org/W2147415154
+Quantum estimation of the Schwarzschild spacetime parameters of the Earth,https://openalex.org/W1971952588
+Quantum communications and quantum metrology in the spacetime of a rotating planet,https://openalex.org/W2586886771
+Quantum metrology in the Kerr metric,https://openalex.org/W2898839075
+Estimating spacetime parameters with a quantum probe in a lossy environment,https://openalex.org/W2293335269
+Practical security of continuous-variable quantum key distribution with reduced optical attenuation,https://openalex.org/W2938785797
+Direct and Reverse Secret-Key Capacities of a Quantum Channel,https://openalex.org/W2171628017
+Realistic rate–distance limit of continuous-variable quantum key distribution,https://openalex.org/W3103872796
+Information-theoretic security proof for quantum-key-distribution protocols,https://openalex.org/W1980534149
+Satellite-Based Continuous-Variable Quantum Communications: State-of-the-Art and a Predictive Outlook,https://openalex.org/W3105229315
+Simulation of Gaussian channels via teleportation and error correction of Gaussian states,https://openalex.org/W2791627630
+Detection of 15 dB Squeezed States of Light and their Application for the Absolute Calibration of Photoelectric Quantum Efficiency,https://openalex.org/W2520805323
+Quantum information with optical continuous variables: from Bell tests to key distribution,https://openalex.org/W1735700352
+Quantum Cryptography Without Switching,https://openalex.org/W2068622545
+Continuous variable quantum cryptography,https://openalex.org/W2002758003
+End-to-end capacities of a quantum communication network,https://openalex.org/W3104568474
+Theory of channel simulation and bounds for private communication,https://openalex.org/W2768273181
+Advances in quantum cryptography,https://openalex.org/W3008629526
+Incoherent and coherent eavesdropping in the six-state protocol of quantum cryptography,https://openalex.org/W2013593988
+"Quantum cryptography with a predetermined key, using continuous-variable Einstein-Podolsky-Rosen correlations",https://openalex.org/W1974233038
+Continuous Variable Quantum Cryptography: Beating the 3 dB Loss Limit,https://openalex.org/W1997709380
+Limitations on Practical Quantum Cryptography,https://openalex.org/W1959936891
+Quantum cryptography with squeezed states,https://openalex.org/W2086184903
+Quantum distribution of Gaussian keys using squeezed states,https://openalex.org/W2134063552
+Satellite-to-ground quantum key distribution,https://openalex.org/W2728092904
+Security of continuous-variable quantum cryptography,https://openalex.org/W2092170471
+Phase Estimation and Compensation for Continuous-Variable Quantum Key Distribution,https://openalex.org/W2915506785
+Discrete and continuous variables for measurement-device-independent quantum cryptography,https://openalex.org/W1696687554
+High-rate measurement-device-independent quantum cryptography,https://openalex.org/W1622088883
+Performance improvement of free-space continuous-variable quantum key distribution with an adaptive optics unit,https://openalex.org/W2955561481
+Performance evaluation of coherent free space optical communications with a double-stage fast-steering-mirror adaptive optics system depending on the Greenwood frequency,https://openalex.org/W2411675800
+Practical security of the continuous-variable quantum key distribution with real local oscillators under phase attack,https://openalex.org/W2960789421
+"Ron was wrong, Whit is right",https://openalex.org/W1802141165
+Recovering Private Keys Generated with Weak PRNGs,https://openalex.org/W80633386
+Reverse-engineering a cryptographic RFID tag,https://openalex.org/W2142351551
+Recommendation for random number generation using deterministic random bit generators,https://openalex.org/W120141331
+Recommendation for the entropy sources used for random bit generation,https://openalex.org/W2784781042
+Recommendation for Random Bit Generator (RBG) Constructions,https://openalex.org/W2894536116
+Quantum random number generation,https://openalex.org/W2247946197
+A statistical test suite for random and pseudorandom number generators for cryptographic applications,https://openalex.org/W1517403092
+Experimental measurement-device-independent quantum random-number generation,https://openalex.org/W2567715932
+Device-independent quantum random-number generation,https://openalex.org/W2231272853
+Breaking Rainbow Takes a Weekend on a Laptop,https://openalex.org/W4312438667
+Chip-based quantum key distribution,https://openalex.org/W3172410590
+Recommendation for Stateful Hash-Based Signature Schemes,https://openalex.org/W2994955154
+Stateless Hash-Based Digital Signature Standard,https://openalex.org/W4385819550
+Module-Lattice-Based Digital Signature Standard,https://openalex.org/W4385819523
+Twin-field quantum key distribution over 830-km fibre,https://openalex.org/W4379508048
+Assessing and advancing the potential of quantum computing: A NASA case study,https://openalex.org/W4399576867
+Quantum sensing,https://openalex.org/W3037447387
+Micius quantum experiments in space,https://openalex.org/W4286630461
+Satellite-Relayed Intercontinental Quantum Network,https://openalex.org/W2783159008
+"Assessment of practical satellite quantum key distribution architectures
+  for current and near-future missions",https://openalex.org/W4394673510
+Quantum technologies in space,https://openalex.org/W3181221002
+"ER=EPR, GHZ, and the consistency of quantum measurements",https://openalex.org/W2963949751
+Directional detection of dark matter using solid-state quantum sensing,https://openalex.org/W4308882986
+Theory of open quantum systems,https://openalex.org/W2084864304
+"Quantum Communication, Quantum Networks, and Quantum Sensing",https://openalex.org/W4286693044
+Submillihertz magnetic spectroscopy performed with a nanoscale quantum sensor,https://openalex.org/W2619376211
+Quantum sensing for gravity cartography,https://openalex.org/W4213432262
+Advances in quantum radar and quantum LiDAR,https://openalex.org/W4390414396
+Satellite-based entanglement distribution over 1200 kilometers,https://openalex.org/W2625737531
+"Benchmarking the Operation of Quantum Heuristics and Ising Machines:
+  Scoring Parameter Setting Strategies on Optimization Applications",https://openalex.org/W4391940584
+Quantum Optimization and Quantum Learning: A Survey,https://openalex.org/W3003257958
+Advances in space quantum communications,https://openalex.org/W3137525307
+Accuracy of the scalar magnetometer aboard ESA's JUICE mission,https://openalex.org/W4399638939
+Variational quantum evolution equation solver,https://openalex.org/W4283528683
+An efficient quantum partial differential equation solver with chebyshev points,https://openalex.org/W4376630796
+Quantum simulation of partial differential equations via Schrodingerisation: technical details,https://openalex.org/W4313447505
+Hybrid quantum-classical reservoir computing for simulating chaotic systems,https://openalex.org/W4389072666
+Prediction of chaotic dynamics and extreme events: A recurrence-free quantum reservoir computing approach,https://openalex.org/W4403979930
+"Quantum computing for corrosion-resistant materials and anti-corrosive
+  coatings design",https://openalex.org/W4400141514
+Design and execution of quantum circuits using tens of superconducting qubits and thousands of gates for dense Ising optimization problems,https://openalex.org/W4403811320
+"Improving Quantum Approximate Optimization by Noise-Directed Adaptive
+  Remapping",https://openalex.org/W4393924656
+The Bose-Einstein Condensate and Cold Atom Laboratory,https://openalex.org/W3163686824
+Demonstration of a programmable optical lattice atom interferometer,https://openalex.org/W4404165111
+"Data used in the article ""High-Q magnetic levitation and control of superconducting microspheres at millikelvin temperatures""",https://openalex.org/W4393796112
+An Efficient Quantum Factoring Algorithm,https://openalex.org/W4385848607
+Strengths and Weaknesses of Quantum Computing,https://openalex.org/W2006290558
+Use of Elliptic Curves in Cryptography,https://openalex.org/W2003736153
+Elliptic curve cryptosystems,https://openalex.org/W2036378739
+New directions in cryptography,https://openalex.org/W2156186849
+Factoring integers with sublinear resources on a superconducting quantum processor,https://openalex.org/W4312206339
+Distributed Quantum-classical Hybrid Shor's Algorithm,https://openalex.org/W4367000310
+Variational Quantum Factoring,https://openalex.org/W2949954357
+A Modified Order-Finding Algorithm for NISQ Devices,https://openalex.org/W4391889610
+Experimental realization of a quantum algorithm,https://openalex.org/W1784120331

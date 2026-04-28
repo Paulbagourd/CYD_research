@@ -1,0 +1,1585 @@
+%% Dartmouth refs
+@misc{leng2023quantum,
+      title={Quantum Hamiltonian Descent}, 
+      author={Jiaqi Leng and Ethan Hickman and Joseph Li and Xiaodi Wu},
+      year={2023},
+      eprint={2303.01471},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@misc{steffen22,
+      title={What’s the difference between error suppression, error mitigation, and error correction?}, 
+      author={Matthias Steffen},
+      year={2022},
+      url={https://www.ibm.com/quantum/blog/quantum-error-suppression-mitigation-correction},
+}
+
+
+@misc{gonzalezconde2024cost,
+      title={The Cost of Emulating a Small Quantum Annealing Problem in the Circuit-Model}, 
+      author={Javier Gonzalez-Conde and Zachary Morrell and Marc Vuffray and Tameem Albash and Carleton Coffrin},
+      year={2024},
+      eprint={2402.17667},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@article{SIMUQ,
+author = {Peng, Yuxiang and Young, Jacob and Liu, Pengyu and Wu, Xiaodi},
+title = {SimuQ: A Framework for Programming Quantum Hamiltonian Simulation with Analog Compilation},
+year = {2024},
+issue_date = {January 2024},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {8},
+number = {POPL},
+url = {https://doi.org/10.1145/3632923},
+doi = {10.1145/3632923},
+abstract = {Quantum Hamiltonian simulation, which simulates the evolution of quantum systems and probes quantum phenomena, is one of the most promising applications of quantum computing. Recent experimental results suggest that Hamiltonian-oriented analog quantum simulation would be advantageous over circuit-oriented digital quantum simulation in the Noisy Intermediate-Scale Quantum (NISQ) machine era. However, programming analog quantum simulators is much more challenging due to the lack of a unified interface between hardware and software. In this paper, we design and implement SimuQ, the first framework for quantum Hamiltonian simulation that supports Hamiltonian programming and pulse-level compilation to heterogeneous analog quantum simulators. Specifically, in SimuQ, front-end users specify the target quantum system with Hamiltonian Modeling Language, and the Hamiltonian-level programmability of analog quantum simulators is specified through a new abstraction called the abstract analog instruction set (AAIS) and programmed in AAIS Specification Language by hardware providers. Through a solver-based compilation, SimuQ generates executable pulse schedules for real devices to simulate the evolution of desired quantum systems, which is demonstrated on superconducting (IBM), neutral-atom (QuEra), and trapped-ion (IonQ) quantum devices. Moreover, we demonstrate the advantages of exposing the Hamiltonian-level programmability of devices with native operations or interaction-based gates and establish a small benchmark of quantum simulation to evaluate SimuQ's compiler with the above analog quantum simulators.},
+journal = {Proc. ACM Program. Lang.},
+month = {jan},
+articleno = {81},
+numpages = {31},
+keywords = {analog quantum computing, pulse-level programming, quantum simulation}
+}
+
+
+@article{Frames2021,
+  title = {Frame-Based Filter-Function Formalism for Quantum Characterization and Control},
+  author = {Chalermpusitarak, Teerawat and Tonekaboni, Behnam and Wang, Yuanlong and Norris, Leigh M. and Viola, Lorenza and Paz-Silva, Gerardo A.},
+  journal = {PRX Quantum},
+  volume = {2},
+  pages = {030315},
+  year = {2021},
+}
+
+
+@article{Dong2023,
+	author = {Dong, Wenzheng and Paz-Silva, Gerardo A. and Viola, Lorenza},
+	journal = {Appl. Phys. Lett.},
+	pages = {244001},
+	title = {{Resource-efficient digital characterization and control of classical non-{G}aussian noise}},
+	volume = {122},
+	year = {2023},
+}
+
+@article{Burgelman,
+    author = {M. Burgelman and N. Wonglakhon and D. N. Bernal-Garcia and G. A. Paz-Silva and L. Viola},
+    title = {Limitations to gate-error virtualization from temporally correlated nonclassical noise},
+    journal = {Forthcoming},
+    year = {2024},
+}
+
+@article{Grigoletto2023,
+    author = {T. Grigoletto and F. Ticozzi},
+    title = {Algebraic reduction of Hidden Markov models},
+    journal = {IEEE Trans. Autom. Control},
+    year = {2023},
+    volume = {68},
+    pages = {7374}
+}
+
+@article{Grigoletto2024,
+    author = {T. Grigoletto and Y. Tao and F. Ticozzi and L. Viola},
+    title = {Model reduction for continuous-time open quantum dynamics},
+    journal = {Forthcoming},
+    year = {2024}
+}
+
+@article{KLV,
+  title = {Theory of Quantum Error Correction for General Noise},
+  author = {Knill, Emanuel and Laflamme, Raymond and Viola, Lorenza},
+  journal = {Phys. Rev. Lett.},
+  volume = {84},
+  pages = {2525},
+  year = {2000},
+  doi = {10.1103/PhysRevLett.84.2525},
+}
+
+@article{Qasim2024,
+    author = {Muhammad Qasim Khan and Wenzheng Dong and Leigh M. Norris and Lorenza Viola},
+    title = {{SPAM}-Robust Multi-axis Quantum Noise Spectroscopy in Temporally Correlated Environments},
+    journal = {arXiv:2402.12361},
+    year = {2024}
+}
+
+@INPROCEEDINGS {qcloud,
+author = {G. Ravi and K. N. Smith and P. Gokhale and F. T. Chong},
+booktitle = {2021 IEEE International Symposium on Workload Characterization (IISWC)},
+title = {Quantum Computing in the Cloud: Analyzing job and machine characteristics},
+year = {2021},
+volume = {},
+issn = {},
+pages = {39-50},
+abstract = {As the popularity of quantum computing continues to grow, quantum machine access over the cloud is critical to both academic and industry researchers across the globe. And as cloud quantum computing demands increase exponentially, the analysis of resource consumption and execution characteristics are key to efficient management of jobs and resources at both the vendor-end as well as the client-end. While the analysis of resource consumption and management are popular in the classical HPC domain, it is severely lacking for more nascent technology like quantum computing. This paper is a first-of-its-kind academic study, analyzing various trends in job execution and resources consumption / utilization on quantum cloud systems. We focus on IBM Quantum systems and analyze characteristics over a two year period, encompassing over 6000 jobs which contain over 600,000 quantum circuit executions and correspond to almost 10 billion âshotsâ or trials over 20+ quantum machines. Specifically, we analyze trends focused on, but not limited to, execution times on quantum machines, queuing/waiting times in the cloud, circuit compilation times, machine utilization, as well as the impact of job and machine characteristics on all of these trends. Our analysis identifies several similarities and differences with classical HPC cloud systems. Based on our insights, we make recommendations and contributions to improve the management of resources and jobs on future quantum cloud systems.},
+keywords = {industries;computers;quantum system;quantum computing;market research;throughput;quantum circuit},
+doi = {10.1109/IISWC53511.2021.00015},
+url = {https://doi.ieeecomputersociety.org/10.1109/IISWC53511.2021.00015},
+publisher = {IEEE Computer Society},
+address = {Los Alamitos, CA, USA},
+month = {nov}
+}
+
+
+@article{Seedhouse2024,
+    author = {Amanda E. Seedhouse and Nard Dumoulin Stuyck and Santiago Serrano and Tuomo Tanttu and Will Gilbert and Jonathan Yue Huang and Fay E. Hudson and Kohei M. Itoh and Arne Laucht and Wee Han Lim and Chih Hwan Yang and Andrew S. Dzurak and Andre Saraiva},
+    title = {Spatio-temporal correlations of noise in {MOS} spin qubits},
+    journal = {arXiv:2309.12542},
+    year = {2024}
+}
+
+@article{Peter2016,
+    author = {Peter D. Johnson and Francesco Ticozzi and Lorenza Viola},
+    title = {General fixed points of quasi-local frustration-free quantum semigroups: from invariance to stabilization}, 
+    journal ={Quantum Inf. Comput.},
+    pages = {0657},
+    volume ={16}, 
+    year = {2016}
+}
+
+@article{Robin,
+  title = {Information-preserving structures: {A} general framework for quantum zero-error information},
+  author = {Blume-Kohout, Robin and Ng, Hui Khoon and Poulin, David and Viola, Lorenza},
+  journal = {Phys. Rev. A},
+  volume = {82},
+  pages = {062306},
+  year = {2010},
+}
+
+@article{kumar2014model,
+  title={On model reduction for quantum dynamics: symmetries and invariant subspaces},
+  author={Kumar, Akshat and Sarovar, Mohan},
+  journal={J. Phys. A: Math. Theor.},
+  volume={48},
+  pages={015301},
+  year={2014}
+}
+
+@article{Teerawat2024,
+    author = {T. Chalermpusitarak, and G. A. Paz-Silva},
+    title = {Open quantum systems: A bath correlation point of view},  
+    journal = {Forthcoming},
+    year = {2024}
+}
+
+%%%%%%
+
+
+
+
+@book{Nocedahl-Wright-Opt,
+    author = {Jorge Nocedal and Stephen J. Wright},
+    title = {Numerical Optimization},
+    publisher = {Springer New York, NY},
+    year = {2006}
+}
+
+@article{FaVaMe-2022,
+    author = {Liang Fang and Stefan Vandewalle and Johan Meyers},
+    title = {A parallel-in-time multiple shooting algorithm for large-scale {PDE}-constrained optimal control problems},
+    journal = {J. Comput. Phys.},
+    year = {2022},
+    volume = {452},
+    pages = {110926}
+}
+
+@article{GuPe-2021,
+    author = {Stefanie Guenther and N. Anders Petersson and Jonathan L Dubois},
+    title = {Quandary: An open-source C++ package for high-performance optimal control of open quantum systems},
+    journal = {IEEE Xplore},
+    pages = {88-98},
+    doi = {10.1109/QCS54837.2021.00014},
+    year = {2021}
+}
+
+@misc{quandaryGithub,
+    title = {Quandary: Optimal control for open quantum systems},
+    author={Stefanie G{\"u}nther and N. Anders Petersson},
+    howpublished = {Github},
+    url = {\url{https://github.com/LLNL/quandary}},
+    year={2021}
+}
+
+@article{reich2012monotonically,
+  title={Monotonically convergent optimization in quantum control using Krotov's method},
+  author={Reich, Daniel M and Ndong, Mamadou and Koch, Christiane P},
+  journal={The Journal of chemical physics},
+  volume={136},
+  number={10},
+  pages={104103},
+  year={2012},
+  publisher={American Institute of Physics}
+}
+
+
+@article{khaneja2005optimal,
+  title={Optimal control of coupled spin dynamics: design of NMR pulse sequences by gradient ascent algorithms},
+  author={Khaneja, Navin and Reiss, Timo and Kehlet, Cindie and Schulte-Herbr{\"u}ggen, Thomas and Glaser, Steffen J},
+  journal={Journal of {M}agnetic {R}esonance},
+  volume={172},
+  number={2},
+  pages={296--305},
+  year={2005},
+  publisher={Elsevier}
+}
+
+@article{Govia_2023,
+doi = {10.1088/1367-2630/ad0e19},
+url = {https://dx.doi.org/10.1088/1367-2630/ad0e19},
+year = {2023},
+month = {dec},
+publisher = {IOP Publishing},
+volume = {25},
+number = {12},
+pages = {123016},
+author = {L C G Govia and P Jurcevic and C J Wood and N Kanazawa and S T Merkel and D C McKay},
+title = {A randomized benchmarking suite for mid-circuit measurements},
+journal = {New Journal of Physics},
+abstract = {Mid-circuit measurements are a key component in many quantum information computing protocols, including quantum error correction, fault-tolerant logical operations, and measurement based quantum computing. As such, techniques to quickly and efficiently characterize or benchmark their performance are of great interest. Beyond the measured qubit, it is also relevant to determine what, if any, impact mid-circuit measurement has on adjacent, unmeasured, spectator qubits. Here, we present a mid-circuit measurement benchmarking suite developed from the ubiquitous paradigm of randomized benchmarking. We show how our benchmarking suite can be used to both detect as well as quantify errors on both measured and spectator qubits, including measurement-induced errors on spectator qubits and entangling errors between measured and spectator qubits. We demonstrate the scalability of our suite by simultaneously characterizing mid-circuit measurement on multiple qubits from an IBM Quantum Falcon device, and support our experimental results with numerical simulations. Further, using a mid-circuit measurement tomography protocol we establish the nature of the errors identified by our benchmarking suite.}
+}
+
+@article{giles2015multilevel,
+  title={Multilevel monte carlo methods},
+  author={Giles, Michael B},
+  journal={Acta numerica},
+  volume={24},
+  pages={259--328},
+  year={2015},
+  publisher={Cambridge University Press}
+}
+
+@article{MOMC,
+	Author = {M. Motamed and D. Appel\"{o}},
+	Journal = {SIAM J. on Numer. Anal.},
+	Number = 1,
+	Pages = {448-468},
+	Title = {A {M}ulti{O}rder Discontinuous {G}alerkin {M}onte {C}arlo Method for Hyperbolic Problems with Stochastic Parameters},
+	Volume = 56,
+	Year = 2018}
+
+@article{bungartz2004sparse,
+  title={Sparse grids},
+  author={Bungartz, Hans-Joachim and Griebel, Michael},
+  journal={Acta numerica},
+  volume={13},
+  pages={147--269},
+  year={2004},
+  publisher={Cambridge University Press}
+}
+
+@inproceedings{mlir,
+  author={Lattner, Chris and Amini, Mehdi and Bondhugula, Uday and Cohen, Albert and Davis, Andy and Pienaar, Jacques and Riddle, River and Shpeisman, Tatiana and Vasilache, Nicolas and Zinenko, Oleksandr},
+  booktitle={2021 {{IEEE/ACM}} International Symposium on Code Generation and Optimization (CGO)},
+  title={{{MLIR}}: Scaling Compiler Infrastructure for Domain Specific Computation},
+  year={2021},
+  volume={},
+  number={},
+  pages={2-14},
+  doi={10.1109/CGO51591.2021.9370308}
+}
+
+@article{S_coll_elliptic,
+	Author = {Ivo Babu{\v s}ka and Fabio Nobile and Ra{\'u}l Tempone},
+	Journal = {SIAM Journal on Numerical Analysis},
+	Number = {3},
+	Pages = {1005-1034},
+	Title = {A Stochastic Collocation Method for Elliptic Partial Differential Equations with Random Input Data},
+	Volume = {45},
+	Year = {2007}}
+
+@INPROCEEDINGS{quancorde,
+author = {G. Ravi and J. M. Baker and K. N. Smith and N. Earnest and A. Javadi-Abhari and F. T. Chong},
+booktitle = {2022 IEEE International Conference on Rebooting Computing (ICRC)},
+title = {Quancorde: Boosting fidelity with Quantum Canary Ordered Diverse Ensembles},
+year = {2022},
+volume = {},
+issn = {},
+pages = {66-77},
+abstract = {On today&#x27;s noisy imperfect quantum devices, execution fidelity tends to collapse dramatically for most applications beyond a handful of qubits. It is therefore imperative to employ novel techniques that can boost quantum fidelity in new ways. This paper aims to boost quantum fidelity with Clifford canary circuits by proposing Quancorde: Quantum Canary Ordered Diverse Ensembles, a fundamentally newapproach to identifying the correct outcomes of extremely low-fidelity quantum applications. It is based on the key idea of diversity in quantum devices - variations in noise sources, make each (portion of a) device unique, and therefore, their impact on an application&#x27;s fidelity, also unique. Quancorde utilizes Clifford canary circuits (which are classically simulable, but also resemble the target application structure and thus suffer similar structural noise impact) to order a diverse ensemble of devices or qubits/mappings approximately along the direction of increasing fidelity of the target application. Quancorde then estimates the correlation of the ensemble-wide probabilities of each output string of the application, with the canary ensemble ordering, and uses this correlation to weight the application&#x27;s noisy probability distribution. The correct application outcomes are expected to have higher correlation with the canary ensemble order, and thus their probabilities are boosted in this process. Doing so, Quancorde improves the fidelity of evaluated quan-tum applications by a mean of 8.9x/4.2x (wrt. different baselines) and up to a maximum of 34x.},
+keywords = {correlation;qubit;boosting;probability distribution;noise measurement;object recognition},
+doi = {10.1109/ICRC57508.2022.00014},
+url = {https://doi.ieeecomputersociety.org/10.1109/ICRC57508.2022.00014},
+publisher = {IEEE Computer Society},
+address = {Los Alamitos, CA, USA},
+month = {dec}
+}
+@misc{gottesman1998heisenberg,
+      title={The Heisenberg Representation of Quantum Computers}, 
+      author={Daniel Gottesman},
+      year={1998},
+      eprint={quant-ph/9807006},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+@article{Ezzell_2023,
+   title={Dynamical decoupling for superconducting qubits: A performance survey},
+   volume={20},
+   ISSN={2331-7019},
+   url={http://dx.doi.org/10.1103/PhysRevApplied.20.064027},
+   DOI={10.1103/physrevapplied.20.064027},
+   number={6},
+   journal={Physical Review Applied},
+   publisher={American Physical Society (APS)},
+   author={Ezzell, Nic and Pokharel, Bibek and Tewala, Lina and Quiroz, Gregory and Lidar, Daniel A.},
+   year={2023},
+   month=dec }
+
+@inproceedings{cafqa,
+author = {Ravi, Gokul Subramanian and Gokhale, Pranav and Ding, Yi and Kirby, William and Smith, Kaitlin and Baker, Jonathan M. and Love, Peter J. and Hoffmann, Henry and Brown, Kenneth R. and Chong, Frederic T.},
+title = {CAFQA: A Classical Simulation Bootstrap for Variational Quantum Algorithms},
+year = {2022},
+isbn = {9781450399159},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3567955.3567958},
+doi = {10.1145/3567955.3567958},
+booktitle = {Proceedings of the 28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1},
+pages = {15â29},
+numpages = {15},
+keywords = {bayesian optimization, chemistry, clifford, noisy intermediate-scale quantum, quantum computing, variational quantum algorithms, variational quantum eigensolver},
+location = {Vancouver, BC, Canada},
+series = {ASPLOS 2023}
+}
+
+@INPROCEEDINGS {Clifford_Ising,
+author = {B. Bhattacharyya and G. Ravi},
+booktitle = {2023 IEEE International Conference on Rebooting Computing (ICRC)},
+title = {Optimal Clifford Initial States for Ising Hamiltonians},
+year = {2023},
+volume = {},
+issn = {},
+pages = {1-10},
+keywords = {computers;quantum algorithm;cost function;minimization;linear programming;hardware;eigenvalues and eigenfunctions},
+doi = {10.1109/ICRC60800.2023.10386971},
+url = {https://doi.ieeecomputersociety.org/10.1109/ICRC60800.2023.10386971},
+publisher = {IEEE Computer Society},
+address = {Los Alamitos, CA, USA},
+month = {dec}
+}
+@inproceedings{Giurgica_Tiron_2020,
+   title={Digital zero noise extrapolation for quantum error mitigation},
+   url={http://dx.doi.org/10.1109/QCE49297.2020.00045},
+   DOI={10.1109/qce49297.2020.00045},
+   booktitle={2020 IEEE International Conference on Quantum Computing and Engineering (QCE)},
+   publisher={IEEE},
+   author={Giurgica-Tiron, Tudor and Hindy, Yousef and LaRose, Ryan and Mari, Andrea and Zeng, William J.},
+   year={2020},
+   month=oct }
+
+@article{van_den_Berg_2023,
+   title={Probabilistic error cancellation with sparse Pauli--Lindblad models on noisy quantum processors},
+   volume={19},
+   ISSN={1745-2481},
+   url={http://dx.doi.org/10.1038/s41567-023-02042-2},
+   DOI={10.1038/s41567-023-02042-2},
+   number={8},
+   journal={Nature Physics},
+   publisher={Springer Science and Business Media LLC},
+   author={van den Berg, Ewout and Minev, Zlatko K. and Kandala, Abhinav and Temme, Kristan},
+   year={2023},
+   month=may, pages={1116--1121} }
+
+% NS Start - TA2
+@article{piveteau2021error,
+  title = {Error Mitigation for Universal Gates on Encoded Qubits},
+  author = {Piveteau, Christophe and Sutter, David and Bravyi, Sergey and Gambetta, Jay M. and Temme, Kristan},
+  journal = {Phys. Rev. Lett.},
+  volume = {127},
+  issue = {20},
+  pages = {200505},
+  numpages = {6},
+  year = {2021},
+  month = {Nov},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevLett.127.200505},
+  url = {https://link.aps.org/doi/10.1103/PhysRevLett.127.200505}
+}
+
+@article{Li17prx,
+  title = {Efficient Variational Quantum Simulator Incorporating Active Error Minimization},
+  author = {Li, Ying and Benjamin, Simon C.},
+  journal = {Phys. Rev. X},
+  volume = {7},
+  issue = {2},
+  pages = {021050},
+  numpages = {14},
+  year = {2017},
+  month = {Jun},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevX.7.021050},
+  url = {https://link.aps.org/doi/10.1103/PhysRevX.7.021050}
+}
+
+
+@article{Temme17,
+  title = {Error Mitigation for Short-Depth Quantum Circuits},
+  author = {Temme, Kristan and Bravyi, Sergey and Gambetta, Jay M.},
+  journal = {Phys. Rev. Lett.},
+  volume = {119},
+  issue = {18},
+  pages = {180509},
+  numpages = {5},
+  year = {2017},
+  month = {Nov},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevLett.119.180509},
+  url = {https://link.aps.org/doi/10.1103/PhysRevLett.119.180509}
+}
+
+
+@misc{lubinski2023applicationoriented,
+      title={Application-Oriented Performance Benchmarks for Quantum Computing}, 
+      author={Thomas Lubinski and Sonika Johri and Paul Varosy and Jeremiah Coleman and Luning Zhao and Jason Necaise and Charles H. Baldwin and Karl Mayer and Timothy Proctor},
+      year={2023},
+      eprint={2110.03137},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+@misc{lubinski2024optimization,
+      title={Optimization Applications as Quantum Performance Benchmarks}, 
+      author={Thomas Lubinski and Carleton Coffrin and Catherine McGeoch and Pratik Sathe and Joshua Apanavicius and David E. Bernal Neira},
+      year={2024},
+      eprint={2302.02278},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@article{Shammah_open_hardware,
+    _xauthor = {Shammah, Nathan and Saha Roy, Anurag and Almudever, Carmen G. and Bourdeauducq, Sébastien and Butko, Anastasiia and Cancelo, Gustavo and Clark, Susan M. and Heinsoo, Johannes and Henriet, Loïc and Huang, Gang and Jurczak, Christophe and Kotilahti, Janne and Landra, Alessandro and LaRose, Ryan and Mari, Andrea and Nowrouzi, Kasra and Ockeloen-Korppi, Caspar and Prawiroatmodjo, Guen and Siddiqi, Irfan and Zeng, William J.},
+    author = {Shammah, Nathan and et al.},
+    title = "{Open hardware solutions in quantum technology}",
+    journal = {APL Quantum},
+    volume = {1},
+    number = {1},
+    pages = {011501},
+    year = {2024},
+    month = {03},
+    abstract = "{Quantum technologies, such as communication, computing, and sensing, offer vast opportunities for advanced research and development. While an open-source ethos currently exists within some quantum technologies, especially in quantum computer programming, we argue that there are additional advantages in developing open quantum hardware (OQH). Open quantum hardware encompasses open-source software for the control of quantum devices in labs, blueprints, and open-source toolkits for chip design and other hardware components, as well as openly accessible testbeds and facilities that allow cloud-access to a wider scientific community. We provide an overview of current projects in the OQH ecosystem, identify gaps, and make recommendations on how to close them at present. More open quantum hardware would accelerate technology transfer to and growth of the quantum industry and increase accessibility in science.}",
+    issn = {2835-0103},
+    doi = {10.1063/5.0180987},
+    url = {https://doi.org/10.1063/5.0180987},
+    eprint = {https://pubs.aip.org/aip/apq/article-pdf/doi/10.1063/5.0180987/19841793/011501\_1\_5.0180987.pdf},
+}
+
+
+
+
+@misc{amico2023defining,
+      title={Defining Standard Strategies for Quantum Benchmarks}, 
+      author={Mirko Amico and Helena Zhang and Petar Jurcevic and Lev S. Bishop and Paul Nation and Andrew Wack and David C. McKay},
+      year={2023},
+      eprint={2303.02108},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@misc{lubinski2024quantum,
+      title={Quantum Algorithm Exploration using Application-Oriented Performance Benchmarks}, 
+      author={Thomas Lubinski and Joshua J. Goings and Karl Mayer and Sonika Johri and Nithin Reddy and Aman Mehta and Niranjan Bhatia and Sonny Rappaport and Daniel Mills and Charles H. Baldwin and Luning Zhao and Aaron Barbosa and Smarak Maity and Pranav S. Mundada},
+      year={2024},
+      eprint={2402.08985},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+@article{suzuki2022quantum,
+  title={Quantum error mitigation as a universal error reduction technique: Applications from the {NISQ} to the fault-tolerant quantum computing eras},
+  author={Suzuki, Yasunari and Endo, Suguru and Fujii, Keisuke and Tokunaga, Yuuki},
+  journal={PRX Quantum},
+  volume={3},
+  number={1},
+  pages={010345},
+  year={2022},
+  publisher={APS}
+}
+
+@inproceedings{wahl2023zero,
+  title={Zero noise extrapolation on logical qubits by scaling the error correction code distance},
+  author={Wahl, Misty A and Mari, Andrea and Shammah, Nathan and Zeng, William J and Ravi, Gokul Subramanian},
+  booktitle={2023 IEEE International Conference on Quantum Computing and Engineering (QCE)},
+  volume={1},
+  pages={888--897},
+  year={2023},
+  organization={IEEE}
+}
+
+@article{AndersonPhysRevX2021,
+  title = {Realization of Real-Time Fault-Tolerant Quantum Error Correction},
+  author = {Ryan-Anderson, C. and Bohnet, J. G. and Lee, K. and Gresh, D. and Hankin, A. and Gaebler, J. P. and Francois, D. and Chernoguzov, A. and Lucchetti, D. and Brown, N. C. and Gatterman, T. M. and Halit, S. K. and Gilmore, K. and Gerber, J. A. and Neyenhuis, B. and Hayes, D. and Stutz, R. P.},
+  journal = {Phys. Rev. X},
+  volume = {11},
+  issue = {4},
+  pages = {041058},
+  numpages = {29},
+  year = {2021},
+  month = {Dec},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevX.11.041058},
+  url = {https://link.aps.org/doi/10.1103/PhysRevX.11.041058}
+}
+
+@article{vandernbergPhysRevResearch2021,
+  title = {Single-shot error mitigation by coherent Pauli checks},
+  author = {van den Berg, Ewout and Bravyi, Sergey and Gambetta, Jay M. and Jurcevic, Petar and Maslov, Dmitri and Temme, Kristan},
+  journal = {Phys. Rev. Res.},
+  volume = {5},
+  issue = {3},
+  pages = {033193},
+  numpages = {24},
+  year = {2023},
+  month = {Sep},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevResearch.5.033193},
+  url = {https://link.aps.org/doi/10.1103/PhysRevResearch.5.033193}
+}
+
+@article{MariPhysRevA2022,
+  title = {Extending quantum probabilistic error cancellation by noise scaling},
+  author = {Mari, Andrea and Shammah, Nathan and Zeng, William J.},
+  journal = {Phys. Rev. A},
+  volume = {104},
+  issue = {5},
+  pages = {052607},
+  numpages = {12},
+  year = {2021},
+  month = {Nov},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevA.104.052607},
+  url = {https://link.aps.org/doi/10.1103/PhysRevA.104.052607}
+}
+
+@misc{dasilva2024demonstration,
+      title={Demonstration of logical qubits and repeated error correction with better-than-physical error rates}, 
+      author={M. P. da Silva and C. Ryan-Anderson and J. M. Bello-Rivas and A. Chernoguzov and J. M. Dreiling and C. Foltz and F. Frachon and J. P. Gaebler and T. M. Gatterman and L. Grans-Samuelsson and D. Hayes and N. Hewitt and J. Johansen and D. Lucchetti and M. Mills and S. A. Moses and B. Neyenhuis and A. Paz and J. Pino and P. Siegfried and J. Strabley and A. Sundaram and D. Tom and S. J. Wernli and M. Zanner and R. P. Stutz and K. M. Svore},
+      year={2024},
+      eprint={2404.02280},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@misc{mayer2024benchmarking,
+      title={Benchmarking logical three-qubit quantum Fourier transform encoded in the Steane code on a trapped-ion quantum computer}, 
+      author={Karl Mayer and CiarÃ¡n Ryan-Anderson and Natalie Brown and Elijah Durso-Sabina and Charles H. Baldwin and David Hayes and Joan M. Dreiling and Cameron Foltz and John P. Gaebler and Thomas M. Gatterman and Justin A. Gerber and Kevin Gilmore and Dan Gresh and Nathan Hewitt and Chandler V. Horst and Jacob Johansen and Tanner Mengle and Michael Mills and Steven A. Moses and Peter E. Siegfried and Brian Neyenhuis and Juan Pino and Russell Stutz},
+      year={2024},
+      eprint={2404.08616},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@article{Terhal_2020,
+   title={Towards scalable bosonic quantum error correction},
+   volume={5},
+   ISSN={2058-9565},
+   url={http://dx.doi.org/10.1088/2058-9565/ab98a5},
+   DOI={10.1088/2058-9565/ab98a5},
+   number={4},
+   journal={Quantum Science and Technology},
+   publisher={IOP Publishing},
+   author={Terhal, B M and Conrad, J and Vuillot, C},
+   year={2020},
+   month=jul, pages={043001} }
+
+
+@misc{seitz2024qadence,
+      title={Qadence: a differentiable interface for digital-analog programs}, 
+      author={Dominik Seitz and Niklas Heim and JoÃ£o P. Moutinho and Roland Guichard and Vytautas Abramavicius and Aleksander Wennersteen and Gert-Jan Both and Anton Quelle and Caroline de Groot and Gergana V. Velikova and Vincent E. Elfving and Mario Dagrada},
+      year={2024},
+      eprint={2401.09915},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@misc{maronese2021quantum,
+      title={Quantum Compiling}, 
+      author={Marco Maronese and Lorenzo Moro and Lorenzo Rocutto and Enrico Prati},
+      year={2021},
+      eprint={2112.00187},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@misc{schmitz2019quantum,
+      title={A Quantum Solution for Efficient Use of Symmetries in the Simulation of Many-Body Systems}, 
+      author={Albert T. Schmitz and Sonika Johri},
+      year={2019},
+      eprint={1902.08625},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@article{Bluvstein_2023,
+   title={Logical quantum processor based on reconfigurable atom arrays},
+   volume={626},
+   ISSN={1476-4687},
+   url={http://dx.doi.org/10.1038/s41586-023-06927-3},
+   DOI={10.1038/s41586-023-06927-3},
+   number={7997},
+   journal={Nature},
+   publisher={Springer Science and Business Media LLC},
+   author={Bluvstein, Dolev and Evered, Simon J. and Geim, Alexandra A. and Li, Sophie H. and Zhou, Hengyun and Manovitz, Tom and Ebadi, Sepehr and Cain, Madelyn and Kalinowski, Marcin and Hangleiter, Dominik and Bonilla Ataides, J. Pablo and Maskara, Nishad and Cong, Iris and Gao, Xun and Sales Rodriguez, Pedro and Karolyshyn, Thomas and Semeghini, Giulia and Gullans, Michael J. and Greiner, Markus and VuletiÄ, Vladan and Lukin, Mikhail D.},
+   year={2023},
+   month=dec, pages={58â65} }
+
+
+@article{NadkarniPhysRevA2021,
+  title = {Quantum error correction architecture for qudit stabilizer codes},
+  author = {Nadkarni, Priya J. and Garani, Shayan Srinivasa},
+  journal = {Phys. Rev. A},
+  volume = {103},
+  issue = {4},
+  pages = {042420},
+  numpages = {20},
+  year = {2021},
+  month = {Apr},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevA.103.042420},
+  url = {https://link.aps.org/doi/10.1103/PhysRevA.103.042420}
+}
+
+@article{Mari_2021,
+   title={Extending quantum probabilistic error cancellation by noise scaling},
+   volume={104},
+   ISSN={2469-9934},
+   url={http://dx.doi.org/10.1103/PhysRevA.104.052607},
+   DOI={10.1103/physreva.104.052607},
+   number={5},
+   journal={Physical Review A},
+   publisher={American Physical Society (APS)},
+   author={Mari, Andrea and Shammah, Nathan and Zeng, William J.},
+   year={2021},
+   month=nov }
+
+
+@article{SchultzPhysRevA2022,
+  title = {Impact of time-correlated noise on zero-noise extrapolation},
+  author = {Schultz, Kevin and LaRose, Ryan and Mari, Andrea and Quiroz, Gregory and Shammah, Nathan and Clader, B. David and Zeng, William J.},
+  journal = {Phys. Rev. A},
+  volume = {106},
+  issue = {5},
+  pages = {052406},
+  numpages = {15},
+  year = {2022},
+  month = {Nov},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevA.106.052406},
+  url = {https://link.aps.org/doi/10.1103/PhysRevA.106.052406}
+}
+
+
+@article{Russo_2023,
+   title={Testing Platform-Independent Quantum Error Mitigation on Noisy Quantum Computers},
+   volume={4},
+   ISSN={2689-1808},
+   url={http://dx.doi.org/10.1109/TQE.2023.3305232},
+   DOI={10.1109/tqe.2023.3305232},
+   journal={IEEE Transactions on Quantum Engineering},
+   publisher={Institute of Electrical and Electronics Engineers (IEEE)},
+   author={Russo, Vincent and Mari, Andrea and Shammah, Nathan and LaRose, Ryan and Zeng, William J.},
+   year={2023},
+   pages={1--8} }
+
+
+@article{Cirstoiu2023volumetric,
+  doi = {10.22331/q-2023-07-13-1059},
+  url = {https://doi.org/10.22331/q-2023-07-13-1059},
+  title = {Volumetric {B}enchmarking of {E}rror {M}itigation with {Q}ermit},
+  author = {Cirstoiu, Cristina and Dilkes, Silas and Mills, Daniel and Sivarajah, Seyon and Duncan, Ross},
+  journal = {{Quantum}},
+  issn = {2521-327X},
+  publisher = {{Verein zur F{\"{o}}rderung des Open Access Publizierens in den Quantenwissenschaften}},
+  volume = {7},
+  pages = {1059},
+  month = jul,
+  year = {2023}
+}
+
+@article{LaRose_2022,
+   title={Mitiq: A software package for error mitigation on noisy quantum computers},
+   volume={6},
+   ISSN={2521-327X},
+   url={http://dx.doi.org/10.22331/q-2022-08-11-774},
+   DOI={10.22331/q-2022-08-11-774},
+   journal={Quantum},
+   publisher={Verein zur Forderung des Open Access Publizierens in den Quantenwissenschaften},
+   _xauthor={LaRose, Ryan and Mari, Andrea and Kaiser, Sarah and Karalekas, Peter J. and Alves, Andre A. and Czarnik, Piotr and El Mandouh, Mohamed and Gordon, Max H. and Hindy, Yousef and Robertson, Aaron and Thakre, Purva and Wahl, Misty and Samuel, Danny and Mistri, Rahul and Tremblay, Maxime and Gardner, Nick and Stemen, Nathaniel T. and Shammah, Nathan and Zeng, William J.},
+   author={LaRose, Ryan and et al.},
+   year={2022},
+   month=aug, pages={774} }
+
+
+
+@article{Huffman_2022,
+   title={Toward the real-time evolution of gauge-invariant 
+ quantum link models on noisy intermediate-scale quantum hardware with error mitigation},
+   volume={106},
+   url={http://dx.doi.org/10.1103/PhysRevD.106.094502},
+   DOI={10.1103/physrevd.106.094502},
+   number={9},
+   journal={Physical Review D},
+   publisher={American Physical Society (APS)},
+   author={Huffman, Emilie and GarcÃ­a Vera, Miguel and Banerjee, Debasish},
+   year={2022},
+ }
+
+
+% NS End - TA2
+
+
+
+% TA3:
+@article{burch2024software,
+  title={Software optimization of quantum circuits on QSCOUT},
+  author={Burch, Ashlyn and Yale, Christopher and Chow, Matthew and Ivory, Megan and Lobser, Daniel and Revelle, Melissa and Norman, Victoria and Rizvi, Zainab and Rubin, Alex and Krstic-Marinkovic, Marina and others},
+  journal={Bulletin of the American Physical Society},
+  year={2024},
+  publisher={APS}
+}
+
+@article{hashim2022optimized,
+  title={Optimized swap networks with equivalent circuit averaging for qaoa},
+  author={Hashim, Akel and Rines, Rich and Omole, Victory and Naik, Ravi K and Kreikebaum, John Mark and Santiago, David I and Chong, Frederic T and Siddiqi, Irfan and Gokhale, Pranav},
+  journal={Physical Review Research},
+  volume={4},
+  number={3},
+  pages={033028},
+  year={2022},
+  publisher={APS}
+}
+
+@inproceedings{campbell2023superstaq,
+  title={Superstaq: Deep optimization of quantum programs},
+  author={Campbell, Colin and Chong, Frederic T and Dahl, Denny and Frederick, Paige and Goiporia, Palash and Gokhale, Pranav and Hall, Benjamin and Issa, Salahedeen and Jones, Eric and Lee, Stephanie and others},
+  booktitle={2023 IEEE International Conference on Quantum Computing and Engineering (QCE)},
+  volume={1},
+  pages={1020--1032},
+  year={2023},
+  organization={IEEE}
+}
+
+@article{hashim2024efficient,
+  title={Efficient Generation of Multi-partite Entanglement between Non-local Superconducting Qubits using Classical Feedback},
+  author={Hashim, Akel and Yuan, Ming and Gokhale, Pranav and Chen, Larry and Juenger, Christian and Fruitwala, Neelay and Xu, Yilun and Huang, Gang and Jiang, Liang and Siddiqi, Irfan},
+  journal={arXiv preprint arXiv:2403.18768},
+  year={2024}
+}
+@misc{suri2024uniformly,
+      title={Uniformly Decaying Subspaces for Error Mitigated Quantum Computation}, 
+      author={Nishchay Suri and Jason Saied and Davide Venturelli},
+      year={2024},
+      eprint={2403.00163},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@misc{stavenger2022bosonic,
+      title={Bosonic Qiskit}, 
+      author={Timothy J Stavenger and Eleanor Crane and Kevin Smith and Christopher T Kang and Steven M Girvin and Nathan Wiebe},
+      year={2022},
+      eprint={2209.11153},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@misc{rubin2024quantum,
+      title={Quantum Digital Simulation of Cavity Quantum Electrodynamics: Insights from Superconducting and Trapped Ion Quantum Testbeds}, 
+      author={Alex H. Rubin and Brian Marinelli and Victoria A. Norman and Zainab Rizvi and Ashlyn D. Burch and Ravi K. Naik and John Mark Kreikebaum and Matthew N. H. Chow and Daniel S. Lobser and Melissa C. Revelle and Christopher G. Yale and Megan Ivory and David I. Santiago and Christopher Spitzer and Marina Krstic-Marinkovic and Susan M. Clark and Irfan Siddiqi and Marina Radulaski},
+      year={2024},
+      eprint={2404.03861},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@article{Clark_2021,
+   title={Engineering the Quantum Scientific Computing Open User Testbed},
+   volume={2},
+   ISSN={2689-1808},
+   url={http://dx.doi.org/10.1109/TQE.2021.3096480},
+   DOI={10.1109/tqe.2021.3096480},
+   journal={IEEE Transactions on Quantum Engineering},
+   publisher={Institute of Electrical and Electronics Engineers (IEEE)},
+   author={Clark, Susan M. and Lobser, Daniel and Revelle, Melissa C. and Yale, Christopher G. and Bossert, David and Burch, Ashlyn D. and Chow, Matthew N. and Hogle, Craig W. and Ivory, Megan and Pehr, Jessica and Salzbrenner, Bradley and Stick, Daniel and Sweatt, William and Wilson, Joshua M. and Winrow, Edward and Maunz, Peter},
+   year={2021},
+   pages={1--32} }
+
+
+@misc{lachancequirion2023autonomous,
+      title={Autonomous quantum error correction of Gottesman-Kitaev-Preskill states}, 
+      author={Dany Lachance-Quirion and Marc-Antoine Lemonde and Jean Olivier Simoneau and Lucas St-Jean and Pascal Lemieux and Sara Turcotte and Wyatt Wright and AmÃ©lie Lacroix and JoÃ«lle FrÃ©chette-Viens and Ross Shillito and Florian Hopfmueller and Maxime Tremblay and Nicholas E. Frattini and Julien Camirand Lemyre and Philippe St-Jean},
+      year={2023},
+      eprint={2310.11400},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@article{Lidar_1998,
+   title={Decoherence-Free Subspaces for Quantum Computation},
+   volume={81},
+   ISSN={1079-7114},
+   url={http://dx.doi.org/10.1103/PhysRevLett.81.2594},
+   DOI={10.1103/physrevlett.81.2594},
+   number={12},
+   journal={Physical Review Letters},
+   publisher={American Physical Society (APS)},
+   author={Lidar, D. A. and Chuang, I. L. and Whaley, K. B.},
+   year={1998},
+   month=sep, pages={2594--2597} }
+
+
+@misc{larose2022error,
+      title={Error mitigation increases the effective quantum volume of quantum computers}, 
+      author={Ryan LaRose and Andrea Mari and Vincent Russo and Dan Strano and William J. Zeng},
+      year={2022},
+      eprint={2203.05489},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@misc{pelofske2023increasing,
+      title={Increasing the Measured Effective Quantum Volume with Zero Noise Extrapolation}, 
+      author={Elijah Pelofske and Vincent Russo and Ryan LaRose and Andrea Mari and Dan Strano and Andreas BÃ€rtschi and Stephan Eidenbenz and William J. Zeng},
+      year={2023},
+      eprint={2306.15863},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@article{cisneros2024average,
+  title={Average circuit eigenvalue sampling on NISQ devices},
+  author={Cisneros, Emilio Pelaez and Omole, Victory and Gokhale, Pranav and Rines, Rich and Smith, Kaitlin N and Perlin, Michael A and Hashim, Akel},
+  journal={arXiv preprint arXiv:2403.12857},
+  year={2024}
+}
+
+@article{Czarnik2021errormitigation,
+  doi = {10.22331/q-2021-11-26-592},
+  url = {https://doi.org/10.22331/q-2021-11-26-592},
+  title = {Error mitigation with {C}lifford quantum-circuit data},
+  author = {Czarnik, Piotr and Arrasmith, Andrew and Coles, Patrick J. and Cincio, Lukasz},
+  journal = {{Quantum}},
+  issn = {2521-327X},
+  publisher = {{Verein zur F{\"{o}}rderung des Open Access Publizierens in den Quantenwissenschaften}},
+  volume = {5},
+  pages = {592},
+  month = nov,
+  year = {2021}
+}
+
+@article{lowe2021unified,
+  title={Unified approach to data-driven quantum error mitigation},
+  author={Lowe, Angus and Gordon, Max Hunter and Czarnik, Piotr and Arrasmith, Andrew and Coles, Patrick J and Cincio, Lukasz},
+  journal={Physical Review Research},
+  volume={3},
+  number={3},
+  pages={033098},
+  year={2021},
+  publisher={APS}
+}
+
+@inproceedings{giurgica2020digital,
+  title={Digital zero noise extrapolation for quantum error mitigation},
+  author={Giurgica-Tiron, Tudor and Hindy, Yousef and LaRose, Ryan and Mari, Andrea and Zeng, William J},
+  booktitle={2020 IEEE International Conference on Quantum Computing and Engineering (QCE)},
+  pages={306--316},
+  year={2020},
+  organization={IEEE}
+}
+
+@inproceedings{tomesh2022supermarq,
+  title={Supermarq: A scalable quantum benchmark suite},
+  author={Tomesh, Teague and Gokhale, Pranav and Omole, Victory and Ravi, Gokul Subramanian and Smith, Kaitlin N and Viszlai, Joshua and Wu, Xin-Chuan and Hardavellas, Nikos and Martonosi, Margaret R and Chong, Frederic T},
+  booktitle={2022 IEEE International Symposium on High-Performance Computer Architecture (HPCA)},
+  pages={587--603},
+  year={2022},
+  organization={IEEE}
+}
+
+@article{knijnenburg2002iterative,
+  title={Iterative compilation},
+  author={Knijnenburg, Peter MW and Kisuki, Toru and OâBoyle, Michael FP},
+  journal={Embedded Processor Design Challenges: Systems, Architectures, Modeling, and SimulationâSAMOS},
+  pages={171--187},
+  year={2002},
+  publisher={Springer}
+}
+
+@inproceedings{ravi2022vaqem,
+  title={Vaqem: A variational approach to quantum error mitigation},
+  author={Ravi, Gokul Subramanian and Smith, Kaitlin N and Gokhale, Pranav and Mari, Andrea and Earnest, Nathan and Javadi-Abhari, Ali and Chong, Frederic T},
+  booktitle={2022 IEEE International Symposium on High-Performance Computer Architecture (HPCA)},
+  pages={288--303},
+  year={2022},
+  organization={IEEE}
+}
+
+@inproceedings{wang2022quantumnas,
+  title={Quantumnas: Noise-adaptive search for robust quantum circuits},
+  author={Wang, Hanrui and Ding, Yongshan and Gu, Jiaqi and Lin, Yujun and Pan, David Z and Chong, Frederic T and Han, Song},
+  booktitle={2022 IEEE International Symposium on High-Performance Computer Architecture (HPCA)},
+  pages={692--708},
+  year={2022},
+  organization={IEEE}
+}
+
+@article{li2022pulse,
+  title={Pulse-level noisy quantum circuits with QuTiP},
+  author={Li, Boxi and Ahmed, Shahnawaz and Saraogi, Sidhant and Lambert, Neill and Nori, Franco and Pitchford, Alexander and Shammah, Nathan},
+  journal={Quantum},
+  volume={6},
+  pages={630},
+  year={2022},
+  publisher={Verein zur F{\"o}rderung des Open Access Publizierens in den Quantenwissenschaften}
+}
+
+@article{nielsen2021gate,
+  title={Gate set tomography},
+  author={Nielsen, Erik and Gamble, John King and Rudinger, Kenneth and Scholten, Travis and Young, Kevin and Blume-Kohout, Robin},
+  journal={Quantum},
+  volume={5},
+  pages={557},
+  year={2021},
+  publisher={Verein zur F{\"o}rderung des Open Access Publizierens in den Quantenwissenschaften}
+}
+
+@article{greenbaum2015introduction,
+  title={Introduction to quantum gate set tomography},
+  author={Greenbaum, Daniel},
+  journal={arXiv preprint arXiv:1509.02921},
+  year={2015}
+}
+
+@article{knill2008rb,
+  title = {Randomized benchmarking of quantum gates},
+  author = {Knill, E. and Leibfried, D. and Reichle, R. and Britton, J. and Blakestad, R. B. and Jost, J. D. and Langer, C. and Ozeri, R. and Seidelin, S. and Wineland, D. J.},
+  journal = {Phys. Rev. A},
+  volume = {77},
+  issue = {1},
+  pages = {012307},
+  numpages = {7},
+  year = {2008},
+  month = {Jan},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevA.77.012307},
+  url = {https://link.aps.org/doi/10.1103/PhysRevA.77.012307}
+}
+
+@article{pazsilva2017qns,
+  title = {Multiqubit spectroscopy of Gaussian quantum noise},
+  author = {Paz-Silva, Gerardo A. and Norris, Leigh M. and Viola, Lorenza},
+  journal = {Phys. Rev. A},
+  volume = {95},
+  issue = {2},
+  pages = {022121},
+  numpages = {26},
+  year = {2017},
+  month = {Feb},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevA.95.022121},
+  url = {https://link.aps.org/doi/10.1103/PhysRevA.95.022121}
+}
+
+@article{flammia2021averaged,
+  title={Averaged circuit eigenvalue sampling},
+  author={Flammia, Steven T},
+  journal={arXiv preprint arXiv:2108.05803},
+  year={2021}
+}
+
+@article{pelaez2024average,
+  title={Average circuit eigenvalue sampling on NISQ devices},
+  author={Pelaez Cisneros, Emilio and Omole, Victory and Gokhale, Pranav and Rines, Rich and Smith, Kaitlin N and Perlin, Michael A and Hashim, Akel},
+  journal={arXiv e-prints},
+  pages={arXiv--2403},
+  year={2024}
+}
+
+@book{box2015time,
+  title={Time series analysis: forecasting and control},
+  author={Box, George EP and Jenkins, Gwilym M and Reinsel, Gregory C and Ljung, Greta M},
+  year={2015},
+  publisher={John Wiley \& Sons}
+}
+
+
+@article{shaydulin2021classical,
+  title={Classical symmetries and the quantum approximate optimization algorithm},
+  author={Shaydulin, Ruslan and Hadfield, Stuart and Hogg, Tad and Safro, Ilya},
+  journal={Quantum Information Processing},
+  volume={20},
+  pages={1--28},
+  year={2021},
+  publisher={Springer}
+}
+
+@article{tsvelikhovskiy2023representation,
+  title={Symmetries and Dimension Reduction in Quantum Approximate Optimization Algorithm},
+  author={Tsvelikhovskiy, Boris and Safro, Ilya and Alexeev, Yuri},
+  journal={arXiv preprint arXiv:2309.13787},
+  year={2023}
+}
+
+@inproceedings{smith2023clifford,
+  title={Clifford-based circuit cutting for quantum simulation},
+  author={Smith, Kaitlin N and Perlin, Michael A and Gokhale, Pranav and Frederick, Paige and Owusu-Antwi, David and Rines, Richard and Omole, Victory and Chong, Frederic},
+  booktitle={Proceedings of the 50th Annual International Symposium on Computer Architecture},
+  pages={1--13},
+  year={2023}
+}
+
+@article{kim2023evidence,
+  title={Evidence for the utility of quantum computing before fault tolerance},
+  author={Kim, Youngseok and Eddins, Andrew and Anand, Sajant and Wei, Ken Xuan and Van Den Berg, Ewout and Rosenblatt, Sami and Nayfeh, Hasan and Wu, Yantao and Zaletel, Michael and Temme, Kristan and others},
+  journal={Nature},
+  volume={618},
+  number={7965},
+  pages={500--505},
+  year={2023},
+  publisher={Nature Publishing Group UK London}
+}
+
+@article{wang2016dfs,
+  title = {Minimal noise subsystems},
+  author = {Wang, Xiaoting and Byrd, Mark and Jacobs, Kurt},
+  journal = {Phys. Rev. Lett.},
+  volume = {116},
+  issue = {9},
+  pages = {090404},
+  numpages = {5},
+  year = {2016},
+  month = {Mar},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevLett.116.090404},
+  url = {https://link.aps.org/doi/10.1103/PhysRevLett.116.090404}
+}
+
+
+@article{kandala2019error,
+  title={Error mitigation extends the computational reach of a noisy quantum processor},
+  author={Kandala, Abhinav and Temme, Kristan and C{\'o}rcoles, Antonio D and Mezzacapo, Antonio and Chow, Jerry M and Gambetta, Jay M},
+  journal={Nature},
+  volume={567},
+  number={7749},
+  pages={491--495},
+  year={2019},
+  publisher={Nature Publishing Group UK London}
+}
+
+@inproceedings{trowbridge2023direct,
+  title={Direct Collocation for Quantum Optimal Control},
+  author={Trowbridge, Aaron and Bhardwaj, Aditya and He, Kevin and Schuster, David I and Manchester, Zachary},
+  booktitle={2023 IEEE International Conference on Quantum Computing and Engineering (QCE)},
+  volume={1},
+  pages={1278--1285},
+  year={2023},
+  organization={IEEE}
+}
+
+@article{peng2023deterministic,
+  title={Deterministic and Bayesian Characterization of Quantum Computing Devices},
+  author={Peng, Zhichao and Appel{\"o}, Daniel and Petersson, N Anders and Motamed, Mohammad and Garcia, Fortino and Cho, Yujin},
+  journal={arXiv preprint arXiv:2306.13747},
+  year={2023}
+}
+
+
+@article{cai2023qem,
+  title = {Quantum error mitigation},
+  author = {Cai, Zhenyu and Babbush, Ryan and Benjamin, Simon C. and Endo, Suguru and Huggins, William J. and Li, Ying and McClean, Jarrod R. and O'Brien, Thomas E.},
+  journal = {Rev. Mod. Phys.},
+  volume = {95},
+  issue = {4},
+  pages = {045005},
+  numpages = {37},
+  year = {2023},
+  month = {Dec},
+  publisher = {American Physical Society},
+  doi = {10.1103/RevModPhys.95.045005},
+  url = {https://link.aps.org/doi/10.1103/RevModPhys.95.045005}
+}
+
+
+@article{viola1999dd,
+  title = {Dynamical Decoupling of Open Quantum Systems},
+  author = {Viola, Lorenza and Knill, Emanuel and Lloyd, Seth},
+  journal = {Phys. Rev. Lett.},
+  volume = {82},
+  issue = {12},
+  pages = {2417--2421},
+  numpages = {0},
+  year = {1999},
+  month = {Mar},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevLett.82.2417},
+  url = {https://link.aps.org/doi/10.1103/PhysRevLett.82.2417}
+}
+
+
+@article{lidar1998dfs,
+  title = {Decoherence-Free Subspaces for Quantum Computation},
+  author = {Lidar, D. A. and Chuang, I. L. and Whaley, K. B.},
+  journal = {Phys. Rev. Lett.},
+  volume = {81},
+  issue = {12},
+  pages = {2594--2597},
+  numpages = {0},
+  year = {1998},
+  month = {Sep},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevLett.81.2594},
+  url = {https://link.aps.org/doi/10.1103/PhysRevLett.81.2594}
+}
+
+@incollection{lidarReviewDecoherenceFree2014,
+	doi = {10.1002/9781118742631.ch11},
+	url = {https://doi.org/10.1002%2F9781118742631.ch11},
+	year = 2014,
+	amonth = {mar},
+	publisher = {John Wiley {\&} Sons, Inc.},
+	pages = {295--354},
+	author = {Daniel A. Lidar},
+	title = {Review of Decoherence-Free Subspaces, Noiseless Subsystems, and Dynamical Decoupling},
+	booktitle = {Advances in Chemical Physics}
+}
+
+@article{Bravyi_2019,
+   title={Simulation of quantum circuits by low-rank stabilizer decompositions},
+   volume={3},
+   ISSN={2521-327X},
+   url={http://dx.doi.org/10.22331/q-2019-09-02-181},
+   DOI={10.22331/q-2019-09-02-181},
+   journal={Quantum},
+   publisher={Verein zur Forderung des Open Access Publizierens in den Quantenwissenschaften},
+   author={Bravyi, Sergey and Browne, Dan and Calpin, Padraic and Campbell, Earl and Gosset, David and Howard, Mark},
+   year={2019},
+   month=sep, pages={181} }
+
+
+@misc{gottesman1997stabilizer,
+  doi = {10.48550/arXiv.quant-ph/9705052},
+  title={Stabilizer codes and quantum error correction},
+  author={Gottesman, Daniel},
+  year={1997},
+  publisher={California Institute of Technology}
+}
+
+@article{terhal2015quantum,
+  doi = {10.1103/RevModPhys.87.307},
+  title={Quantum error correction for quantum memories},
+  author={Terhal, Barbara M},
+  journal={Reviews of Modern Physics},
+  volume={87},
+  number={2},
+  pages={307},
+  year={2015},
+  publisher={APS}
+}
+
+@misc{hour2024improving,
+      title={Improving Zero-noise Extrapolation for Quantum-gate Error Mitigation using a Noise-aware Folding Method}, 
+      author={Leanghok Hour and Sovanmonynuth Heng and Myeongseong Go and Youngsun Han},
+      year={2024},
+      eprint={2401.12495},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+@article{jain2023improved,
+  title={Improved quantum error correction with randomized compiling},
+  author={Jain, Aditya and Iyer, Pavithran and Bartlett, Stephen D and Emerson, Joseph},
+  journal={Physical Review Research},
+  volume={5},
+  number={3},
+  pages={033049},
+  year={2023},
+  publisher={APS}
+}
+
+@article{beale2023randomized,
+  title={Randomized compiling in fault-tolerant quantum computation},
+  author={Beale, Stefanie J and Wallman, Joel J},
+  journal={arXiv preprint arXiv:2306.13752},
+  year={2023}
+}
+
+@article{chen2022zne,
+  title = {Error-mitigated simulation of quantum many-body scars on quantum computers with pulse-level control},
+  author = {Chen, I-Chi and Burdick, Benjamin and Yao, Yongxin and Orth, Peter P. and Iadecola, Thomas},
+  journal = {Phys. Rev. Res.},
+  volume = {4},
+  issue = {4},
+  pages = {043027},
+  numpages = {17},
+  year = {2022},
+  month = {Oct},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevResearch.4.043027},
+  url = {https://link.aps.org/doi/10.1103/PhysRevResearch.4.043027}
+}
+
+@article{Lostaglio21,
+  title = {Error Mitigation and Quantum-Assisted Simulation in the Error Corrected Regime},
+  author = {Lostaglio, M. and Ciani, A.},
+  journal = {Phys. Rev. Lett.},
+  volume = {127},
+  issue = {20},
+  pages = {200506},
+  numpages = {6},
+  year = {2021},
+  month = {Nov},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevLett.127.200506},
+  url = {https://link.aps.org/doi/10.1103/PhysRevLett.127.200506}
+}
+
+
+@inproceedings{guimaraes2022towards,
+  title={Towards a layered architecture for error mitigation in quantum computation},
+  author={Guimar{\~a}es, Jos{\'e} D and Tavares, Carlos},
+  booktitle={2022 IEEE International Conference on Quantum Software (QSW)},
+  pages={41--51},
+  year={2022},
+  organization={IEEE}
+}
+
+@article{quiroz2024dynamically,
+  title={Dynamically Generated Decoherence-Free Subspaces and Subsystems on Superconducting Qubits},
+  author={Quiroz, Gregory and Pokharel, Bibek and Boen, Joseph and Tewala, Lina and Tripathi, Vinay and Williams, Devon and Wu, Lian-Ao and Titum, Paraj and Schultz, Kevin and Lidar, Daniel},
+  journal={arXiv preprint arXiv:2402.07278},
+  year={2024}
+}
+
+@article{PhysRevLett.116.150503,
+  title = {Qubit Noise Spectroscopy for Non-Gaussian Dephasing Environments},
+  author = {Norris, Leigh M. and Paz-Silva, Gerardo A. and Viola, Lorenza},
+  journal = {Phys. Rev. Lett.},
+  volume = {116},
+  issue = {15},
+  pages = {150503},
+  numpages = {5},
+  year = {2016},
+  month = {Apr},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevLett.116.150503},
+  url = {https://link.aps.org/doi/10.1103/PhysRevLett.116.150503}
+}
+
+@article{10.1038/s41467-019-11699-4, 
+year = {2019}, 
+title = {{Non-Gaussian noise spectroscopy with a superconducting qubit sensor}}, 
+author = {Sung, Youngkyu and Beaudoin, FÃ©lix and Norris, Leigh M. and Yan, Fei and Kim, David K. and Qiu, Jack Y. and LÃŒpke, Uwe von and Yoder, Jonilyn L. and Orlando, Terry P. and Gustavsson, Simon and Viola, Lorenza and Oliver, William D.}, 
+journal = {Nature Communications}, 
+doi = {10.1038/s41467-019-11699-4}, 
+pmid = {31527608}, 
+pmcid = {PMC6746758}, 
+eprint = {1903.01043}, 
+abstract = {{Accurate characterization of the noise influencing a quantum system of interest has far-reaching implications across quantum science, ranging from microscopic modeling of decoherence dynamics to noise-optimized quantum control. While the assumption that noise obeys Gaussian statistics is commonly employed, noise is generically non-Gaussian in nature. In particular, the Gaussian approximation breaks down whenever a qubit is strongly coupled to discrete noise sources or has a non-linear response to the environmental degrees of freedom. Thus, in order to both scrutinize the applicability of the Gaussian assumption and capture distinctive non-Gaussian signatures, a tool for characterizing non-Gaussian noise is essential. Here, we experimentally validate a quantum control protocol which, in addition to the spectrum, reconstructs the leading higher-order spectrum of engineered non-Gaussian dephasing noise using a superconducting qubit as a sensor. This first experimental demonstration of non-Gaussian noise spectroscopy represents a major step toward demonstrating a complete spectral estimation toolbox for quantum devices. Accurately characterizing the noise influencing quantum devices is instrumental to improve coherence properties and design more robust control protocols. Sung et al. demonstrate non-Gaussian noise spectroscopy with a superconducting qubit, enabling the detection and characterization of dephasing noise without assuming Gaussian statistics.}}, 
+pages = {3715}, 
+number = {1}, 
+volume = {10}
+}
+
+
+@misc{Mitiq,
+  title = {Mitiq},
+  howpublished = {\url{https://github.com/unitaryfund/mitiq}},
+  note = {Accessed: 2024-04-30}
+}
+
+}
+@misc{SIMUQlib,
+  title = {SIMUQ},
+  howpublished = {\url{https://pickspeng.github.io/SimuQ/}},
+  note = {Accessed: 2024-04-30}
+}
+@misc{Mezze,
+  title = {Mezze},
+  howpublished = {\url{https://github.com/mezze-team/mezze}},
+  note = {Accessed: 2024-04-30}
+}
+
+
+
+
+
+
+
+
+
+@article{PRXQuantum.1.010305,
+  title = {Two-Qubit Spectroscopy of Spatiotemporally Correlated Quantum Noise in Superconducting Qubits},
+  author = {von L\"upke, Uwe and Beaudoin, F\'elix and Norris, Leigh M. and Sung, Youngkyu and Winik, Roni and Qiu, Jack Y. and Kjaergaard, Morten and Kim, David and Yoder, Jonilyn and Gustavsson, Simon and Viola, Lorenza and Oliver, William D.},
+  journal = {PRX Quantum},
+  volume = {1},
+  issue = {1},
+  pages = {010305},
+  numpages = {23},
+  year = {2020},
+  month = {Sep},
+  publisher = {American Physical Society},
+  doi = {10.1103/PRXQuantum.1.010305},
+  url = {https://link.aps.org/doi/10.1103/PRXQuantum.1.010305}
+}
+
+
+@article{bennett1996twirl,
+  title = {Purification of Noisy Entanglement and Faithful Teleportation via Noisy Channels},
+  author = {Bennett, Charles H. and Brassard, Gilles and Popescu, Sandu and Schumacher, Benjamin and Smolin, John A. and Wootters, William K.},
+  journal = {Physical Review Letters},
+  volume = {76},
+  issue = {5},
+  pages = {722--725},
+  numpages = {0},
+  year = {1996},
+  amonth = {Jan},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevLett.76.722},
+  url = {https://link.aps.org/doi/10.1103/PhysRevLett.76.722}
+}
+
+
+@misc{knill2004fault,
+  title={Fault-tolerant postselected quantum computation: {Threshold} analysis},
+  author={Knill, Emanuel},
+  journal={arXiv.quant-ph/0404104},
+  doi = {10.48550/arXiv.quant-ph/0404104},
+  year={2004}
+}
+
+@article{wallman2016noise,
+  doi = {10.1103/PhysRevA.94.052325},
+  title={Noise tailoring for scalable quantum computation via randomized compiling},
+  author={Wallman, Joel J and Emerson, Joseph},
+  journal={Physical Review A},
+  volume={94},
+  number={5},
+  pages={052325},
+  year={2016},
+  publisher={APS}
+}
+
+@article{james2004risk,
+  title={Risk-sensitive optimal control of quantum systems},
+  author={James, MR},
+  journal={Physical Review A},
+  volume={69},
+  number={3},
+  pages={032108},
+  year={2004},
+  publisher={APS}
+}
+
+@article{bristow2006survey,
+  title={A survey of iterative learning control},
+  author={Bristow, Douglas A and Tharayil, Marina and Alleyne, Andrew G},
+  journal={IEEE control systems magazine},
+  volume={26},
+  number={3},
+  pages={96--114},
+  year={2006},
+  publisher={Ieee}
+}
+
+@inproceedings{murali2020software,
+  title={Software mitigation of crosstalk on noisy intermediate-scale quantum computers},
+  author={Murali, Prakash and McKay, David C and Martonosi, Margaret and Javadi-Abhari, Ali},
+  booktitle={Proceedings of the Twenty-Fifth International Conference on Architectural Support for Programming Languages and Operating Systems},
+  pages={1001--1016},
+  year={2020}
+}
+
+@article{wu2020qudit,
+  title = {High-Fidelity Software-Defined Quantum Logic on a Superconducting Qudit},
+  author = {Wu, Xian and Tomarken, S. L. and Petersson, N. Anders and Martinez, L. A. and Rosen, Yaniv J. and DuBois, Jonathan L.},
+  journal = {Phys. Rev. Lett.},
+  volume = {125},
+  issue = {17},
+  pages = {170502},
+  numpages = {7},
+  year = {2020},
+  month = {Oct},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevLett.125.170502},
+  url = {https://link.aps.org/doi/10.1103/PhysRevLett.125.170502}
+}
+
+
+@article{zhou2023crdd,
+  title = {Quantum Crosstalk Robust Quantum Control},
+  author = {Zhou, Zeyuan and Sitler, Ryan and Oda, Yasuo and Schultz, Kevin and Quiroz, Gregory},
+  journal = {Phys. Rev. Lett.},
+  volume = {131},
+  issue = {21},
+  pages = {210802},
+  numpages = {7},
+  year = {2023},
+  month = {Nov},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevLett.131.210802},
+  url = {https://link.aps.org/doi/10.1103/PhysRevLett.131.210802}
+}
+
+
+@article{khan2024spam,
+  title={SPAM-Robust Multi-axis Quantum Noise Spectroscopy in Temporally Correlated Environments},
+  author={Khan, Muhammad Qasim and Dong, Wenzheng and Norris, Leigh M and Viola, Lorenza},
+  journal={arXiv preprint arXiv:2402.12361},
+  year={2024}
+}
+
+@article{singkanipa2024demonstration,
+  title={Demonstration of Algorithmic Quantum Speedup for an Abelian Hidden Subgroup Problem},
+  author={Singkanipa, Phattharaporn and Kasatkin, Victor and Zhou, Zeyuan and Quiroz, Gregory and Lidar, Daniel A},
+  journal={arXiv preprint arXiv:2401.07934},
+  year={2024}
+}
+
+
+
+@article{Quek24,
+	Abstract = {Quantum error mitigation has been proposed as a means to combat unwanted and unavoidable errors in near-term quantum computing without the heavy resource overheads required by fault-tolerant schemes. Recently, error mitigation has been successfully applied to reduce noise in near-term applications. In this work, however, we identify strong limitations to the degree to which quantum noise can be effectively `undone'for larger system sizes. Our framework rigorously captures large classes of error-mitigation schemes in use today. By relating error mitigation to a statistical inference problem, we show that even at shallow circuit depths comparable to those of current experiments, a superpolynomial number of samples is needed in the worst case to estimate the expectation values of noiseless observables, the principal task of error mitigation. Notably, our construction implies that scrambling due to noise can kick in at exponentially smaller depths than previously thought. Noise also impacts other near-term applications by constraining kernel estimation in quantum machine learning, causing an earlier emergence of noise-induced barren plateaus in variational quantum algorithms and ruling out exponential quantum speed-ups in estimating expectation values in the presence of noise or preparing the ground state of a Hamiltonian.},
+	Author = {Quek, Yihui and Stilck Fran{\c c}a, Daniel and Khatri, Sumeet and Meyer, Johannes Jakob and Eisert, Jens},
+	Da = {2024/10/01},
+	Date-Added = {2024-12-17 18:37:19 +0100},
+	Date-Modified = {2024-12-17 18:37:19 +0100},
+	Doi = {10.1038/s41567-024-02536-7},
+	Id = {Quek2024},
+	Isbn = {1745-2481},
+	Journal = {Nature Physics},
+	Number = {10},
+	Pages = {1648--1658},
+	Title = {Exponentially tighter bounds on limitations of quantum error mitigation},
+	Ty = {JOUR},
+	Url = {https://doi.org/10.1038/s41567-024-02536-7},
+	Volume = {20},
+	Year = {2024},
+	Bdsk-Url-1 = {https://doi.org/10.1038/s41567-024-02536-7}}
+
+
+@article{tagaki22limits,
+	Abstract = {The inevitable accumulation of errors in near-future quantum devices represents a key obstacle in delivering practical quantum advantages, motivating the development of various quantum error-mitigation methods. Here, we derive fundamental bounds concerning how error-mitigation algorithms can reduce the computation error as a function of their sampling overhead. Our bounds place universal performance limits on a general error-mitigation protocol class. We use them to show (1) that the sampling overhead that ensures a certain computational accuracy for mitigating local depolarizing noise in layered circuits scales exponentially with the circuit depth for general error-mitigation protocols and (2) the optimality of probabilistic error cancellation among a wide class of strategies in mitigating the local dephasing noise on an arbitrary number of qubits. Our results provide a means to identify when a given quantum error-mitigation strategy is optimal and when there is potential room for improvement.},
+	Author = {Takagi, Ryuji and Endo, Suguru and Minagawa, Shintaro and Gu, Mile},
+	Da = {2022/09/22},
+	Date-Added = {2024-12-17 18:36:08 +0100},
+	Date-Modified = {2024-12-17 18:36:08 +0100},
+	Doi = {10.1038/s41534-022-00618-z},
+	Id = {Takagi2022},
+	Isbn = {2056-6387},
+	Journal = {npj Quantum Information},
+	Number = {1},
+	Pages = {114},
+	Title = {Fundamental limits of quantum error mitigation},
+	Ty = {JOUR},
+	Url = {https://doi.org/10.1038/s41534-022-00618-z},
+	Volume = {8},
+	Year = {2022},
+	Bdsk-Url-1 = {https://doi.org/10.1038/s41534-022-00618-z}}
+
+
+
+@article{naturegoogle24,
+	Abstract = {Quantum error correction {$[$}1, 2, 3, 4{$]$} provides a path to reach practical quantum computing by combining multiple physical qubits into a logical qubit, where the logical error rate is suppressed exponentially as more qubits are added. However, this exponential suppression only occurs if the physical error rate is below a critical threshold. Here, we present two below-threshold surface code memories on our newest generation of superconducting processors, Willow: a distance-7 code, and a distance-5 code integrated with a real-time decoder. The logical error rate of our larger quantum memory is suppressed by a factor of {\$}{\$}{$\backslash$}varLambda {$\backslash$}mathrm{\{}=2.14{\}}{$\backslash$}pm 0.02{\$}{\$}when increasing the code distance by two, culminating in a 101-qubit distance-7 code with 0.143{\%} $\pm$0.003{\%} error per cycle of error correction. This logical memory is also beyond break-even, exceeding its best physical qubit's lifetime by a factor of {\$}{\$}2.4{$\backslash$}pm 0.3{\$}{\$}. Our system maintains below-threshold performance when decoding in real time, achieving an average decoder latency of 63 μs at distance-5 up to a million cycles, with a cycle time of 1.1 μs. We also run repetition codes up to distance-29 and find that logical performance is limited by rare correlated error events occurring approximately once every hour, or {\$}{\$}3{\$}{\$}{\$}{\$}{$\backslash$}times {\$}{\$}{\$}{\$}{\{}10{\}}\^{}{\{}9{\}}{\$}{\$}cycles. Our results present device performance that, if scaled, could realize the operational requirements of large scale fault-tolerant quantum algorithms.},
+	Author = {Google Quantum AI and Collaborators},
+	Da = {2024/12/09},
+	Date-Added = {2024-12-17 18:25:59 +0100},
+	Date-Modified = {2024-12-17 18:25:59 +0100},
+	Doi = {10.1038/s41586-024-08449-y},
+	Id = {Acharya2024},
+	Isbn = {1476-4687},
+	Journal = {Nature},
+	Title = {Quantum error correction below the surface code threshold},
+	Ty = {JOUR},
+	Url = {https://doi.org/10.1038/s41586-024-08449-y},
+	Year = {2024},
+	Bdsk-Url-1 = {https://doi.org/10.1038/s41586-024-08449-y}}
+
+
+@article{mcewen2022resolving,
+  title={Resolving catastrophic error bursts from cosmic rays in large arrays of superconducting qubits},
+  author={McEwen, Matt and Faoro, Lara and Arya, Kunal and Dunsworth, Andrew and Huang, Trent and Kim, Seon and Burkett, Brian and Fowler, Austin and Arute, Frank and Bardin, Joseph C and others},
+  journal={Nature Physics},
+  volume={18},
+  number={1},
+  pages={107--111},
+  year={2022},
+  publisher={Nature Publishing Group UK London}
+}
+@misc{jurczak2023investingquantumfuture,
+      title={Investing in the Quantum Future: State of Play and Way Forward for Quantum Venture Capital}, 
+      author={Christophe Jurczak},
+      year={2023},
+      eprint={2311.17187},
+      archivePrefix={arXiv},
+      primaryClass={physics.soc-ph},
+      url={https://arxiv.org/abs/2311.17187}, 
+}
+
+@misc{mohseni2024buildquantumsupercomputerscaling,
+      title={How to Build a Quantum Supercomputer: Scaling Challenges and Opportunities}, 
+      _xauthor={Masoud Mohseni and Artur Scherer and K. Grace Johnson and Oded Wertheim and Matthew Otten and Navid Anjum Aadit and Kirk M. Bresniker and Kerem Y. Camsari and Barbara Chapman and Soumitra Chatterjee and Gebremedhin A. Dagnew and Aniello Esposito and Farah Fahim and Marco Fiorentino and Abdullah Khalid and Xiangzhou Kong and Bohdan Kulchytskyy and Ruoyu Li and P. Aaron Lott and Igor L. Markov and Robert F. McDermott and Giacomo Pedretti and Archit Gajjar and Allyson Silva and John Sorebo and Panagiotis Spentzouris and Ziv Steiner and Boyan Torosov and Davide Venturelli and Robert J. Visser and Zak Webb and Xin Zhan and Yonatan Cohen and Pooya Ronagh and Alan Ho and Raymond G. Beausoleil and John M. Martinis},
+      author={Masoud Mohseni and et al.},
+      year={2024},
+      eprint={2411.10406},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph},
+      url={https://arxiv.org/abs/2411.10406}, 
+}
+@INPROCEEDINGS{Amico23,
+  author={Amico, Mirko and Zhang, Helena and Jurcevic, Petar and Bishop, Lev S. and Nation, Paul and Wack, Andrew and McKay, David C.},
+  booktitle={2023 IEEE International Conference on Quantum Computing and Engineering (QCE)}, 
+  title={Defining Best Practices for Quantum Benchmarks}, 
+  year={2023},
+  volume={01},
+  number={},
+  pages={692-702},
+  keywords={Performance evaluation;Computers;Protocols;Filtering;Qubit;Benchmark testing;Mirrors;Quantum benchmarking;Quantum applications benchmarking;quantum error suppression;quantum error mitiaation},
+  doi={10.1109/QCE57702.2023.00084}}
+
+@article{Kim23,
+	Abstract = {Quantum computing promises to offer substantial speed-ups over its classical counterpart for certain problems. However, the greatest impediment to realizing its full potential is noise that is inherent to these systems. The widely accepted solution to this challenge is the implementation of fault-tolerant quantum circuits, which is out of reach for current processors. Here we report experiments on a noisy 127-qubit processor and demonstrate the measurement of accurate expectation values for circuit volumes at a scale beyond brute-force classical computation. We argue that this represents evidence for the utility of quantum computing in a pre-fault-tolerant era. These experimental results are enabled by advances in the coherence and calibration of a superconducting processor at this scale and the ability to characterize1 and controllably manipulate noise across such a large device. We establish the accuracy of the measured expectation values by comparing them with the output of exactly verifiable circuits. In the regime of strong entanglement, the quantum computer provides correct results for which leading classical approximations such as pure-state-based 1D (matrix product states, MPS) and 2D (isometric tensor network states, isoTNS) tensor network methods2,3 break down. These experiments demonstrate a foundational tool for the realization of near-term quantum applications4,5.},
+	Author = {Kim, Youngseok and Eddins, Andrew and Anand, Sajant and Wei, Ken Xuan and van den Berg, Ewout and Rosenblatt, Sami and Nayfeh, Hasan and Wu, Yantao and Zaletel, Michael and Temme, Kristan and Kandala, Abhinav},
+	Da = {2023/06/01},
+	Date-Added = {2024-12-17 18:07:58 +0100},
+	Date-Modified = {2024-12-17 18:07:58 +0100},
+	Doi = {10.1038/s41586-023-06096-3},
+	Id = {Kim2023},
+	Isbn = {1476-4687},
+	Journal = {Nature},
+	Number = {7965},
+	Pages = {500--505},
+	Title = {Evidence for the utility of quantum computing before fault tolerance},
+	Ty = {JOUR},
+	Url = {https://doi.org/10.1038/s41586-023-06096-3},
+	Volume = {618},
+	Year = {2023},
+	Bdsk-Url-1 = {https://doi.org/10.1038/s41586-023-06096-3}}
+
+
+
+@Article{krotov,
+	title={{Krotov: A {P}ython implementation of {K}rotov's method for quantum optimal control}},
+	author={Michael H. Goerz and Daniel Basilewitsch and Fernando Gago-Encinas and Matthias G. Krauss and Karl P. Horn and Daniel M. Reich and Christiane P. Koch},
+	journal={SciPost Phys.},
+	volume={7},
+	pages={080},
+	year={2019},
+	publisher={SciPost},
+	doi={10.21468/SciPostPhys.7.6.080},
+	url={https://scipost.org/10.21468/SciPostPhys.7.6.080},
+}
+
+@inproceedings{gokhale2020optimized,
+  title={Optimized quantum compilation for near-term algorithms with openpulse},
+  author={Gokhale, Pranav and Javadi-Abhari, Ali and Earnest, Nathan and Shi, Yunong and Chong, Frederic T},
+  booktitle={2020 53rd Annual IEEE/ACM International Symposium on Microarchitecture (MICRO)},
+  pages={186--200},
+  year={2020},
+  organization={IEEE}
+}
+
+@techreport{lougovski2023report,
+  title={Report for the ASCR Workshop on Basic Research Needs in Quantum Computing and Networking},
+  author={Lougovski, Pavel and Parekh, Ojas and Broz, Joe and Byrd, Mark and Chapman, Joseph C and Chembo, Yanne and de Jong, Wibe A and Figueroa, Eden and Humble, Travis S and Larson, Jeffrey and others},
+  year={2023},
+  institution={USDOE Office of Science (SC)(United States)}
+}
+
+

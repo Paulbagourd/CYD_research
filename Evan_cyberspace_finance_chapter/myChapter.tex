@@ -1,0 +1,396 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[graybox]{svmult}
+%
+%% choose options for [] as required from the list
+%% in the Reference Guide
+%
+\usepackage{tikz}
+\usepackage{newtxtext,newtxmath} % Times-like text and math with bold support
+\usepackage{helvet}         % selects Helvetica as sans-serif font
+\usepackage{courier}        % selects Courier as typewriter font
+\usepackage{type1cm}        % activate if the above 3 fonts are
+                             % not available on your system
+%
+\usepackage{makeidx}         % allows index generation
+\usepackage{graphicx}        % standard LaTeX graphics tool
+%                             % when including figure files
+\usepackage{multicol}        % used for the two-column index
+\usepackage[bottom]{footmisc}% places footnotes at page bottom
+\usepackage{adjustbox}
+\usepackage{float}           % allows forcing figure placement
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref} % clickable refs
+\usepackage{pgfplots}        % plotting support
+\pgfplotsset{compat=1.18}
+\makeatletter
+\providecommand*{\toclevel@titlech}{0}  % silence hyperref bookmark level warning for svmult title blocks
+\providecommand*{\toclevel@authorch}{0} % silence hyperref bookmark level warning for author blocks
+\makeatother
+%
+%% see the list of further useful packages
+%% in the Reference Guide
+%
+%\makeindex             % used for the subject index
+%                       % please use the style svind.ist with
+%                       % your makeindex program
+%
+%%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+\begin{document}
+
+\title{Investment in Space Cybersecurity}
+% Use \titlerunning{Short Title} for an abbreviated version of
+% your contribution title if the original one is too long
+\author{Evan Blezinger and\\ Paul Bagourd}
+\authorrunning{Evan Blezinger et al.}
+% Use \authorrunning{Short Title} for an abbreviated version of
+% your contribution title if the original one is too long
+\institute{Evan Blezinger \at Blezinger Technology Consulting, 1015 Lausanne, \email{evan@blezinger-tech.com}
+\and Paul Bagourd \at Cyber-Defence Campus, 1015 Lausanne \email{paul.bagourd@armasuisse.ch}}
+%
+% Use the package "url.sty" to avoid
+% problems with special characters
+% used in your e-mail or web address
+%
+\maketitle
+
+\abstract{This chapter examines how private capital is flowing into space cybersecurity across satellites, ground systems, launch providers, and crosslink infrastructure. It compares funding and post-money valuations by region (U.S., EU, Asia), highlighting the pull of primes and defense contractors, cloud and telecom platforms extending to orbit, and specialist startups focused on secure telemetry, uplinks, and on-board detection. The analysis surfaces mismatches between capital allocation and performance, noting how export controls, supply-chain constraints, data scarcity, and market volatility shape deal pacing and valuations. It also underscores geographic concentration: U.S. and European hubs dominate while Asia is underreported due to opacity and dataset bias. Looking forward, the chapter argues for adaptive financial models that price resilience, incorporate red-team and cyber-range evidence tailored to orbital assets, and account for sparse incident disclosures when estimating returns.}
+
+\section{Introduction}
+
+This chapter documents investment patterns in space cybersecurity using a descriptive, data-driven approach. We assemble funding amounts and post-money valuations for space and cybersecurity-tagged firms, then analyze their averages, shares of total, geographical concentration, historical evolution, and rankings of leading companies and startups. The scope includes both mature incumbents and newer entrants, enabling side-by-side comparisons across size and stage.
+
+Data reliability for this analysis is ensured by Crunchbase’s multi-layered verification methodology \cite{Crunchbase2025}. The dataset covers only private firms; we select specifically those tagged with \textit{Aerospace} and key terms related to \textit{Cybersecurity} to isolate companies operating at the space–cyber intersection and avoid diluting the sample with generic IT security or non-space aerospace firms. While early iterations of the database relied heavily on user contributions, the current infrastructure employs a hybrid model that cross-references community inputs with algorithmic validation, AI-driven anomaly detection, and manual review by data analysts. Furthermore, the platform integrates direct data feeds from active venture capital portfolios, ensuring that investment figures are corroborated by the transacting parties themselves. This composite approach minimizes the reporting biases often found in purely crowd-sourced datasets, providing a robust foundation for examining private market dynamics \cite{noauthor_where_2025}.
+
+Building upon the framework in \cite{Maréchal2024}, we apply the same investment indicators and visualization techniques to the space cybersecurity domain. Concretely, we compute funding and post-money valuation averages and shares, map investment distribution by geography, track time-series dynamics, and rank top-funded firms and startups. These outputs are presented as time-series plots, distributions, and ranked comparisons to give a factual baseline of the sector’s financing landscape.
+
+
+\section{Analysis}
+%share = ratio sur l'ensemble des PMV ou funding
+%average = average PMV by quarter same for funding
+
+We now analyse the results produced by our methodology and give some interpretations regarding the space cybersecurity domain.
+Figures \ref{fig:space_avgs} and \ref{fig:space_shares} track average and share dynamics for funding and post-money valuations, underscoring the acceleration of capital into space cybersecurity. PMV\footnote{\textbf{Post-money valuations}: a company’s value after new capital injections from venture capitalists
+or angel investors are added to its balance sheet. It is relevant here because it captures
+how investors price the entire firm over time, letting us compare funding inflows
+against the equity value they imply.} covers the whole firm and thus sits in USD billions, while a single round is just the cash injected (USD millions), so valuation spikes run higher. The “share” series capture the proportion of total funding or PMV held by the tagged space-cyber firms, giving a market weight relative to the global market encompassed by Crunchbased, that stays informative even when absolute volumes swing up or down. The post-2023 PMV void likely reflects missing or undisclosed valuations rather than a modeling issue, as late-stage rounds often omit PMV while funding amounts still appear.
+
+\begin{figure}[H]
+\centering
+\textbf{Average funding and post-money valuations of Space Cybersecurity firms}\par\medskip
+
+\begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/Avg_Funding.pdf}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/Avg_PMV.pdf}
+\end{minipage}
+
+\caption{\label{fig:space_avgs} Average funding amount (USD millions) and average post-money valuations (USD billions) of private firms tagged with \textit{Aerospace} and key terms related to \textit{Cybersecurity}. Data is from Crunchbase \cite{Crunchbase2025}, and the period is Q1-2010--Q4-2025.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\textbf{Funding and post-money valuation shares of Space Cybersecurity firms}\par\medskip
+
+\begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/share_funding.pdf}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/Share_PMV.pdf}
+\end{minipage}
+
+\caption{\label{fig:space_shares} Share over total funding amount and share over total post-money valuations of private firms tagged with \textit{Aerospace} and key terms related to \textit{Cybersecurity}. Data is from Crunchbase \cite{Crunchbase2025}, and the period is Q1-2010--Q4-2025.}
+\end{figure}
+
+Figure \ref{fig:distr} highlights the log-scale dispersion of deal sizes, showing a long tail of smaller rounds alongside a few outsized checks; taking logs often pulls multiplicative, heavy-tailed funding data toward an approximately Gaussian shape, which makes relative dispersion and outliers easier to interpret. The Gaussian shape in log space assumes deal sizes are the product of many independent (or weakly dependent) positive factors—market size, team quality, stage, macro conditions—each contributing a small multiplicative effect. Taking logs turns that product into a sum, and by the central limit effect, the sum of many roughly independent, finite-variance contributions tends toward a normal distribution, giving the bell-like log-scale dispersion. A near-Gaussian shape in log funding suggests a relatively mature, diversified ecosystem: deal sizes cluster around a typical scale with fewer extreme outliers, implying capital is spread across many companies rather than concentrated in a handful of mega-rounds. That usually signals healthy market depth (enough companies at similar stages to form a “middle class” of raises) and smoother capital formation. It does not guarantee efficiency, but it is a better sign than a highly skewed distribution.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{Figures/LN.png}
+
+\caption{\label{fig:distr} Distribution of natural logarithm funding amount in private firms tagged with \textit{Aerospace} and key erms related to \textit{Cybersecurity}. Data is from Crunchbase \cite{Crunchbase2025}, and the period is 2000--2025.}
+\end{figure}
+
+Figure \ref{fig:location} maps funding concentration, with U.S. and European hubs dominating and selective growth visible in Asia. The geographic split echoes Chapter 19: a heavy U.S. anchor, secondary weight in Europe (U.K., Luxembourg, France), and modest slices across Asia-Pacific and Canada, signaling capital clustered in established aerospace/cloud hubs with smaller strategic rounds elsewhere. The U.S. share reflects deeper late-stage capital markets, defense procurement pull, and ITAR-driven onshore development; Asia's underrepresentation also reflects export-control frictions, fragmented private markets, and reporting bias--Crunchbase overrepresents U.S./Western deals, while China remains opaque and much of its spend flows through public or national institutions that do not report PMV or funding in these datasets.
+
+\begin{figure}[H]
+\centering
+% \textbf{Distribution of funding amount targeting Space Cybersecurity firms per location}\par\medskip
+%\includegraphics[width=1\textwidth]{following_the_flow_of_investments_medias/ai_ml_ta_distr_location.png}
+
+\includegraphics[width=0.65\textwidth]{Figures/Location.png}
+
+\caption{\label{fig:location} Share of funding amount in private firms tagged with \textit{Aerospace} and key terms related to \textit{Cybersecurity}. Data is from Crunchbase \cite{Crunchbase2025}, and the period is 2000--2025.}
+\end{figure}
+
+Figure \ref{space_historical_funding} details the capital flow into companies operating at the intersection of Aerospace and Cybersecurity over the last decade. The data reveals a distinct two-phase evolution. Between 2015 and 2018, the sector appeared latent, with funding plateauing between \$2 and \$3 billion annually. However, the post-2020 period marks a paradigm shift, evidenced by a sharp increase in investment volume. This upward trajectory culminates in an unprecedented spike in 2024, where funding reached 53 billion. Crucially, this table is heavily skewed by a specific massive transaction: Boeing’s 24 billion capital raise aimed at corporate stabilization in 2024 \cite{boeing2024annual}. Consequently, while the sector shows growth, the 2024 peak reflects significant consolidation efforts by established industry leaders rather than purely organic market expansion.
+
+
+
+% \begin{table}[H]
+% \centering
+% \caption{This table presents the fundraising activities undertaken by companies tagged with \textit{Aerospace} and key terms associated with \textit{Cybersecurity} over the past decade. Data is from Crunchbase \cite{Crunchbase2025}.\label{space_historical_funding}}
+% \textbf{Historical funding of Space Cybersecurity private companies}\par\medskip
+%     \begin{adjustbox}{width= 0.3\textwidth,center}
+%     \begin{tabular}{lc}
+%         \hline
+%         Year & Amount (\$ billion)\\
+%         \hline
+%         2015 & 2\\
+%         2016 & 2\\
+%         2017 & 3\\
+%         2018 & 2\\
+%         2019 & 8\\
+%         2020 & 5\\
+%         2021 & 16\\
+%         2022 & 12\\
+%         2023 & 10\\
+%         2024 & 53\\
+%         2025 & 28\\
+%         \hline
+%     \end{tabular}
+%     \end{adjustbox}
+% \end{table}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+    \begin{axis}[
+        width=0.7\textwidth,
+        height=5cm,
+        ybar,
+        bar width=8pt,
+        ymin=0,
+        ylabel={Amount (\$ billion)},
+        xlabel={Year},
+        xtick=data,
+        xticklabel style={rotate=45, anchor=east, /pgf/number format/.cd, fixed, precision=0, 1000 sep={}},
+        enlarge x limits=0.05,
+        grid=both,
+        ticklabel style={font=\small},
+        label style={font=\small},
+    ]
+    \addplot coordinates {
+        (2015,2) (2016,2) (2017,3) (2018,2) (2019,8) (2020,5)
+        (2021,16) (2022,12) (2023,10) (2024,53) (2025,28)
+    };
+    \end{axis}
+\end{tikzpicture}
+\caption{Fundraising activities undertaken by companies tagged with \textit{Aerospace} and key terms associated with \textit{Cybersecurity} over the past decade. Data is from Crunchbase \cite{Crunchbase2025}.\label{space_historical_funding}}
+\end{figure}
+
+
+Table \ref{space_company_funding} reports the cumulative funding raised by the top ten entities associated with the space cybersecurity ecosystem. The ranking is heavily stratified: The Boeing Company holds a dominant position with \$39 billion, creating a significant gap with the rest of the field. However, unlike a monopolistic market, the subsequent rankings reveal a highly competitive environment populated by diverse heavyweights. The presence of SpaceX (\$12 billion) and Anduril Industries (\$6 billion) alongside traditional contractors like Northrop Grumman and Lockheed Martin illustrates a hybrid market structure. Here, the substantial funding levels across the board, ranging from \$3 billion to \$12 billion, indicate that leadership in this sector requires massive capital intensity, regardless of whether the company is a legacy incumbent or a disruptive newcomer.
+
+\begin{table}[h!]
+\centering
+\caption{Ranking of companies associated with space cybersecurity based on the amount of capital they have raised between 2000 and 2025. Data is from Crunchbase \cite{Crunchbase2025}. \label{space_company_funding}}
+% \textbf{Top Space Cybersecurity private companies by funding}\par\medskip
+    \begin{adjustbox}{width= 0.5\textwidth,center}
+    \begin{tabular}{lc}
+        \hline
+        Company & Amount (\$ billion)\\
+        \hline
+        The Boeing Company & 39\\
+        SpaceX & 12\\
+        Dish Network & 10\\
+        Anduril Industries & 6\\
+        SES & 6\\
+        NBN Co & 5\\
+        OneWeb & 5\\
+        AST SpaceMobile & 4\\
+        Northrop Grumman & 4\\
+        Lockheed Martin & 3\\
+        \hline
+    \end{tabular}
+    \end{adjustbox}
+
+\end{table}
+
+% \begin{table}
+% \centering
+% \caption{Ranking of Startups (between 0 and 250 employees) with space cybersecurity based on the amount of capital they have raised between 2000 and 2025. Data is from Crunchbase \cite{Crunchbase2025}. \label{org_funding_ranking}}
+%     \begin{adjustbox}{width= 0.5\textwidth,center}
+%     \begin{tabular}{lc}
+%         \hline
+%         Organization & Amount (\$ million)\\
+%         \hline
+%         Chaos & 1000\\
+%         Kymeta & 437\\
+%         True Anomaly & 418\\
+%         Kacific & 308\\
+%         Mino Space & 261\\
+%         ProtoStar & 250\\
+%         Capella Space & 239\\
+%         Synspective & 232\\
+%         Spaceflight Industries & 204\\
+%         CesiumAstro & 185\\
+%         \hline
+%     \end{tabular}
+%     \end{adjustbox}
+% \end{table}
+
+Table \ref{org_funding_ranking_2} illustrates the massive influx of capital into the emerging space cybersecurity sector (companies founded after 2020). While Karman Space \& Defense (\$1.5 billion) and Chaos (\$1 billion) command the largest share of funding, the distribution suggests a broad-based confidence in the sector rather than a winner-takes-all scenario. Substantial investments in challengers such as Cellnex Nordics (\$772 million) and True Anomaly (\$418 million) reveal a robust competitive field. Notably, the liquidity across the entire list—with a baseline of \$100 million—signals that substantial financial backing is rapidly becoming a standard requirement for viability and innovation among new market entrants.
+
+\begin{table}[h!]
+\centering
+\caption{Ranking of Startups (founded on or after 2020) with space cybersecurity based on the amount of capital they have raised between 2000 and 2025. Data is from Crunchbase \cite{Crunchbase2025}. \label{org_funding_ranking_2}}
+    \begin{adjustbox}{width= 0.5\textwidth,center}
+    \begin{tabular}{lc}
+        \hline
+        Organization & Amount (\$ million)\\
+        \hline
+        Karman Space \& Defense & 1509\\
+        Chaos & 1000\\
+        Cellnex Nordics & 772\\
+        True Anomaly & 418\\
+        Muon Space & 181\\
+        XTI Aerospace & 140\\
+        Mangata Networks & 135\\
+        Castelion & 120\\
+        AALTO HAPS & 100\\
+        Climavision & 100\\
+        \hline
+    \end{tabular}
+    \end{adjustbox}
+\end{table}
+
+% \begin{table}
+% \centering
+% \caption{Ranking of startups specialized in space cybersecurity based on total funding. \label{space_cyber_funding}}
+%     \begin{adjustbox}{width= 0.5\textwidth,center}
+%     \begin{tabular}{lc}
+%         \hline
+%         Company & Amount (\$ million)\\
+%         \hline
+%         Arqit Quantum & 400.00\\
+%         Slingshot Aerospace & 117.00\\
+%         Ramon.Space & 43.50\\
+%         SpiderOak & 35.00\\
+%         Sidus Space & 25.00\\
+%         QuSecure & 16.00\\
+%         HEO & 7.70\\
+%         CYSEC & 7.60\\
+%         ReOrbit & 7.40\\
+%         Cryptosat & 3.00\\
+%         \hline
+%     \end{tabular}
+%     \end{adjustbox}
+% \end{table}
+% \begin{figure}[H]
+% \centering
+% \textbf{Top Space Cybersecurity private companies by funding}\par\medskip
+
+% \includegraphics[width=1.0\textwidth]{Figures/top_companies.png}
+
+% \caption{\label{fig:location} This figure presents a ranking of companies associated with space cybersecurity based on the amount of capital they have raised between 2000 and 2025. Data is from Crunchbase \cite{Crunchbase2025}.}
+% \end{figure}
+
+
+Figure \ref{fig:rank_compare} compares funding ranks (x-axis) and amounts (log scale) between leading quantum startups (top 10) and space-cyber startups. This rank profile shows similar competitiveness and funding diversity across the two emerging technology domains: both curves decline smoothly on a log scale with no single outlier dominating, meaning several firms capture meaningful funding rather than one runaway leader.
+
+\begin{figure}[H]
+\centering
+\textbf{Funding rank comparison: Quantum vs Space Cybersecurity startups}\par\medskip
+\begin{tikzpicture}
+    \begin{axis}[
+        width=0.85\textwidth,
+        height=6cm,
+        ymode=log,
+        ymin=50,
+        ymax=10000,
+        xlabel={Rank},
+        ylabel={Funding (USD million)},
+        xtick={1,3,5,7,10},
+        grid=both,
+        ticklabel style={font=\small},
+        label style={font=\small},
+        legend style={font=\small, at={(0.02,0.98)}, anchor=north west, draw=none, fill=none},
+    ]
+    \addplot+[mark=*, mark size=1.8pt, color=blue] coordinates {
+        (1,1280.17) (2,432.00) (3,325.00) (4,298.45) (5,268.32) (6,267.99)
+        (7,249.12) (8,195.68) (9,152.71) (10,146.46)
+    };
+    \addlegendentry{Quantum startups}
+
+    \addplot+[mark=triangle*, mark size=2pt, color=red] coordinates {
+        (1,1509) (2,1000) (3,772) (4,418) (5,181) (6,140)
+        (7,135) (8,120) (9,100) (10,100)
+    };
+    \addlegendentry{Space-cyber startups}
+    \end{axis}
+\end{tikzpicture}
+
+\caption{\label{fig:rank_compare} Funding amounts (USD million, log scale) by rank for leading quantum startups (blue) and space-cyber startups (red). Quantum funding from the provided table; space-cyber startup funding from Karman Space \& Defense through Climavision.}
+\end{figure}
+
+% (Plot comparing listed quantum firms vs top space-cyber firms removed per request to keep startup comparison only.)
+
+An analysis of aggregate financial performance metrics for the Space Cybersecurity ecosystem from 2000 to 2025 reveals a distinct structural characteristic: a significant disparity between funding inputs and valuation outputs. According to data from Crunchbase \cite{Crunchbase2025}, while the average funding per round remains relatively modest at \$0.07 billion, the average Post-Money Valuation (PMV) stands at a substantial \$9.46 billion. This strong contrast suggests that the ecosystem is not merely composed of early-stage startups, but is rather skewed by the presence of massive, mature incumbents with high valuations.
+
+Furthermore, the relationship between the total funding raised (\$145 billion) and the total PMV generated (\$498 billion) implies a value multiplier of approximately 3.4x. This ratio indicates that despite the capital-intensive nature of the industry, the perceived asset value generated is significantly higher than the capital deployed. Finally, the low average number of investors—calculated at 2.51 per round—corroborates the closed nature of this market. Unlike broader tech sectors characterized by large syndicates, Space Cybersecurity financing appears to be driven by a concentrated group of strategic partners or high-conviction institutional investors.
+
+% Table \ref{space_financial_performance} presents the aggregate financial performance metrics for the Space Cybersecurity ecosystem from 2000 to 2025. The data highlights a distinct structural characteristic of this sector: a significant disparity between funding inputs and valuation outputs.
+
+% While the average funding per round remains relatively modest at \$0.07 billion, the average Post-Money Valuation (PMV) stands at a substantial \$9.46 billion. This strong contrast suggests that the ecosystem is not composed of a multitude of early-stage startups, but is rather skewed by the presence of massive, mature incumbents with high valuations. Furthermore, the relationship between Total Funding (\$145 billion) and Total PMV (\$498 billion) implies a value multiplier of approximately 3.4x. This ratio indicates that despite the capital-intensive nature of the industry, the perceived asset value generated is significantly higher than the capital deployed. Finally, the low average number of investors (2.51) corroborates the closed nature of this market. Unlike broader tech sectors characterized by large syndicates, Space Cybersecurity financing appears to be driven by a concentrated group of strategic partners or high-conviction institutional investors.
+
+
+% total funding = somme des funfing
+% Avg funding = avrg de chaque levé de fond
+% Total PMV = Somme du last PMV de chaque entreprise
+% Avg. Pmv = average de chaue PMV
+% \begin{table}
+%     \centering
+%     \caption{Aggregate financial performance metrics for the Space Cybersecurity ecosystem from 2000 to 2025. ``Average Funding" is the average amount of money raised by funding roug. ``Total funding" refers to the aggregate sum of all financial resources that have been raised by a company. ``Average PMV" is defined as the average post-money valuation of all values allocated to a company after its fundraising. ``Total PMV" is equivalent to the sum of all the most recent PMVs allocated to companies. Finally, average number of investors" is equivalent to the mean number of investors per funding round. Data is from Crunchbase \cite{Crunchbase2025}. \label{space_financial_performance}}
+%     % \textbf{Financial performance metrics for the Space Cybersecurity sectors 2000--2025}\par\medskip
+%     \begin{adjustbox}{width= 0.4\textwidth,center}
+%     \begin{tabular}{lcc}
+
+%         \hline
+%         Avg. funding       & 0.07 bn\\
+%         Total funding            & 145 bn\\
+%         Avg. PMV                 & 9.46 bn\\
+%         Total PMV                & 498 bn\\
+%         Avg. number of investors & 2.51\\
+%         \hline
+%     \end{tabular}
+%     \end{adjustbox}
+% \end{table}
+
+\section{Conclusion}
+
+Space cybersecurity investment is shifting from episodic, technology-first bets toward sustained funding tied to mission assurance outcomes. 
+The evidence shows sustained capital flowing into space cybersecurity, with private funding and post-money valuations climbing despite reporting gaps. Funding rounds sit in USD millions while PMVs reach into billions, reflecting whole-firm value versus cash injected. This indicates investors are pricing multi-billion enterprise value while sizing rounds to typical dilution, a sign of maturing expectations but a risk if delivery and resilience lag. Geographically, U.S. and European hubs dominate, a pattern reinforced by deeper capital markets, defense procurement pull, and Western reporting bias, while Asia appears underrepresented amid opacity and export controls. The log-scale distribution of deal sizes is close to Gaussian, suggesting a maturing “middle class” of raises rather than a few outsized bets. To sustain returns amid sparse breach disclosures, investors and operators will need adaptable financial models that price resilience, leverage cyber ranges tailored to orbital assets, and incorporate red-team exercises as leading indicators of maturity.
+
+\section*{About the Author(s)}
+Evan Blezinger is an independent data analyst specializing in technology monitoring. He currently collaborates with the Cyber-Defence Campus, applying his expertise to track emerging technological trends. Previously, he contributed to research on quantum technologies in a similar capacity. Evan holds a degree in Forensic Science from the University of Lausanne, where he specialized in digital forensics.
+\\
+\\
+
+Paul Bagourd is a research intern with the Technology Monitoring Team at the Cyber-Defence Campus. His research focuses on developing AI models to monitor emerging technologies, in domains such as Space Cybersecurity. Previously, he studied Applied Mathematics at EPFL.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyle{unsrt}
+\bibliography{myBibliography.bib}
+
+%% to cite use: ~\cite{}
+
+
+\end{document}

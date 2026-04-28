@@ -1,0 +1,514 @@
+Forecasting Conceptual Diffusion in Science
+Author List Redacted
+Abstract
+Abstract.Understanding and anticipating scientific change requires models that distinguish
+between endogenous consolidation and exogenous diffusion of scientific concepts. Using
+the quantum computing subtree of concepts in OpenAlex, we construct a temporally
+resolved concept co-occurrence network and track each concept pair through its upstream
+citation lineage and downstream diffusion. We train LightGBM models on distributional and
+diversity-aware features to predict four outcomes: endogenous reinforcement, exogenous
+diffusion, their ratio, and diffusion entropy. After controlling for overall publication growth
+of the scientific body, endogenous reinforcement proves largely unpredictable. In contrast,
+exogenous diffusion and entropy are strongly predictable ( 𝑅2up to 0.78) and are driven by
+upstream heterogeneity, citation breadth, and distributional dispersion, as shown by SHAP
+analyses. Case studies reveal that sharp entropy increases coincide with the opening of new
+conceptual frontiers, while entropy collapses signal technological convergence or paradigm
+displacement. These results demonstrate that conceptual diffusion is governed by stable
+structural regularities embedded in semantic and citation environments. By identifying early
+diversity-based signals of cross-domain uptake, the approach provides a scalable foundation
+for anticipatory scientometrics, technology foresight, and innovation-oriented policy analysis
+in rapidly evolving research fields.
+1 Introduction
+Scientific progress unfolds through the continual recombination and diffusion of ideas (Fleming,
+2001). Advances in large-scale bibliometrics and open knowledge graphs now make these
+processes observable at scale, enabling empirical analyses of how conceptual relationships
+emerge, consolidate, and propagate (Gu and Krenn, 2025). Research in the field of science of
+science (Sinatra et al., 2016) shows that innovation is shaped by structured patterns of conceptual
+integration, collaboration, and cumulative growth rather than isolated breakthroughs (Fortunato
+et al., 2018; Uzzi et al., 2013). Concepts interact and co-occur within an evolving knowledge
+ecosystem, producing the complex dynamics that characterize scientific change. OpenAlex
+(Priem et al., 2022) and related resources (e.g., Dimensions AI, Semantic Scholar) support
+concept-level representations of science, where concepts act as semantic units around which
+research communities organize. Concept co-occurrence networks have proven effective for
+mapping scientific structure, identifying emerging ideas, and forecasting conceptual combinations
+(Gu and Krenn, 2025; Salatino et al., 2017). Complementary studies of citation dynamics show
+that scientific impact follows heavy-tailed distributions shaped by cumulative advantage (Wang
+et al., 2008). Co-occurrences thus encode both intellectual inheritance and creative expansion.
+Two coupled processes govern conceptual evolution: upstream citations (i.e., what worksare
+cited) capture the intellectual lineage on which a concept pair builds, while downstream citations
+(i.e., what workshavecited) reflect how its ideas diffuse and are reinterpreted over time by other
+researchers of various fields. Together, they determine whether a combination remains endogenous
+1
+or generalizes across domains. Yet these upstream–downstream mechanisms have rarely been
+examined jointly, and even less at the semantic concept-pair level. A central insight from prior
+work is the role of diversity in enabling conceptual innovation. Input diversity, i.e., combinations
+of distant or heterogeneous ideas, enhances novelty (Shi and Evans, 2023; Wu et al., 2019), while
+adoption diversity across research semantic domains measures the breadth of downstream uptake.
+At the same time, preferential attachment and proportional growth generate self-reinforcing
+visibility (Maillart et al., 2008). This study bridges these perspectives by modelling the joint
+upstream and downstream indluence dynamics of concept pairs in quantum computing. Using
+a temporally evolving concept co-occurrence network enriched with citation-derived features,
+we analyse how knowledge propagates across multiple horizons and develop predictive tools for
+identifying which conceptual linkages are likely to diffuse.
+The remainder of the paper proceeds as follows. Section 2 reviews related literature. Section 3
+introduces our modelling framework and our research hypotheses. Section 4 describes the data
+and predictive setup. Section 5 presents results and SHAP-based interpretation, and Section 6
+discusses implications for scientific conceptual evolution and forecasting. Section 7 concludes.
+2 Background
+Scientific progress is widely recognised as a cumulative, networked process in which ideas evolve
+through structured interactions across conceptual, collaborative, and institutional systems (Arthur,
+2009; Fleming, 2001; Strumsky et al., 2010). Rather than emerging from isolated contributions,
+innovation arises from the organisation of scientific knowledge into interdependent communities
+and evolving knowledge structures (Fortunato et al., 2018; Uzzi et al., 2013; Wagner et al.,
+2019). These structures exhibit characteristic statistical regularities, such as heavy-tailed activity,
+cumulative advantage, and proportional growth, which constrain both the emergence and the
+predictability of scientific impact (Newman, 2001; Wang et al., 2008).
+Within these structures, diversity has emerged as a central driver of creativity and long-term
+influence. Studies of combinatorial innovation show that novel or atypical recombinations of
+distant ideas disproportionately generate influential advances (Shi and Evans, 2023; Uzzi et al.,
+2013; Youn et al., 2015). Input diversity (e.g., heterogeneity in referenced concepts, disciplines,
+or methods) supports recombinant search (Arthur, 2009) and predicts disruptive potential (Enduri
+et al., 2015; Wu et al., 2019). Likewise, adoption diversity, i.e., the breadth of downstream uptake,
+signals whether ideas diffuse beyond their local communities and reshape multiple research areas
+(Shi and Evans, 2023; Veugelers and Wang, 2019). Together, these insights position diversity as
+a key mechanism shaping how scientific ideas build from and propagate.
+To study these processes, researchers increasingly model science at the semantic level, using
+concept co-occurrence networks in which nodes represent scientific concepts and edges mark
+their joint appearance in publications. These networks capture the combinatorial substrate of
+scientific discovery and reveal temporal patterns of emergence, consolidation, and obsolescence
+(Chen, 2017; Kuhn, 1997; Salatino et al., 2017). Upstream citations expose the intellectual lineage
+feeding conceptual combinations, while downstream citations trace how ideas diffuse and are
+reinterpreted across domains. Despite their relevance, upstream–downstream dynamics remain
+under-explored at the level of concept pairs, which is precisely where conceptual recombination
+is most explicit (Pan et al., 2018).
+Recent advances in large-scale open bibliographic infrastructures have transformed the
+ability to analyse these semantic and citation structures at scale. OpenAlex, in particular,
+provides a comprehensive graph of works, citations, authors, institutions, and hierarchical
+concept ontologies (Priem et al., 2022). The availability of these datasets has enabled data-driven
+2
+forecasting approaches: machine-learning models trained on evolving knowledge graphs can
+identify emerging topics (Dolamic et al., 2024; Percia David et al., 2023), anticipate conceptual
+linkages, and detect early signals of technological transitions (Gu and Krenn, 2025; Krenn et al.,
+2023). Deep-learning architectures further support citation prediction (Mistele et al., 2019; Zhang
+and Wu, 2024), conceptual-evolution modelling (Krenn and Zeilinger, 2020), and domain-specific
+technology forecasting (Gui and Xu, 2021; Hu et al., 2022; Li et al., 2022). These developments
+collectively demonstrate that scientific diffusion is not random but governed by measurable
+regularities embedded in coupled semantic–citation environments.
+Against this backdrop, quantum computing represents an interesting setting to study conceptual
+recombination: it is a frontier field marked by high interdisciplinarity, rapid knowledge turnover,
+and strong theoretical–technological co-evolution (Preskill, 2018). By unifying upstream lineage
+and downstream diffusion in a temporally evolving concept co-occurrence network, our study
+aims to reveal structural mechanisms governing conceptual influence and to advance forecasting
+methods that support anticipatory analysis in fast-moving scientific domains.
+3 Model & Hypotheses
+Scientific knowledge can be represented as a temporally evolving semantic network in which
+concepts gain meaning through repeated co-appearance in scholarly work (Fortunato et al., 2018).
+Co-occurrence frequencies trace shifts in attention and make concept pairs a tractable unit for
+analysing novelty, integration, and diffusion (Salatino et al., 2017; Uzzi et al., 2013). Each pair
+evolves within a dual environment: an upstream structure capturing the intellectual inputs on
+which it draws, and a downstream structure reflecting how its ideas propagate. This view aligns
+with evolutionary perspectives emphasizing recombination across heterogeneous knowledge
+bases (Rzhetsky et al., 2015). Formally, for each year 𝑡we construct a weighted, undirected graph,
+𝐺𝑡=(𝑉𝑡,𝐸𝑡,𝑤𝑡),(1)
+where𝑉𝑡is the active concept set, 𝐸𝑡the concept pairs, and 𝑤𝑡their co-occurrence weights in
+number of publications per year carrying each pair. To ensure substantive pair weights, only
+concept pairs supported by at least five publications in one year are retained. For a focal pair,
+the upstream environment consists of all references cited in papers containing the pair at year 𝑡.
+From these cited works, we compute a feature vector summarizing the distribution of upstream
+concept-pair weights in year 𝑡−1 , yielding a Markovian approximation of the conceptual
+neighbourhood from which the pair draws momentum. The downstream environment is defined
+by all works citing the focal pair publications over the subsequent five years. Concept pairs
+extracted from this citing corpus quantify the breadth and direction of diffusion, i.e., how widely
+and in what contexts the focal pair reappears with other pairs as research fields evolve. Together,
+the dynamic graph and upstream–downstream representations allow us to distinguish mechanisms
+of stability from mechanisms of dissemination and to evaluate whether conceptual momentum
+arises from internal reinforcement or from the diversity of ideas surrounding a pair. We advance
+two hypotheses reflecting these distinct mechanisms:
+Hypothesis 1: Endogenous self-reinforcement reflects proportional growth.Endogenous
+reinforcement – citations originating from within the same concept pair – tends to follow
+“rich-get-richer” proportional-growth processes (Maillart et al., 2008). Indeed, as scientific output
+expands, established concept pairs attract increasingly more citations, exhibiting exponential
+growth dynamics that eventually bend toward a saturation regime or effective carrying capacity
+(Percia David et al., 2023). In quantum science, for instance, long-standing pairings such as
+3
+superconducting qubitsandJosephson junctionshave generated dense self-referential citation
+loops over decades, driven largely by cumulative experimentation and incremental optimization
+rather than by cross-domain recombination. We therefore expect endogenous dynamics to pre-
+dominantly track corpus-level growth through self-momentum, reflecting structural reinforcement
+rather than novel diffusion mechanisms.
+Hypothesis 2: Diffusion is driven by diversity and heterogeneity.Concept pairs nourished
+by diverse, information-rich upstream foundations diffuse more broadly across conceptual bound-
+aries. High upstream entropy, heterogeneity, and dispersion are therefore expected to correlate
+with stronger exogenous uptake and greater downstream diversity, consistent with evidence that
+heterogeneous inputs facilitate the recombination of distant knowledge components (Enduri et al.,
+2015), promote novelty and influence (Wu et al., 2019), and enable broader reinterpretation
+across domains (Shi and Evans, 2023). In quantum science, for example, early linkages between
+quantum error correctionandtopological phases of matterdrew on a heterogeneous upstream
+literature spanning information theory, condensed-matter physics, and topology, and subsequently
+diffused into areas such as topological quantum computing, fault-tolerant architectures, and
+quantum materials; by contrast, concept pairs grounded in narrower upstream traditions tend to
+propagate within more specialized communities. Diffusion is thus expected to follow identifiable
+structural regularities rooted in upstream diversity rather than random expansion.
+These two hypotheses link micro-level citation structures to macro-level trajectories of
+scientific change: proportional growth underpins self-momentum of concept pairs, whereas
+structured recombination drives conceptual reach and cross-domain influence.
+4 Methods & Predictive Models
+We constructed our dataset using OpenAlex, a large-scale bibliographic knowledge graph indexing
+scholarly works together with their conceptual annotations (Priem et al., 2022). We extracted
+all publications associated with the hierarchical subtree rooted in the Level-3 concept Quantum
+Computer (C58053490), retaining Level-4 and Level-5 concepts with a relevance score above
+0.32 (according to OpenAlex documentation). These include, for example, Level-4 concepts
+such as quantum error correction, quantum algorithms, and quantum hardware, and more
+granular Level-5 concepts such as topological qubits, superconducting qubits, surface codes, and
+variational quantum algorithms. Dates were normalized to calendar years because over 90% of
+publications indexed in OpenAlex have only yearly temporal resolution. The resulting corpus
+(1990 – 2023) provides a consistent basis for examining how quantum computing concepts
+combine with each other and with concept outside the Quantum Computer subtree. For each
+year, we constructed weighted concept co-occurrence pairs from all publications containing
+each pair (focal papers). We then assembled two complementary citation environments: (i) an
+upstreamenvironment consisting of all references cited by the focal papers at 𝑡−1 , and (ii) a
+downstreamenvironment comprising all papers citing them over the next five years ( 𝑡+1, . . . ,
+𝑡+5), stratifying pairs by annual paper counts ensured balanced representation of both dominant
+and niche combinations, while minimum activity thresholds guaranteed sufficient citation context
+for meaningful modelling.
+Upstream construction involved extracting all concept pairs (above the 0.32 threshold) and
+weighted by counting their occurrences in the cited works at 𝑡−1 . This approach yields a
+Markovian approximation of the conceptual lineage supporting the focal pair, through its own
+focal pair weight relative to the weight of other pairs found in the citing papers. From the
+4
+distribution of concept pair weights (counts normalised by annual totals), we computed 28
+statistical features summarising normalised concept pair count patterns: we extractedquantiles
+(5th–95th),central-tendencymeasures (arithmetic, geometric, and harmonic means; median; root
+mean square),dispersionindicators (standard deviation, geometric standard deviation, median
+absolute deviation, minima/maxima), andshapemetrics (skewness, kurtosis).Shannon entropy
+quantified diversity.Volumeindicators captured total normalised weights and the number of
+unique citing papers.Endogenous(concept pair self-citations) andexogenous citation counts
+(citations of other concept pairs) were also computed separately. This feature set was designed
+to capture both low-order and higher-order statistical signals, including asymmetry, heavy-tail
+behaviour, and the balance between internal reinforcement and external uptake.
+Downstream construction involved extracting concept pairs present in the citing corpus,
+capturing how the focal pair is reinterpreted and integrated into new contexts (together with
+other concept pairs) over the period ( 𝑡+1, . . . ,𝑡+5). Together, these upstream and downstream
+flows formalise how concept pairs accumulate intellectual inputs and propagate influence across
+conceptual space without re-describing the co-occurrence process already defined above. We
+defined four complementary target variables capturing key dimensions of future citation behaviour:
+(i)endogenousweight of focal concepts across citing papers in the next five years; (ii)exogenous
+weight of other concepts across citing papers; the (iii)endogenous citation ratio(with a small 𝜖to
+avoid division by zero), and (iv) theShannon entropyof concept pair weight distribution. These
+outcomes correspond to internal reinforcement, cross-domain diffusion, relative balance between
+the two, and the breadth of interpretive contexts. They also map into the above formulated
+hypotheses (Section 3).
+Considering data splitting, concept pair weight distributions (downstream) typically exhibit
+heavy-tailed, highly skewed characteristics, with many concept pairs receiving few citations
+and a small fraction receiving disproportionately high attention. To ensure representative train-
+validation splits that preserve this distributional structure, we implemented a stratified sampling
+strategy based on logarithmic binning: Zero-valued observations were assigned to dedicated
+strata (predicted weight is 0); positive target values were binned logarithmically, with bin counts
+adjusted to ensure at least two points per stratum. We then performed an 80–20 split using
+train-test-splitwith stratification to preserve empirical distributional structure. Regression models
+were fitted usingLightGBM(Ke et al., 2017), chosen for its efficiency and ability to capture
+nonlinear feature interactions. Hyperparameters were tuned via Bayesian optimisation using
+Optuna (Akiba et al., 2019) with the Tree-Structured Parzen Estimator sampler, running 20 trials
+per target variable to maximise validation 𝑅2. The search space spanned tree depth, number of
+leaves, learning rate, number of estimators, sampling ratios, and L1/L2 regularisation terms.
+Performance was evaluated using 𝑅2, mean absolute error (MAE), and root mean squared
+logarithmic error (RMSLE) to capture variance explained, average magnitude of errors, and
+proportional accuracy across skewed citation regimes. Model interpretability was achieved via
+Shapley additive explanations (SHAP) (Lundberg and Lee, 2017), using TreeSHAP (Lundberg
+et al., 2020) to compute exact feature attributions for gradient-boosted trees. SHAP decomposes
+each prediction into additive feature contributions, enabling direct interpretation of which
+distributional characteristics, such as entropy, dispersion, or tail weight, drive model behaviour.
+All analyses were implemented in Python using pandas ,numpy ,scipy.stats ,scikit-learn ,
+lightgbm,optuna, andshap, with fixed random seeds to ensure reproducibility.
+5
+5 Results
+In this section, we examine how well the predictive model captures key dimensions of conceptual
+propagation in science, ranging from endogenous reinforcement to exogenous diffusion. By
+comparing performance across multiple tasks and interpreting feature contributions through
+SHAP analysis, we assess not only the quantitative accuracy of the model but also the underlying
+structural mechanics that govern how scientific ideas consolidate and spread over time.
+5.1 Analysis and Interpretation of Citation Variance Prediction Results
+Table 1 reports the predictive performance of the model across four related tasks that capture
+complementary dimensions of conceptual propagation: endogenous count (self-reinforcing of
+focal concept pairs in the downstream lineage), exogenous count (citations by papers with other
+concept pairs), the endo/exo ratio, and entropy (diffusion diversity). The reported metrics – 𝑅2,
+mean absolute error (MAE), and root mean squared logarithmic error (RMSLE) – are evaluated
+on both training and held-out test sets. Overall, the model shows consistent generalization, with
+only a modest drop from training to test performance, indicating appropriate regularization and
+limited over-fitting. Yet, predictive strength varies markedly across tasks, revealing asymmetries
+in the underlying conceptual dynamics. The model exhibits almost no explanatory power for
+endogenous citation activity ( 𝑅2
+test=0.0179 ), suggesting that self-referential reinforcement within
+a focal concept pair own lineage is largely unpredictable from available features. Because the
+model operates on normalized data, this does not imply no endogenous growthper se: It means
+that endogenous growth goes overall along with the global exponential growth trend of scientific
+output (Percia David et al., 2023) with any remaining signal reflecting local idiosyncracy rather
+than systematic self-reinforcing processes. In contrast, the exogenous count task achieves strong
+and consistent predictive power ( 𝑅2
+test=0.78 ). This indicates the exogenous diffusion of concepts
+– propagating into papers that blend other concept pairs – is governed by stable and measurable
+relationships between upstream knowledge structures and current co-occurrence patterns. Even
+after adjusting for overall growth, these patterns persist, showing that conceptual diffusion (i.e., a
+focal concept pair being cited by papers without this focal concept pair) is an inherently structured
+and content-driven phenomenon rather than a simple by-product of publication volume.
+Table 1. Citation Variance Prediction Performance Metrics
+Task Train R²Test R²Train MAE Test MAE Train RMSLE Test RMSLE
+Endo. count 0.0218 0.0179 0.0000 0.0000 0.0000 0.0000
+Exo. count 0.8364 0.7804 0.0012 0.0014 0.0026 0.0028
+Ratio Endo/Exo 0.6457 0.4715 0.0005 0.0006 0.0007 0.0008
+Entropy 0.7650 0.6866 0.3120 0.3602 0.0467 0.0530
+The ratio of endogenous to exogenous activity shows intermediate predictability ( 𝑅2
+test=0.47 ).
+This suggests that the model captures regularities in how concepts balance internal consolidation
+and outward influence. With normalization, this ratio becomes a scale-independent measure
+of a concept pair functional role in the evolving scientific landscape, highlighting transitions
+between specialized, inwardly focused dynamics and broader, integrative ones. Entropy reinforces
+this picture with a comparably high predictive accuracy ( 𝑅2
+test=0.69 ). The model effectively
+anticipates how broadly a concept pair influence radiates across other research areas. Because
+entropy is intrinsically scale-free, its predictability confirms that the diversity of conceptual
+diffusion depends mainly on semantic proximity, upstream connectivity, and structural embedding
+rather than on absolute citation magnitude.
+6
+These findings show that once the evolution of scientific production is normalized out,
+only exogenous diffusion and diversity-related processes retain strong predictive signals. The
+endogenous, self-referential dynamics of concepts appear largely proportional to the size
+evolution of the research corpus, whereas cross-domain propagation reflect deeper, reproducible
+mechanisms of knowledge evolution.
+SHAP value (impact on model output) 
+Feature strength A. Endo/Exogenous Ratio B.  Exogenous Count C.  Entropy 
+High 
+Low 
+Figure 1. SHAP summary plots for A. Endo/Exogenous Ratio, B. Exogenous Count, and C. Entropy.
+Features are ranked by mean absolute SHAP value, with colour indicating feature magnitude. High
+citation volume, diversity, and dispersion consistently drive diffusion-related outcomes, revealing a
+dominant regime of outward conceptual radiation fuelled by heterogeneity.
+5.2 SHAP Results Interpretation
+Figure 1 presents SHAP analyses for the three informative prediction tasks: (i) endo/exogenous
+ratio, (ii) exogenous count, and (iii) entropy. It ranks features by their mean absolute contributions.
+The results highlight which statistical properties of citation distributions most strongly shape
+diffusion outcomes. For theEndo/Exogenous Ratio, the leading features are endogenous count,
+total cited-paper weight, and geometric standard deviation. Higher endogenous count increases the
+ratio, signalling greater internal consolidation, although overall effects remain modest. In contrast,
+larger cited-paper weights and greater geometric variability decrease the ratio, indicating that
+concept pairs grounded in heterogeneous and well-cited foundations tend to diffuse outward rather
+than reinforce internally. Secondary features similarly suggest that endogenous focused concept
+pairs exhibit narrower and less diverse citation structures. For theExogenous Count, the dominant
+predictors are the total normalized citation count (sum of papers weight) and exogenous count.
+High values of both substantially increase predicted diffusion, confirming that pairs supported by
+diverse and widely cited intellectual lineages propagate more effectively accross research domains.
+Dispersion-related measures (standard deviation, kurtosis) also contribute positively, showing that
+moderately diverse upstream citation environments facilitate cross-domain uptake. ForEntropy,
+the prediction is driven primarily by the entropy of concept-pairs in upstream citations, the
+number of cited papers, and total cited-paper weight, with kurtosis again contributing positively.
+High entropy and broad citing bases increase predicted diffusion breadth, indicating that concept
+pairs embedded in rich and heterogeneous knowledge environments generate wider and more
+balanced downstream influence.
+Across all tasks, SHAP results reveal a single dominant pattern:downstream diffusion and
+diversity are primarily driven by heterogeneity in the upstream intellectual environment. Features
+7
+related to volume, variability, and breadth (cited-paper weight, number of cited papers, geometric
+dispersion) consistently promote exogenous conceptual radiation, while indicators of endogenous
+specialisation exhibit weak or negligible effects. This confirms that heterogeneous, well-connected
+citation foundations, are the strongest predictors of future conceptual reach.
+5.3 Case Studies
+Entropy provides a compact descriptor of how broadly a concept pair diffuses across scientific
+communities. Its Gaussian distribution (Figure 2A) yields low-, mid-, and high-entropy regimes
+corresponding to specialised, field-core, and cross-domain diffusion (for the sake of simplicity,
+we set low-medium and medium-high thresholds manually to respectively 7.5and9.5, roughly
+corresponding to one standard deviation around the mean). Three stable diffusion regimes appear
+clearly: low-entropy pairs, such ascharge×charge qubitorsuperconductivity×phase qubit,
+remain confined to specialised engineering niches; mid-entropy pairs, includingquantum error
+correction×quantum computerandquantum network×QKD, diffuse across the quantum-
+information core without crossing field boundaries; and high-entropy pairs, such ascomputer
+science×quantum computerorqubit×quantum computer, spread across algorithms, hardware,
+condensed matter, and photonics, acting as anchors for cross-domain expansion.
+Our transition-detection procedure isolates only those entropy shifts that are both substantial
+and temporally meaningful, using two tunable criteria, i.e.,category change, amaximum 3 year
+inter-observation gap, and aminimum change of one standard deviation(to avoid capturing
+multiple small switches across a threshold). Under these settings, only a limited number of
+concept pairs undergo significant transitions every year (Figure 2B), and these shifts are directly
+interpretable. Upward transitions typically reflect rapid conceptual expansion (mid →high),
+while downward transitions signal contraction dynamics such as convergence, technological
+standardisation, or the abandonment of speculative pathways (high →mid or mid →low).
+Together, these patterns show that most pairs remain stable, while a small subset exhibits decisive
+and explainable changes each year in diffusion breadth.
+Figure 2. Entropy Distribution and Temporal Transition Patterns. A. Empirical entropy
+distribution with Gaussian fit, quartile-based category thresholds, and stable shape across years. B.
+Annual entropy-category transitions, counting only shifts occurring within ≤3years and exceeding
+one standard deviation. Coloured stacks show transition types.
+Sharp entropy increases over 1–3 years mark episodes of rapid conceptual expansion. For
+instance,Cluster state×multipartite entanglementrises from ≈7 to≥9 over the period
+2001-2003, with the recognition of measurement-based quantum computation.Quantum walk×
+8
+statistical physicsjumps from ≈6.8 to≥9(2002–2004) as quantum walks become a unifying
+framework for algorithms, transport models, and condensed-matter analogues.Superconducting
+QC×phase qubitincreases from ≈7.1 to≥9(2000–2003) following the first coherent-oscillation
+demonstrations, which catalyse expansion into circuit-QED, decoherence studies, and cryogenic
+engineering. These events represent widening of the scientific search space and the formation of
+new conceptual frontiers. Entropy collapses provide the complementary pattern: contraction of
+conceptual reach.Quantum walk×quantum algorithmdecreases from ≈8.4 to≈6.9 (2003–2005)
+as research consolidates around algorithmic complexity.Quantum teleportation×QKDdrops
+from≈9.0 to≈7.8 (2001–2003) as QKD becomes the dominant applied framework.Quantum
+Turing machine×Turing machinefalls from ≈7.9 to≈5.9 (2001–2003) as the quantum-
+circuit model displaces the Turing-machine paradigm. These decreases capture technological
+standardisation, narrowing theoretical focus, or paradigm displacement.
+6 Discussion & Implications
+6.1 Key insights
+Our study shows that conceptual evolution in quantum science follows a clear asymmetry
+between persistence and diffusion, consistent with science-of-science work distinguishing
+cumulative reinforcement from cross-domain recombination (Uzzi et al., 2013). Once overall
+growth is accounted for, endogenous reinforcement carries little predictive information on the
+future influence or diffusion of a concept pair. By contrast, exogenous diffusion and diversity-
+related outcomes, particularly entropy, follow stable and interpretable regularities: concept pairs
+embedded in heterogeneous upstream citation environments – with high dispersion and high
+entropy – are substantially more likely to diffuse across domains (Shi and Evans, 2023; Wu et al.,
+2019).
+In particular, entropy provides a compact and theoretically meaningful lens on these dynamics.
+As illustrated by the case studies (Section 5.3), sharp entropy expansions reliably mark moments
+of conceptual opening and the emergence of new research frontiers, while entropy collapses
+signal consolidation, technological lock-in, or paradigm displacement (Veugelers and Wang,
+2019). These patterns reinforce the view of science as a modular yet permeable system in which
+long-term influence depends less on early self-reinforcement than on sustained cross-community
+recombination (Fortunato et al., 2018).
+Crucially, these structural signals are detectable early: concept pairs that display distinctive
+upstream diversity profiles later undergo braoad downstream diffusion. This establishes diffusion-
+oriented metrics –particularly entropy and upstream heterogeneity – as actionable signals for
+regime shift detection and early forecasting.
+6.2 Limitations
+Several limitations qualify these findings. The analysis relies on OpenAlex concept annotations,
+which may introduce noise at fine semantic resolutions, and on yearly temporal aggregation,
+which can smooth short-lived dynamics. The focus on concept pairs excludes higher-order
+conceptual structures that may capture additional aspects of scientific change.
+Methodologically, normalising out global growth strengthens interpretability but limits
+inference about absolute impact or citation volumes. Moreover, quantum computing serves as a
+single, albeit highly interdisciplinary, testbed. While the mechanisms identified are theoretically
+general, validation across other domains is required to assess broader applicability.
+9
+6.3 Outlook
+These results open several avenues for future research and application. Extending the framework
+across domains would enable comparison of diffusion regimes in fields with different structures
+and growth dynamics. Finer temporal resolution, alternative semantic representations, and
+higher-order concept combinations may further improve early detection of conceptual transitions.
+Integrating entropy-based indicators with neural or graph-embedding approaches offers a
+promising direction for enhancing sensitivity while preserving interpretability.
+From an applied perspective, these findings call for a substantive rethinking of how scientific
+and technological change is anticipated. Forecasting tools that prioritise endogenous persistence
+risk systematically overlooking emerging but weakly consolidated ideas, a limitation long noted
+in innovation and policy studies emphasising path dependence and lock-in (Arthur, 2009; Schot
+and Steinmueller, 2018). In contrast, diffusion-oriented indicators, such as upstream diversity,
+entropy, and cross-domain positioning, directly target the mechanisms through which new
+research fronts form and spread, aligning with evidence that recombination and cross-sectoral
+uptake drive transformative innovation (Fleming, 2001; Georghiou, 2008). Embedding such
+metrics into foresight and evaluation pipelines would enable earlier detection of transformative
+trajectories, clearer differentiation between consolidation and expansion phases, and more robust
+guidance for strategic investment and science and technology policy. More broadly, quantifying
+the tension between recombination-driven expansion and convergence-driven consolidation
+provides a policy-relevant framework for understanding how scientific fields evolve, stabilise,
+and periodically reorganise.
+7 Conclusion
+Using quantum computing as a testbed, this study shows that conceptual evolution is shaped
+by a clear asymmetry: endogenous reinforcement mainly reflects proportional growth, while
+exogenous diffusion and entropy follow predictable patterns rooted in upstream heterogeneity.
+By linking upstream citation lineages to downstream propagation, the framework captures how
+concept pairs spread beyond local communities. Entropy and citation breadth emerge as key
+drivers of cross-domain uptake, with expansions marking new conceptual frontiers and collapses
+signalling convergence. Because the upstream signatures of these shifts are detectable early,
+the approach provides a concise and scalable basis for anticipatory scientometrics and the
+identification of emerging research fronts.
+Data & Source code:[redacted for double blind anonymisation]
+Acknowledgments:[redacted for double blind anonymisation]
+References
+Akiba, T., Sano, S., Yanase, T., Ohta, T., & Koyama, M. (2019). Optuna: A Next-generation Hy-
+perparameter Optimization Framework.Proceedings of the 25th ACM SIGKDD International
+Conference on Knowledge Discovery & Data Mining, 2623–2631.
+Arthur, W. B. (2009, August).The Nature of Technology: What It Is and How It Evolves. Simon;
+Schuster.
+Chen, C. (2017). Science mapping: A systematic review of the literature.Journal of data and
+information science,2(2).
+10
+Dolamic, L., Jang-Jaccard, J., Mermoud, A., & Lenders, V. (2024). Automated Identification of
+Emerging Technologies: Open Data Approach.
+Enduri, M. K., Reddy, I. V., & Jolad, S. (2015). Does Diversity of Papers Affect Their Citations?
+Evidence from American Physical Society Journals.2015 11th International Conference on
+Signal-Image Technology & Internet-Based Systems (SITIS), 505–511.
+Fleming, L. (2001). Recombinant Uncertainty in Technological Search.Management Science,
+47(1), 117–132.
+Fortunato, S., Bergstrom, C. T., B ¨orner, K., Evans, J. A., Helbing, D., Milojevi ´c, S., Petersen,
+A. M., Radicchi, F., Sinatra, R., Uzzi, B., Vespignani, A., Waltman, L., Wang, D., & Barab ´asi,
+A.-L. (2018). Science of science.Science,359(6379), eaao0185.
+Georghiou, L. (2008).The handbook of technology foresight: Concepts and practice. Edward
+Elgar Publishing.
+Gu, X., & Krenn, M. (2025). Forecasting high-impact research topics via machine learning on
+evolving knowledge graphs.Machine Learning: Science and Technology,6(2), 025041.
+Gui, M., & Xu, X. (2021). Technology forecasting using deep learning neural network: Taking
+the case of robotics.Ieee Access,9, 53306–53316.
+Hu, R., Ma, W., Lin, W., Chen, X., Zhong, Z., & Zeng, C. (2022). Technology topic identification
+and trend prediction of new energy vehicle using LDA modeling.Complexity,2022(1),
+9373911.
+Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T. -Y. (2017). LightGBM: A
+Highly Efficient Gradient Boosting Decision Tree.Advances in Neural Information Processing
+Systems,30.
+Krenn, M., Buffoni, L., Coutinho, B., Eppel, S., Foster, J. G., Gritsevskiy, A., Lee, H., Lu, Y.,
+Moutinho, J. P., Sanjabi, N., Sonthalia, R., Tran, N. M., Valente, F., Xie, Y., Yu, R., & Kopp,
+M. (2023). Forecasting the future of artificial intelligence with machine learning-based link
+prediction in an exponentially growing knowledge network.Nature Machine Intelligence,
+5(11), 1326–1335.
+Krenn, M., & Zeilinger, A. (2020). Predicting research trends with semantic and neural networks
+with an application in quantum physics.Proceedings of the National Academy of Sciences,
+117(4), 1910–1916.
+Kuhn, T. S. (1997).The structure of scientific revolutions(Vol. 962). University of Chicago press
+Chicago.
+Li, H., Zhang, Y., Wang, C., & Liu, F. (2022). Technology opportunity discovery using deep
+learning-based text mining and knowledge graphs.Technological Forecasting and Social
+Change,177, 121506.
+Lundberg, S. M., Erion, G., Chen, H., DeGrave, A., Prutkin, J. M., Nair, B., Katz, R., Himmelfarb,
+J., Bansal, N., & Lee, S. -I. (2020). From local explanations to global understanding with
+explainable AI for trees.Nature Machine Intelligence,2(1), 56–67.
+Lundberg, S. M., & Lee, S. -I. (2017). A Unified Approach to Interpreting Model Predictions.
+Advances in Neural Information Processing Systems,30.
+Maillart, T., Sornette, D., Spaeth, S., & von Krogh, G. (2008). Empirical Tests of Zipf’s Law
+Mechanism in Open Source Linux Distribution.Physical Review Letters,101(21), 218701.
+Mistele, T., Price, T., & Hossenfelder, S. (2019). Predicting authors’ citation counts and h-indices
+with a neural network.Scientometrics,120, 87–104.
+Newman, M. E. J. (2001). The structure of scientific collaboration networks.Proceedings of the
+National Academy of Sciences,98(2), 404–409.
+Pan, R. K., Petersen, A. M., Pammolli, F., & Fortunato, S. (2018). The memory of science:
+Inflation, myopia, and the knowledge network.Journal of Informetrics,12(3), 656–678.
+11
+Percia David, D., Mar ´echal, L., Lacube, W., Gillard, S., Tsesmelis, M., Maillart, T., & Mermoud,
+A. (2023). Measuring security development in information technologies: A scientometric
+framework using arXiv e-prints.Technological Forecasting and Social Change,188, 122316.
+Preskill, J. (2018). Quantum computing in the NISQ era and beyond.Quantum,2, 79.
+Priem, J., Piwowar, H., & Orr, R. (2022, June). OpenAlex: A fully-open index of scholarly works,
+authors, venues, institutions, and concepts.
+Rzhetsky, A., Foster, J. G., Foster, I. T., & Evans, J. A. (2015). Choosing experiments to
+accelerate collective discovery.Proceedings of the National Academy of Sciences,112(47),
+14569–14574.
+Salatino, A. A., Osborne, F., & Motta, E. (2017). How are topics born? Understanding the
+research dynamics preceding the emergence of new areas.PeerJ Computer Science,3, e119.
+Schot, J., & Steinmueller, W. E. (2018). Three frames for innovation policy: R&D, systems of
+innovation and transformative change.Research Policy,47(9), 1554–1567.
+Shi, F., & Evans, J. (2023). Surprising combinations of research contents and contexts are related
+to impact and emerge with scientific outsiders from distant disciplines.Nature Communications,
+14(1), 1641.
+Sinatra, R., Wang, D., Deville, P., Song, C., & Barab ´asi, A. -L. (2016). Quantifying the evolution
+of individual scientific impact.Science,354(6312), aaf5239.
+Strumsky, D., Lobo, J., & Tainter, J. A. (2010). Complexity and the productivity of innovation.
+Systems Research and Behavioral Science,27(5), 496–509.
+Uzzi, B., Mukherjee, S., Stringer, M., & Jones, B. (2013). Atypical Combinations and Scientific
+Impact.Science,342(6157), 468–472.
+Veugelers, R., & Wang, J. (2019). Scientific novelty and technological impact.Research Policy,
+48(6), 1362–1372.
+Wagner, C. S., Whetsell, T. A., & Mukherjee, S. (2019). International research collaboration:
+Novelty, conventionality, and atypicality in knowledge recombination.Research Policy,48(5),
+1260–1270.
+Wang, M., Yu, G., & Yu, D. (2008). Measuring the preferential attachment mechanism in citation
+networks.Physica A: Statistical Mechanics and its Applications,387(18), 4692–4698.
+Wu, L., Wang, D., & Evans, J. A. (2019). Large teams develop and small teams disrupt science
+and technology.Nature,566(7744), 378–382.
+Youn, H., Strumsky, D., Bettencourt, L. M. A., & Lobo, J. (2015). Invention as a combinatorial
+process: Evidence from US patents.Journal of The Royal Society Interface,12(106), 20150272.
+Zhang, F., & Wu, S. (2024). Predicting citation impact of academic papers across research areas
+using multiple models and early citations.Scientometrics,129, 4137–4166.
+12

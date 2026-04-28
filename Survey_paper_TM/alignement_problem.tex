@@ -1,0 +1,102 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{enumitem}
+
+\providecommand{\PARstart}[2]{\textbf{#1}#2}
+
+\begin{document}
+
+\title{Aligning Target, Model, and Evaluation for Emergence Detection}
+\author{Paul Bagourd}
+\maketitle
+
+\begin{abstract}
+Technology Monitoring (TM) is a co-dependent system of five bricks: defining the target indicator, (optionally) choosing a representation (time series, graphs), identifying trends (convergence, hype, maturity), (optionally) predicting those trends with an appropriate likelihood/loss/architecture, and deciding or evaluating with metrics and visualizations that reflect the intended use. Misalignment across these bricks undermines statistical stability, decision relevance, and perceived performance. This note lays out a compact alignment scheme with quantitative examples.
+\end{abstract}
+
+\section{General framework}
+\PARstart{E}{mergence} pipelines interlock five bricks:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Define the indicators (indicators to look at).}
+    \item \textbf{(Optional) Choose a suitable representation (time series, graphs).}
+    \item \textbf{Identify trends (technology convergence, hypes, maturity).}
+    \item \textbf{(Optional) Predict the trends (model, loss, architecture).}
+    \item \textbf{Decide/evaluate (thresholds, top-$K$, metrics, visualization).}
+\end{enumerate}
+Each brick needs dedicated methods but must stay aligned with the others: the target choice sets noise, rarity, and scale, constraining feasible likelihoods and models; the loss/architecture determines what uncertainty or ranking signals are available to downstream decisions; and decision requirements (e.g., thresholds, top-$K$, visualization needs) feed back into how to formulate a target that is both meaningful and learnable.
+
+\section{Define the Indicator (Target)}
+Choosing what to measure sets noise properties, invariances, and rarity.
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Absolute level $x_t$:} additive noise, scale-dependent.
+    \item \textbf{Growth $\Delta\log(x)$:} scale-invariant, multiplicative noise, heteroscedastic.
+    \item \textbf{Emergence event (binary/ordinal):} strong rarity, class imbalance.
+    \item \textbf{Changepoint:} context-dependent (window, baseline, surprise).
+\end{itemize}
+Practical care: stabilize small denominators via $\Delta\log(x+\epsilon)$; separate relative growth from global impact; define window, thresholds, and minimum persistence.
+
+\section{Choose a Representation (Time Series, Graphs)}
+Representations shape what context the model can use:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Time series:} per-topic sequences of counts, growth, or composite scores; simple, but limited relational context.
+    \item \textbf{Graphs:} citation/co-word/collaboration networks; support convergence and diffusion signals; enable inductive generalization across nodes.
+    \item \textbf{Hybrid:} time-stamped graphs (temporal edges), hypergraphs (multi-entity interactions), and multimodal embeddings.
+\end{itemize}
+Representation choice should match the target and the intended inference (e.g., link prediction vs.\ sequence regression).
+
+\section{Identify Trends (Convergence, Hype, Maturity)}
+Trend identification consumes targets and representations to surface signals:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Convergence:} community evolution, cross-domain link formation, semantic alignment.
+    \item \textbf{Hype/growth:} bursts in $\Delta\log(x)$, accelerating attention, rising venue/funding mix.
+    \item \textbf{Maturity/decline:} plateauing growth, shrinking novelty, declining cross-domain reach.
+\end{itemize}
+Outputs can be descriptive (scores, alerts) or ranked lists for monitoring.
+
+\section{Predict Trends (Family, Loss, Architecture)}
+The (optional) prediction step extends identification into the future; the target dictates the likelihood, loss, and backbone.
+\subsection{Likelihood Family}
+Gaussian (levels or smoothed log-diffs), Poisson/NB with offset $\log x_{t-1}$ (counts/growth), hurdle or zero-inflated NB (many zeros), hazard or temporal point processes (ruptures).
+\subsection{Losses}
+Huber/RMSLE (robust regression), Poisson/NB NLL (counts), BCE/Focal (rare events), pairwise/listwise (if deliverable is ranking), quantile/pinball (uncertainty).
+\subsection{Architectures}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Snapshots:} GraphSAGE/GCN + GRU/TCN; graph transformers for long-range dependencies.
+    \item \textbf{Timestamped events:} TGAT/TGN (temporal memory), temporal Hawkes processes for intensity/rupture.
+    \item \textbf{Rarity/activation:} two-stage hurdle (activation then amplitude).
+\end{itemize}
+Attention: heteroscedastic heads $(\mu,\sigma)$ or quantiles; inductive/cold-start (GraphSAGE + features); rarity handling (focal, reweighting, hard negatives).
+
+\section{Decide and Evaluate (Use, Metrics, Visualization, Calibration)}
+The final use should drive the metric and the visualization substrate.
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Decisions:} trigger thresholds, top-$K$ watchlists, prioritization.
+    \item \textbf{Metrics:} RMSE/RMSLE (regression), AUPRC/F1 (rare events), NDCG/MAP (ranking), NLL and calibration (probabilistic scores).
+    \item \textbf{Visualization:} dashboards with calibrated scores, reliability plots, trend curves with confidence bands, alert timelines, cost-benefit panels, and graph visualizations (community layouts, edge/attention heatmaps) to support decisions.
+    \item \textbf{Stratification:} report by scale bins (initial level), prevalence, domain segments.
+    \item \textbf{Robustness:} intervals (MC dropout, ensembles), sensitivity to window and $\epsilon$.
+\end{itemize}
+Ensure loss--metric coherence and provide actionable interpretability (reliability plots, cost-benefit of alerts).
+
+\section{Alignment Schema (Co-Design)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Target:} specify support, scale, rarity, window.
+    \item \textbf{Representation:} choose sequence vs.\ graph vs.\ hybrid to match context and task.
+    \item \textbf{Identification:} define trend signals (convergence, hype, maturity) and outputs (scores, alerts, rankings).
+    \item \textbf{Prediction:} pick the likelihood, loss, and backbone for the target and use; match time structure (snapshots vs events) and output type (regression/classification/ranking/hazard).
+    \item \textbf{Decision/Metrics:} measure what is actually used (top-$K$, thresholds); stratify; calibrate; ensure visualization supports decisions.
+    \item \textbf{Loop:} if one brick changes, revisit the others.
+\end{itemize}
+
+\section{Compact Examples}
+\subsection{Identify the Next 100 Concepts That Explode}
+Target: $\Delta\log(x)$ over 3--6 months. Model: GraphSAGE+GRU or TGAT. Loss: pairwise ranking (warm-up Huber). Eval: NDCG@K / Recall@K, stratified by initial level; calibrate scores.
+\subsection{Predict Future Volume}
+Target: $x_{t+\Delta}$. Model: NB with offset $\log x_t$, heteroscedastic head. Eval: RMSLE, NLL, reliability; report by scale bins.
+\subsection{Detect a Rupture}
+Target: changepoint (residual vs smoothed baseline). Model: TGN + hazard (THP) or binary classifier. Eval: AUPRC, alert delay, alarm cost.
+
+\section{Key Message}
+Design each brick separately, but deploy them jointly: alignment across target, model, and evaluation governs scientific validity, statistical stability, and operational usefulness.
+
+\end{document}

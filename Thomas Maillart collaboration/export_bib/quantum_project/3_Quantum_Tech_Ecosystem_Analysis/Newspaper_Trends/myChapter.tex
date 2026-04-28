@@ -1,0 +1,146 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \documentclass[graybox]{svmult}
+% %
+% %% choose options for [] as required from the list
+% %% in the Reference Guide
+% %
+% \usepackage{mathptmx}       % selects Times Roman as basic font
+% \usepackage{helvet}         % selects Helvetica as sans-serif font
+% \usepackage{courier}        % selects Courier as typewriter font
+% \usepackage{type1cm}        % activate if the above 3 fonts are
+%                              % not available on your system
+% %
+% \usepackage{makeidx}         % allows index generation
+% \usepackage{graphicx}        % standard LaTeX graphics tool
+% %                             % when including figure files
+% \usepackage{multicol}        % used for the two-column index
+% \usepackage[bottom]{footmisc}% places footnotes at page bottom
+% %
+% %% see the list of further useful packages
+% %% in the Reference Guide
+% %
+% %\makeindex             % used for the subject index
+% %                       % please use the style svind.ist with
+% %                       % your makeindex program
+% %
+% %%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% \begin{document}
+
+\title{Quantum Insights in Finance: Analyzing Trends via Newspaper Headlines}
+% Use \titlerunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+\author{Evgueni Rousselot, Julian Jang-Jaccard, Loïc Maréchal, Alain Mermoud}
+% Use \authorrunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+
+% First Author
+\institute{{Evgueni Rousselot} \at{Cyber-Defence Campus, Lausanne, Switzerland}, \email{evgueni.rousselot@ar.admin.ch}
+\and {Julian Jang-Jaccard} \at{Cyber-Defence Campus, Lausanne, Switzerland}, \email{julian.jang-jaccard@ar.admin.ch}
+\and {Loïc Maréchal} \at{HEC, Lausanne, Switzerland}, \email{loic.marechal@unil.ch}
+\and {Alain Mermoud} \at{Cyber-Defence Campus, Lausanne, Switzerland}, \email{alain.mermoud@ar.admin.ch}
+}
+
+\maketitle
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Your text goes here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introduction}
+Analyzing financial newspaper headlines can be a strategic approach to monitoring technology trends. Financial news sources often act as early indicators of emerging technologies that have the potential to disrupt markets and industries. By investigating headlines related to quantum technologies in financial newspapers, one can gain insights into the technology's perceived interest, impact, and market sentiments. These insights provide a valuable lens through the evolving landscape of quantum technologies. 
+This approach not only provides insights into how the technology is received in the financial market but also illuminates broader market perceptions and expectations, extending to sectors like defence. Thus, financial newspaper headlines serve as a valuable resource for staying informed about trends in quantum technology.
+
+\section{Analysis}
+In our study, we employed the financial information platform Refinitiv Eikon\footnote{https://eikon.refinitiv.com/} to gather news headlines from January 2017 to October 2023, focusing specifically on news items related to quantum topics. The quantum topics stem from two primary branches of quantum technologies, which we believe hold substantial potential for significantly impacting cyber defence capabilities.
+
+\begin{itemize}
+
+\item \textbf{Quantum Computing} explores the principles of quantum mechanics to perform computations using quantum bits or qubits, capable of existing in multiple states simultaneously due to superposition. %This unique property enables quantum computers to execute certain calculations exponentially faster than classical computers, holding significant promise for solving complex problems in optimization and simulation. 
+\item \textbf{Quantum Communication} leverages the principles of quantum mechanics to facilitate secure communication between parties. %Notably, Quantum Key Distribution (QKD) is an application within this branch where quantum properties, such as entanglement, are harnessed to create cryptographic keys that are inherently secure.
+\end{itemize}
+
+%The subsequent sections discuss the different aspects of quantum trends, examining them through the analysis of approximately 4,000 headlines.
+
+\subsection{Quantum Coverage}
+We conducted an analysis of trends and growth patterns, examining the frequency of coverage for quantum topics over time. This included identifying any notable spikes (or declines) and an overall assessment of the trajectory.
+\begin{figure}[h]
+  \centering
+\includegraphics[width=1.0\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Newspaper_Trends/img/all_keywords.png}
+  \caption{Growth Patterns Over Last 7 Years (2017 - 2023).}
+  \label{fig:growth_pattern}
+\end{figure}
+
+The results depicted in Fig. \ref{fig:growth_pattern} illustrate the growth pattern of quantum topics mentioned in news headlines. From this graph, we derive the following insights.
+
+\begin{itemize}
+\item 
+There is a significant upward growth rate in the quantum topics mentioned in news headlines - approximately averaging 250\% growth every 2 years. This trend illustrates the robust and growing interest in quantum technologies within the financial market over the years.
+\item We observe a significant spike in interest each time a quantum breakthrough is achieved. For instance:
+\begin{itemize}
+\item 
+
+The surge in 2019 may be attributed to the moment when Google AI Quantum claimed Quantum Supremacy \citeNewsTrend{arute2019quantum}, demonstrating that quantum computers could solve certain problems exponentially faster than the best classical computers.
+\item In 2020, researchers at Yale University \citeNewsTrend{campagne2020quantum} demonstrated a new error correction method crucial for preserving quantum states and ensuring the reliability of quantum computations. This method addresses the persistent challenges posed by noise and errors, which have been significant obstacles to the advancement of quantum \citeNewsTrend{vasconcelos2020quantum}.
+\item 
+The surge in mid-2022 may be due to the demonstration of an experimental realization of fault-tolerant quantum \citeNewsTrend{postler2022demonstration}, proving that quantum scalability is possible, bringing the full potential of quantum computing one step closer.
+\end{itemize}
+\end{itemize}
+
+\subsection{Top Quantum Topics}
+
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=1.0\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Newspaper_Trends/img/bar.png}
+  \caption{Top Most Mentioned Quantum Topics.}
+  \label{fig:top_topics}
+\end{figure}
+As shown in Fig. \ref{fig:top_topics}, the top 5 most mentioned quantum topics are related to quantum communications (i.e., quantum\_cryptography, quantum\_communication, quantum\_key\_distribution, quantum\_entanglement, quantum\_internet). This indicates a heightened focus on securing and advancing communication technologies within the financial sector. The prominent mention of quantum cryptography and key distribution reflects a strategic interest in leveraging quantum technologies to support the security of financial transactions and communications, especially in response to the potential threat quantum computers pose to conventional cryptographic methods \citeNewsTrend{orus2019quantum,reding2020science}. This emphasis on quantum communication topics reflects a recognition within the financial industry of the pivotal role quantum technologies can play in safeguarding communication networks and ensuring the integrity of sensitive financial data
+\citeNewsTrend{egger2020quantum, krelina2021quantum}.
+
+\subsection{Topic Correlations}
+We explored the interdependencies among quantum topics by utilizing cosine similarity, assessing the closeness of their relationships based on shared content as they appear in the news headlines. To enrich the semantic understanding of each topic, we augmented their content by incorporating descriptions sourced from Wikipedia.
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=1\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Newspaper_Trends/img/heatmap.png}
+  \caption{Topic Correlation using cosine similarity.}
+  \label{fig:topic_relation}
+\end{figure}
+
+Here are a few insights we derived from analyzing Fig. \ref{fig:topic_relation}
+
+\begin{itemize}
+\item With the highest correlation score of 0.76 between quantum\_cryptography and quantum\_key\_distribution, it is evident that there is a strong interest in quantum cryptography as a means of protection from potential quantum attacks, where quantum key distribution (QKD) appears to be perceived as a practical implementation of this interest.
+
+\item The second and third highest correlations, at 0.72 and 0.62 respectively, between quantum\_algorithms and quantum\_machine\_learning, in conjunction with quantum\_computing, indicate a keen interest in quantum speedup. This interest enables financial markets to process vast amounts of data rapidly and accurately, optimizing investment decisions and facilitating risk analysis—a task traditionally considered one of the most challenging aspects of the finance sector \citeNewsTrend{whitepaper}.
+\end{itemize}
+
+\subsection{Trends}
+Analyzing the trends in quantum finance within news headlines reveals several key insights.
+\begin{itemize}
+\item
+The concentration of the top 5 most mentioned quantum topics around quantum communications suggests that the financial sector recognizes the immediate value of quantum security in its efforts to strengthen protection against potential quantum threats.
+
+\item The increasing number of news headlines related to quantum entanglement and quantum internet points to a growing interest in futuristic communication technologies. Quantum entanglement, where particles share states across any distance, offers instantaneous correlation \citeNewsTrend{krelina2021quantum}. This unique feature can enhance ultra-secure communication, as any attempt to intercept or eavesdrop would disturb the entangled particles, alerting users to potential security breaches. Quantum internet, built on entangled quantum bits or qubits \citeNewsTrend{krelina2021quantum}, facilitates secure and efficient quantum information transmission on a larger scale. These quantum topics have the potential to redefine the transmission and security of financial and sensitive information on a large scale, introducing a new era of communication technologies with heightened security and efficiency.
+
+\item There is also a steady growing interest in quantum algorithms and quantum machine learning. Quantum algorithms can solve complex computational problems faster than classical counterparts, facilitating faster and more accurate analyses of large datasets, optimized investment strategies, and improved risk management \citeNewsTrend{whitepaper}. The combination of quantum computing with machine learning techniques, known as quantum machine learning, has the potential to outperform classical methods, providing more accurate predictions and revealing hidden patterns in financial data. The financial sector is keen on leveraging these quantum technologies to gain a competitive edge by making faster and more informed decisions.
+\end{itemize}
+
+\section{Recommendation for Switzerland}
+The defense sector can derive meaningful recommendations from the quantum insights gained in the finance sector. By prioritizing the adoption of quantum cryptography, the defense industry can support privacy and enhance the security of sensitive communications. Additionally, integrating quantum machine learning algorithms into defense can enable faster identification of unusual patterns or behaviors associated with cyber threats \citeNewsTrend{krelina2021quantum}. It also improves threat intelligence analysis by uncovering subtle correlations and hidden patterns in complex cybersecurity data, facilitating more effective and adaptive responses to cyber threats \citeNewsTrend{krelina2021quantum}. Strategic investments in quantum computing infrastructure can enhance the defense sector by enabling advanced modeling and simulations. This includes simulating complex cybersecurity scenarios to identify vulnerabilities and conducting war gaming scenarios and strategy simulations, providing more realistic insights into potential outcomes of military operations \citeNewsTrend{krelina2021quantum}.
+
+\section{Conclusion}
+This chapter analyses quantum trends in finance news headlines, highlighting a robust and growing interest in quantum technologies. With an average growth rate of 250\% every two years since 2017, there is a noticeable surge in interest with each quantum milestone. Quantum communication-related topics are most mentioned in the headlines, reflecting a keen interest in securing financial transactions in the near term. Additionally, there is growing interest in futuristic communication technologies such as quantum entanglement and quantum internet. Quantum algorithms and machine learning are gaining traction, offering potential solutions for finance risk management and the creation of innovative products. Drawing from the quantum insights in the finance sector, the defense industry can enhance privacy through quantum cryptography and drive innovation with quantum machine learning algorithms. Additionally, investments in quantum computing infrastructure can support advanced modeling and simulations for defense applications.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyleNewsTrend{unsrt}
+\bibliographyNewsTrend{3_Quantum_Tech_Ecosystem_Analysis/Newspaper_Trends/myChapter_ref}
+
+%% to cite use: ~\cite{}

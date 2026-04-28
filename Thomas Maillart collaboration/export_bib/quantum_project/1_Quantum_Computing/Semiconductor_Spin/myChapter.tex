@@ -1,0 +1,238 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \documentclass[graybox]{svmult}
+% %
+% %% choose options for [] as required from the list
+% %% in the Reference Guide
+% %
+% \usepackage{mathptmx}       % selects Times Roman as basic font
+% \usepackage{helvet}         % selects Helvetica as sans-serif font
+% \usepackage{courier}        % selects Courier as typewriter font
+% \usepackage{type1cm}        % activate if the above 3 fonts are
+%                              % not available on your system
+% %
+% \usepackage{makeidx}         % allows index generation
+% \usepackage{graphicx}        % standard LaTeX graphics tool
+% %                             % when including figure files
+% \usepackage{multicol}        % used for the two-column index
+% \usepackage[bottom]{footmisc}% places footnotes at page bottom
+% \usepackage{graphicx}
+% \usepackage{booktabs}
+% \usepackage{array}
+% \usepackage{amsmath}
+% \usepackage{hyperref} 
+% %
+% %% see the list of further useful packages
+% %% in the Reference Guide
+% %
+% %\makeindex             % used for the subject index
+% %                       % please use the style svind.ist with
+% %                       % your makeindex program
+% %
+% %%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% \begin{document}
+
+\title{Quantum Computing with Semiconductor Spin}
+% Use \titlerunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+\author{Santhanu Panikar Ramanandan and Anna Fontcuberta i Morral}
+% Use \authorrunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+
+% First Author
+
+\institute{{Santhanu Panikar Ramanandan} \at{Laboratory of semiconductor materials - EPFL, Switzerland}, \email{santhanu.ramanandan@epfl.ch}
+\and {Anna Fontcuberta i Morral} \at{Laboratory of semiconductor materials - EPFL, Switzerland}, \email{anna.fontcuberta-morral@epfl.ch}}
+
+\maketitle
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Your text goes here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+{Developing a universal quantum computer that can solve complex problems beyond the reach of classical computers is an open challenge. Achieving this requires integrating a large number of qubits into a quantum processor, much like integrating millions of transistors in a silicon chip. Among the available quantum computing approaches, semiconductor spin qubit technology has a unique advantage in scaling up to larger quantum systems as it builds on well-established semiconductor chip processing technology. This chapter aims to provide a comprehensive overview of semiconductor spin qubit technology for non-specialists. The chapter begins by explaining the operational principles of spin qubit systems. It then introduces different types of spin qubits and commonly used terminologies, assesses the performance metrics, and compares them with other quantum computing technologies. Active research activities in academia and industry are also discussed. Finally, the chapter reviews recent trends in spin qubit research and offers practical recommendations.} %to support Switzerland’s% spin qubit research ecosystem.}
+\end{abstract}
+\newpage
+\section{Introduction}
+ Quantum computing is a rapidly advancing field of research with several promising technological approaches. The most promising technologies involve superconducting qubits, photonics, trapped ion or atom qubits, and semiconductor spin qubits. A list of start-ups and established companies working in these areas can be found in Ref~\citeSpin{quantum_insider_2023}. This chapter focuses on semiconductor spin qubit technology and provides an overview of the field for a non-specialist. Unlike superconducting qubits, used by IBM~\citeSpin{gambetta2020ibm} and Google~\citeSpin{arute2019quantum}, or trapped ion technology, employed by Quantinuum \citeSpin{decross2024computational} and IonQ~\citeSpin{linke2017experimental}, semiconductor spin qubit technology utilizes the well-established semiconductor chip fabrication process. This compatibility with existing industrial infrastructure renders semiconductor spin qubits particularly attractive for building large-scale quantum processors.
+ 
+To understand the working principle of semiconductor spin qubits, the reader is invited to imagine an isolated electron in a semiconductor as a tiny compass needle. The spin state of an electron can be visualized as the direction in which the electron `spins' around its axis. Much like a compass needle that can point north or south, an electron’s spin can also point `up' or `down' in a magnetic field. These two orientations represent the possible states of a qubit, analogous to how classical computers use 0 and 1 to store information. Unlike a compass needle, quantum mechanics allows the spin of an electron to be in a superposition of both states.
+
+Extending from the success of the semiconductor transistor, the concept of semiconductor spin qubit quantum computing was first introduced by Daniel Loss (University of Basel, Switzerland) and David P. DiVincenzo (RWTH Aachen, Germany) in 1998~\citeSpin{loss1998quantum}. In this theoretical work, they proposed using the spin of an electron confined within a semiconductor quantum dot to define a quantum bit (qubit).
+\begin{figure}
+	\centering
+	\includegraphics[width=1\columnwidth]{1_Quantum_Computing/Semiconductor_Spin/Book_1.pdf}   
+	\caption{\label{fig:Figure1} (a) Schematic of a transistor in the `on' state: a positive voltage applied to the gate attracts electrons into the semiconductor channel, turning the transistor on. (b) Schematic of the `off' state: a negative gate voltage removes electrons, emptying the semiconductor channel and turning the transistor off. (c) Schematic of a semiconductor quantum dot, where a series of local gate electrodes are used to isolate a single electron.} 
+\end{figure}
+
+Electrons in semiconductors are negatively charged particles, and their movement can be controlled electrostatically by applying a voltage. For example, in transistors used in semiconductor chips, the polarity of the voltage applied to the gate electrode switches the transistor on or off, as shown in Fig~\ref{fig:Figure1}. A positive gate voltage attracts electrons into the semiconductor, turning the device on (Fig~\ref{fig:Figure1} a), while a negative gate voltage removes electrons, turning it off (Fig~\ref{fig:Figure1} b).
+
+Similarly, in a semiconductor quantum dot device, multiple nanoscale gate electrodes are placed next to each other, as shown in Fig~\ref{fig:Figure1} c. By applying appropriate voltages to these gates, a single electron is trapped in a small region under one of them. These localized regions are called quantum dots, and they isolate electrons from the rest of the material.
+
+Once an electron is trapped, a static magnetic field is applied to split the energy levels of the spin-up and spin-down states. A transverse alternating magnetic or electric field is then applied to rotate the spin states, allowing precise manipulation of the qubit's spin state. After each operation, the final state of the qubit is read out by monitoring the current flowing out of the quantum dot. A measurable current is produced if the electron is in the spin-up state, whereas no current flows if the electron remains in the spin-down state. 
+
+\section{Analysis}
+Today, several types of semiconductor-based spin qubits exist. They all share the same fundamental physical principles for initializing, manipulating, and reading quantum information. This section provides an overview of various spin qubit systems, introduces key terminologies and performance metrics, and concludes with a comparison of these metrics. %in Section 1.2.8.
+
+\subsection{Types of Semiconductor Spin Qubits}
+The initial concept of a spin qubit involved a single electron trapped in a semiconductor quantum dot. Over time, other spin qubit types have emerged that involve other kinds of particles, such as holes or nuclear particles, and that use diverse semiconductor material systems. 
+
+\begin{itemize} \item \textbf{Electron spin qubits}: These qubits utilize the spin states of an electron to represent a quantum bit. \item \textbf{Hole spin qubits}: These qubits use the spin states of a hole, the positively charged counterpart of an electron, to define a quantum bit. \item \textbf{Nuclear spin qubits}: These qubits rely on the spin states of an atomic nucleus to define a quantum bit. \end{itemize}
+
+Among the available systems, the most promising today correspond to electron spin qubits in silicon~\citeSpin{vandersypen2019quantum} and hole spin qubits in germanium~\citeSpin{scappucci2021germanium}. The rest of this chapter will focus on these two systems. 
+
+\subsection{Physical qubit yield, reliability and connectivity}
+Semiconductor spin qubit systems are fabricated using state-of-the-art semiconductor fabrication technology, identical to the one that produces transistors in silicon chips. The maturity of this fabrication process greatly impacts the yield and reliability of physical qubits. As a result, spin qubits fabricated in university cleanrooms may suffer from large device-to-device variations, which limit the yield. Much faster progress is to be made by the application of industrial-standard processes for device fabrication to increase wafer-scale yield and reliability of spin qubits. In this regard, Intel Corporation, in collaboration with QuTech, has recently demonstrated the fabrication of electron spin qubits in silicon, utilizing their 300 mm semiconductor manufacturing facility~\citeSpin{zwerver2022qubits}. The Interuniversity Microelectronics Centre (IMEC) in Belgium has also adapted its 300 mm silicon wafer fabrication flow specifically for electron spin qubits\citeSpin{li2020flexible}. Additionally, ongoing research at CEA-Leti’s Institute in Grenoble, France~\citeSpin{bedecarrats2021new}, and IBM Research  Zurich~\citeSpin{fuhrer2022spin} also aims to leverage industrial-scale processing to realize qubits.
+
+Nevertheless, building a scalable quantum processor requires not only increasing the number of qubits but also achieving high qubit connectivity. Common approaches to establishing connectivity between nearby qubits depend on a close proximity of 100-200 nanometers (nm). The large number of metallic gates needed to surround each qubit for precise control makes scaling beyond small arrays challenging. Maintaining high qubit connectivity continues to be a significant hurdle, and various strategies are being explored to enable connectivity between qubits spaced 10-250 micrometers (µm) apart. Recently, a crucial milestone was reached in this area with the demonstration of long-distance qubit connectivity using virtual photons~\citeSpin{dijkema2024cavity,borjans2020resonant}. However, further development is necessary to improve the accuracy and reliability of such long-distance qubit operations.
+
+QuTech Delft has made notable advancements in the field by demonstrating a 4-qubit quantum processor using hole spin qubits~\citeSpin{hendrickx2021four} and a 6-qubit quantum processor utilizing electron spin qubits~\citeSpin{philips2022universal}. While these achievements are significant, these numbers are still modest compared to other qubit technologies. For instance, IBM has recently announced their  1,121 superconducting qubits quantum processor ``Condor"~\citeSpin{gambetta2020ibm}. Quantinuum has also launched its 56 qubit quantum processor based on trapped ion technology~\citeSpin{decross2024computational}.
+
+\subsection{Coherence times}
+The coherence time is a measure of how long the quantum information can be retained by the spin states. Semiconductor spin qubits have two relevant coherence times, \(T_1\) and \(T_2\). 
+\begin{itemize}
+    \item \textit{\(T_1\), or energy relaxation time}, is the time a spin qubit can stay in the high-energy state (spin up) before relaxing to the ground state (spin down). 
+    \item \textit{\(T_2\), or dephasing time}, refers to the time taken to fully randomize a qubit's initial state. \(T_2\) also defines the duration over which a spin qubit can be coherently manipulated. Typically, \(T_2\) is shorter than \(T_1\) and is the limiting factor for many quantum operations. For electron spin qubits, \(T_2\) can reach nearly 100 microseconds~\citeSpin{veldhorst2014addressable}, while for hole spin qubits, the record \(T_2\) is 17.6 microseconds~\citeSpin{hendrickx2024sweet}. For comparison, state-of-the-art superconducting qubits reach coherence times exceeding 1 millisecond~\citeSpin{krasnok2023advancements}, and trapped ion qubits have the highest coherence time, reaching up to 50 seconds~\citeSpin{bruzewicz2019trapped}. 
+
+\end{itemize}
+
+\noindent\textbf{Sources of qubit decoherence:} Spin qubits are extremely fragile and sensitive to local electric and magnetic fluctuations within the host semiconductor material. This leads to qubit decoherence, or the loss of quantum information. The two primary sources of decoherence in spin qubits are charge noise and hyperfine noise. Charge noise results from local fluctuation in the electric field, often caused by defects and impurities in the device. Improving the quality of semiconductor materials and refining fabrication processes can help to reduce charge noise. Hyperfine noise arises from interactions between the spin state of the qubit and magnetic fluctuations caused by nearby atomic nuclei. Isotopically enriching the host semiconductor material with nuclear spin-free isotopes can suppress hyperfine noise and extend coherence times. As an illustration of this effect, the switch from a nuclear spin-rich GaAs semiconductor system to an isotopically purified \(^{28}\text{Si}\) system for electron spin qubits resulted in four orders of magnitude increase in coherence time~\citeSpin{veldhorst2014addressable}. 
+
+\subsection{Fidelity}
+Fidelity measures how closely an actual qubit operation matches the desired result. The two commonly reported metrics for fidelity values are single-qubit gate fidelity and two-qubit gate fidelity.
+
+\begin{itemize}
+    \item \textbf{ The single qubit gate fidelity} indicates the accuracy of an operation involving a single qubit. For electron spins in silicon, these values have already surpassed 99.9\%~\citeSpin{yoneda2018quantum}. Recently, hole spin qubits in germanium have also achieved a single-qubit gate fidelity of 99.9\%~\citeSpin{wang2024operating}. The reported fidelity values for single-qubit operation are comparable to those achieved in superconducting and trapped ion qubits.
+    \item \textbf{The two-qubit fidelity} values for electron spin qubit typically range from 92\% to 98\%. Recently, the Australian company Diraq Quantum and a few other research groups~\citeSpin{tanttu2024assessment,mills2022two} have reported two-qubit gate fidelity exceeding 99\%. While these values obtained for electron spin qubits in silicon are comparable with those on superconducting qubits, they still lag behind those reported for trapped ion qubits. There are no reports on the two-qubit gate field for Hole spin qubits.
+\end{itemize}
+
+\subsection{Operational speed}
+In a spin qubit system, the operational speed (or gate time) typically refers to how quickly a gate operation can be executed. A faster operational speed means a large number of operations can be performed before the qubits lose their quantum information. Spin qubits benefit from relatively high operational speeds, enabling them to compete with superconducting qubits in gate times. Single-qubit operations typically occur within tens of nanoseconds, and two-qubit operations take between hundreds of nanoseconds to a few microseconds~\citeSpin{stano2022review}.
+
+\subsection{Scaling up to larger systems}
+
+Semiconductor quantum dots have an exceptionally small footprint, with a single electron qubit typically occupying an area of about 20 nm x 20 nm~\citeSpin{vandersypen2019quantum}. This small size enables the potential integration of billions of qubits, similar to the billions of transistors on a silicon chip. However, scaling up to larger systems also requires the establishment of quantum links between distant qubits to improve qubit connectivity and enable quantum entanglement throughout the system.
+
+The current strategy for scaling up involves creating a two-dimensional array, similar to the crossbar technology used in display screens. The qubits in the 2D array are coupled via exchange interaction. This method is expected to increase the number of interconnected qubits up to 1,024~\citeSpin{vandersypen2017interfacing}. Further scaling requires the connection of distant 2D arrays of qubits over long distances using quantum links. One of the most promising approaches for long-distance quantum links is using a microwave photon in a superconducting resonator, the so-called quantum bus~\citeSpin{vandersypen2017interfacing}. Research groups from TU Delft~\citeSpin{samkharadze2018strong}, Princeton University~\citeSpin{mi2018coherent}, and ETH Zurich~\citeSpin{landig2018coherent} have demonstrated strong spin-photon coupling for electron spin qubits. Recently, this milestone was achieved by a research group from EPFL for hole spin qubits in germanium~\citeSpin{de2024strong}.
+
+\subsection{Maturity}
+While the spin-based semiconductor platform shows strong potential for large-scale integration due to its compatibility with silicon semiconductor technology, the field remains in its early stages. Over the past 25 years, the spin qubit technology has shown steady progress in the fabrication of the semiconductor quantum dots, control and manipulation of the spin qubits, and readout. A primary factor limiting their progress has been the development of suitable semiconductor materials to host spin qubits. Recent advancements in isotopically enriched host semiconductor material have sharply increased the prospect of semiconductor spin qubit technology. Table~\ref{tab:metrics_combined} summarizes the state-of-the-art spin qubit performance. %\citeSpin{stano2022review}.
+
+
+% \begin{table}[ht]
+% \centering
+% \renewcommand{\arraystretch}{1.5} 
+% \caption{Performance metrics for electron spin qubits in silicon and hole spin qubits in germanium based on data from \protect\citeSpin{stano2022review}}
+% \fontsize{9}{11}\selectfont
+% \begin{tabular}{p{3.7cm}|p{4cm}|p{3.3cm}} 
+
+% \hline
+% \multicolumn{3}{c}{\textbf{Electron Spin Qubits}} \\ \hline
+% \textbf{Metric} &  & \textbf{Comment} \\ \hline
+% T1 relaxation time & \centering 1 ms -- 1 s & Isotopically enriched $^{28}$Si \\ 
+% T2 dephasing time & \centering 10 \textmu s -- 1 ms & Obtained using Hahn echo \\ 
+% Single qubit fidelity (gate time) & \centering 99.9\% (100 ns - 1 \textmu s) &  \\ 
+% Two qubit fidelity (gate time) & \centering 99\% (100 ns - 1 \textmu s) & Recently achieved \\ 
+% Number of spin qubits & \centering 6 &  \\ \hline
+% \multicolumn{3}{c}{\textbf{Hole Spin Qubits }} \\ \hline
+% \textbf{Metric} & & \textbf{Comment} \\ \hline
+% T1 relaxation time & \centering 1 \textmu s -- 10 ms & In natural Ge \\ 
+% T2 dephasing time & \centering 10 \textmu s& Obtained using Hahn echo \\ 
+% Single qubit fidelity (gate time) & \centering 99.9\% (20 ns) &  \\ 
+% Two qubit fidelity (gate time) & \centering 75 ns & No report on fidelity yet \\ 
+% Number of spin qubits & \centering 4 &  \\ \hline
+% \end{tabular}
+
+% \label{tab:metrics_combined}
+% \end{table}
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\caption{Performance metrics for electron spin qubits in silicon and hole spin qubits in germanium based on data from \protect\citeSpin{stano2022review}.}
+\fontsize{9}{11}\selectfont
+\begin{adjustbox}{width=\textwidth,center}
+\begin{tabular}{|p{3.7cm}|p{4cm}|p{3.3cm}|}
+\hline
+\multicolumn{3}{|c|}{\textbf{Electron Spin Qubits}} \\
+\hline
+\textbf{Metric} & \textbf{Value} & \textbf{Comment} \\
+\hline
+T$_1$ relaxation time & 1 ms-1 s & Isotopically enriched $^{28}$Si \\
+\hline
+T$_2$ dephasing time & 10~\textmu s-1 ms & Obtained using Hahn echo \\
+\hline
+Single qubit fidelity (gate time) & 99.9\% (100 ns-1~\textmu s) &  \\
+\hline
+Two qubit fidelity (gate time) & 99\% (100 ns-1~\textmu s) & Recently achieved \\
+\hline
+Number of spin qubits & 6 &  \\
+\hline
+\multicolumn{3}{|c|}{\textbf{Hole Spin Qubits}} \\
+\hline
+\textbf{Metric} & \textbf{Value} & \textbf{Comment} \\
+\hline
+T$_1$ relaxation time & 1~\textmu s-10 ms & In natural Ge \\
+\hline
+T$_2$ dephasing time & 10~\textmu s & Obtained using Hahn echo \\
+\hline
+Single qubit fidelity (gate time) & 99.9\% (20 ns) &  \\
+\hline
+Two qubit fidelity (gate time) & 75 ns & No report on fidelity yet \\
+\hline
+Number of spin qubits & 4 &  \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\label{tab:metrics_combined}
+\end{table}
+
+
+The next steps involve scaling up the number of qubits, which are primarily constrained by the maturity of the device fabrication process and the inherent challenges of achieving high qubit connectivity. Collaborations between academia and industry are expected to address these challenges. With these advances, the spin qubit platform will expand significantly over the next decade.
+
+
+\section{Trends in Semiconductor Spin Qubit Research}
+Research in semiconductor spin qubits is evolving in three main directions. First, the improvement of the qubit performance remains a central focus. Second, efforts are being made to improve qubit connectivity and to create larger spin qubit systems. Third and in parallel to the above, the community continues the development of cryogenic CMOS electronics.
+
+\textbf{Improving Qubit Performance:} As mentioned previously, spin qubit technology is still in its early stages. Current research primarily focuses on enhancing two-qubit gate fidelity by increasing the purity of the host semiconductor material and improving the device quality. To achieve high-quality devices with low charge noise,  universities are increasingly partnering with industry. These collaborations enable high-throughput testing and benchmarking of qubit devices. Notable partnerships include collaborations between QuTech Delft and Intel~\citeSpin{zwerver2022qubits}, the University of Basel, ETH Zurich, and IBM Research Zurich~\citeSpin{camenzind2022hole}, as well as HRL Laboratories and the University of California, Los Angeles (UCLA). A serious challenge is with the accessibility of isotopically purified host materials. Only a few major suppliers exist worldwide. Depending on geopolitical developments, this limited supply chain could hinder further progress. 
+
+\textbf{Scaling to larger Qubit Systems:} Efforts to scale up qubit systems are advancing in two primary directions. The first approach involves utilizing the industrial standard silicon semiconductor process to enable wafer-scale integration of qubit devices. Intel and IMEC have demonstrated the fabrication of electron spin qubits using their 300 mm industrial-scale technology in this direction~\citeSpin{zwerver2022qubits,camenzind2022hole}. Research groups are also investigating different strategies to achieve two-qubit operations over large distances, which could improve qubit connectivity and facilitate more complex quantum architectures~\citeSpin{borjans2020resonant, scarlino2019all,burkard2023semiconductor}. 
+An additional strategy focuses on operating qubits at higher temperatures. These so-called "hot qubits" can operate above 1 K~\citeSpin{camenzind2022hole}. Higher operating temperatures reduce the cooling requirements and could make quantum computing systems more practical and cost-effective.
+
+\textbf{Cryogenic CMOS Electronics:} The initialization, control, and readout of qubits currently rely on bulky high-frequency electronics. Most electronic systems operate at room temperature and are connected to quantum chips maintained at a temperature of 20~mK via long coaxial cables and attenuators, collectively referred to as interconnects. As the number of qubits scales up, the interconnects required for qubit operation also increase. This will lead to a large thermal noise and increase the system's complexity.
+The ongoing research in cryogenic CMOS electronics addresses these challenges by enabling circuits to operate at cryogenic temperatures, typically around 4.2~K instead of room temperature~\citeSpin{charbon2016cryo}. Since spin qubits in silicon can operate above 1~K, cryo-CMOS technology allows for the co-integration of spin qubits and control electronics on the same chip. This approach reduces thermal noise and simplifies the design. 
+
+\section{Recommendations}
+
+% Thanks to Swiss national initiatives such as the Swiss Quantum Commission, the NCCR QSIT, and NCCR SPIN programs, Switzerland has a strong infrastructure and scientific community to succeed in innovation and research in the area of spin qubits.
+
+Scientific advancement strongly relies on cooperation with partners who have complementary skills and knowledge. Strengthening collaboration between industry and academia is crucial for advancing quantum technologies, including semiconductor-based spin qubit technology. In addition, schemes facilitating international cooperation are essential for researchers to stay at the forefront of science. %The Swiss research landscape could further benefit from additional collaborations with global semiconductor leaders and advanced fabrication facilities worldwide. 
+
+
+%\subsection{Implementations (if relevant)}
+%\subsection{Variation and Recommendation (if relevant)}
+\section{Conclusion}
+
+In summary, it can be said that semiconductor spin qubit technology presents a promising way to realize a universal quantum computer. The small size of spin qubits, their fast operational speeds, and compatibility with existing semiconductor manufacturing processes make this technology particularly attractive for scaling up to larger systems. Additionally, the possibility of operating spin qubits at temperatures close to 1~K provides a unique advantage. However, compared to superconducting and trapped ion qubits, semiconductor spin qubits are still at an early stage of development. An important technological hurdle lies in improving the spin qubit yield and connectivity. Ongoing research addresses these challenges and has led to steady progress in qubit performance. Finally, there is an emerging trend for collaboration between industry and academia that offers favorable prospects for the further development of the technology. 
+
+
+\section*{About the Authors}
+
+Santhanu Panikar Ramanandan is a Ph.D. student in the Laboratory of Semiconductor Materials (LMSC) within the Material Science Department at École Polytechnique Fédérale de Lausanne (EPFL) since August 2020. His research centers on creating a scalable material platform based on Germanium nanowires for implementing hole spin qubit logic.
+\\
+\\
+Anna Fontcuberta i Morral is the President of the École Polytechnique Fédérale de Lausanne (EPFL). She earned her physics degree from the University of Barcelona (1997) and a Ph.D. in materials science from École Polytechnique, France (2001). She then moved to the Harry Atwater group at CalTech, where she worked on multijunction solar cells and co-founded Aonex Technologies. In 2005, she became a team leader at the Walter Schottky Institute at Technische Universität München, where she earned a Habilitation in experimental physics in 2009. Since 2008, she has led the Laboratory of Semiconductor Materials at EPFL. Her research focuses on novel semiconductor structures for next-generation energy harvesting and computing applications. She has received several prestigious awards, including the Marie Curie Excellence Grant, an ERC Starting Grant, the SNF Consolidator Grant, and the EPS Emmy Noether Prize. Since 2025, she has served as the President of EPFL.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyleSpin{unsrt}
+\bibliographySpin{1_Quantum_Computing/Semiconductor_Spin/myChapter_ref}
+
+%% to cite use: ~\cite{}

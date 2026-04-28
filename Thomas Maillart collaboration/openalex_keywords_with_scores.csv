@@ -1,0 +1,3752 @@
+work_id,rank,keyword,score
+W3106202032,1,problem addition witness,0.8023
+W3106202032,2,problem local hamiltonian,0.7903
+W3106202032,3,non trivial problem,0.787
+W3106202032,4,hamiltonian problem qma,0.7838
+W3106202032,5,yes separable quantum,0.7819
+W3106202032,6,separable sparse hamiltonian,0.7534
+W3106202032,7,hamiltonian necessarily,0.7473
+W3106202032,8,state energy,0.7346
+W3106202032,9,witness promised separable,0.7345
+W3106202032,10,canonical local,0.7335
+W3106202032,11,qma complete best,0.73
+W3106202032,12,problem defined,0.727
+W3106202032,13,energy answer separable,0.7249
+W3106202032,14,local hamiltonian energies,0.7223
+W3106202032,15,question somewhat different,0.6891
+W3106202032,16,compared local,0.6805
+W3106202032,17,promised,0.6652
+W3106202032,18,study variants,0.627
+W3106202032,19,knowledge,0.6158
+W3106202032,20,hamiltonian qma compared,0.6116
+W3104043416,1,dependent quantum control,0.8263
+W3104043416,2,qubits undergoing,0.8041
+W3104043416,3,unitary time dependent,0.7897
+W3104043416,4,control matrices time,0.7762
+W3104043416,5,dynamically corrected gates,0.7739
+W3104043416,6,simple pulses,0.7599
+W3104043416,7,experimentally relevant spectral,0.7553
+W3104043416,8,state,0.7541
+W3104043416,9,modulated control protocols,0.7536
+W3104043416,10,fidelity control,0.7529
+W3104043416,11,simulations bloch vector,0.7319
+W3104043416,12,complex temporally,0.7284
+W3104043416,13,decoupling incorporating realistic,0.7207
+W3104043416,14,protocols accounting susceptibility,0.6944
+W3104043416,15,derived complex,0.6891
+W3104043416,16,domain filter,0.684
+W3104043416,17,evolution concrete example,0.6809
+W3104043416,18,cartesian directions formulate,0.676
+W3104043416,19,address,0.6626
+W3104043416,20,noise control cartesian,0.658
+W959503921,1,quantum logics,0.8997
+W959503921,2,labyrinth quantum logics,0.8845
+W959503921,3,report quantum logic,0.8684
+W959503921,4,quantum theoretical physics,0.8565
+W959503921,5,arithmetic quantum computer,0.8376
+W959503921,6,quantum computer medicine,0.828
+W959503921,7,logic linear subspace,0.8277
+W959503921,8,charting labyrinth quantum,0.8232
+W959503921,9,logics progress report,0.8227
+W959503921,10,philosophy linguistics physics,0.8161
+W959503921,11,theoretical physics mathematics,0.8114
+W959503921,12,progress report quantum,0.8003
+W959503921,13,science calculus dental,0.7918
+W959503921,14,punctuation epistemology computer,0.7706
+W959503921,15,rubric hilbert,0.7685
+W959503921,16,algebra field space,0.7603
+W959503921,17,dental philosophy linguistics,0.7477
+W959503921,18,space,0.7301
+W959503921,19,charting labyrinth,0.6449
+W959503921,20,dentistry,0.5643
+W4293342650,1,quantum relative entropy,0.8527
+W4293342650,2,classical states,0.8215
+W4293342650,3,new integral,0.8062
+W4293342650,4,quantum measurements concavity,0.796
+W4293342650,5,corresponding infimum pairs,0.7814
+W4293342650,6,complete positivity map,0.7641
+W4293342650,7,bound quantity,0.7623
+W4293342650,8,proved,0.7608
+W4293342650,9,general probabilistic model,0.7506
+W4293342650,10,states applications,0.7438
+W4293342650,11,known data,0.7332
+W4293342650,12,von neumann,0.7235
+W4293342650,13,second higher,0.7185
+W4293342650,14,communication channel,0.7089
+W4293342650,15,tsukada,0.6836
+W4293342650,16,argument hiai ohya,0.6757
+W4293342650,17,prescribed trace,0.6701
+W4293342650,18,based work beigi,0.6166
+W4293342650,19,uller hermes reeb,0.5718
+W4293342650,20,map need,0.5671
+W2948883424,1,successful adiabatic,0.8208
+W2948883424,2,study adiabatic gap,0.7952
+W2948883424,3,escapes initial ground,0.7903
+W2948883424,4,quantum algorithms,0.7795
+W2948883424,5,highly excited states,0.7718
+W2948883424,6,initial ground state,0.7611
+W2948883424,7,escape rate quantifies,0.754
+W2948883424,8,rank perturbations closes,0.7527
+W2948883424,9,bound minimal gap,0.75
+W2948883424,10,qubits behavior transitions,0.7467
+W2948883424,11,algorithm successful failing,0.7401
+W2948883424,12,exhibits phase transition,0.7319
+W2948883424,13,changing energy initial,0.7296
+W2948883424,14,state related notion,0.7019
+W2948883424,15,final hamiltonians natural,0.6913
+W2948883424,16,understanding design efficient,0.6898
+W2948883424,17,ilin,0.6676
+W2948883424,18,family test bed,0.6595
+W2948883424,19,ilin lychkovskiy arxiv,0.6313
+W2948883424,20,gap success,0.6021
+W3154760912,1,outperformed quantum algorithms,0.8771
+W3154760912,2,quantum nonlocality concepts,0.8194
+W3154760912,3,probabilistic algorithms involving,0.8113
+W3154760912,4,computation jpds random,0.8074
+W3154760912,5,referred entanglement,0.8001
+W3154760912,6,theory qpt modifies,0.799
+W3154760912,7,physical realization,0.7889
+W3154760912,8,values quantum,0.7872
+W3154760912,9,events reduces physical,0.7794
+W3154760912,10,represents major impetus,0.7777
+W3154760912,11,claim google brought,0.7765
+W3154760912,12,superiority regarding,0.7569
+W3154760912,13,large values,0.7544
+W3154760912,14,knowledge joint probability,0.7531
+W3154760912,15,constructive interference increases,0.7476
+W3154760912,16,informatics computation pcom,0.7418
+W3154760912,17,consuming consequently,0.7126
+W3154760912,18,critical analysis,0.6853
+W3154760912,19,foothold area,0.6312
+W3154760912,20,bell type experiments,0.616
+W2755879292,1,quantum key distribution,0.8364
+W2755879292,2,security protocol key,0.7855
+W2755879292,3,key generation rate,0.7853
+W2755879292,4,bb84 protocol uses,0.7589
+W2755879292,5,keys,0.7577
+W2755879292,6,based encoding scheme,0.7516
+W2755879292,7,generating shared cryptographic,0.7464
+W2755879292,8,dimensional polarization basis,0.7429
+W2755879292,9,bases improves security,0.7244
+W2755879292,10,photon bit using,0.7233
+W2755879292,11,bit using transverse,0.7227
+W2755879292,12,content single photon,0.7183
+W2755879292,13,receiver bob original,0.7032
+W2755879292,14,sup symbols information,0.7011
+W2755879292,15,provides secure way,0.6894
+W2755879292,16,construct pair mutually,0.6767
+W2755879292,17,present,0.6404
+W2755879292,18,spatial,0.6374
+W2755879292,19,math mathml xmlns,0.6359
+W2755879292,20,light modulator based,0.5927
+W2008838199,1,cavity coupled qubits,0.842
+W2008838199,2,superconducting qubits coupled,0.7944
+W2008838199,3,individual qubit drives,0.7857
+W2008838199,4,resonant superconducting,0.7856
+W2008838199,5,circuit quantum,0.7783
+W2008838199,6,chip cavity driven,0.7529
+W2008838199,7,dark states circuit,0.7492
+W2008838199,8,cavity field,0.7477
+W2008838199,9,dark state decay,0.7415
+W2008838199,10,single excitation,0.7327
+W2008838199,11,electrodynamics setup,0.729
+W2008838199,12,state excited using,0.6842
+W2008838199,13,state remains,0.6773
+W2008838199,14,chip,0.6712
+W2008838199,15,field observe,0.6657
+W2008838199,16,related symmetries,0.6641
+W2008838199,17,control technique used,0.6528
+W2008838199,18,signature subradiance,0.6369
+W2008838199,19,drives change,0.6258
+W2008838199,20,using local phase,0.6183
+W3044676130,1,quantum code design,0.8018
+W3044676130,2,css quantum code,0.7952
+W3044676130,3,sparse graph codes,0.7347
+W3044676130,4,associated css codes,0.7305
+W3044676130,5,attainable codes based,0.7235
+W3044676130,6,parity check matrices,0.7215
+W3044676130,7,low density parity,0.7177
+W3044676130,8,outperforms best quantum,0.7155
+W3044676130,9,non css quantum,0.7154
+W3044676130,10,decoding graphs application,0.6934
+W3044676130,11,code design strategies,0.6736
+W3044676130,12,constructions shown unprecedented,0.6679
+W3044676130,13,qldgm designs performing,0.6617
+W3044676130,14,density generator matrix,0.6493
+W3044676130,15,matrices modify,0.6476
+W3044676130,16,decoded limit performance,0.633
+W3044676130,17,proposed non css,0.6085
+W3044676130,18,correction capabilities displaying,0.5795
+W3044676130,19,strategies capable avoiding,0.5728
+W3044676130,20,based calderbank steane,0.5217
+W2898581196,1,quantum memory manipulate,0.8558
+W2898581196,2,raman quantum memory,0.8396
+W2898581196,3,temporal modes light,0.804
+W2898581196,4,demonstrate temporal mode,0.8034
+W2898581196,5,quantum information,0.7911
+W2898581196,6,mode manipulation novel,0.7872
+W2898581196,7,modes light promising,0.782
+W2898581196,8,mode,0.7698
+W2898581196,9,temporal mode manipulation,0.7693
+W2898581196,10,raman quantum,0.7658
+W2898581196,11,manipulation novel,0.735
+W2898581196,12,dimensional basis quantum,0.7348
+W2898581196,13,memory manipulate,0.7232
+W2898581196,14,scheme wave,0.7136
+W2898581196,15,wave mixing noise,0.7101
+W2898581196,16,light,0.7095
+W2898581196,17,raman,0.7089
+W2898581196,18,novel suppression scheme,0.7083
+W2898581196,19,promising high dimensional,0.6925
+W2898581196,20,information processing demonstrate,0.6875
+W625057664,1,quantum channel,0.835
+W625057664,2,decoding protocol realize,0.7688
+W625057664,3,new decoding,0.7569
+W625057664,4,channel asymptotically,0.7487
+W625057664,5,classical information,0.7463
+W625057664,6,recovers message bit,0.7368
+W625057664,7,realize transmission classical,0.7244
+W625057664,8,steps number codewords,0.7221
+W625057664,9,optimal communication rate,0.7208
+W625057664,10,protocol,0.7165
+W625057664,11,transmission,0.7126
+W625057664,12,bound,0.7073
+W625057664,13,rate variance previous,0.6969
+W625057664,14,message,0.6865
+W625057664,15,recovers,0.6779
+W625057664,16,organized bisection fashion,0.676
+W625057664,17,capacity achieving holevo,0.6546
+W625057664,18,present,0.6232
+W625057664,19,fashion determining,0.6009
+W3029747785,1,protocols require authentication,0.8177
+W3029747785,2,quantum key distribution,0.8168
+W3029747785,3,confidential channel quantum,0.806
+W3029747785,4,qkd protocol computationally,0.7934
+W3029747785,5,security bb84,0.7853
+W3029747785,6,secure future algorithmic,0.7702
+W3029747785,7,session key compromised,0.7658
+W3029747785,8,break secrecy past,0.7582
+W3029747785,9,communication establish secret,0.7573
+W3029747785,10,agreement protocols,0.7424
+W3029747785,11,unbounded adversary basing,0.7213
+W3029747785,12,bb84 qkd,0.7039
+W3029747785,13,key used encrypt,0.7031
+W3029747785,14,digital signature,0.6748
+W3029747785,15,model quantum,0.6721
+W3029747785,16,exchange ake,0.6663
+W3029747785,17,party setting allows,0.6466
+W3029747785,18,discoveries,0.6248
+W3029747785,19,distribution based traditional,0.5997
+W3029747785,20,information anticipating future,0.5109
+W3183024432,1,individual photons photonic,0.8432
+W3183024432,2,photonic integrated circuits,0.8292
+W3183024432,3,photons harnessed applications,0.8065
+W3183024432,4,detectors enable quantum,0.7985
+W3183024432,5,photonics effective platform,0.7966
+W3183024432,6,platform engineering quantum,0.7798
+W3183024432,7,optical systems,0.7616
+W3183024432,8,physical systems,0.7517
+W3183024432,9,efficient simulation physical,0.7516
+W3183024432,10,circuits detectors enable,0.745
+W3183024432,11,design utilization circuits,0.7289
+W3183024432,12,states suitable,0.72
+W3183024432,13,enhanced sensors efficient,0.719
+W3183024432,14,effective platform engineering,0.6818
+W3183024432,15,interfere detection level,0.6771
+W3183024432,16,circuits suited tasks,0.6674
+W3183024432,17,secure communications,0.6657
+W3183024432,18,new opportunities,0.6625
+W3183024432,19,provide,0.6466
+W3183024432,20,building measuring,0.5974
+W4387058802,1,phytoplankton image classification,0.8277
+W4387058802,2,performing phytoplankton image,0.8109
+W4387058802,3,marine phytoplankton generates,0.8094
+W4387058802,4,change phytoplankton,0.7851
+W4387058802,5,possible perform phytoplankton,0.7599
+W4387058802,6,using quantum deep,0.7059
+W4387058802,7,direct impact marine,0.7011
+W4387058802,8,power quantum computers,0.6895
+W4387058802,9,convolutional residual neural,0.679
+W4387058802,10,ecosystem dynamics,0.6643
+W4387058802,11,computational resources,0.6617
+W4387058802,12,images making,0.6468
+W4387058802,13,global environment,0.6366
+W4387058802,14,convergence higher,0.6151
+W4387058802,15,architectures models strike,0.5864
+W4387058802,16,present,0.5798
+W4387058802,17,overwhelming,0.5777
+W4387058802,18,function current,0.5768
+W4387058802,19,strike balance limited,0.5335
+W4387058802,20,learning emerged,0.4668
+W2282198888,1,cavity photon hopping,0.806
+W2282198888,2,oscillating cavities photons,0.8012
+W2282198888,3,photon population dynamics,0.7977
+W2282198888,4,photon cavity,0.7973
+W2282198888,5,cavities photons rapidly,0.7881
+W2282198888,6,cavity coupling increases,0.7872
+W2282198888,7,weak inter cavity,0.765
+W2282198888,8,quasi equilibrate cavities,0.7439
+W2282198888,9,photons rapidly quasi,0.7232
+W2282198888,10,utrastrong coupling regime,0.7143
+W2282198888,11,hopping photon,0.7119
+W2282198888,12,circuit qed systems,0.6876
+W2282198888,13,coupling regime distinction,0.6809
+W2282198888,14,population dynamics coupled,0.6687
+W2282198888,15,undergoes double,0.6598
+W2282198888,16,phase localized,0.6559
+W2282198888,17,cavities intrigues attributed,0.6492
+W2282198888,18,behaviors circuit,0.6389
+W2282198888,19,delocalized localized,0.5941
+W2282198888,20,systems sufficiently weak,0.5832
+W3152904589,1,shallow donor optoelectronics,0.8558
+W3152904589,2,memory quantum materials,0.839
+W3152904589,3,quantum network doping,0.8311
+W3152904589,4,donor optoelectronics physics,0.8259
+W3152904589,5,quantum memory applications,0.8195
+W3152904589,6,optoelectronics physics quantum,0.8098
+W3152904589,7,science shallow donor,0.8054
+W3152904589,8,materials science shallow,0.7956
+W3152904589,9,properties shallow donor,0.7847
+W3152904589,10,quantum materials science,0.7796
+W3152904589,11,zno quantum memory,0.7541
+W3152904589,12,materials science,0.7486
+W3152904589,13,shallow donor ensembles,0.7398
+W3152904589,14,memory applications,0.7236
+W3152904589,15,quantum network,0.7122
+W3152904589,16,doping,0.6812
+W3152904589,17,physics,0.6306
+W3152904589,18,memory,0.6252
+W3152904589,19,ensembles zno,0.5725
+W3152904589,20,zno,0.5427
+W2006385889,1,quantum relaxation process,0.8349
+W2006385889,2,quantum phase transition,0.8082
+W2006385889,3,quantum quench,0.8049
+W2006385889,4,induced single qubit,0.7937
+W2006385889,5,conclude dynamics qubit,0.792
+W2006385889,6,critical internal dynamics,0.7777
+W2006385889,7,qubit interaction level,0.7677
+W2006385889,8,quench presence excited,0.7573
+W2006385889,9,abrupt quench,0.7526
+W2006385889,10,phase transition,0.7511
+W2006385889,11,excited state,0.7482
+W2006385889,12,level boson critical,0.7332
+W2006385889,13,state,0.7297
+W2006385889,14,decoherence induced,0.7179
+W2006385889,15,quench control parameter,0.6868
+W2006385889,16,transition esqpt analyze,0.6781
+W2006385889,17,critical internal,0.6625
+W2006385889,18,control parameter hamiltonian,0.6496
+W2006385889,19,process change,0.638
+W2006385889,20,affected,0.6231
+W4406616305,1,test suite optimization,0.858
+W4406616305,2,regression test suite,0.8477
+W4406616305,3,computation regression testing,0.8456
+W4406616305,4,test biology,0.8207
+W4406616305,5,science test suite,0.8096
+W4406616305,6,suite quantum,0.8069
+W4406616305,7,computer science test,0.8007
+W4406616305,8,optimization using,0.7959
+W4406616305,9,annealing empirical,0.7905
+W4406616305,10,test case,0.7815
+W4406616305,11,mechanics physics,0.7704
+W4406616305,12,annealing empirical study,0.7693
+W4406616305,13,biology regression mathematical,0.7683
+W4406616305,14,reformulating,0.7606
+W4406616305,15,simulated,0.7384
+W4406616305,16,quantum computer software,0.7052
+W4406616305,17,software development,0.7034
+W4406616305,18,programming language,0.6847
+W4406616305,19,software construction geology,0.6643
+W4406616305,20,history archaeology paleontology,0.5407
+W4390908402,1,magnons fundamental quasiparticles,0.8302
+W4390908402,2,quantum technologies information,0.7858
+W4390908402,3,entanglement measurement,0.7596
+W4390908402,4,additionally quantum criticality,0.7375
+W4390908402,5,magnonic engineered detecting,0.7308
+W4390908402,6,spin,0.7219
+W4390908402,7,innovating quantum technologies,0.7156
+W4390908402,8,feasible cavity magnonic,0.7011
+W4390908402,9,coupling region measurement,0.6988
+W4390908402,10,magnetic field,0.6923
+W4390908402,11,accessible metrological schemes,0.6841
+W4390908402,12,heisenberg limit,0.6822
+W4390908402,13,reduces ultimate measurement,0.6576
+W4390908402,14,technologies information coding,0.6554
+W4390908402,15,role dynamical encoding,0.6463
+W4390908402,16,field performing,0.6191
+W4390908402,17,verified,0.618
+W4390908402,18,criticality enables enhance,0.6098
+W4390908402,19,process presence,0.5839
+W4390908402,20,fisher information,0.5759
+W2735590426,1,key cryptosystem proposed,0.8299
+W2735590426,2,public keys compared,0.8047
+W2735590426,3,original secret key,0.7986
+W2735590426,4,cryptosystems security active,0.7965
+W2735590426,5,cryptanalysis ntru public,0.7876
+W2735590426,6,cryptosystem proposed hoffstein,0.7845
+W2735590426,7,reduction techniques cryptanalyze,0.779
+W2735590426,8,lattice attack given,0.7782
+W2735590426,9,cryptanalyze scheme discover,0.7769
+W2735590426,10,ntru public keys,0.7622
+W2735590426,11,keys compared lattice,0.7508
+W2735590426,12,security active research,0.723
+W2735590426,13,key equally useful,0.7114
+W2735590426,14,decoding ciphertexts 2014,0.6904
+W2735590426,15,discover original secret,0.6893
+W2735590426,16,scheme,0.6846
+W2735590426,17,new lattice basis,0.6823
+W2735590426,18,proposed hoffstein,0.6527
+W2735590426,19,reduction techniques,0.62
+W2735590426,20,shamir applied,0.5503
+W3169932112,1,coloring problem np,0.8087
+W3169932112,2,circuit coloring problem,0.8005
+W3169932112,3,paper solve coloring,0.7652
+W3169932112,4,oracle circuit coloring,0.754
+W3169932112,5,date coloring problem,0.7349
+W3169932112,6,forward implementing coloring,0.6988
+W3169932112,7,reduction qubit cost,0.6932
+W3169932112,8,using quantum algorithms,0.6905
+W3169932112,9,quantum nisq devices,0.669
+W3169932112,10,ternary oracle circuit,0.6564
+W3169932112,11,complete problem using,0.6521
+W3169932112,12,simulator helps,0.5946
+W3169932112,13,unweighted graph,0.5916
+W3169932112,14,work state,0.5879
+W3169932112,15,comparator based approach,0.5863
+W3169932112,16,proposed ternary comparator,0.5721
+W3169932112,17,near,0.5321
+W3169932112,18,using grover,0.505
+W3169932112,19,till date coloring,0.484
+W3169932112,20,knowledge ge newly,0.4717
+W4402600927,1,parallel qubit entangling,0.9006
+W4402600927,2,qubit entangling gates,0.8933
+W4402600927,3,parallel qubit,0.8864
+W4402600927,4,entangling gates quantum,0.8752
+W4402600927,5,gates quantum nondemolition,0.8588
+W4402600927,6,entangling gates,0.8574
+W4402600927,7,qubit,0.8481
+W4402600927,8,qubit rotation mathematics,0.8474
+W4402600927,9,controlled rotation qubit,0.826
+W4402600927,10,quantum nondemolition interaction,0.8021
+W4402600927,11,physics quantum,0.8009
+W4402600927,12,gates,0.7755
+W4402600927,13,electrical circuits,0.7304
+W4402600927,14,mechanics topology,0.7242
+W4402600927,15,interaction controlled,0.6995
+W4402600927,16,controlled rotation,0.6943
+W4402600927,17,artificial intelligence,0.67
+W4402600927,18,nondemolition interaction controlled,0.6646
+W2442037132,1,elliptic curve cryptography,0.7978
+W2442037132,2,problem elliptic curve,0.7906
+W2442037132,3,group elliptic curve,0.77
+W2442037132,4,problem encryption scheme,0.7509
+W2442037132,5,cryptography ecc algorithm,0.7506
+W2442037132,6,factorization problem elliptic,0.7124
+W2442037132,7,digital signature algorithm,0.7078
+W2442037132,8,messages using scheme,0.6814
+W2442037132,9,key exchanges,0.655
+W2442037132,10,using scheme el,0.6465
+W2442037132,11,using finite field,0.6454
+W2442037132,12,operation using multiplication,0.6346
+W2442037132,13,curve discrete,0.6328
+W2442037132,14,decomposition problem,0.6265
+W2442037132,15,key bit digital,0.6261
+W2442037132,16,subexponential time algorithm,0.6131
+W2442037132,17,core operation using,0.6127
+W2442037132,18,arranging parameters using,0.6029
+W2442037132,19,gamal massey,0.5649
+W2442037132,20,works using braid,0.5047
+W2770456895,1,quantum secure direct,0.8607
+W2770456895,2,protocols quantum bidding,0.8233
+W2770456895,3,secure direct communication,0.8168
+W2770456895,4,quantum communication protocols,0.8158
+W2770456895,5,communication secret information,0.7987
+W2770456895,6,distribution key transferred,0.7902
+W2770456895,7,bidding quantum signature,0.7902
+W2770456895,8,quantum terminal provides,0.7749
+W2770456895,9,communication qsdc offers,0.7426
+W2770456895,10,transferred quantum,0.7418
+W2770456895,11,higher security instantaneousness,0.7284
+W2770456895,12,signature quantum,0.7281
+W2770456895,13,major protocols report,0.7239
+W2770456895,14,basic cryptographic primitive,0.698
+W2770456895,15,provides security user,0.6897
+W2770456895,16,channel use,0.6595
+W2770456895,17,dialogue briefly introduce,0.6373
+W2770456895,18,bidding,0.6271
+W2770456895,19,terminal user site,0.5605
+W2770456895,20,management dispensed unlike,0.4927
+W4365475034,1,telecom photons storage,0.7952
+W4365475034,2,telecom photons entangled,0.7744
+W4365475034,3,memory telecommunication wavelengths,0.7223
+W4365475034,4,based quantum memory,0.7193
+W4365475034,5,light matter entanglement,0.7193
+W4365475034,6,photon pairs,0.7184
+W4365475034,7,multimode solid state,0.7161
+W4365475034,8,network involving quantum,0.71
+W4365475034,9,deployed optical fiber,0.7032
+W4365475034,10,entangled,0.6998
+W4365475034,11,signals long quantum,0.6961
+W4365475034,12,fiber,0.6677
+W4365475034,13,provide transmission,0.644
+W4365475034,14,correlations stored telecom,0.644
+W4365475034,15,memory deployed,0.6345
+W4365475034,16,report light,0.6328
+W4365475034,17,spontaneous parametric conversion,0.6293
+W4365475034,18,fibre loop measured,0.6197
+W4365475034,19,rare earth based,0.593
+W4365475034,20,km away confirmed,0.5554
+W2413699671,1,multiphoton entanglement atomic,0.8448
+W2413699671,2,photonic atomic qubits,0.8249
+W2413699671,3,memory based entanglement,0.8182
+W2413699671,4,qubits novel way,0.8109
+W2413699671,5,based quantum memory,0.8046
+W2413699671,6,quantum information witnessing,0.7861
+W2413699671,7,transfer quantum information,0.7811
+W2413699671,8,including global quantum,0.7644
+W2413699671,9,technique multi photon,0.7472
+W2413699671,10,entanglement developed study,0.7367
+W2413699671,11,atomic ensembles based,0.7365
+W2413699671,12,teleportation photonic,0.7306
+W2413699671,13,demonstrated bit flip,0.7211
+W2413699671,14,cluster state overcome,0.7058
+W2413699671,15,witnessing,0.6803
+W2413699671,16,error free transfer,0.6642
+W2413699671,17,memory based,0.6451
+W2413699671,18,information violation,0.6393
+W2413699671,19,science value,0.6071
+W2413699671,20,locations deterministically generated,0.5881
+W2101161615,1,study bipartite games,0.8695
+W2101161615,2,quantum winning strategies,0.7868
+W2101161615,3,graphs pseudo telepathy,0.7753
+W2101161615,4,game yields proof,0.7663
+W2101161615,5,covering games,0.7628
+W2101161615,6,bipartite,0.759
+W2101161615,7,deciding games admit,0.7501
+W2101161615,8,orthogonality graphs pseudo,0.7446
+W2101161615,9,winning strategy exists,0.7324
+W2101161615,10,shared entanglement,0.7299
+W2101161615,11,pseudo telepathy game,0.7036
+W2101161615,12,theorem instance,0.6813
+W2101161615,13,help graph,0.6768
+W2101161615,14,prover interactive,0.6767
+W2101161615,15,called forbidden edge,0.671
+W2101161615,16,nonlocality,0.666
+W2101161615,17,admit non signalling,0.6632
+W2101161615,18,specker theorem instance,0.648
+W2101161615,19,bell kochen,0.6245
+W2101161615,20,yields,0.579
+W2592450288,1,earth atoms qubit,0.9024
+W2592450288,2,alkaline earth atoms,0.8771
+W2592450288,3,qubit quantum physics,0.8756
+W2592450288,4,atoms qubit quantum,0.8649
+W2592450288,5,earth atoms,0.8615
+W2592450288,6,physics alkaline earth,0.8543
+W2592450288,7,element phase qubit,0.848
+W2592450288,8,alkaline earth metal,0.8475
+W2592450288,9,quantum physics alkaline,0.8445
+W2592450288,10,metal earth classical,0.8418
+W2592450288,11,qubit quantum registers,0.8401
+W2592450288,12,physics alkaline,0.8135
+W2592450288,13,earth classical element,0.8083
+W2592450288,14,quantum mechanics astronomy,0.7983
+W2592450288,15,astronomy alkali metal,0.7887
+W2592450288,16,element phase,0.7757
+W2592450288,17,alkali,0.7689
+W2592450288,18,classical element,0.7684
+W2592450288,19,mechanics,0.745
+W2592450288,20,registers,0.7096
+W4200601910,1,ultracold quantum technologies,0.9529
+W4200601910,2,ultracold quantum,0.9328
+W4200601910,3,technologies physics ultracold,0.9292
+W4200601910,4,ultracold atom quantum,0.9275
+W4200601910,5,quantum technologies physics,0.9252
+W4200601910,6,physics ultracold atom,0.9208
+W4200601910,7,physics ultracold,0.9105
+W4200601910,8,ultracold,0.8865
+W4200601910,9,quantum technology,0.8807
+W4200601910,10,technology quantum sensor,0.8773
+W4200601910,11,mechanics quantum simulator,0.859
+W4200601910,12,quantum simulator open,0.8547
+W4200601910,13,technologies physics,0.8463
+W4200601910,14,computer quantum,0.8409
+W4200601910,15,sensor quantum computer,0.8401
+W4200601910,16,open quantum,0.817
+W4200601910,17,atom,0.7197
+W4200601910,18,open,0.7129
+W4200601910,19,simulator open,0.7007
+W4389934935,1,atomic quantum simulator,0.8036
+W4389934935,2,quantum computer aerospace,0.7947
+W4389934935,3,interactions range aeronautics,0.7703
+W4389934935,4,range aeronautics quantum,0.7658
+W4389934935,5,quantum simulator simulation,0.7625
+W4389934935,6,atomic quantum,0.7489
+W4389934935,7,simulator long range,0.7374
+W4389934935,8,quantum simulator long,0.7336
+W4389934935,9,aeronautics,0.7278
+W4389934935,10,science physics,0.7275
+W4389934935,11,computer aerospace,0.7242
+W4389934935,12,quantum mechanics engineering,0.7149
+W4389934935,13,aerospace engineering,0.7118
+W4389934935,14,simulation computer science,0.7101
+W4389934935,15,atomic,0.699
+W4389934935,16,body interactions range,0.6607
+W4389934935,17,simulation computer,0.6535
+W4389934935,18,range multi,0.6493
+W2024465402,1,ground state order,0.8088
+W2024465402,2,order quantum paramagnetic,0.8033
+W2024465402,3,ccm exact diagonalization,0.7986
+W2024465402,4,order disorder transition,0.7901
+W2024465402,5,transition square lattice,0.7891
+W2024465402,6,coupled cluster,0.7769
+W2024465402,7,lattice spin,0.7651
+W2024465402,8,exact diagonalization investigate,0.7623
+W2024465402,9,dimer correlations bonds,0.7616
+W2024465402,10,isotropic heisenberg,0.751
+W2024465402,11,paramagnetic phase enhanced,0.7441
+W2024465402,12,variational mean field,0.7416
+W2024465402,13,local dimer,0.732
+W2024465402,14,neighbor couplings increasing,0.7318
+W2024465402,15,ccm exact,0.7207
+W2024465402,16,delta transition disappears,0.7111
+W2024465402,17,cluster method ccm,0.6833
+W2024465402,18,degree competition result,0.6445
+W2024465402,19,values indications,0.6378
+W2024465402,20,field like approach,0.6241
+W23470572,1,entanglement based quantum,0.8678
+W23470572,2,bipartite state,0.8525
+W23470572,3,copies maximally entangled,0.8496
+W23470572,4,entanglement higher degree,0.834
+W23470572,5,quantum mechanics subsystems,0.8267
+W23470572,6,consisting subsystems bipartite,0.7976
+W23470572,7,entangled,0.7956
+W23470572,8,states corresponding,0.7877
+W23470572,9,teleportation superdense coding,0.7634
+W23470572,10,purification entanglement distillation,0.762
+W23470572,11,laboratories exchanging classical,0.7247
+W23470572,12,resource protocols,0.7227
+W23470572,13,gate operations generally,0.7108
+W23470572,14,environment decoherence imperfect,0.705
+W23470572,15,purity process called,0.7024
+W23470572,16,communication locc create,0.6855
+W23470572,17,cryptography,0.6746
+W23470572,18,parties alice bob,0.6496
+W23470572,19,mixing generally decreases,0.6423
+W23470572,20,composite exhibit,0.609
+W2621344806,1,ultrafast generation spin,0.7732
+W2621344806,2,spin motion entangled,0.7673
+W2621344806,3,study ultrafast entanglement,0.7615
+W2621344806,4,motion entangled state,0.7502
+W2621344806,5,exact spin motion,0.7323
+W2621344806,6,atomic qubits,0.7148
+W2621344806,7,occupying different pseudospin,0.6893
+W2621344806,8,trapped gaussian pulse,0.6859
+W2621344806,9,method study ultrafast,0.6767
+W2621344806,10,generation spin,0.6681
+W2621344806,11,level ion lamb,0.6567
+W2621344806,12,limit high field,0.6429
+W2621344806,13,pulse kicked level,0.6235
+W2621344806,14,initial state results,0.6112
+W2621344806,15,current,0.5782
+W2621344806,16,probabilities occupying,0.5635
+W2621344806,17,kick case shown,0.5483
+W2621344806,18,generation exact,0.5468
+W2621344806,19,regime set exact,0.5322
+W2621344806,20,method study,0.519
+W2765292282,1,multiparty remote state,0.818
+W2765292282,2,remote state preparation,0.8062
+W2765292282,3,scheme qubit cluster,0.7941
+W2765292282,4,qubit cluster state,0.7856
+W2765292282,5,broadcast based multiparty,0.7839
+W2765292282,6,based multiparty,0.7776
+W2765292282,7,based multiparty remote,0.7703
+W2765292282,8,preparation scheme qubit,0.7621
+W2765292282,9,network quantum algorithm,0.7614
+W2765292282,10,qubit state computer,0.7609
+W2765292282,11,cluster state scheme,0.7556
+W2765292282,12,probabilistic broadcast,0.741
+W2765292282,13,quantum mechanics artificial,0.7204
+W2765292282,14,broadcast based,0.7148
+W2765292282,15,algorithm physics,0.7084
+W2765292282,16,science cluster,0.695
+W2765292282,17,state computer science,0.6923
+W2765292282,18,spacecraft computer science,0.6569
+W2765292282,19,probabilistic logic,0.65
+W2765292282,20,computer network,0.6156
+W4410350971,1,quantum markov process,0.8459
+W4410350971,2,quantum mechanics dynamics,0.8359
+W4410350971,3,teleportation physics,0.8347
+W4410350971,4,information flow quantum,0.8311
+W4410350971,5,flow quantum non,0.8222
+W4410350971,6,dynamics connection teleportation,0.8144
+W4410350971,7,channel quantum information,0.789
+W4410350971,8,dynamics connection,0.7874
+W4410350971,9,non markovian dynamics,0.7865
+W4410350971,10,coding statistical physics,0.7813
+W4410350971,11,flow mathematics mechanics,0.7757
+W4410350971,12,markov process flow,0.7755
+W4410350971,13,information flow,0.7579
+W4410350971,14,process,0.7574
+W4410350971,15,superdense,0.7456
+W4410350971,16,connection teleportation,0.732
+W4410350971,17,connection principal bundle,0.7117
+W4410350971,18,dynamics music,0.6962
+W4410350971,19,structural engineering acoustics,0.691
+W4410350971,20,acoustics,0.6641
+W2740244426,1,szegedy quantum walks,0.8551
+W2740244426,2,new quantum algorithm,0.8309
+W2740244426,3,search algorithm amplitude,0.8084
+W2740244426,4,marked state,0.7734
+W2740244426,5,quantum interpolated,0.7657
+W2740244426,6,walks develop new,0.7585
+W2740244426,7,construction operator,0.7548
+W2740244426,8,develop new classical,0.754
+W2740244426,9,finding solution apply,0.7396
+W2740244426,10,controlling evolution,0.7268
+W2740244426,11,algorithm simultaneously quadratically,0.7248
+W2740244426,12,interpolated walks,0.7227
+W2740244426,13,operations hitting,0.7165
+W2740244426,14,simulate,0.7163
+W2740244426,15,amplitude amplification,0.7094
+W2740244426,16,open question,0.7072
+W2740244426,17,operations eps checking,0.6963
+W2740244426,18,cost using little,0.6955
+W2740244426,19,element using,0.6653
+W2740244426,20,amplification method doubles,0.6369
+W3189620443,1,state qubits circuit,0.8959
+W3189620443,2,photon state qubits,0.8623
+W3189620443,3,circuits quantum electrical,0.8367
+W3189620443,4,quantum entangled states,0.8351
+W3189620443,5,flux qubit entanglement,0.8281
+W3189620443,6,transferring quantum entangled,0.8221
+W3189620443,7,superconducting quantum computing,0.8095
+W3189620443,8,qed qubit qutrit,0.8082
+W3189620443,9,coherent state,0.791
+W3189620443,10,multiple single photon,0.7846
+W3189620443,11,circuit qed,0.7757
+W3189620443,12,entanglement distillation circuit,0.7731
+W3189620443,13,state flux,0.7717
+W3189620443,14,cluster state superconducting,0.7598
+W3189620443,15,quantum electrodynamics,0.7437
+W3189620443,16,computing state bell,0.7177
+W3189620443,17,bell state flux,0.6852
+W3189620443,18,qed,0.6836
+W3189620443,19,distillation,0.549
+W4316171092,1,nitrogen doped carbon,0.836
+W4316171092,2,fluorescence ion carbon,0.8112
+W4316171092,3,ion carbon fibers,0.8041
+W4316171092,4,quantum dots green,0.7994
+W4316171092,5,doping nanotechnology,0.7957
+W4316171092,6,composite material quantum,0.788
+W4316171092,7,materials science,0.758
+W4316171092,8,application fluorescent sensors,0.7579
+W4316171092,9,sensor quantum chemistry,0.7546
+W4316171092,10,imaging quantum yield,0.751
+W4316171092,11,optoelectronics photochemistry,0.743
+W4316171092,12,fe3 ions detection,0.735
+W4316171092,13,cell imaging,0.7311
+W4316171092,14,nanotechnology yield engineering,0.7223
+W4316171092,15,optics quantum network,0.7196
+W4316171092,16,green synthesis application,0.719
+W4316171092,17,doped,0.7186
+W4316171092,18,network organic chemistry,0.7125
+W4316171092,19,yield nitrogen,0.674
+W4316171092,20,mechanics metallurgy,0.5751
+W2146851878,1,quantum information theory,0.9224
+W2146851878,2,quantum mechanics physics,0.9122
+W2146851878,3,computer science quantum,0.9013
+W2146851878,4,network mathematics quantum,0.8914
+W2146851878,5,realization probability quantum,0.8913
+W2146851878,6,theory invitation quantum,0.8892
+W2146851878,7,quantum information,0.8852
+W2146851878,8,invitation quantum computer,0.8777
+W2146851878,9,mechanics physics,0.8717
+W2146851878,10,quantum teleportation,0.8501
+W2146851878,11,information realization probability,0.8412
+W2146851878,12,probability,0.8288
+W2146851878,13,theoretical computer science,0.8267
+W2146851878,14,realization,0.8186
+W2146851878,15,network,0.8128
+W2146851878,16,information,0.812
+W2146851878,17,teleportation theoretical,0.7952
+W2146851878,18,invitation,0.7732
+W1589531605,1,faulttolerant quantum circuit,0.8488
+W1589531605,2,fault tolerant encoded,0.838
+W1589531605,3,gates known faulttolerant,0.8107
+W1589531605,4,computation fault tolerance,0.8049
+W1589531605,5,replaced encoded qubits,0.7671
+W1589531605,6,prove constant fault,0.7619
+W1589531605,7,tolerant techniques developed,0.7533
+W1589531605,8,circuits designed resilient,0.7481
+W1589531605,9,level quantum systems,0.7446
+W1589531605,10,error correction scheme,0.7268
+W1589531605,11,gate decomposition,0.7263
+W1589531605,12,affected noise fault,0.7253
+W1589531605,13,code corrective capabilities,0.7223
+W1589531605,14,states implement,0.7085
+W1589531605,15,highly entangled cluster,0.7056
+W1589531605,16,constructions used implement,0.6975
+W1589531605,17,solovay kitaev,0.6601
+W1589531605,18,model face,0.6205
+W1589531605,19,building reliable,0.6159
+W1589531605,20,target experimenters aiming,0.5441
+W3100788527,1,quantum walk limit,0.8879
+W3100788527,2,laws quantum walks,0.8695
+W3100788527,3,quantum walks applications,0.8622
+W3100788527,4,walk limit mathematics,0.8423
+W3100788527,5,limit theorem quantum,0.8344
+W3100788527,6,limit laws,0.8146
+W3100788527,7,central limit theorem,0.8056
+W3100788527,8,walks applications version,0.7771
+W3100788527,9,quantum state statistical,0.7749
+W3100788527,10,finance quantum,0.774
+W3100788527,11,parrondo paradox,0.7621
+W3100788527,12,quantum fourier transform,0.7599
+W3100788527,13,mechanics mathematical analysis,0.7507
+W3100788527,14,science economics,0.7433
+W3100788527,15,state position,0.7303
+W3100788527,16,unitary,0.7207
+W3100788527,17,political,0.7016
+W3100788527,18,law,0.6969
+W3100788527,19,computer central,0.66
+W3100788527,20,state position finance,0.6507
+W4386185451,1,quantum state tomography,0.8749
+W4386185451,2,matrix qubits encoded,0.7924
+W4386185451,3,qubits encoded polarization,0.7907
+W4386185451,4,density matrix quantum,0.7907
+W4386185451,5,single photon,0.7693
+W4386185451,6,open quantum systems,0.7661
+W4386185451,7,photonic,0.7538
+W4386185451,8,tomography qst process,0.7502
+W4386185451,9,state,0.7457
+W4386185451,10,encoded polarization path,0.72
+W4386185451,11,method reconstruct density,0.7184
+W4386185451,12,realized single,0.7122
+W4386185451,13,optical setup,0.6995
+W4386185451,14,circuits investigation,0.6963
+W4386185451,15,process density,0.6869
+W4386185451,16,characterized measurements specific,0.6838
+W4386185451,17,forward photonic circuits,0.6682
+W4386185451,18,degrees freedom,0.6548
+W4386185451,19,investigation dynamics open,0.6433
+W4386185451,20,stokes parameters related,0.6192
+W4360889663,1,optimal qubit,0.7646
+W4360889663,2,qubits gate level,0.7532
+W4360889663,3,gate type schedule,0.75
+W4360889663,4,circuit quantum approximate,0.7286
+W4360889663,5,qaoa dense portfolio,0.7281
+W4360889663,6,optimized gates available,0.727
+W4360889663,7,quantum architectures results,0.7251
+W4360889663,8,qaoa instances,0.6943
+W4360889663,9,fidelity circuit,0.6934
+W4360889663,10,investigate trade hardware,0.6878
+W4360889663,11,circuits high,0.6813
+W4360889663,12,exists,0.6752
+W4360889663,13,portfolio optimization problems,0.6716
+W4360889663,14,level optimization exists,0.6688
+W4360889663,15,architectures suggest need,0.664
+W4360889663,16,vigorously optimized monolithic,0.6609
+W4360889663,17,requires swap,0.6604
+W4360889663,18,monolithic gates furthermore,0.6304
+W4360889663,19,pulse level optimization,0.6267
+W4360889663,20,indicate benefits pulse,0.6143
+W3216254717,1,qubit toric code,0.8111
+W3216254717,2,fault tolerant quantum,0.7948
+W3216254717,3,toric code surface,0.7685
+W3216254717,4,counterparts quantum error,0.7676
+W3216254717,5,correction qec fault,0.7286
+W3216254717,6,correctable value epsilon,0.7255
+W3216254717,7,quantum computation impacts,0.7158
+W3216254717,8,realistic coherent,0.7039
+W3216254717,9,coherent error satisfies,0.7022
+W3216254717,10,approximation physical level,0.7003
+W3216254717,11,surface code,0.6988
+W3216254717,12,hard analyze,0.6972
+W3216254717,13,qec smaller lower,0.6884
+W3216254717,14,analyze compared ideal,0.6841
+W3216254717,15,code fixed distance,0.6692
+W3216254717,16,bound study,0.6657
+W3216254717,17,rotation physical,0.6577
+W3216254717,18,channel logical level,0.6082
+W3216254717,19,using pauli twirling,0.5906
+W3216254717,20,physical level,0.5617
+W4304690523,1,qubits encryption circuit,0.8136
+W4304690523,2,demonstrate quantum secure,0.8003
+W4304690523,3,plaintext applying quantum,0.7926
+W4304690523,4,pad qpp quantum,0.7902
+W4304690523,5,quantum safe symmetric,0.7773
+W4304690523,6,permutation gates holding,0.7361
+W4304690523,7,cryptographic algorithm proposed,0.7329
+W4304690523,8,entropy using qubit,0.7323
+W4304690523,9,computing device corresponding,0.7102
+W4304690523,10,respectively initial qubits,0.7034
+W4304690523,11,makes qpp realizable,0.6994
+W4304690523,12,future quantum,0.6813
+W4304690523,13,lightweight block streaming,0.6682
+W4304690523,14,circuit today,0.6523
+W4304690523,15,ibmq devices demonstrate,0.6463
+W4304690523,16,distributions digitally,0.6403
+W4304690523,17,used create pseudo,0.6219
+W4304690523,18,kuang,0.6118
+W4304690523,19,count measurement,0.5801
+W4304690523,20,leverages,0.5194
+W3097472933,1,ultracold rydberg atoms,0.9039
+W3097472933,2,ultracold rydberg,0.8952
+W3097472933,3,rydberg atoms ultralong,0.8833
+W3097472933,4,ultralong range rydberg,0.8539
+W3097472933,5,physics rydberg,0.8339
+W3097472933,6,rydberg matter quantum,0.8332
+W3097472933,7,ultracold,0.8306
+W3097472933,8,rydberg constant atomic,0.8221
+W3097472933,9,atoms ultralong range,0.8219
+W3097472933,10,molecules rydberg atom,0.8153
+W3097472933,11,atomic physics,0.8083
+W3097472933,12,rydberg molecules,0.8039
+W3097472933,13,rydberg matter,0.7975
+W3097472933,14,rydberg constant,0.7827
+W3097472933,15,atom chip,0.7813
+W3097472933,16,quantum decoherence physics,0.7758
+W3097472933,17,ultralong range,0.7665
+W3097472933,18,ion embedded,0.6846
+W3097472933,19,simulator,0.6134
+W1023006497,1,quantum metrology systems,0.8951
+W1023006497,2,metrology quantum,0.8939
+W1023006497,3,development quantum metrology,0.8876
+W1023006497,4,historical metrological aspects,0.8664
+W1023006497,5,metrological aspects development,0.8442
+W1023006497,6,materials science quantum,0.8426
+W1023006497,7,physics quantum optics,0.8402
+W1023006497,8,metrology systems engineering,0.8354
+W1023006497,9,metrological,0.8353
+W1023006497,10,quantum optics materials,0.8343
+W1023006497,11,nanotechnology physics,0.8038
+W1023006497,12,optics materials,0.7657
+W1023006497,13,aspects development quantum,0.7626
+W1023006497,14,mechanics,0.737
+W1023006497,15,historical,0.6996
+W4401329911,1,quantum dots working,0.9085
+W4401329911,2,dot quantum sensor,0.8936
+W4401329911,3,quantum sensor materials,0.8893
+W4401329911,4,inas quantum dots,0.8853
+W4401329911,5,materials science quantum,0.8701
+W4401329911,6,quantum heat engines,0.8691
+W4401329911,7,quantum technology,0.8665
+W4401329911,8,quantum sensor,0.8459
+W4401329911,9,optoelectronics open quantum,0.8451
+W4401329911,10,technology physics,0.8306
+W4401329911,11,inas quantum,0.8087
+W4401329911,12,science quantum mechanics,0.8062
+W4401329911,13,technology physics optoelectronics,0.7939
+W4401329911,14,dots working substance,0.7843
+W4401329911,15,sensor materials,0.7786
+W4401329911,16,heat engines,0.7695
+W4401329911,17,materials science,0.7604
+W4401329911,18,inas,0.7542
+W4401329911,19,optics,0.7209
+W4401329911,20,working substance quantum,0.7152
+W2041098942,1,quantum gates based,0.804
+W2041098942,2,optics quantum computation,0.7941
+W2041098942,3,optical xor,0.7751
+W2041098942,4,xor gate proposed,0.7708
+W2041098942,5,based linear optics,0.7617
+W2041098942,6,photon operate,0.7536
+W2041098942,7,table optical circuit,0.7526
+W2041098942,8,required operate gates,0.7484
+W2041098942,9,rotation gate cnot,0.7442
+W2041098942,10,design optical cnot,0.7434
+W2041098942,11,beam polarization light,0.7044
+W2041098942,12,flip encoded information,0.6968
+W2041098942,13,circuit worked,0.6876
+W2041098942,14,based linear,0.6569
+W2041098942,15,demonstrated design complies,0.6566
+W2041098942,16,narrowband laser sources,0.6457
+W2041098942,17,additional power supply,0.6347
+W2041098942,18,sources required,0.5842
+W2041098942,19,feasible implement truth,0.5736
+W2041098942,20,worked compared expected,0.5364
+W2733069693,1,quantum game based,0.8443
+W2733069693,2,bidding game introduced,0.7734
+W2733069693,3,game based nonlocality,0.7603
+W2733069693,4,game conflicting reflects,0.7489
+W2733069693,5,fair quantum solution,0.7418
+W2733069693,6,problem economics fair,0.7259
+W2733069693,7,conflicting quantum,0.7258
+W2733069693,8,project modified game,0.6979
+W2733069693,9,quantum solution leads,0.6956
+W2733069693,10,free rider problem,0.6854
+W2733069693,11,land bidding,0.6709
+W2733069693,12,understood companies collaborating,0.6486
+W2733069693,13,diamanti kerenidis phys,0.6111
+W2733069693,14,lett 114 2015,0.6089
+W2733069693,15,realistic,0.5915
+W2733069693,16,noise affect outcome,0.5845
+W2733069693,17,based nonlocality property,0.5836
+W2733069693,18,constructed known bell,0.583
+W2733069693,19,lawson santha zhang,0.5612
+W2733069693,20,better outcome finally,0.5104
+W2964275424,1,superconducting qubit chain,0.9097
+W2964275424,2,transfer superconducting qubit,0.8902
+W2964275424,3,state transfer superconducting,0.8745
+W2964275424,4,superconducting qubit,0.8731
+W2964275424,5,superconductivity flux qubit,0.8682
+W2964275424,6,qubit superconductivity,0.8568
+W2964275424,7,phase qubit physics,0.8396
+W2964275424,8,flux qubit phase,0.8394
+W2964275424,9,transfer superconducting,0.8287
+W2964275424,10,superconductivity flux,0.8284
+W2964275424,11,qubit chain parametrically,0.8271
+W2964275424,12,couplings qubit superconductivity,0.8266
+W2964275424,13,qubit physics quantum,0.8152
+W2964275424,14,quantum state transfer,0.8022
+W2964275424,15,phase qubit,0.7946
+W2964275424,16,tunable couplings qubit,0.7915
+W2964275424,17,parametrically tunable,0.7092
+W2964275424,18,state,0.6961
+W2964275424,19,circuits,0.6928
+W2322673492,1,lifetime imaging microscopy,0.8246
+W2322673492,2,enhanced sensing microscopy,0.8191
+W2322673492,3,nanodiamond performing dimensional,0.7942
+W2322673492,4,quantum enhanced sensing,0.7764
+W2322673492,5,nanoscale,0.7685
+W2322673492,6,probe fluorescence,0.7649
+W2322673492,7,vacancy center nanodiamond,0.7572
+W2322673492,8,density optical states,0.7495
+W2322673492,9,optical processes engineering,0.731
+W2322673492,10,photonic plasmonic devices,0.7205
+W2322673492,11,utilizing single nitrogen,0.6835
+W2322673492,12,performing dimensional scanning,0.682
+W2322673492,13,render single,0.6794
+W2322673492,14,lifetime information local,0.6676
+W2322673492,15,domain simulations used,0.6528
+W2322673492,16,initio discontinuous galerkin,0.6492
+W2322673492,17,resolution report utilizing,0.6407
+W2322673492,18,spatial resolution report,0.6353
+W2322673492,19,emitter,0.6241
+W2322673492,20,vacancy center,0.5952
+W2038467989,1,bipartite quantum,0.8592
+W2038467989,2,bipartite systems exhibit,0.841
+W2038467989,3,experiment establishes entanglement,0.8195
+W2038467989,4,probing quantum channel,0.8019
+W2038467989,5,diagonal probes qubit,0.794
+W2038467989,6,quantum fisher,0.7878
+W2038467989,7,diagonal state prove,0.7831
+W2038467989,8,mutual information,0.7786
+W2038467989,9,study qubit depolarizing,0.7637
+W2038467989,10,probe ancilla yields,0.7304
+W2038467989,11,states called,0.7269
+W2038467989,12,correlation increase strict,0.7135
+W2038467989,13,von,0.679
+W2038467989,14,discordant dissonant,0.6733
+W2038467989,15,channel using,0.6712
+W2038467989,16,state prove bell,0.665
+W2038467989,17,channel focus study,0.6586
+W2038467989,18,bell diagonal probes,0.6574
+W2038467989,19,fisher information,0.6487
+W2038467989,20,depolarizing channel using,0.6201
+W3104591311,1,concept quantum illumination,0.8037
+W3104591311,2,microwave quantum circuits,0.7877
+W3104591311,3,entangled signal idler,0.7789
+W3104591311,4,illumination uses entangled,0.7726
+W3104591311,5,photon number detection,0.7561
+W3104591311,6,illumination microwave frequencies,0.7543
+W3104591311,7,quadrature measurements outperforms,0.7317
+W3104591311,8,efficiency low reflectivity,0.7314
+W3104591311,9,signal powers promising,0.7088
+W3104591311,10,thermal noise,0.7084
+W3104591311,11,fields illuminate room,0.7025
+W3104591311,12,generate entangled fields,0.7009
+W3104591311,13,range radar experimentally,0.6959
+W3104591311,14,temperature application microwave,0.6921
+W3104591311,15,case perfect idler,0.6917
+W3104591311,16,path starting experimental,0.6746
+W3104591311,17,biomedical scanning,0.6727
+W3104591311,18,digital phase conjugate,0.634
+W3104591311,19,objects environments,0.5972
+W3104591311,20,simulate case,0.5643
+W4281744945,1,bob thermal state,0.7441
+W4281744945,2,mode bosonic state,0.7106
+W4281744945,3,open quantum systems,0.6969
+W4281744945,4,sudarshan master equation,0.6826
+W4281744945,5,entanglement present resource,0.6757
+W4281744945,6,quantum teleportation,0.669
+W4281744945,7,thermal photon number,0.6528
+W4281744945,8,positive dynamical semigroups,0.6394
+W4281744945,9,states larger,0.6343
+W4281744945,10,similar physical conditions,0.6258
+W4281744945,11,state order assure,0.6252
+W4281744945,12,bob share initial,0.5985
+W4281744945,13,fulfillment conditions necessary,0.5935
+W4281744945,14,initial squeezed,0.5931
+W4281744945,15,modes resource,0.593
+W4281744945,16,kossakowski lindblad sudarshan,0.5926
+W4281744945,17,teleportation case alice,0.5828
+W4281744945,18,thermal reservoir shown,0.578
+W4281744945,19,bath work framework,0.5701
+W4281744945,20,sate parameters resource,0.5488
+W4321608033,1,quantum algorithms emulation,0.7886
+W4321608033,2,optimized quantum circuits,0.781
+W4321608033,3,quantum nisq devices,0.7429
+W4321608033,4,cpu based emulation,0.7278
+W4321608033,5,proposed hardware,0.7245
+W4321608033,6,resource intensive simulations,0.7079
+W4321608033,7,realistic circuits include,0.706
+W4321608033,8,benchmarks cpu based,0.7022
+W4321608033,9,encoding methods performance,0.6924
+W4321608033,10,initialization circuits,0.6899
+W4321608033,11,accelerated framework realistic,0.6897
+W4321608033,12,circuits combined proposed,0.6856
+W4321608033,13,hprc emulates proposed,0.6765
+W4321608033,14,performance reconfigurable computer,0.6757
+W4321608033,15,contemporary quantum,0.6674
+W4321608033,16,corresponding optimized,0.6554
+W4321608033,17,required state,0.6551
+W4321608033,18,c2q data encoding,0.6516
+W4321608033,19,computers face critical,0.5999
+W4321608033,20,propose cost effective,0.591
+W2124725226,1,adiabatic approximation vibronic,0.8746
+W2124725226,2,processes include vibrational,0.857
+W2124725226,3,vibrational transitions,0.8477
+W2124725226,4,electronic manifold processes,0.8317
+W2124725226,5,states belong electronic,0.8311
+W2124725226,6,property vibrational circular,0.8285
+W2124725226,7,transitions electronic magnetic,0.8035
+W2124725226,8,vibronic interactions relation,0.8005
+W2124725226,9,adiabatic methods need,0.8005
+W2124725226,10,chiral systems,0.7881
+W2124725226,11,systems moments properties,0.7647
+W2124725226,12,calculated general,0.7479
+W2124725226,13,magnetic mechanisms,0.7415
+W2124725226,14,circular dichroism,0.74
+W2124725226,15,coordinates resolved,0.7332
+W2124725226,16,participating states belong,0.7205
+W2124725226,17,dependence chosen,0.7184
+W2124725226,18,careful,0.7106
+W2124725226,19,applied processes,0.6974
+W2124725226,20,questions dependence chosen,0.637
+W3126689262,1,dispersive readout charge,0.8817
+W3126689262,2,readout charge spin,0.8581
+W3126689262,3,charge noise overdrive,0.8334
+W3126689262,4,charge noise,0.8306
+W3126689262,5,optoelectronics superconducting quantum,0.8185
+W3126689262,6,effects dispersive readout,0.8169
+W3126689262,7,charge spin qubits,0.8
+W3126689262,8,physics spin,0.7876
+W3126689262,9,qubits qubit,0.7833
+W3126689262,10,spin aerodynamics optoelectronics,0.761
+W3126689262,11,physics noise,0.7586
+W3126689262,12,noise overdrive effects,0.7535
+W3126689262,13,superconducting,0.7502
+W3126689262,14,aerodynamics optoelectronics superconducting,0.7501
+W3126689262,15,dispersive,0.7494
+W3126689262,16,condensed matter physics,0.7407
+W3126689262,17,video physics,0.7053
+W3126689262,18,matter,0.6951
+W3126689262,19,materials science,0.6839
+W3126689262,20,artificial intelligence image,0.6625
+W3109165753,1,quantum annealing structural,0.8027
+W3109165753,2,generation quantum annealers,0.7749
+W3109165753,3,quantum computing applications,0.7697
+W3109165753,4,force analysis quantum,0.7656
+W3109165753,5,solving structural optimization,0.7621
+W3109165753,6,symbolically solve truss,0.7397
+W3109165753,7,using wave quantum,0.7392
+W3109165753,8,technology potentially,0.736
+W3109165753,9,qubo,0.7082
+W3109165753,10,casts optimization problem,0.6995
+W3109165753,11,systems optimized using,0.6956
+W3109165753,12,formulating stress constraint,0.6923
+W3109165753,13,problems improvements,0.6905
+W3109165753,14,salesman problem making,0.6896
+W3109165753,15,truss systems elements,0.6792
+W3109165753,16,using resulting symbolic,0.6726
+W3109165753,17,element problem using,0.6712
+W3109165753,18,drive,0.6674
+W3109165753,19,tool engineering,0.6337
+W3109165753,20,areas complying,0.577
+W4387891362,1,photon interferometric decades,0.8229
+W4387891362,2,controlled quantum erasers,0.8034
+W4387891362,3,eraser unveil quantum,0.7886
+W4387891362,4,duality single photon,0.7828
+W4387891362,5,photon theoretical,0.7752
+W4387891362,6,photonic broglie wave,0.7635
+W4387891362,7,quantum mystery phase,0.747
+W4387891362,8,coincidence measurements,0.7345
+W4387891362,9,like quantum features,0.7329
+W4387891362,10,applied nonlocal quantum,0.7209
+W4387891362,11,solutions photonic,0.7187
+W4387891362,12,orthogonal polarization,0.7187
+W4387891362,13,induced phase shift,0.7183
+W4387891362,14,studied wave particle,0.7148
+W4387891362,15,higher order intensity,0.6997
+W4387891362,16,violation quantum,0.6963
+W4387891362,17,coherently controlled,0.6911
+W4387891362,18,erasers presented using,0.685
+W4387891362,19,broglie wave like,0.6285
+W4387891362,20,bell inequality violation,0.56
+W2050922682,1,quantum walks directed,0.8244
+W2050922682,2,dissipative quantum walks,0.8238
+W2050922682,3,dynamical properties dissipative,0.8206
+W2050922682,4,quantum walk thermodynamic,0.8179
+W2050922682,5,classical pagerank vector,0.8014
+W2050922682,6,dynamical order parameter,0.7919
+W2050922682,7,walk dissipative,0.7866
+W2050922682,8,crossover distinct dynamical,0.7674
+W2050922682,9,dissipative continuous time,0.7653
+W2050922682,10,thermodynamic formalism allowing,0.7566
+W2050922682,11,importance nodes directed,0.7532
+W2050922682,12,time quantum,0.7521
+W2050922682,13,graphs using,0.7456
+W2050922682,14,properties,0.7356
+W2050922682,15,transition effective classical,0.7168
+W2050922682,16,large,0.7092
+W2050922682,17,identify transitions,0.7063
+W2050922682,18,regimes particular,0.7008
+W2050922682,19,deviation approach,0.6566
+W2050922682,20,approach construct,0.6309
+W2021468346,1,single qubit state,0.7751
+W2021468346,2,pair quantum dots,0.7716
+W2021468346,3,intraband transitions pair,0.7715
+W2021468346,4,polarization entangled,0.76
+W2021468346,5,entangled microwaves means,0.7578
+W2021468346,6,decoherence charge qubit,0.749
+W2021468346,7,transitions pair quantum,0.7401
+W2021468346,8,charge photonic,0.7382
+W2021468346,9,photonic polarization degrees,0.7255
+W2021468346,10,state electronic,0.7188
+W2021468346,11,fidelity transferred state,0.7074
+W2021468346,12,increasing decoherence,0.6899
+W2021468346,13,production polarization,0.6783
+W2021468346,14,dots device,0.6697
+W2021468346,15,means intraband,0.6622
+W2021468346,16,degrees,0.6216
+W2021468346,17,device used,0.6143
+W2021468346,18,freedom postselection,0.5902
+W2021468346,19,transfer unknown,0.5855
+W2021468346,20,building,0.5801
+W4287183398,1,quantum simulations materials,0.7977
+W4287183398,2,simulations quantum architectures,0.7811
+W4287183398,3,spin defects,0.7731
+W4287183398,4,quantum architectures infancy,0.7671
+W4287183398,5,defects solids promising,0.7622
+W4287183398,6,quantum computers using,0.7227
+W4287183398,7,simulations materials enable,0.7167
+W4287183398,8,calculations solids noisy,0.7093
+W4287183398,9,class materials spin,0.7039
+W4287183398,10,intermediate scale quantum,0.698
+W4287183398,11,future quantum technologies,0.6912
+W4287183398,12,electronic structure calculations,0.6889
+W4287183398,13,architectures discuss,0.642
+W4287183398,14,frameworks carry electronic,0.617
+W4287183398,15,promising results realistic,0.6116
+W4287183398,16,computers sensors devices,0.6005
+W4287183398,17,results realistic systems,0.5936
+W4287183398,18,complex tractable,0.5899
+W4287183398,19,using embedding,0.5879
+W4287183398,20,improve efficiency,0.55
+W4391093940,1,quantum communication components,0.8474
+W4391093940,2,classical quantum communications,0.8186
+W4391093940,3,secure classical quantum,0.8052
+W4391093940,4,entanglement teleportation paper,0.801
+W4391093940,5,including superposition entanglement,0.7905
+W4391093940,6,secure communication parties,0.7882
+W4391093940,7,completely secure,0.7596
+W4391093940,8,communication parties,0.7537
+W4391093940,9,communication technology designs,0.7316
+W4391093940,10,field quantum,0.7286
+W4391093940,11,technology designs implementations,0.7233
+W4391093940,12,communications area field,0.7228
+W4391093940,13,standards conducting,0.6938
+W4391093940,14,mechanics including superposition,0.6886
+W4391093940,15,teleportation paper,0.6863
+W4391093940,16,progress secure,0.684
+W4391093940,17,parties underpinnings,0.6827
+W4391093940,18,industry applications potential,0.671
+W4391093940,19,2018 2023,0.6654
+W4391093940,20,paper citation metrics,0.5783
+W1972632550,1,quantum secret sharing,0.8499
+W1972632550,2,secret sharing protocols,0.8397
+W1972632550,3,robust quantum secret,0.8243
+W1972632550,4,quantum channel construct,0.8127
+W1972632550,5,efficient quantum circuits,0.7878
+W1972632550,6,sharing protocols,0.7832
+W1972632550,7,qubit noiseless states,0.753
+W1972632550,8,logical qubit encoded,0.7515
+W1972632550,9,backward quantum channel,0.7428
+W1972632550,10,channel construct efficient,0.727
+W1972632550,11,noise single logical,0.7093
+W1972632550,12,protocols kinds,0.7031
+W1972632550,13,transmission ensured nonorthogonality,0.6671
+W1972632550,14,primitive operations,0.6515
+W1972632550,15,circuits implement,0.6352
+W1972632550,16,safety,0.6313
+W1972632550,17,states traveling forward,0.6282
+W1972632550,18,subjected collective,0.6128
+W1972632550,19,noise safety transmission,0.5989
+W1972632550,20,present,0.5548
+W3107768078,1,sagnac interferometer oam,0.8231
+W3107768078,2,new type interferometer,0.7977
+W3107768078,3,interferometers proven greatly,0.791
+W3107768078,4,interferometer oam lights,0.7896
+W3107768078,5,interferometer 96 photon,0.7514
+W3107768078,6,earth rotation rate,0.7441
+W3107768078,7,orbital angular momentum,0.7346
+W3107768078,8,atom light hybrid,0.7244
+W3107768078,9,advance precision rotation,0.7215
+W3107768078,10,combining slow light,0.7212
+W3107768078,11,measurement accuracy quantum,0.7146
+W3107768078,12,light hybrid sagnac,0.7089
+W3107768078,13,metrology combining techniques,0.7063
+W3107768078,14,especially nonlinear quantum,0.6992
+W3107768078,15,lights carrying,0.6653
+W3107768078,16,quantum limit achieved,0.6619
+W3107768078,17,momentum oam potential,0.6259
+W3107768078,18,remote sensing,0.6218
+W3107768078,19,losses,0.5878
+W3107768078,20,makes protocol robustness,0.5752
+W3133970800,1,quantum memories based,0.8183
+W3133970800,2,efficient photon storage,0.7852
+W3133970800,3,photonic nano microstructures,0.7542
+W3133970800,4,photon storage presentation,0.7498
+W3133970800,5,engineered photonic,0.7231
+W3133970800,6,photonics light cage,0.7153
+W3133970800,7,storage parameters device,0.7148
+W3133970800,8,presentation introduce photonics,0.7144
+W3133970800,9,tool optical quantum,0.7134
+W3133970800,10,based warm atomic,0.6729
+W3133970800,11,microstructures significantly,0.6696
+W3133970800,12,implementations suggested photonic,0.6648
+W3133970800,13,device discuss prospect,0.6624
+W3133970800,14,processing physical,0.657
+W3133970800,15,significantly improve light,0.6339
+W3133970800,16,memories,0.6334
+W3133970800,17,cs vapor based,0.6312
+W3133970800,18,light matter interaction,0.6218
+W3133970800,19,improved storage parameters,0.6197
+W3133970800,20,structure improve performance,0.5817
+W2357635714,1,security quantum key,0.9063
+W2357635714,2,quantum information security,0.8919
+W2357635714,3,quantum key distribution,0.8882
+W2357635714,4,quantum bit commitment,0.8668
+W2357635714,5,quantum information,0.8632
+W2357635714,6,progress quantum key,0.8575
+W2357635714,7,identification quantum digital,0.8524
+W2357635714,8,signature quantum bit,0.8517
+W2357635714,9,problems quantum information,0.8471
+W2357635714,10,quantum digital,0.8363
+W2357635714,11,distribution quantum identification,0.8287
+W2357635714,12,bit commitment,0.7985
+W2357635714,13,key distribution,0.7713
+W2357635714,14,based cryptographic,0.7612
+W2357635714,15,digital signature,0.7393
+W2357635714,16,protocol,0.7389
+W2357635714,17,security technology based,0.7323
+W2357635714,18,technology,0.7115
+W2357635714,19,distribution protocol proposed,0.7053
+W2357635714,20,commitment present,0.6423
+W4307535009,1,metastable qubits surface,0.8162
+W4307535009,2,ion qubits develop,0.7808
+W4307535009,3,atomic states,0.7805
+W4307535009,4,scheme metastable trapped,0.7763
+W4307535009,5,2022 trapped ions,0.7754
+W4307535009,6,qubits surface code,0.7638
+W4307535009,7,qubits achievable laser,0.7349
+W4307535009,8,conversion scheme metastable,0.72
+W4307535009,9,outperform ground qubits,0.7118
+W4307535009,10,erasure conversion encoding,0.7023
+W4307535009,11,correcting codes,0.6961
+W4307535009,12,surface code various,0.6909
+W4307535009,13,states proposed,0.6882
+W4307535009,14,compare logical performance,0.6771
+W4307535009,15,power higher,0.6745
+W4307535009,16,higher metastable,0.6678
+W4307535009,17,laser power higher,0.6483
+W4307535009,18,ground,0.6386
+W4307535009,19,wu kolkowitz puri,0.6208
+W4293802522,1,realizing quantum teleportation,0.8337
+W4293802522,2,using qubit entangled,0.8123
+W4293802522,3,teleportation using qubit,0.8033
+W4293802522,4,bidirectional controlled quantum,0.7881
+W4293802522,5,quantum channel constructed,0.7828
+W4293802522,6,entangled state method,0.7778
+W4293802522,7,process realizing quantum,0.759
+W4293802522,8,using qubit,0.7541
+W4293802522,9,qubit ghz state,0.7223
+W4293802522,10,integrity protocol qubit,0.7046
+W4293802522,11,sends unknown qubit,0.6922
+W4293802522,12,realize bidirectional controlled,0.6914
+W4293802522,13,results communication protocol,0.6886
+W4293802522,14,protocol constructed paper,0.6579
+W4293802522,15,teleportation using,0.6521
+W4293802522,16,unitary matrix transformation,0.6377
+W4293802522,17,transfer ensure,0.6322
+W4293802522,18,channel constructed used,0.611
+W4293802522,19,uses case,0.546
+W1993930882,1,private quantum codes,0.8955
+W1993930882,2,introduction private quantum,0.8843
+W1993930882,3,quantum cryptography key,0.863
+W1993930882,4,private code,0.8549
+W1993930882,5,quantum channel higher,0.8211
+W1993930882,6,key distribution,0.8202
+W1993930882,7,introduction private,0.8179
+W1993930882,8,codes basic,0.813
+W1993930882,9,characterized indistinguishability output,0.8113
+W1993930882,10,code states characterized,0.8081
+W1993930882,11,conjugate channels,0.801
+W1993930882,12,action quantum channel,0.7987
+W1993930882,13,states action quantum,0.7949
+W1993930882,14,quantum error correction,0.7921
+W1993930882,15,error correction cryptography,0.7804
+W1993930882,16,bridge quantum,0.7722
+W1993930882,17,channel higher,0.7538
+W1993930882,18,used description arises,0.727
+W1993930882,19,rank numerical,0.7062
+W1993930882,20,ranges used,0.6854
+W4390521276,1,quantum annealing demonstrated,0.816
+W4390521276,2,demonstrated superconducting qubits,0.808
+W4390521276,3,annealing demonstrated superconducting,0.7996
+W4390521276,4,annealing wave,0.7631
+W4390521276,5,state single qubit,0.7529
+W4390521276,6,wave quantum explored,0.7231
+W4390521276,7,qa wave machine,0.7137
+W4390521276,8,state generated qa,0.6947
+W4390521276,9,quantum simulator investigating,0.68
+W4390521276,10,measure energy relaxation,0.6759
+W4390521276,11,lived entangled,0.6575
+W4390521276,12,generated qa wave,0.6542
+W4390521276,13,device specifically,0.6482
+W4390521276,14,excited state,0.6419
+W4390521276,15,problems serves,0.6296
+W4390521276,16,numerical simulations,0.6254
+W4390521276,17,model transverse field,0.6136
+W4390521276,18,wave device specifically,0.6105
+W4390521276,19,body systems,0.5933
+W4390521276,20,explain phenomenon using,0.5519
+W1658935875,1,free quantum repeater,0.8036
+W1658935875,2,free quantum gates,0.7922
+W1658935875,3,performance quantum repeater,0.7728
+W1658935875,4,based qubits subject,0.7642
+W1658935875,5,performance quantum,0.7613
+W1658935875,6,improve quantum communication,0.7612
+W1658935875,7,affects entanglement swapping,0.7522
+W1658935875,8,ancilla qubit,0.7211
+W1658935875,9,study quantum,0.7208
+W1658935875,10,qubit undergoes dephasing,0.7193
+W1658935875,11,gates recently proposed,0.7178
+W1658935875,12,free subspace scheme,0.6902
+W1658935875,13,communication long,0.6692
+W1658935875,14,times conventional,0.6652
+W1658935875,15,phys rev bf,0.6503
+W1658935875,16,recently proposed klein,0.6451
+W1658935875,17,long intercontinental distances,0.6108
+W1658935875,18,waiting times,0.5996
+W1658935875,19,swapping purification performance,0.5671
+W2168724775,1,existing reversible gates,0.8319
+W2168724775,2,technologies reversible circuit,0.8159
+W2168724775,3,gate rsg proposed,0.762
+W2168724775,4,bit operation dissipate,0.7537
+W2168724775,5,transistors processed atomic,0.7362
+W2168724775,6,using transistor technique,0.7345
+W2168724775,7,circuit operations performed,0.7218
+W2168724775,8,quantum dot,0.7165
+W2168724775,9,cellular automata novel,0.6944
+W2168724775,10,single chip era,0.6832
+W2168724775,11,fields cryptography optical,0.669
+W2168724775,12,proposed designed using,0.6642
+W2168724775,13,dna computing kind,0.645
+W2168724775,14,optical computing,0.6395
+W2168724775,15,using qca,0.6285
+W2168724775,16,garbage,0.6164
+W2168724775,17,molecular level using,0.5828
+W2168724775,18,loss circuit proved,0.5785
+W2168724775,19,vector,0.5562
+W2168724775,20,augments heat dissipation,0.5442
+W3100306066,1,gaussian quantum metrology,0.7932
+W3100306066,2,general gaussian states,0.6925
+W3100306066,3,bounds ultimate,0.6885
+W3100306066,4,vacuum ultimate precision,0.6869
+W3100306066,5,interferometric,0.6775
+W3100306066,6,single mode squeezed,0.6766
+W3100306066,7,bosonic probes fixed,0.6716
+W3100306066,8,number ancilla modes,0.6592
+W3100306066,9,number photons optimal,0.657
+W3100306066,10,metrology obtained average,0.6535
+W3100306066,11,circuit passive linear,0.6523
+W3100306066,12,strategy estimation given,0.6482
+W3100306066,13,single mode reveal,0.6411
+W3100306066,14,probe state,0.6406
+W3100306066,15,given identical target,0.6401
+W3100306066,16,target circuits allowed,0.6338
+W3100306066,17,linear circuit preserving,0.6326
+W3100306066,18,contained generic multimode,0.628
+W3100306066,19,precision achieved homodyne,0.626
+W3100306066,20,squeezed vacuum,0.6222
+W4246948334,1,quantum signature protocol,0.8589
+W4246948334,2,user quantum signature,0.8466
+W4246948334,3,signature schemes protocol,0.8347
+W4246948334,4,signature protocol makes,0.8334
+W4246948334,5,signature scheme based,0.823
+W4246948334,6,multi signature schemes,0.7979
+W4246948334,7,quantum multi signature,0.7707
+W4246948334,8,multi user quantum,0.7017
+W4246948334,9,previous multi signature,0.6941
+W4246948334,10,message signed,0.6919
+W4246948334,11,schemes protocol offer,0.6849
+W4246948334,12,nice security protocol,0.6848
+W4246948334,13,quantum teleportation,0.6815
+W4246948334,14,signed signatory paper,0.6634
+W4246948334,15,higher security,0.6616
+W4246948334,16,based bell,0.6505
+W4246948334,17,laws physics ensuring,0.6273
+W4246948334,18,forward enhanced quantum,0.6207
+W4246948334,19,makes message,0.6154
+W4246948334,20,pay attention,0.4003
+W4399036261,1,quantum imaging enhances,0.8394
+W4399036261,2,photon pair based,0.8301
+W4399036261,3,classical light shaping,0.8117
+W4399036261,4,based entangled photon,0.7964
+W4399036261,5,imaging shaping experiments,0.7859
+W4399036261,6,spatial light,0.7733
+W4399036261,7,aberration scattering correction,0.7604
+W4399036261,8,scattering correction photon,0.7516
+W4399036261,9,classical light,0.7498
+W4399036261,10,pair based imaging,0.7455
+W4399036261,11,based entangled,0.7357
+W4399036261,12,pair state,0.7268
+W4399036261,13,building photon,0.7226
+W4399036261,14,light modulator used,0.722
+W4399036261,15,imaging methods goal,0.7115
+W4399036261,16,resolution schemes limitations,0.6883
+W4399036261,17,classical shaping showcase,0.668
+W4399036261,18,modulator,0.6629
+W4399036261,19,performance potentially surpassing,0.6486
+W4399036261,20,goal finding real,0.5763
+W4403244523,1,support vector machine,0.8315
+W4403244523,2,unconstrained binary,0.8115
+W4403244523,3,svm machine,0.7965
+W4403244523,4,medical field,0.7566
+W4403244523,5,classical computing systems,0.7536
+W4403244523,6,abstract support,0.7521
+W4403244523,7,problem effectively trained,0.7496
+W4403244523,8,quantum computer processing,0.7334
+W4403244523,9,programming problem,0.7294
+W4403244523,10,qubo model,0.7245
+W4403244523,11,demand machine,0.7068
+W4403244523,12,proposed transform svm,0.7038
+W4403244523,13,data analysis intensifies,0.6973
+W4403244523,14,application potential,0.6927
+W4403244523,15,learning model used,0.6719
+W4403244523,16,effective training svm,0.6385
+W4403244523,17,wave platform,0.6369
+W4403244523,18,law approaches,0.6124
+W4403244523,19,necessity adopting non,0.6048
+W4403244523,20,platform using adiabatic,0.5992
+W2980878313,1,cqubits circuit qed,0.7504
+W2980878313,2,cavities coupled superconducting,0.7241
+W2980878313,3,ghz entangled state,0.7227
+W2980878313,4,superconducting transmon qutrit,0.7155
+W2980878313,5,cat state qubits,0.7098
+W2980878313,6,microwave optical cavities,0.6944
+W2980878313,7,state geq microwave,0.6869
+W2980878313,8,fidelity generation cqubit,0.6835
+W2980878313,9,dephasing qutrit greatly,0.6747
+W2980878313,10,ghz state prepared,0.6602
+W2980878313,11,circuit qed technology,0.6576
+W2980878313,12,ghz state feasible,0.6521
+W2980878313,13,level atom,0.6445
+W2980878313,14,feasible present circuit,0.6407
+W2980878313,15,ground state operation,0.6331
+W2980878313,16,technology,0.6247
+W2980878313,17,energy relaxation dephasing,0.6193
+W2980878313,18,state created deterministically,0.611
+W2980878313,19,greenberger horne zeilinger,0.5745
+W2980878313,20,numerical simulations,0.5479
+W2060611816,1,quantum gates memory,0.9223
+W2060611816,2,microwave quantum memory,0.9187
+W2060611816,3,quantum memory physics,0.9129
+W2060611816,4,quantum memory,0.9046
+W2060611816,5,quantum gates,0.8897
+W2060611816,6,gates memory,0.8798
+W2060611816,7,states microwave quantum,0.8749
+W2060611816,8,memory using microwave,0.8637
+W2060611816,9,memory physics,0.8554
+W2060611816,10,quantum network,0.8531
+W2060611816,11,microwave dressed states,0.8481
+W2060611816,12,mechanics quantum computer,0.8461
+W2060611816,13,gates memory using,0.843
+W2060611816,14,states,0.8138
+W2060611816,15,gates,0.8089
+W2060611816,16,using microwave,0.7741
+W2060611816,17,using,0.7517
+W2060611816,18,dressed,0.7413
+W2060611816,19,network,0.731
+W2060611816,20,using microwave dressed,0.5995
+W1983242403,1,qubit measurements cluster,0.8566
+W1983242403,2,entangled states called,0.8302
+W1983242403,3,superconducting quantum,0.8257
+W1983242403,4,based quantum computing,0.8123
+W1983242403,5,qc single qubit,0.8102
+W1983242403,6,state qubit implementing,0.8039
+W1983242403,7,interqubit coupling switched,0.7901
+W1983242403,8,using superconducting,0.7694
+W1983242403,9,cluster states using,0.7599
+W1983242403,10,state efficiently generated,0.745
+W1983242403,11,states universal resource,0.7262
+W1983242403,12,qc single,0.7213
+W1983242403,13,circuits large,0.721
+W1983242403,14,time interqubit,0.6839
+W1983242403,15,coupling switched,0.677
+W1983242403,16,resource measurement based,0.6715
+W1983242403,17,initial state,0.6693
+W1983242403,18,generated just,0.6681
+W1983242403,19,approach convenient preparing,0.641
+W1983242403,20,implementing way qc,0.6252
+W2319946220,1,quantum walks shown,0.8628
+W2319946220,2,disorder quantum walk,0.8293
+W2319946220,3,classical random walks,0.8078
+W2319946220,4,quantum localization,0.7985
+W2319946220,5,observed large disorder,0.7946
+W2319946220,6,localization numerically study,0.7682
+W2319946220,7,algorithm destroy quantum,0.7675
+W2319946220,8,disorder crossover diffusive,0.7635
+W2319946220,9,type quantum decay,0.7624
+W2319946220,10,transport properties compared,0.7598
+W2319946220,11,walk algorithm,0.7539
+W2319946220,12,impressive transport,0.7417
+W2319946220,13,anderson localization cayley,0.741
+W2319946220,14,graph small,0.7337
+W2319946220,15,glued,0.7269
+W2319946220,16,mechanical speedup anderson,0.7166
+W2319946220,17,transition observed large,0.6982
+W2319946220,18,dominant effect type,0.684
+W2319946220,19,cayley tree,0.638
+W2319946220,20,imperfections,0.6082
+W3118870888,1,network intrusion,0.7946
+W3118870888,2,intrusion detection perspective,0.7532
+W3118870888,3,malicious activities quantum,0.7513
+W3118870888,4,detect malicious activities,0.723
+W3118870888,5,quantum computers despite,0.7205
+W3118870888,6,applying unsupervised quantum,0.6878
+W3118870888,7,qx simulation mode,0.6727
+W3118870888,8,detection systems,0.6661
+W3118870888,9,available experimental,0.6382
+W3118870888,10,using ibm qx,0.6341
+W3118870888,11,best conventional svm,0.6315
+W3118870888,12,assisted nids based,0.6107
+W3118870888,13,characteristics dataset,0.6082
+W3118870888,14,context network,0.6058
+W3118870888,15,information based concept,0.6027
+W3118870888,16,activities,0.6025
+W3118870888,17,ml evaluate using,0.5694
+W3118870888,18,learning qml context,0.5628
+W3118870888,19,rivaling best,0.559
+W3118870888,20,present,0.5409
+W2283651663,1,applications quantum optics,0.8821
+W2283651663,2,developments engineering quantum,0.8623
+W2283651663,3,optics chip nano,0.8466
+W2283651663,4,optics textbook provides,0.8435
+W2283651663,5,photonics,0.8371
+W2283651663,6,researchers physics photonics,0.8217
+W2283651663,7,courses quantum,0.8177
+W2283651663,8,metrology spin,0.8073
+W2283651663,9,mechanical mirrors,0.8022
+W2283651663,10,nano,0.7953
+W2283651663,11,mechanics textbook,0.7825
+W2283651663,12,spin,0.7812
+W2283651663,13,decoherence key,0.779
+W2283651663,14,chip,0.7572
+W2283651663,15,developments engineering,0.7549
+W2283651663,16,org 9781107006409,0.7511
+W2283651663,17,key topics,0.7404
+W2283651663,18,squeezing control,0.7347
+W2283651663,19,instructors,0.6519
+W2283651663,20,provides date account,0.6501
+W1993305530,1,optical field subwavelength,0.8632
+W1993305530,2,light field,0.8444
+W1993305530,3,subwavelength array,0.8433
+W1993305530,4,array coherent light,0.837
+W1993305530,5,communication optics physics,0.8336
+W1993305530,6,energy quantum optical,0.8326
+W1993305530,7,intensity physics energy,0.8227
+W1993305530,8,light field telecommunications,0.8114
+W1993305530,9,induced enhancement intensity,0.8027
+W1993305530,10,optical,0.7844
+W1993305530,11,light,0.7763
+W1993305530,12,sources interference communication,0.7682
+W1993305530,13,sensor light field,0.7625
+W1993305530,14,coherent,0.7603
+W1993305530,15,quantum network channel,0.7535
+W1993305530,16,channel broadcasting mathematics,0.7491
+W1993305530,17,field telecommunications,0.732
+W1993305530,18,energy signal processing,0.7304
+W1993305530,19,physics optoelectronics,0.7269
+W1993305530,20,field mathematics,0.7264
+W4386379895,1,quantum walk ctqw,0.7533
+W4386379895,2,hamiltonian aqc schedule,0.7408
+W4386379895,3,adiabatic path grover,0.7336
+W4386379895,4,adiabatic quantum computing,0.7311
+W4386379895,5,improve adiabatic local,0.7162
+W4386379895,6,investigate adaptive scheduling,0.7083
+W4386379895,7,evolve path ctqw,0.7008
+W4386379895,8,computing aqc framework,0.6915
+W4386379895,9,demonstrate total running,0.6877
+W4386379895,10,aqc catalyst hamiltonian,0.6849
+W4386379895,11,time quantum,0.6836
+W4386379895,12,resolve constant gap,0.6796
+W4386379895,13,path grover inspired,0.6735
+W4386379895,14,issue modify ctqw,0.6446
+W4386379895,15,operator simulation,0.5954
+W4386379895,16,investigate irreconcilability issue,0.5895
+W4386379895,17,energy gap hamiltonian,0.5834
+W4386379895,18,translating search,0.5827
+W4386379895,19,hamiltonian remains,0.565
+W4386379895,20,modified catalyst hamiltonian,0.5621
+W1586106587,1,learning theory instructional,0.8604
+W1586106587,2,1973 understand learning,0.8341
+W1586106587,3,learning proposes individuals,0.8058
+W1586106587,4,quantum perspective learning,0.7983
+W1586106587,5,strategies facilitate,0.7758
+W1586106587,6,focus learning,0.7677
+W1586106587,7,instruction organized optimize,0.7519
+W1586106587,8,extending virtual,0.7514
+W1586106587,9,transfer knowledge,0.7332
+W1586106587,10,memory transfer,0.7283
+W1586106587,11,david bohm,0.7267
+W1586106587,12,theory field,0.7213
+W1586106587,13,learning best,0.702
+W1586106587,14,worlds according,0.7006
+W1586106587,15,1971,0.6981
+W1586106587,16,proposes exists wholes,0.6976
+W1586106587,17,temporal infinitely,0.6974
+W1586106587,18,quantum holism pioneered,0.6945
+W1586106587,19,happens,0.6941
+W1586106587,20,questions aligning,0.6707
+W4407693515,1,annealing based beamforming,0.8951
+W4407693515,2,beamforming simulated annealing,0.8763
+W4407693515,3,based beamforming distributed,0.8643
+W4407693515,4,assisted communication beamforming,0.858
+W4407693515,5,communication beamforming simulated,0.8464
+W4407693515,6,based beamforming,0.8444
+W4407693515,7,beamforming simulated,0.8334
+W4407693515,8,beamforming distributed ris,0.8226
+W4407693515,9,beamforming,0.8014
+W4407693515,10,quantum annealing based,0.7766
+W4407693515,11,annealing computer,0.7515
+W4407693515,12,science annealing glass,0.733
+W4407693515,13,low complexity,0.7179
+W4407693515,14,telecommunications algorithm,0.6991
+W4407693515,15,glass quantum,0.6988
+W4407693515,16,quantum computer,0.6777
+W4407693515,17,ris assisted communication,0.6742
+W4407693515,18,simulated,0.6742
+W4407693515,19,distributed,0.6722
+W4407693515,20,composite material,0.5723
+W3206254672,1,blood analyzer patients,0.8488
+W3206254672,2,benchtop blood analyzer,0.8346
+W3206254672,3,2019 hemoglobin venous,0.821
+W3206254672,4,flex benchtop blood,0.8102
+W3206254672,5,analyzer patients,0.739
+W3206254672,6,venous saturation svo,0.7243
+W3206254672,7,blood,0.7203
+W3206254672,8,accuracy analyzers,0.6848
+W3206254672,9,hemoglobin,0.6843
+W3206254672,10,2018 november 2019,0.673
+W3206254672,11,medical quantum,0.6716
+W3206254672,12,identified underwent cardiac,0.666
+W3206254672,13,cardiopulmonary bypass august,0.6425
+W3206254672,14,patients retrospectively identified,0.6416
+W3206254672,15,surgery requiring,0.6274
+W3206254672,16,compared abl90 flex,0.6212
+W3206254672,17,500 spectrum,0.6104
+W3206254672,18,bypass,0.6052
+W3206254672,19,saturation svo,0.605
+W3206254672,20,cardiac surgery requiring,0.5839
+W3016595559,1,quantum key distribution,0.7734
+W3016595559,2,key distribution protocol,0.7622
+W3016595559,3,qubits unit,0.721
+W3016595559,4,party channel proposed,0.7181
+W3016595559,5,distribution protocol bell,0.7076
+W3016595559,6,communication encryption designed,0.6925
+W3016595559,7,channel proposed protocol,0.6827
+W3016595559,8,storage time quantum,0.6809
+W3016595559,9,protocol,0.6674
+W3016595559,10,grouping information qubits,0.6661
+W3016595559,11,unit sender receiver,0.6466
+W3016595559,12,unit bell state,0.6378
+W3016595559,13,detecting eavesdropper ultimately,0.6368
+W3016595559,14,valid communication,0.6239
+W3016595559,15,states constitute,0.6125
+W3016595559,16,designed randomly,0.5948
+W3016595559,17,illegal party,0.5748
+W3016595559,18,way increase possibility,0.5648
+W3016595559,19,ultrashort storage,0.556
+W3016595559,20,new couples,0.5503
+W4390832448,1,quantum metrology shown,0.8283
+W4390832448,2,introduced interferometric radar,0.8065
+W4390832448,3,experimentally estimate interferometric,0.7909
+W4390832448,4,quantum inspired detection,0.775
+W4390832448,5,microwave frequency super,0.762
+W4390832448,6,super resolved phase,0.7606
+W4390832448,7,far optical,0.752
+W4390832448,8,optical domain,0.7502
+W4390832448,9,measurements,0.7491
+W4390832448,10,better wavelength 25ns,0.7332
+W4390832448,11,parity operator,0.7274
+W4390832448,12,phase using expectation,0.726
+W4390832448,13,correlation resolution sensitivity,0.7241
+W4390832448,14,surpass classical limits,0.7225
+W4390832448,15,temperature microwave frequency,0.7034
+W4390832448,16,background photons exist,0.7033
+W4390832448,17,exist realize room,0.674
+W4390832448,18,bound,0.6548
+W4390832448,19,achieve super resolution,0.6362
+W4390832448,20,use cases,0.5921
+W1149142028,1,state qubits teleportation,0.8598
+W1149142028,2,teleportation qubit superdense,0.8517
+W1149142028,3,coherent state qubits,0.845
+W1149142028,4,coding quantum teleportation,0.8402
+W1149142028,5,quantum teleportation state,0.8383
+W1149142028,6,qubit superdense,0.8277
+W1149142028,7,entanglement quantum algorithm,0.8179
+W1149142028,8,teleportation qubit,0.8114
+W1149142028,9,quantum channel,0.799
+W1149142028,10,using coherent state,0.7729
+W1149142028,11,science quantum,0.7675
+W1149142028,12,setup teleportation xor,0.7586
+W1149142028,13,teleportation state computer,0.7389
+W1149142028,14,channel physics,0.7329
+W1149142028,15,optical setup,0.7323
+W1149142028,16,superdense coding,0.7185
+W1149142028,17,quantum error correction,0.7134
+W1149142028,18,biology coherent,0.7019
+W1149142028,19,state computer science,0.6774
+W1149142028,20,xor function using,0.6653
+W2033032141,1,flux qubit superconductivity,0.8637
+W2033032141,2,superconducting qubit ferromagnetic,0.8625
+W2033032141,3,theory superconducting qubit,0.8603
+W2033032141,4,superconducting qubit,0.8556
+W2033032141,5,qubit ferromagnetic insulator,0.8499
+W2033032141,6,qubit superconductivity charge,0.8401
+W2033032141,7,phase qubit physics,0.824
+W2033032141,8,qubit ferromagnetic,0.8229
+W2033032141,9,qubit condensed matter,0.7998
+W2033032141,10,insulator qubit condensed,0.7997
+W2033032141,11,superconductivity charge,0.7876
+W2033032141,12,ferromagnetism squid quantum,0.7687
+W2033032141,13,ferromagnetic insulator,0.7659
+W2033032141,14,charge qubit josephson,0.7564
+W2033032141,15,quasiparticle flux,0.735
+W2033032141,16,matter physics,0.7321
+W2033032141,17,physics phase,0.6994
+W2033032141,18,josephson effect ferromagnetism,0.6857
+W2033032141,19,insulator,0.6817
+W2033032141,20,ecology biology,0.4973
+W2963200360,1,random paths graphs,0.8524
+W2963200360,2,static dynamical properties,0.8151
+W2963200360,3,classical lifshitz phenomenon,0.804
+W2963200360,4,feynman path integral,0.7963
+W2963200360,5,eventually trapped largest,0.7896
+W2963200360,6,quantum mechanical problem,0.7874
+W2963200360,7,stationary distribution merw,0.787
+W2963200360,8,given length,0.7724
+W2963200360,9,degree smaller,0.7715
+W2963200360,10,field theoretical formalism,0.7713
+W2963200360,11,different entropies,0.7661
+W2963200360,12,mechanical problem nodes,0.7592
+W2963200360,13,weakly diluted lattices,0.7583
+W2963200360,14,qm leads,0.7444
+W2963200360,15,particle performing,0.7328
+W2963200360,16,given ground state,0.7248
+W2963200360,17,repulsive impurities investigate,0.7184
+W2963200360,18,grw merw,0.7142
+W2963200360,19,localization,0.7138
+W2963200360,20,explanation localization effect,0.6502
+W1647563443,1,quantum partition bound,0.9104
+W1647563443,2,lower bounds quantum,0.9025
+W1647563443,3,information science quantum,0.8975
+W1647563443,4,entanglement quantum mechanics,0.8792
+W1647563443,5,quantum state computer,0.8635
+W1647563443,6,quantum pseudo telepathy,0.8609
+W1647563443,7,telepathy quantum randomness,0.8535
+W1647563443,8,physics statistics mathematical,0.8281
+W1647563443,9,randomness communication,0.8203
+W1647563443,10,bound detector,0.8203
+W1647563443,11,detector inefficiency upper,0.8163
+W1647563443,12,communication complexity,0.816
+W1647563443,13,partition,0.8143
+W1647563443,14,pseudo,0.7911
+W1647563443,15,state computer,0.7671
+W1647563443,16,discrete,0.7564
+W1647563443,17,lower,0.7549
+W1647563443,18,science factorization,0.754
+W1647563443,19,telepathy,0.7378
+W1647563443,20,inefficiency upper lower,0.6721
+W2806234381,1,aim quantum key,0.7713
+W2806234381,2,channel quantum repeater,0.7618
+W2806234381,3,quantum repeater recently,0.7334
+W2806234381,4,twin field qkd,0.7285
+W2806234381,5,single photon bell,0.7126
+W2806234381,6,device independent qkd,0.7122
+W2806234381,7,qubit tf qkd,0.7097
+W2806234381,8,key generation speed,0.703
+W2806234381,9,key capacity,0.7009
+W2806234381,10,using vacuum photon,0.7008
+W2806234381,11,bb84 state,0.6959
+W2806234381,12,transmission distance key,0.6867
+W2806234381,13,measurement device,0.6666
+W2806234381,14,scheme proof,0.6642
+W2806234381,15,root channel transmittance,0.6593
+W2806234381,16,transmittance using vacuum,0.6265
+W2806234381,17,reference frame,0.6105
+W2806234381,18,proposed break limit,0.5965
+W2806234381,19,nature 557 400,0.5874
+W2806234381,20,proof theories directly,0.5872
+W3099567423,1,walk periodic potential,0.8287
+W3099567423,2,periodic potential line,0.8196
+W3099567423,3,quantum walks studied,0.8103
+W3099567423,4,walker coin state,0.7852
+W3099567423,5,periodic potential coins,0.7647
+W3099567423,6,definiteness assume walker,0.7392
+W3099567423,7,sites potential simplest,0.7235
+W3099567423,8,sufficiently long time,0.7193
+W3099567423,9,model quantum,0.7168
+W3099567423,10,time associated localization,0.7023
+W3099567423,11,recurrence probability,0.6907
+W3099567423,12,studied numerically,0.6884
+W3099567423,13,state unaffected sites,0.6847
+W3099567423,14,confined neighborhood,0.6822
+W3099567423,15,line simple,0.6631
+W3099567423,16,coin state unaffected,0.6619
+W3099567423,17,present,0.6423
+W3099567423,18,matrix sites,0.6214
+W3082058107,1,accelerated detector,0.8135
+W3082058107,2,detector coupled massless,0.7442
+W3082058107,3,coupled massless,0.743
+W3082058107,4,angle qubit state,0.7405
+W3082058107,5,radiation,0.7402
+W3082058107,6,considering detector initially,0.7362
+W3082058107,7,massless scalar field,0.7345
+W3082058107,8,field finite time,0.7329
+W3082058107,9,study uniformly accelerated,0.7268
+W3082058107,10,state acceleration,0.7126
+W3082058107,11,initially prepared superposition,0.7099
+W3082058107,12,sphere time interaction,0.7091
+W3082058107,13,state bloch sphere,0.6965
+W3082058107,14,scalar,0.6898
+W3082058107,15,unruh radiation,0.6803
+W3082058107,16,coherence polar angle,0.6789
+W3082058107,17,estimate degree decoherence,0.6752
+W3082058107,18,time interval considering,0.6433
+W3082058107,19,results suggest dependence,0.6364
+W3082058107,20,improve conditions,0.6312
+W3022722605,1,nearly periodic hamiltonian,0.8159
+W3022722605,2,adiabatic invariant extant,0.7999
+W3022722605,3,charged particle dynamics,0.7927
+W3022722605,4,hamiltonian possesses adiabatic,0.7924
+W3022722605,5,dynamics field lines,0.7632
+W3022722605,6,future calculations adiabatic,0.7611
+W3022722605,7,periodic,0.7571
+W3022722605,8,computing terms adiabatic,0.7568
+W3022722605,9,formulas apply charged,0.7418
+W3022722605,10,invariants derive generally,0.7319
+W3022722605,11,dynamics strong magnetic,0.7318
+W3022722605,12,involves heavy,0.7107
+W3022722605,13,identity coordinate,0.6982
+W3022722605,14,closed,0.682
+W3022722605,15,series demonstrate utility,0.6774
+W3022722605,16,sequence complex,0.6701
+W3022722605,17,calculating intermediate sequences,0.6644
+W3022722605,18,complex intermediate,0.6231
+W3022722605,19,efficiency future,0.6093
+W2000813793,1,photon parameters satellite,0.8319
+W2000813793,2,quantum key distribution,0.7834
+W2000813793,3,satellite based qkd,0.7804
+W2000813793,4,based qkd quantum,0.7605
+W2000813793,5,telecommunications quantum computer,0.7581
+W2000813793,6,parameters satellite based,0.757
+W2000813793,7,satellite signal programming,0.7451
+W2000813793,8,estimates single photon,0.7249
+W2000813793,9,qkd,0.7222
+W2000813793,10,key generation optics,0.7186
+W2000813793,11,distribution bb84,0.7134
+W2000813793,12,lock satellite signal,0.7116
+W2000813793,13,transmission telecommunications key,0.7114
+W2000813793,14,encryption quantum information,0.711
+W2000813793,15,astronomy,0.707
+W2000813793,16,bb84 key lock,0.7034
+W2000813793,17,key generation,0.6906
+W2000813793,18,new estimates,0.6497
+W2000813793,19,security astronomy,0.61
+W2000813793,20,programming language computer,0.5813
+W4406302403,1,relaxation bounds,0.7985
+W4406302403,2,parameterized quantum algorithm,0.7962
+W4406302403,3,future quantum hardware,0.7767
+W4406302403,4,branch cut algorithms,0.7583
+W4406302403,5,number subproblems determining,0.7548
+W4406302403,6,outperforming classical heuristics,0.7458
+W4406302403,7,programming algorithms compute,0.7375
+W4406302403,8,solution potential quantum,0.7338
+W4406302403,9,state art integer,0.7287
+W4406302403,10,hardware,0.7021
+W4406302403,11,programming state,0.6976
+W4406302403,12,quality solutions hard,0.6789
+W4406302403,13,size improve,0.6666
+W4406302403,14,aiming provable,0.6634
+W4406302403,15,promises potential outperforming,0.6582
+W4406302403,16,qaoa,0.6539
+W4406302403,17,integration exact,0.6454
+W4406302403,18,treatable,0.6275
+W4406302403,19,computing realizes expected,0.6082
+W4406302403,20,rendering suited,0.5809
+W2008890700,1,quantum teleportation parties,0.8984
+W2008890700,2,telecommunications quantum entanglement,0.8824
+W2008890700,3,receiver quantum teleportation,0.8585
+W2008890700,4,teleportation superdense coding,0.8493
+W2008890700,5,quantum channel computer,0.8486
+W2008890700,6,superdense coding quantum,0.8449
+W2008890700,7,science telecommunications quantum,0.8406
+W2008890700,8,accelerated receiver quantum,0.8257
+W2008890700,9,receiver quantum,0.8249
+W2008890700,10,entanglement quantum mechanics,0.8188
+W2008890700,11,teleportation parties,0.8079
+W2008890700,12,parties accelerated receiver,0.7886
+W2008890700,13,science telecommunications,0.7683
+W2008890700,14,superdense,0.7348
+W2008890700,15,physics,0.7348
+W2008890700,16,channel computer,0.7049
+W2152505809,1,entanglement quantum,0.907
+W2152505809,2,entanglement quantum information,0.9065
+W2152505809,3,information quantum entanglement,0.9063
+W2152505809,4,role entanglement quantum,0.888
+W2152505809,5,channel quantum network,0.882
+W2152505809,6,quantum information science,0.8792
+W2152505809,7,damping channel quantum,0.8789
+W2152505809,8,network quantum mechanics,0.8733
+W2152505809,9,network quantum,0.8717
+W2152505809,10,quantum channel amplitude,0.8703
+W2152505809,11,quantum mechanics theoretical,0.8604
+W2152505809,12,science quantum,0.8446
+W2152505809,13,role entanglement,0.8161
+W2152505809,14,channel amplitude damping,0.8035
+W2152505809,15,channel,0.7783
+W2152505809,16,network,0.7597
+W2152505809,17,computer science physics,0.7572
+W2152505809,18,information,0.7396
+W2152505809,19,theoretical,0.7297
+W1968221862,1,gate quantum entanglement,0.8746
+W1968221862,2,quantum entanglement hadamard,0.8554
+W1968221862,3,statistics entanglement generated,0.8376
+W1968221862,4,controlled gate quantum,0.8303
+W1968221862,5,entanglement generated hadamard,0.8241
+W1968221862,6,quantum network database,0.8173
+W1968221862,7,cnot quantum circuit,0.8163
+W1968221862,8,hadamard transform qubit,0.8086
+W1968221862,9,hadamard cnot quantum,0.807
+W1968221862,10,transform qubit physics,0.8018
+W1968221862,11,quantum mathematics computer,0.786
+W1968221862,12,state computer science,0.7587
+W1968221862,13,network database,0.7537
+W1968221862,14,generated,0.7508
+W1968221862,15,gate,0.7412
+W1968221862,16,generated hadamard cnot,0.7257
+W1968221862,17,circuit controlled,0.7222
+W1968221862,18,mechanics measure data,0.7133
+W1968221862,19,measure data warehouse,0.7039
+W1968221862,20,warehouse state computer,0.6936
+W3099380434,1,quantum algorithm multiobjective,0.8867
+W3099380434,2,quantum algorithm,0.8257
+W3099380434,3,quantum adiabatic,0.8104
+W3099380434,4,underlying multiobjective problem,0.7993
+W3099380434,5,present quantum,0.7924
+W3099380434,6,prove quantum,0.784
+W3099380434,7,optimal solutions finite,0.7799
+W3099380434,8,0001106 pareto optimal,0.7796
+W3099380434,9,adiabatic algorithm,0.7786
+W3099380434,10,combinatorial optimization map,0.7764
+W3099380434,11,arxiv quant ph,0.7671
+W3099380434,12,finite time provided,0.7566
+W3099380434,13,functions hamiltonian use,0.7379
+W3099380434,14,problem meets certain,0.7192
+W3099380434,15,objectives,0.7192
+W3099380434,16,work,0.709
+W3099380434,17,et al,0.6903
+W3099380434,18,hamiltonian prove,0.686
+W3099380434,19,present,0.6593
+W4292755972,1,superconductor semiconductor transmon,0.795
+W4292755972,2,hybrid superconductor semiconductor,0.7694
+W4292755972,3,semiconductor transmon device,0.7658
+W4292755972,4,junction tuned spin,0.7509
+W4292755972,5,use hybrid superconductor,0.7285
+W4292755972,6,quantum dot josephson,0.6803
+W4292755972,7,spin qubits,0.6674
+W4292755972,8,semiconductor,0.646
+W4292755972,9,transition using electrical,0.6441
+W4292755972,10,transmon device,0.6331
+W4292755972,11,device perform spectroscopy,0.6318
+W4292755972,12,state unpaired quasiparticle,0.6176
+W4292755972,13,excitation direct spin,0.6161
+W4292755972,14,dot josephson junction,0.5979
+W4292755972,15,using electrical,0.5894
+W4292755972,16,flip transition using,0.5599
+W4292755972,17,charging energy protected,0.556
+W4292755972,18,flux sensitive branches,0.5394
+W4292755972,19,electrical control manipulation,0.5297
+W4292755972,20,ground state,0.5281
+W2759410599,1,search algorithm quantum,0.8673
+W2759410599,2,evolutionary algorithm,0.8001
+W2759410599,3,subject considering quantum,0.7871
+W2759410599,4,different quantum oracles,0.774
+W2759410599,5,results showed oracle,0.7518
+W2759410599,6,design fast optimization,0.7506
+W2759410599,7,search algorithm relevant,0.7347
+W2759410599,8,biobjective optimization problems,0.7325
+W2759410599,9,compared nsga ii,0.73
+W2759410599,10,algorithms considering types,0.7166
+W2759410599,11,considering equal number,0.7124
+W2759410599,12,executions,0.7104
+W2759410599,13,access objective functions,0.7031
+W2759410599,14,computing field study,0.6984
+W2759410599,15,ii,0.6974
+W2759410599,16,science based laws,0.691
+W2759410599,17,considering types oracles,0.6889
+W2759410599,18,work effective,0.6735
+W2759410599,19,experimental evidence,0.6734
+W2759410599,20,based grover adaptative,0.5999
+W2055480757,1,quantum field theory,0.8415
+W2055480757,2,paraxial photons,0.8299
+W2055480757,3,dimensional geometric quantum,0.802
+W2055480757,4,momentum photons,0.79
+W2055480757,5,photons action gates,0.7713
+W2055480757,6,quantum gates,0.7616
+W2055480757,7,compact form,0.7572
+W2055480757,8,electromagnetic spectrum,0.7401
+W2055480757,9,gates exploiting orbital,0.737
+W2055480757,10,describable remarkably compact,0.7299
+W2055480757,11,orbital angular momentum,0.7199
+W2055480757,12,field,0.7071
+W2055480757,13,dimensional,0.7065
+W2055480757,14,posses arbitrary values,0.7062
+W2055480757,15,theory approach presented,0.6995
+W2055480757,16,propagation direction,0.6826
+W2055480757,17,presented,0.6744
+W2055480757,18,resorting wigner representation,0.6717
+W2055480757,19,approach presented paraxial,0.6375
+W2055480757,20,enables propose,0.6092
+W2907477442,1,qutrit teleportation intrinsic,0.8597
+W2907477442,2,qutrit quantum decoherence,0.8542
+W2907477442,3,quantum teleportation,0.8455
+W2907477442,4,field qutrit teleportation,0.8436
+W2907477442,5,intrinsic decoherence qutrit,0.8348
+W2907477442,6,teleportation quantum electrodynamics,0.8287
+W2907477442,7,quantum decoherence physics,0.8265
+W2907477442,8,magnetic field qutrit,0.8202
+W2907477442,9,teleportation intrinsic decoherence,0.8189
+W2907477442,10,quantum channel,0.7902
+W2907477442,11,field qutrit,0.7805
+W2907477442,12,intrinsic decoherence,0.7793
+W2907477442,13,electrodynamics quantum channel,0.7775
+W2907477442,14,physics quantum,0.7662
+W2907477442,15,entanglement quantum mechanics,0.7565
+W2907477442,16,mechanics teleportation,0.7523
+W2907477442,17,quantum electrodynamics,0.7399
+W2907477442,18,magnetic field,0.7077
+W2907477442,19,intrinsic,0.6872
+W2907477442,20,influence,0.6175
+W4221004959,1,quantum chemistry calculations,0.8375
+W4221004959,2,coupled cluster singles,0.8249
+W4221004959,3,size quantum algorithms,0.7956
+W4221004959,4,ground state,0.7944
+W4221004959,5,localization multireference wave,0.792
+W4221004959,6,variational quantum eigensolver,0.7875
+W4221004959,7,quantum devices,0.7388
+W4221004959,8,h2 molecules breaking,0.7355
+W4221004959,9,using uccsd ansatz,0.733
+W4221004959,10,required large,0.7277
+W4221004959,11,state energy algorithm,0.7151
+W4221004959,12,eigensolver using uccsd,0.7121
+W4221004959,13,computers alleviate resources,0.7116
+W4221004959,14,termed local active,0.7047
+W4221004959,15,uccsd compute ground,0.699
+W4221004959,16,devices present,0.6942
+W4221004959,17,field accuracy,0.671
+W4221004959,18,ucc demonstrated dissociating,0.6693
+W4221004959,19,trans butadiene,0.639
+W4221004959,20,phase estimation qpe,0.6219
+W46788455,1,ion trap structures,0.8354
+W46788455,2,trapped atomic,0.7583
+W46788455,3,achieve maximum trap,0.7316
+W46788455,4,quantum technology requires,0.7298
+W46788455,5,laser atomic beam,0.7209
+W46788455,6,chip bracket host,0.6865
+W46788455,7,vacuum chamber designed,0.681
+W46788455,8,density se photoionisation,0.6638
+W46788455,9,adiabatic shuttling operations,0.6605
+W46788455,10,trapping zones,0.6535
+W46788455,11,optical access type,0.6498
+W46788455,12,ytterbium ions yb,0.6478
+W46788455,13,radio frequency paul,0.6477
+W46788455,14,isotopes technique measure,0.645
+W46788455,15,technology allows realisation,0.641
+W46788455,16,fabrication technology allows,0.6326
+W46788455,17,geometry achieve maximum,0.6314
+W46788455,18,aligning fluorescence spots,0.6275
+W46788455,19,inter disciplinary investigations,0.5909
+W46788455,20,shuttling operations depends,0.5839
+W2035019443,1,qubit array superconducting,0.8283
+W2035019443,2,superconducting qubits connected,0.8138
+W2035019443,3,array superconducting circuit,0.8018
+W2035019443,4,superconducting resonator,0.7708
+W2035019443,5,model coupling qubits,0.7478
+W2035019443,6,superconducting circuit implement,0.7419
+W2035019443,7,form quantum body,0.6781
+W2035019443,8,ferromagnetic,0.6773
+W2035019443,9,forms circuit qed,0.6552
+W2035019443,10,phase observed qubit,0.6544
+W2035019443,11,resonator combined,0.6474
+W2035019443,12,switchings bistable regime,0.6427
+W2035019443,13,using semiclassical approach,0.6376
+W2035019443,14,paramagnetic phase observed,0.6283
+W2035019443,15,connected,0.6101
+W2035019443,16,body systems,0.6094
+W2035019443,17,study nonlinear behavior,0.6016
+W2035019443,18,array using,0.5977
+W2035019443,19,circuit implement presented,0.5687
+W2035019443,20,implement presented realistic,0.4775
+W2392148378,1,cooper pair box,0.7474
+W2392148378,2,single cooper pair,0.746
+W2392148378,3,biased classical voltage,0.738
+W2392148378,4,classical voltage irradiated,0.7342
+W2392148378,5,quantized field investigate,0.7236
+W2392148378,6,consider single cooper,0.719
+W2392148378,7,voltage irradiated single,0.7185
+W2392148378,8,single mode quantized,0.7028
+W2392148378,9,box biased classical,0.6791
+W2392148378,10,investigate dynamical behavior,0.6695
+W2392148378,11,phase small,0.659
+W2392148378,12,consider single,0.657
+W2392148378,13,irradiated,0.6474
+W2392148378,14,small vice versa,0.6395
+W2392148378,15,behavior pancharatnam,0.6385
+W2392148378,16,voltage,0.6212
+W2392148378,17,rate geometric phase,0.6193
+W2392148378,18,increasing rate,0.607
+W2392148378,19,field investigate,0.5861
+W2392148378,20,pancharatnam phase decreases,0.5364
+W4392935170,1,variational quantum circuits,0.8449
+W4392935170,2,quantum machine learning,0.8049
+W4392935170,3,quantum barren plateaus,0.7711
+W4392935170,4,number qubits randomized,0.7594
+W4392935170,5,created quantum,0.7502
+W4392935170,6,trainable variational,0.7373
+W4392935170,7,connections classical,0.7317
+W4392935170,8,new hope near,0.7227
+W4392935170,9,good minimize,0.7217
+W4392935170,10,resilient overparametrization regime,0.7171
+W4392935170,11,descent dynamics liu,0.7154
+W4392935170,12,parameter updates neural,0.7092
+W4392935170,13,circuits discuss,0.6899
+W4392935170,14,al 2023 phys,0.6869
+W4392935170,15,light,0.6661
+W4392935170,16,regime work precisely,0.6599
+W4392935170,17,noise models injects,0.6534
+W4392935170,18,barren plateau,0.6416
+W4392935170,19,landscape gradient,0.6226
+W4392935170,20,learning created,0.5343
+W2072680717,1,encoding new reversible,0.7368
+W2072680717,2,corresponding circuits introduced,0.7333
+W2072680717,3,exist reversible closed,0.7015
+W2072680717,4,quantum computing circuits,0.6976
+W2072680717,5,error correction decoding,0.6972
+W2072680717,6,based encoder multiple,0.6873
+W2072680717,7,using implemented decoding,0.6854
+W2072680717,8,control coding decoding,0.6765
+W2072680717,9,closed quantum systems,0.676
+W2072680717,10,operations superposition entanglement,0.6687
+W2072680717,11,reversibility property convolution,0.6669
+W2072680717,12,quantum viterbi cell,0.6545
+W2072680717,13,circuit design future,0.65
+W2072680717,14,technologies closed,0.6443
+W2072680717,15,stream error control,0.6397
+W2072680717,16,super speedy,0.6271
+W2072680717,17,convolution based,0.6193
+W2072680717,18,qc,0.6069
+W2072680717,19,case triple,0.5977
+W2072680717,20,surroundings does interact,0.5107
+W4239274143,1,quantum teleportation protocol,0.8794
+W4239274143,2,parties quantum teleportation,0.8649
+W4239274143,3,just entangled state,0.8223
+W4239274143,4,parties quantum,0.8214
+W4239274143,5,qubits corresponding physical,0.8067
+W4239274143,6,classical communication channel,0.8006
+W4239274143,7,implementations qubits corresponding,0.7823
+W4239274143,8,teleportation protocol need,0.7815
+W4239274143,9,protocol need share,0.7809
+W4239274143,10,state classical,0.7751
+W4239274143,11,phase orthogonal states,0.7654
+W4239274143,12,resources just entangled,0.7462
+W4239274143,13,physical implementations,0.7223
+W4239274143,14,discuss physical,0.7149
+W4239274143,15,share resources,0.7148
+W4239274143,16,channel phase,0.7136
+W4239274143,17,meaning shared,0.7005
+W4239274143,18,phases necessary,0.6981
+W4239274143,19,argue parties,0.6761
+W4239274143,20,orthogonal,0.6501
+W4396241137,1,spin qubits silicon,0.8493
+W4396241137,2,qubits silicon carbide,0.8002
+W4396241137,3,qubits silicon,0.7735
+W4396241137,4,silicon carbide sic,0.7619
+W4396241137,5,quantum photonics,0.7553
+W4396241137,6,performance quantum photonics,0.7498
+W4396241137,7,decades spin qubits,0.7419
+W4396241137,8,range quantum technologies,0.7087
+W4396241137,9,quantum sensing work,0.707
+W4396241137,10,carbide sic emerged,0.6949
+W4396241137,11,silicon,0.679
+W4396241137,12,photonics,0.6765
+W4396241137,13,process sensitivity quantum,0.6417
+W4396241137,14,spin,0.6323
+W4396241137,15,carbide,0.6125
+W4396241137,16,sic emerged promising,0.612
+W4396241137,17,technologies fluorescence,0.6116
+W4396241137,18,sensing work dual,0.6115
+W4396241137,19,layer au,0.5628
+W4396241137,20,information process sensitivity,0.4944
+W4391835844,1,dynamics quantum walks,0.8426
+W4391835844,2,stochastic gauge fields,0.8413
+W4391835844,3,walks known diffusive,0.8046
+W4391835844,4,coherent dynamics,0.7967
+W4391835844,5,ballistic diffusive motion,0.7714
+W4391835844,6,dependent gauge field,0.7601
+W4391835844,7,weak stochastic electric,0.7524
+W4391835844,8,diffusive study,0.7473
+W4391835844,9,study discrete time,0.7237
+W4391835844,10,despite decoherence demonstrate,0.7131
+W4391835844,11,demonstrate simulations,0.7129
+W4391835844,12,fields case,0.7072
+W4391835844,13,reveal persistence,0.7063
+W4391835844,14,field observe transition,0.6956
+W4391835844,15,prove analytically,0.6884
+W4391835844,16,spin dependent,0.6804
+W4391835844,17,bloch oscillations despite,0.6761
+W4391835844,18,position,0.6712
+W4391835844,19,bloch,0.6698
+W4391835844,20,belief weak,0.6172
+W3135412815,1,quantum annealing cloud,0.9302
+W3135412815,2,annealing cloud computing,0.909
+W3135412815,3,problems quantum annealing,0.8953
+W3135412815,4,annealing cloud,0.8793
+W3135412815,5,digitization quantum annealing,0.8717
+W3135412815,6,solving problems quantum,0.8539
+W3135412815,7,computing digitization quantum,0.8396
+W3135412815,8,cloud computing digitization,0.8229
+W3135412815,9,cloud,0.8195
+W3135412815,10,quantum mechanics economics,0.8088
+W3135412815,11,physics management,0.781
+W3135412815,12,management quantum,0.7782
+W3135412815,13,solving problems,0.7753
+W3135412815,14,computer,0.7638
+W3135412815,15,telecommunications physics,0.7401
+W3135412815,16,science vice,0.7158
+W3135412815,17,president software telecommunications,0.7005
+W3135412815,18,economics operating,0.6766
+W1975747992,1,wavelength resolution imaging,0.8524
+W1975747992,2,using incoherent light,0.8423
+W1975747992,3,incoherent light obtain,0.8298
+W1975747992,4,sub wavelength resolution,0.8197
+W1975747992,5,light obtain resolution,0.7868
+W1975747992,6,resolution imaging,0.7854
+W1975747992,7,contrast using incoherent,0.7809
+W1975747992,8,100 contrast,0.7576
+W1975747992,9,imaging 100,0.7571
+W1975747992,10,incoherent,0.747
+W1975747992,11,obtain sub wavelength,0.7401
+W1975747992,12,wavelength,0.7387
+W1975747992,13,light obtain,0.7359
+W1975747992,14,obtain resolution using,0.734
+W1975747992,15,photons emitted,0.7255
+W1975747992,16,using coincidence detection,0.7144
+W1975747992,17,excited atoms,0.6912
+W1975747992,18,detection,0.6657
+W1975747992,19,sub,0.6414
+W1975747992,20,propose technique,0.6346
+W3111830057,1,quantum circuit synthesis,0.7888
+W3111830057,2,synthesis compilation toolchain,0.7735
+W3111830057,3,circuit optimization approach,0.7583
+W3111830057,4,circuits qgo uses,0.7532
+W3111830057,5,era nisq devices,0.7332
+W3111830057,6,gates essential minimize,0.7285
+W3111830057,7,employing scaling synthesis,0.7273
+W3111830057,8,synthesis intractable circuits,0.7272
+W3111830057,9,compared industrial compilers,0.7094
+W3111830057,10,nisq benchmarks qgo,0.7041
+W3111830057,11,noisier single qubit,0.6989
+W3111830057,12,generate optimize block,0.6848
+W3111830057,13,50 compared industrial,0.6738
+W3111830057,14,partition circuit sequence,0.6732
+W3111830057,15,toolchain large circuits,0.6678
+W3111830057,16,simulations large,0.6554
+W3111830057,17,time solution,0.6427
+W3111830057,18,fidelity demonstrate,0.6425
+W3111830057,19,stitching blocks perform,0.6321
+W3111830057,20,current phase,0.6202
+W3022964140,1,trapped ion quantum,0.7919
+W3022964140,2,qubit gates trapped,0.79
+W3022964140,3,traps faster,0.7462
+W3022964140,4,quantum computing,0.7378
+W3022964140,5,demonstrate fast pulsed,0.728
+W3022964140,6,high fidelity entangling,0.7125
+W3022964140,7,dimensional microtrap,0.7078
+W3022964140,8,arrays hundreds ions,0.703
+W3022964140,9,microtrap architecture,0.7004
+W3022964140,10,fermi hubbard model,0.6695
+W3022964140,11,increasing gate duration,0.657
+W3022964140,12,trapping period,0.6565
+W3022964140,13,geometry suited large,0.6499
+W3022964140,14,period experimentally,0.6407
+W3022964140,15,hubbard model,0.6339
+W3022964140,16,demonstrated laser repetition,0.6031
+W3022964140,17,digital simulation,0.602
+W3022964140,18,neighbours examine,0.5881
+W3022964140,19,implementing high fidelity,0.58
+W3022964140,20,required connect arbitrary,0.5792
+W2200822087,1,optical coherent receiver,0.8302
+W2200822087,2,classical optical broadband,0.8153
+W2200822087,3,coherent receiver types,0.8101
+W2200822087,4,field quantum communications,0.8015
+W2200822087,5,optical broadband communications,0.7946
+W2200822087,6,quantum communications evaluated,0.789
+W2200822087,7,common optical,0.7854
+W2200822087,8,quantum key,0.767
+W2200822087,9,broadband communications field,0.7585
+W2200822087,10,methods classical optical,0.7429
+W2200822087,11,receiver types reviewed,0.74
+W2200822087,12,coherent,0.7388
+W2200822087,13,communications field,0.7324
+W2200822087,14,mechanical classical descriptions,0.7251
+W2200822087,15,field quantum,0.7108
+W2200822087,16,key,0.7089
+W2200822087,17,communications evaluated,0.7033
+W2200822087,18,lies suitability quantum,0.6859
+W2200822087,19,evaluated discussed regard,0.6619
+W2200822087,20,transferability established concepts,0.6315
+W3156902753,1,port impedance quantization,0.8712
+W3156902753,2,impedance quantization class,0.8294
+W3156902753,3,operators quantum electrical,0.8217
+W3156902753,4,port circuit theory,0.8144
+W3156902753,5,electrical impedance,0.7946
+W3156902753,6,quantization class annihilation,0.792
+W3156902753,7,creation annihilation operators,0.7755
+W3156902753,8,quantum network operator,0.772
+W3156902753,9,systems quantization signal,0.7707
+W3156902753,10,electronic,0.7624
+W3156902753,11,network operator biology,0.7618
+W3156902753,12,signal processing creation,0.737
+W3156902753,13,electronic circuit,0.7331
+W3156902753,14,electronic engineering mathematics,0.724
+W3156902753,15,physics algorithm,0.7235
+W3156902753,16,chemistry repressor,0.7224
+W3156902753,17,class,0.6886
+W3156902753,18,biology computer,0.6809
+W3156902753,19,engineering biochemistry,0.6745
+W3156902753,20,transcription factor,0.6628
+W2296858881,1,quantum walk evolve,0.8438
+W2296858881,2,hamiltonians govern evolutions,0.8125
+W2296858881,3,adiabatic search algorithm,0.8108
+W2296858881,4,quantum computing described,0.7711
+W2296858881,5,fundamental evolve path,0.7648
+W2296858881,6,grover algorithm evolve,0.7538
+W2296858881,7,star graph structure,0.7452
+W2296858881,8,unstructured search conversely,0.7363
+W2296858881,9,walk weighted directed,0.7317
+W2296858881,10,structure stronger oracle,0.7273
+W2296858881,11,space,0.7262
+W2296858881,12,complex introduces structure,0.7212
+W2296858881,13,chiral quantum,0.7161
+W2296858881,14,time result formulations,0.7156
+W2296858881,15,similar described,0.712
+W2296858881,16,govern,0.7046
+W2296858881,17,interpolate fixed hamiltonians,0.6738
+W2296858881,18,odinger equation hamiltonian,0.6734
+W2296858881,19,hamiltonians govern,0.657
+W2144020715,1,qkd protocol classical,0.8472
+W2144020715,2,qkd completely insecure,0.8153
+W2144020715,3,quantum key distribution,0.8125
+W2144020715,4,necessary qkd security,0.8092
+W2144020715,5,protocol demonstrate secure,0.7951
+W2144020715,6,secure key bits,0.7939
+W2144020715,7,key distribution qkd,0.7858
+W2144020715,8,classical basis eavesdropper,0.7724
+W2144020715,9,parties classical capacities,0.7719
+W2144020715,10,quantum capacities,0.7556
+W2144020715,11,attack present qkd,0.7297
+W2144020715,12,qkd network,0.7236
+W2144020715,13,eavesdropper eve knows,0.718
+W2144020715,14,bits distributed,0.7152
+W2144020715,15,network protocol,0.7144
+W2144020715,16,parties,0.6818
+W2144020715,17,insecure,0.6759
+W2144020715,18,message,0.6182
+W2144020715,19,reasons alice bob,0.6147
+W2144020715,20,present tolerable noise,0.5693
+W4301585926,1,spin star network,0.8736
+W4301585926,2,transition spin star,0.8523
+W4301585926,3,star network quantum,0.8473
+W4301585926,4,quantum state domain,0.8302
+W4301585926,5,quantum classical transition,0.8156
+W4301585926,6,science quantum,0.805
+W4301585926,7,analysis quantum technology,0.7981
+W4301585926,8,information physics open,0.7935
+W4301585926,9,star network,0.7876
+W4301585926,10,linguistics quantum state,0.783
+W4301585926,11,spin,0.7817
+W4301585926,12,state domain,0.7718
+W4301585926,13,entanglement mathematics mathematical,0.7658
+W4301585926,14,star,0.7437
+W4301585926,15,network computer science,0.7276
+W4301585926,16,technology,0.7009
+W4301585926,17,science affect,0.6919
+W4301585926,18,domain mathematical,0.668
+W4301585926,19,linguistics,0.6618
+W2950513808,1,quantum factorization algorithm,0.7999
+W2950513808,2,quantum multiplier accumulators,0.7812
+W2950513808,3,adders based quantum,0.7755
+W2950513808,4,exponentiation circuit depth,0.7742
+W2950513808,5,design shor quantum,0.7635
+W2950513808,6,efficient terms circuit,0.7463
+W2950513808,7,qft implementation adder,0.7441
+W2950513808,8,proposed modular exponentiation,0.7377
+W2950513808,9,multiplier fundamental block,0.7287
+W2950513808,10,requires 9n qubits,0.7276
+W2950513808,11,based quantum fourier,0.7181
+W2950513808,12,dividers constants,0.709
+W2950513808,13,adders build complex,0.6995
+W2950513808,14,circuit computational intensive,0.6827
+W2950513808,15,blocks effectively architected,0.68
+W2950513808,16,adder unit exploited,0.6764
+W2950513808,17,draper adders,0.643
+W2950513808,18,design shor,0.6385
+W2950513808,19,complex,0.6382
+W2950513808,20,present,0.6023
+W1606853695,1,quantum evolutionary operator,0.8315
+W1606853695,2,adopt quantum chromosome,0.803
+W1606853695,3,quantum mutation constructed,0.8025
+W1606853695,4,based quantum chromosome,0.8023
+W1606853695,5,genetic algorithm based,0.8014
+W1606853695,6,superiority classical genetic,0.7544
+W1606853695,7,propose novel genetic,0.7536
+W1606853695,8,global search capacity,0.747
+W1606853695,9,mutation constructed used,0.747
+W1606853695,10,qga adopt quantum,0.7404
+W1606853695,11,chromosome qga adopt,0.7388
+W1606853695,12,simulates quantum collapse,0.7106
+W1606853695,13,performance qga paper,0.7005
+W1606853695,14,better diversity counterpart,0.6946
+W1606853695,15,superposition,0.6909
+W1606853695,16,capacity characterize,0.6719
+W1606853695,17,paper propose novel,0.67
+W1606853695,18,collapse algorithm,0.6637
+W1606853695,19,used speed,0.6292
+W1606853695,20,simulation experiments prove,0.6187
+W185178543,1,metaheuristic binary,0.93
+W185178543,2,quadratic problems metaheuristic,0.9192
+W185178543,3,binary quadratic problems,0.8825
+W185178543,4,parallel metaheuristic,0.8819
+W185178543,5,meta optimization,0.8748
+W185178543,6,algorithm binary,0.8736
+W185178543,7,programming algorithm,0.8631
+W185178543,8,binary optimization parallel,0.863
+W185178543,9,problems,0.854
+W185178543,10,algorithm mathematics meta,0.8527
+W185178543,11,optimization arithmetic,0.8427
+W185178543,12,number,0.8394
+W185178543,13,computer science,0.8357
+W185178543,14,science quadratic,0.8335
+W185178543,15,meta,0.8303
+W185178543,16,unconstrained,0.8219
+W185178543,17,equation computer,0.8169
+W185178543,18,parallel,0.813
+W185178543,19,physics geometry,0.7956
+W4393174819,1,quantum networks including,0.8249
+W4393174819,2,quantum network lab,0.8249
+W4393174819,3,scale quantum networks,0.8214
+W4393174819,4,distance quantum network,0.8029
+W4393174819,5,node entanglement based,0.8027
+W4393174819,6,deployed fibre work,0.7921
+W4393174819,7,entanglement based quantum,0.7874
+W4393174819,8,fibre work qubits,0.7789
+W4393174819,9,qubits systems compatible,0.7701
+W4393174819,10,scale photonic integration,0.7699
+W4393174819,11,work qubits systems,0.7605
+W4393174819,12,using deployed fibre,0.7598
+W4393174819,13,networks including,0.759
+W4393174819,14,network lab extending,0.7585
+W4393174819,15,entanglement,0.7529
+W4393174819,16,including exploring protocols,0.7307
+W4393174819,17,multi node,0.7305
+W4393174819,18,extending distance quantum,0.6997
+W4393174819,19,nodes using deployed,0.6842
+W4393174819,20,systems compatible large,0.647
+W2259708180,1,entangled coherent states,0.7958
+W2259708180,2,multi arm optical,0.7936
+W2259708180,3,arm optical interferometer,0.7844
+W2259708180,4,nonlinear protocols,0.7542
+W2259708180,5,optical interferometer estimate,0.7494
+W2259708180,6,phase shifts obtain,0.7208
+W2259708180,7,obtain quantum cramér,0.7156
+W2259708180,8,optical,0.7126
+W2259708180,9,generalized noon states,0.7125
+W2259708180,10,utilizing simultaneous,0.7086
+W2259708180,11,estimate multiple phase,0.7067
+W2259708180,12,shifts obtain quantum,0.7037
+W2259708180,13,coherent,0.697
+W2259708180,14,multi arm,0.6964
+W2259708180,15,precision generalized,0.694
+W2259708180,16,parameterization protocols analysis,0.6794
+W2259708180,17,relation number parameters,0.6713
+W2259708180,18,111 070403 2013,0.6649
+W2259708180,19,states ecs,0.6646
+W2259708180,20,advantage relation,0.556
+W1995115458,1,magnetic microtraps ultracold,0.8118
+W1995115458,2,lattices magnetic microtraps,0.7775
+W1995115458,3,processing ultracold atoms,0.7692
+W1995115458,4,optimal atom confinement,0.7633
+W1995115458,5,tailored lattices magnetic,0.7625
+W1995115458,6,atom chips,0.7508
+W1995115458,7,typical trap parameters,0.7471
+W1995115458,8,patterned permanently magnetized,0.7146
+W1995115458,9,finite lithographic resolution,0.6949
+W1995115458,10,triangular lattices future,0.6945
+W1995115458,11,confinement respecting desired,0.6645
+W1995115458,12,microtraps,0.6632
+W1995115458,13,presented designer lattices,0.6533
+W1995115458,14,avenues quantum,0.6459
+W1995115458,15,provide optimal atom,0.6408
+W1995115458,16,films fast,0.6393
+W1995115458,17,resolution magnetic inhomogeneity,0.6164
+W1995115458,18,permanently,0.6072
+W1995115458,19,simulation quantum information,0.5916
+W1995115458,20,automatically generate patterns,0.5656
+W2912697124,1,qubit corner hilbert,0.8346
+W2912697124,2,budget entangling gate,0.8231
+W2912697124,3,quantum algorithms demonstrate,0.8121
+W2912697124,4,compacted quantum algorithms,0.7852
+W2912697124,5,demonstrate fock state,0.7818
+W2912697124,6,photons,0.7701
+W2912697124,7,quantum,0.7667
+W2912697124,8,entangling,0.7568
+W2912697124,9,state,0.7555
+W2912697124,10,outside qubit,0.7542
+W2912697124,11,fock state filter,0.7528
+W2912697124,12,hilbert space obtain,0.7477
+W2912697124,13,demonstrate significantly compacted,0.7426
+W2912697124,14,complete error budget,0.737
+W2912697124,15,gate driven,0.7222
+W2912697124,16,filter going outside,0.7155
+W2912697124,17,demonstrate,0.7139
+W2912697124,18,obtain,0.6875
+W2912697124,19,corner,0.6811
+W2912697124,20,going outside,0.6292
+W4293171205,1,diagonal qubit gates,0.8466
+W4293171205,2,gate sequences conjectured,0.8351
+W4293171205,3,sequence gates defined,0.8304
+W4293171205,4,quantum circuit compilation,0.8254
+W4293171205,5,gates doubly exponentially,0.8192
+W4293171205,6,quantum search algorithms,0.814
+W4293171205,7,circuit compilation generation,0.804
+W4293171205,8,sequences conjectured,0.7515
+W4293171205,9,generation,0.7493
+W4293171205,10,topological,0.742
+W4293171205,11,free entangled,0.7412
+W4293171205,12,important partial results,0.7401
+W4293171205,13,producing approximately,0.7396
+W4293171205,14,defined iteratively,0.7393
+W4293171205,15,integer method provides,0.7369
+W4293171205,16,sequences provided,0.7341
+W4293171205,17,verified small,0.7239
+W4293171205,18,leakage free,0.72
+W4293171205,19,doubly,0.7044
+W4293171205,20,study method,0.6584
+W4320486470,1,quantum networks self,0.9107
+W4320486470,2,physics quantum network,0.9064
+W4320486470,3,entangled states physics,0.8959
+W4320486470,4,science quantum,0.8907
+W4320486470,5,network quantum,0.8887
+W4320486470,6,network quantum mechanics,0.888
+W4320486470,7,state quantum,0.8724
+W4320486470,8,open quantum statistical,0.8716
+W4320486470,9,technology quantum open,0.8703
+W4320486470,10,networks self test,0.8687
+W4320486470,11,test entangled states,0.8626
+W4320486470,12,entanglement,0.8609
+W4320486470,13,entangled,0.8598
+W4320486470,14,information theoretical physics,0.8522
+W4320486470,15,network,0.8347
+W4320486470,16,self,0.8215
+W4320486470,17,open,0.8182
+W4320486470,18,technology,0.8138
+W4320486470,19,test,0.7989
+W2143884801,1,quantum key distribution,0.7549
+W2143884801,2,quantum cryptography network,0.7472
+W2143884801,3,security network key,0.7375
+W2143884801,4,network key exchange,0.7287
+W2143884801,5,implement qkd key,0.7285
+W2143884801,6,key distribution qkd,0.7208
+W2143884801,7,key exchange field,0.7059
+W2143884801,8,propose design quantum,0.6829
+W2143884801,9,success network equipments,0.6506
+W2143884801,10,sustain security network,0.6454
+W2143884801,11,equipments implement qkd,0.6437
+W2143884801,12,network developed implemented,0.6419
+W2143884801,13,qkd result simulation,0.6358
+W2143884801,14,network equipments implement,0.627
+W2143884801,15,pairs joining qkd,0.6096
+W2143884801,16,user network sustain,0.6024
+W2143884801,17,proven feasibility implement,0.5857
+W2143884801,18,number users present,0.5394
+W2143884801,19,success network,0.516
+W3103559898,1,random walk physics,0.8957
+W3103559898,2,walk physics quantum,0.8915
+W3103559898,3,quantum walk coherence,0.8909
+W3103559898,4,random walk induced,0.8889
+W3103559898,5,quantum random walk,0.8819
+W3103559898,6,directional quantum random,0.8708
+W3103559898,7,walk induced coherence,0.8673
+W3103559898,8,finance quantum random,0.8466
+W3103559898,9,walk,0.8429
+W3103559898,10,coherence philosophical gambling,0.8394
+W3103559898,11,philosophical gambling strategy,0.8318
+W3103559898,12,physics quantum mechanics,0.8312
+W3103559898,13,position finance quantum,0.8243
+W3103559898,14,random,0.8157
+W3103559898,15,directional quantum,0.814
+W3103559898,16,strategy,0.8084
+W3103559898,17,gambling strategy,0.7997
+W3103559898,18,algorithm statistics finance,0.7894
+W3103559898,19,mathematics position,0.7769
+W3103559898,20,position finance,0.7249
+W2083523039,1,quantum states noether,0.8876
+W2083523039,2,theorem quantum symmetry,0.8789
+W2083523039,3,conserved quantity quantum,0.8737
+W2083523039,4,state quantum mechanics,0.8719
+W2083523039,5,quantifying asymmetry quantum,0.8523
+W2083523039,6,quantum deleting theorem,0.8433
+W2083523039,7,dynamics quantum operation,0.84
+W2083523039,8,physics theoretical,0.8313
+W2083523039,9,lagrangian geometry,0.8303
+W2083523039,10,extending noether,0.8283
+W2083523039,11,symmetry geometry,0.8232
+W2083523039,12,theorem quantifying,0.804
+W2083523039,13,conservation law,0.7997
+W2083523039,14,state,0.7892
+W2083523039,15,quantity quantum deleting,0.786
+W2083523039,16,operation mathematics,0.7777
+W2083523039,17,discord,0.7722
+W2083523039,18,law asymmetry,0.7206
+W2083523039,19,metrology physics,0.7018
+W2083523039,20,deleting,0.6867
+W3000064784,1,quantum phases ultracold,0.9182
+W3000064784,2,quantum critical phenomena,0.9159
+W3000064784,3,ultracold atom quantum,0.9014
+W3000064784,4,phases ultracold atom,0.8919
+W3000064784,5,critical phenomena physics,0.889
+W3000064784,6,quantum phase transition,0.8695
+W3000064784,7,ultracold,0.8635
+W3000064784,8,atom quantum phase,0.86
+W3000064784,9,mechanics quantum simulator,0.8553
+W3000064784,10,phenomena physics,0.8392
+W3000064784,11,transition quantum mechanics,0.8333
+W3000064784,12,physics open,0.8292
+W3000064784,13,critical phenomena,0.8237
+W3000064784,14,theoretical physics,0.8226
+W3000064784,15,quantum simulator,0.8057
+W3000064784,16,phase transition,0.7942
+W3000064784,17,simulator theoretical physics,0.7845
+W3000064784,18,simulator theoretical,0.6866
+W1971925310,1,quantum tunnelling device,0.7931
+W1971925310,2,quantum dot qubit,0.7589
+W1971925310,3,measurement detect qubit,0.7481
+W1971925310,4,tunnelling device,0.7378
+W1971925310,5,tunnelling events current,0.7217
+W1971925310,6,evolution qubit state,0.7089
+W1971925310,7,device non,0.7083
+W1971925310,8,quantum trajectory describes,0.6994
+W1971925310,9,dots strongly coupled,0.695
+W1971925310,10,monitoring state coupled,0.6904
+W1971925310,11,using equivalent measurement,0.6837
+W1971925310,12,current device,0.6829
+W1971925310,13,measurement circuit allows,0.6823
+W1971925310,14,current ideal non,0.6783
+W1971925310,15,conditioned tunnelling,0.6422
+W1971925310,16,estimated noise,0.6202
+W1971925310,17,circuit allows realistically,0.6143
+W1971925310,18,power,0.6039
+W1971925310,19,precisely,0.5947
+W1971925310,20,ideality modelled using,0.572
+W2089682329,1,chaos lasers studied,0.8664
+W2089682329,2,deterministic chaos lasers,0.8441
+W2089682329,3,lasers dynamics ruled,0.8379
+W2089682329,4,lasers studied,0.7933
+W2089682329,5,onset deterministic chaos,0.7419
+W2089682329,6,particular attractors exist,0.7393
+W2089682329,7,line lasers,0.7343
+W2089682329,8,dynamics ruled low,0.7047
+W2089682329,9,called hyperchaos,0.6898
+W2089682329,10,coupling thermal,0.6737
+W2089682329,11,number coupled variables,0.6712
+W2089682329,12,lived transients like,0.6625
+W2089682329,13,frequency spectra,0.6563
+W2089682329,14,exist parameter,0.6518
+W2089682329,15,noise induces,0.6489
+W2089682329,16,different basins,0.6144
+W2089682329,17,model close,0.6035
+W2089682329,18,thermal reservoir purpose,0.5788
+W2089682329,19,attention focused single,0.5678
+W2089682329,20,order isolate,0.5303
+W4376286373,1,source coding quantum,0.9098
+W4376286373,2,quantum mechanics decoding,0.882
+W4376286373,3,distributed source coding,0.8726
+W4376286373,4,quantum channel,0.8672
+W4376286373,5,decoders quantum,0.8632
+W4376286373,6,length code physics,0.8598
+W4376286373,7,quantum,0.8563
+W4376286373,8,algorithm quantum mechanics,0.8509
+W4376286373,9,classical capacity,0.8483
+W4376286373,10,quantum information computer,0.8426
+W4376286373,11,source coding,0.8371
+W4376286373,12,physics,0.8326
+W4376286373,13,information decoders,0.8195
+W4376286373,14,mechanics decoding methods,0.8158
+W4376286373,15,channel variable length,0.8156
+W4376286373,16,science distributed source,0.8136
+W4376286373,17,distributed,0.8131
+W4376286373,18,code physics algorithm,0.8009
+W4376286373,19,capacity theoretical,0.7911
+W4376286373,20,theoretical computer,0.7711
+W1980982100,1,magnetic microtraps ultracold,0.8865
+W1980982100,2,ultracold atoms devices,0.8614
+W1980982100,3,microtraps ultracold atoms,0.8601
+W1980982100,4,realization magnetic microtraps,0.8102
+W1980982100,5,microtraps optical lattices,0.8048
+W1980982100,6,solid state physics,0.7886
+W1980982100,7,atoms devices,0.7856
+W1980982100,8,state physics,0.7567
+W1980982100,9,optical lattices realize,0.7448
+W1980982100,10,condensed matter,0.7357
+W1980982100,11,lattices realize possible,0.7287
+W1980982100,12,designing confining potentials,0.7133
+W1980982100,13,realization magnetic,0.71
+W1980982100,14,realize possible quantum,0.7094
+W1980982100,15,microtraps,0.7057
+W1980982100,16,devices combine experimental,0.6952
+W1980982100,17,ranging solid,0.6595
+W1980982100,18,solid state,0.6537
+W1980982100,19,combining magnetic,0.6519
+W1980982100,20,simulation different,0.5953
+W1997520127,1,qubit controlled gate,0.8075
+W1997520127,2,subsystems qubits plus,0.8048
+W1997520127,3,present quantum networks,0.7929
+W1997520127,4,qudit ancilla catalyzer,0.7601
+W1997520127,5,spin interacting cavity,0.745
+W1997520127,6,catalyzer simplest form,0.7445
+W1997520127,7,gates includes,0.7383
+W1997520127,8,network particle gates,0.7249
+W1997520127,9,ensuremath qubits plays,0.7091
+W1997520127,10,hamiltonian effective spin,0.6881
+W1997520127,11,needed couple subsystems,0.6832
+W1997520127,12,hamiltonian,0.6762
+W1997520127,13,toffoli gate,0.6464
+W1997520127,14,particular example implementing,0.641
+W1997520127,15,minimum number,0.6333
+W1997520127,16,model given dispersive,0.631
+W1997520127,17,ancilla class controlled,0.6279
+W1997520127,18,jaynes cummings,0.6126
+W1997520127,19,body interactions needed,0.5989
+W1997520127,20,ensuremath use,0.5245
+W3160029815,1,quantum evolution controlled,0.8384
+W3160029815,2,new measures decoherence,0.8209
+W3160029815,3,error qubit property,0.8162
+W3160029815,4,quantum computing designs,0.8153
+W3160029815,5,induced deviation quantum,0.8092
+W3160029815,6,designs environment induced,0.7811
+W3160029815,7,evaluation quantum,0.7783
+W3160029815,8,spin,0.7671
+W3160029815,9,error measures,0.7652
+W3160029815,10,computing designs environment,0.7642
+W3160029815,11,dynamics quantified,0.7564
+W3160029815,12,controlled,0.7564
+W3160029815,13,single numerical,0.7558
+W3160029815,14,designs,0.7515
+W3160029815,15,density matrix,0.736
+W3160029815,16,establish property,0.7207
+W3160029815,17,maximal,0.7154
+W3160029815,18,environment induced,0.706
+W3160029815,19,regime onset,0.691
+W3160029815,20,spin boson model,0.6695
+W3196195093,1,teleportation qubit state,0.8819
+W3196195093,2,quantum teleportation superdense,0.871
+W3196195093,3,bidirectional controlled quantum,0.8467
+W3196195093,4,teleportation superdense coding,0.8313
+W3196195093,5,entangled qubit,0.8276
+W3196195093,6,qubit state new,0.82
+W3196195093,7,coding qubit way,0.8135
+W3196195093,8,quantum channel state,0.8046
+W3196195093,9,bob quantum,0.7806
+W3196195093,10,language teleportation physics,0.7788
+W3196195093,11,new entangled,0.7598
+W3196195093,12,superdense,0.7502
+W3196195093,13,bidirectional controlled,0.7427
+W3196195093,14,entanglement mathematics algorithm,0.7349
+W3196195093,15,bell state unitary,0.6957
+W3196195093,16,law programming language,0.6941
+W3196195093,17,electrical circuits,0.682
+W3196195093,18,political,0.6601
+W4376632891,1,quantum memory untrusted,0.7765
+W4376632891,2,cv quantum transducers,0.741
+W4376632891,3,quantum channel simulated,0.729
+W4376632891,4,verification quantum,0.722
+W4376632891,5,eb channel verification,0.7124
+W4376632891,6,test devices,0.7077
+W4376632891,7,simple witness based,0.6996
+W4376632891,8,protocol used verify,0.6893
+W4376632891,9,channels task honest,0.6828
+W4376632891,10,classical information storage,0.6766
+W4376632891,11,untrusted remote provider,0.6739
+W4376632891,12,mdi certification non,0.6736
+W4376632891,13,entanglement breaking eb,0.6586
+W4376632891,14,metrology experimentally,0.6446
+W4376632891,15,incompatibility breaking,0.6444
+W4376632891,16,state preparation,0.6441
+W4376632891,17,based adversarial metrology,0.6285
+W4376632891,18,current technology applied,0.6218
+W4376632891,19,cv systems provide,0.5945
+W4376632891,20,memories non eb,0.5908
+W1996838116,1,cavity mode gate,0.788
+W1996838116,2,phase gates unconventional,0.7503
+W1996838116,3,scheme realizing qubit,0.7451
+W1996838116,4,disentangled cavity mode,0.7442
+W1996838116,5,highly detuned cavity,0.7431
+W1996838116,6,quantum phase,0.7383
+W1996838116,7,atomic state,0.7305
+W1996838116,8,insensitive atomic spontaneous,0.7277
+W1996838116,9,cavity decay,0.723
+W1996838116,10,field atoms undergo,0.6917
+W1996838116,11,mode gate insensitive,0.6848
+W1996838116,12,phase space aquiring,0.6846
+W1996838116,13,disentangled cavity,0.6758
+W1996838116,14,operation cavity,0.673
+W1996838116,15,spontaneous emission,0.649
+W1996838116,16,geometric phase shift,0.6486
+W1996838116,17,realizing,0.6268
+W1996838116,18,interact simultaneously highly,0.623
+W1996838116,19,detuned,0.6178
+W1996838116,20,aquiring,0.5738
+W4301246957,1,public key distribution,0.7926
+W4301246957,2,distribution using quantum,0.7836
+W4301246957,3,using quantum communication,0.7813
+W4301246957,4,process bb84 protocol,0.7753
+W4301246957,5,key bits used,0.7726
+W4301246957,6,bits tampered,0.7599
+W4301246957,7,bb84 transmission states,0.7505
+W4301246957,8,bits used verify,0.7462
+W4301246957,9,tampered state variant,0.7368
+W4301246957,10,detector states increased,0.7274
+W4301246957,11,probability bits,0.7248
+W4301246957,12,usable key,0.7209
+W4301246957,13,variant quantum,0.7138
+W4301246957,14,communication photons,0.7079
+W4301246957,15,protocol,0.7079
+W4301246957,16,attack provides,0.7076
+W4301246957,17,public,0.6743
+W4301246957,18,used verify integrity,0.6709
+W4301246957,19,decreased detector,0.6393
+W4301246957,20,bennett brassard bb84,0.6178
+W4297796313,1,state generation optical,0.8042
+W4297796313,2,optical parametric oscillator,0.8031
+W4297796313,3,generation optical frequency,0.7931
+W4297796313,4,optical frequency comb,0.7896
+W4297796313,5,comb single phase,0.7749
+W4297796313,6,modulated optical parametric,0.7716
+W4297796313,7,generation optical,0.7663
+W4297796313,8,frequency comb single,0.7642
+W4297796313,9,cluster state,0.7062
+W4297796313,10,oscillator,0.7054
+W4297796313,11,single phase,0.6987
+W4297796313,12,phase modulated,0.6978
+W4297796313,13,experimental cluster,0.689
+W4297796313,14,state generation,0.6733
+W4297796313,15,progress experimental,0.6637
+W4297796313,16,comb,0.6613
+W4297796313,17,generation,0.6609
+W4297796313,18,optical,0.6561
+W4297796313,19,parametric,0.6331
+W4297796313,20,report,0.614
+W4385966142,1,key agreement entanglement,0.8017
+W4385966142,2,key multipartite quantum,0.7892
+W4385966142,3,entanglement sufficiently nodes,0.7798
+W4385966142,4,quantum state players,0.7624
+W4385966142,5,networks conference key,0.7325
+W4385966142,6,given resource multipartite,0.7321
+W4385966142,7,shared number legal,0.7302
+W4385966142,8,classical channels generate,0.7246
+W4385966142,9,protocols secondly establish,0.7177
+W4385966142,10,methods produce bipartite,0.717
+W4385966142,11,multipartite ghz states,0.7038
+W4385966142,12,legal players,0.685
+W4385966142,13,derive novel lower,0.6572
+W4385966142,14,conditions enabling direct,0.638
+W4385966142,15,horne zeilinger,0.6362
+W4385966142,16,nodes produce ghz,0.6349
+W4385966142,17,interacting communication,0.6269
+W4385966142,18,state problem,0.6255
+W4385966142,19,distillation called,0.4811
+W4322716474,1,quantum error correcting,0.7948
+W4322716474,2,asymmetric quantum channels,0.7915
+W4322716474,3,technologies counteract quantum,0.787
+W4322716474,4,quantum information technologies,0.7811
+W4322716474,5,quantum internet analyze,0.7647
+W4322716474,6,implementation quantum information,0.7583
+W4322716474,7,performance surface codes,0.7554
+W4322716474,8,respect uncoded systems,0.7474
+W4322716474,9,counteract quantum,0.7466
+W4322716474,10,surface codes like,0.7465
+W4322716474,11,codes respect,0.7266
+W4322716474,12,channels derive,0.7179
+W4322716474,13,primary evolution quantum,0.7056
+W4322716474,14,implementations symmetric,0.6874
+W4322716474,15,uncoded systems findings,0.6838
+W4322716474,16,41 surface,0.6755
+W4322716474,17,analyze performance surface,0.6674
+W4322716474,18,confirmed simulations,0.6666
+W4322716474,19,internet,0.6552
+W4322716474,20,challenge efficient,0.637
+W4309046084,1,symmetric bosonic code,0.8076
+W4309046084,2,exceeds unencoded qubits,0.7744
+W4309046084,3,qubit controlled rotation,0.7685
+W4309046084,4,quantum error mitigation,0.7585
+W4309046084,5,sampling cost quantum,0.7523
+W4309046084,6,ancilla qubit interestingly,0.7515
+W4309046084,7,time encoded qubits,0.7449
+W4309046084,8,prepare rsbc states,0.7398
+W4309046084,9,cat codes achieve,0.7397
+W4309046084,10,fidelity symmetries rotation,0.7286
+W4309046084,11,achieve break,0.7159
+W4309046084,12,states discuss conventional,0.7043
+W4309046084,13,code rsbc,0.6972
+W4309046084,14,error mitigated state,0.6751
+W4309046084,15,allows virtually prepare,0.6611
+W4309046084,16,approaching point state,0.6272
+W4309046084,17,outcomes symmetry,0.6141
+W4309046084,18,sampling cost,0.5949
+W4309046084,19,distance error mitigated,0.5947
+W4309046084,20,mitigation virtually projects,0.5868
+W3048666051,1,quantum secure direct,0.8174
+W3048666051,2,secure direct communication,0.7628
+W3048666051,3,decoherence free space,0.7487
+W3048666051,4,protocol classical individual,0.7431
+W3048666051,5,securely exchange private,0.7422
+W3048666051,6,quantum mutual information,0.7418
+W3048666051,7,free space quantum,0.7355
+W3048666051,8,photons communication,0.7288
+W3048666051,9,communication parties,0.7219
+W3048666051,10,finally security protocol,0.7091
+W3048666051,11,communication protocol using,0.706
+W3048666051,12,using hyper encoded,0.6934
+W3048666051,13,encoded simultaneously,0.6776
+W3048666051,14,channel rotational,0.6722
+W3048666051,15,simultaneously polarization spatial,0.6697
+W3048666051,16,misalignment practical channel,0.658
+W3048666051,17,attacks,0.6301
+W3048666051,18,freedom constitute,0.6262
+W3048666051,19,noise passively suppressed,0.5973
+W3048666051,20,reference frame,0.5947
+W4383107870,1,quantum computing uses,0.862
+W4383107870,2,computing flip flops,0.8387
+W4383107870,3,physics machine,0.8371
+W4383107870,4,logic circuits,0.832
+W4383107870,5,flops combinational,0.8089
+W4383107870,6,block computations power,0.8077
+W4383107870,7,assist complex computations,0.8035
+W4383107870,8,computing area computer,0.8013
+W4383107870,9,bits ability scale,0.8013
+W4383107870,10,designed using,0.7772
+W4383107870,11,design flip,0.7758
+W4383107870,12,field lead significant,0.7634
+W4383107870,13,building block,0.7545
+W4383107870,14,delay high efficiency,0.7514
+W4383107870,15,nuclear physics,0.7424
+W4383107870,16,flops adders,0.7322
+W4383107870,17,learning,0.7282
+W4383107870,18,nuclear,0.7244
+W4383107870,19,circuits assist complex,0.7013
+W4383107870,20,chemistry material science,0.6811
+W4295095377,1,game probability,0.8375
+W4295095377,2,probability greater half,0.7896
+W4295095377,3,using extended bayesian,0.7895
+W4295095377,4,hidden quantum versions,0.7752
+W4295095377,5,networks maintained models,0.7715
+W4295095377,6,biased coin,0.7713
+W4295095377,7,graphical,0.7632
+W4295095377,8,reformulation,0.7632
+W4295095377,9,prediction analysis disciplines,0.7563
+W4295095377,10,walks achieve,0.7529
+W4295095377,11,paradox analyzed prove,0.7519
+W4295095377,12,mechanics extension termed,0.7518
+W4295095377,13,utility situations traditionally,0.7513
+W4295095377,14,modeling situation say,0.7459
+W4295095377,15,thought domain,0.7393
+W4295095377,16,expectations paradox,0.7299
+W4295095377,17,market experiment,0.7208
+W4295095377,18,achieve bound,0.7164
+W4295095377,19,weather stock market,0.7128
+W4295095377,20,behavior use,0.6591
+W2587575171,1,stabilizer code new,0.7938
+W2587575171,2,subsystem codes constant,0.7825
+W2587575171,3,quantum subsystem codes,0.7696
+W2587575171,4,sparse quantum subsystem,0.7426
+W2587575171,5,new subsystem code,0.7425
+W2587575171,6,codes yields,0.7003
+W2587575171,7,encoded qubits generators,0.6978
+W2587575171,8,yields families subsystem,0.6826
+W2587575171,9,generators minimum,0.6724
+W2587575171,10,construction certain concatenated,0.6435
+W2587575171,11,spatially local codes,0.6382
+W2587575171,12,circuits,0.6271
+W2587575171,13,weight gauge generators,0.6216
+W2587575171,14,saturate bound bravyi,0.6154
+W2587575171,15,achievable constant,0.5922
+W2587575171,16,yields,0.5803
+W2587575171,17,low weight,0.5621
+W2587575171,18,using prescription map,0.5312
+W2587575171,19,circuit element using,0.5119
+W3202279200,1,encryption standard aes,0.8532
+W3202279200,2,advanced encryption standard,0.8496
+W3202279200,3,block ciphers nowadays,0.8261
+W3202279200,4,established encryption,0.8132
+W3202279200,5,key qubits encoding,0.7813
+W3202279200,6,quantum circuit aes,0.7807
+W3202279200,7,key improvement reduces,0.7578
+W3202279200,8,used block,0.7226
+W3202279200,9,scale quantum computers,0.7183
+W3202279200,10,sample aes,0.7161
+W3202279200,11,circuits deciphering,0.7108
+W3202279200,12,state output qubits,0.6994
+W3202279200,13,encoding previous,0.6903
+W3202279200,14,224 compared,0.6838
+W3202279200,15,transformation subbytes,0.6832
+W3202279200,16,design,0.6486
+W3202279200,17,subbytes ket otimes,0.6453
+W3202279200,18,perform affine transformation,0.6432
+W3202279200,19,compared langenberg,0.6305
+W3202279200,20,circuit presented 48,0.6252
+W4248008293,1,reversible computing physical,0.8905
+W4248008293,2,science reversible computing,0.8901
+W4248008293,3,computer science reversible,0.8653
+W4248008293,4,database quantum,0.8476
+W4248008293,5,unconventional computing relation,0.8451
+W4248008293,6,programming language quantum,0.8418
+W4248008293,7,automaton distributed computing,0.8401
+W4248008293,8,automaton cellular,0.8353
+W4248008293,9,database notation automaton,0.8311
+W4248008293,10,distributed computing mathematics,0.8267
+W4248008293,11,computing physical scope,0.8253
+W4248008293,12,algorithm physics arithmetic,0.8249
+W4248008293,13,quantum computer algorithm,0.8141
+W4248008293,14,cellular,0.8115
+W4248008293,15,distributed,0.7977
+W4248008293,16,science unconventional,0.7937
+W4248008293,17,notation,0.7702
+W4248008293,18,programming language,0.7683
+W4248008293,19,physical,0.7637
+W4248008293,20,relation database notation,0.7553
+W4244460678,1,qubits trapped periodic,0.8326
+W4244460678,2,qubits process degrades,0.7726
+W4244460678,3,type architecture qubits,0.7703
+W4244460678,4,optical lattice,0.7657
+W4244460678,5,cold atoms optical,0.7609
+W4244460678,6,suitable quantum computer,0.7559
+W4244460678,7,effective finite temperature,0.7232
+W4244460678,8,degrades initialization quantum,0.7209
+W4244460678,9,filled state suitable,0.6995
+W4244460678,10,computation utilize lattice,0.6966
+W4244460678,11,insulator phase transition,0.6897
+W4244460678,12,hamiltonian ground state,0.6886
+W4244460678,13,phase transition shown,0.6659
+W4244460678,14,mott insulator,0.6594
+W4244460678,15,protocol effective finite,0.649
+W4244460678,16,register fidelity,0.6263
+W4244460678,17,problem tailored loading,0.6258
+W4244460678,18,measurement unit,0.6214
+W4244460678,19,process degrades,0.6139
+W4244460678,20,hubbard hamiltonian ground,0.6088
+W2274835501,1,optomechanics quantum sensor,0.849
+W2274835501,2,motion physics optomechanics,0.8353
+W2274835501,3,chip physics motion,0.8313
+W2274835501,4,sensing mechanical,0.819
+W2274835501,5,atom chip physics,0.8068
+W2274835501,6,atom optomechanical setup,0.8066
+W2274835501,7,mechanical motion,0.8051
+W2274835501,8,quantum atom chip,0.8011
+W2274835501,9,motion quantum level,0.7978
+W2274835501,10,sensor,0.7742
+W2274835501,11,optomechanical setup,0.7664
+W2274835501,12,mechanics quantum computer,0.759
+W2274835501,13,setup quantum atom,0.7571
+W2274835501,14,chip,0.7333
+W2274835501,15,computer science embedded,0.7151
+W2274835501,16,setup,0.7095
+W2274835501,17,level hybrid atom,0.7063
+W2274835501,18,level hybrid,0.697
+W2274835501,19,network computer,0.6603
+W1917441970,1,fermonic atoms superlattices,0.8101
+W1917441970,2,cold fermonic atoms,0.8005
+W1917441970,3,superlattices simulations present,0.7589
+W1917441970,4,matter physics growing,0.7333
+W1917441970,5,lattice important,0.7242
+W1917441970,6,plane superconducting cuprates,0.7112
+W1917441970,7,atomic physics laser,0.7023
+W1917441970,8,superexchange interaction double,0.701
+W1917441970,9,cuprates magnetic,0.6979
+W1917441970,10,optical lattices application,0.6642
+W1917441970,11,simulating spin,0.6614
+W1917441970,12,magnetic frustrated,0.6587
+W1917441970,13,use cold fermonic,0.653
+W1917441970,14,model using fermions,0.6452
+W1917441970,15,optics use simulate,0.5946
+W1917441970,16,kagome lattice important,0.5889
+W1917441970,17,valence bond rvb,0.5587
+W1917441970,18,cuprates,0.5487
+W1917441970,19,ordering model using,0.5039
+W1917441970,20,goal use,0.4312
+W2608827939,1,quantum memory capable,0.8535
+W2608827939,2,broadband quantum memory,0.8484
+W2608827939,3,abstract quantum memory,0.8155
+W2608827939,4,storing quantum coherence,0.8045
+W2608827939,5,quantum technologies room,0.8006
+W2608827939,6,temperature broadband quantum,0.7639
+W2608827939,7,essential scalable quantum,0.7611
+W2608827939,8,key boundary quantum,0.7315
+W2608827939,9,flying photons storing,0.729
+W2608827939,10,noises short lifetime,0.7167
+W2608827939,11,temperature atoms exceeds,0.7126
+W2608827939,12,memory enable implementation,0.7077
+W2608827939,13,fidelity generation preservation,0.6731
+W2608827939,14,memory capable stopping,0.6725
+W2608827939,15,protocol demonstrate,0.6672
+W2608827939,16,coherence essential scalable,0.6606
+W2608827939,17,realm memory,0.6594
+W2608827939,18,protocol demonstrate broadband,0.626
+W2608827939,19,door entirely,0.6232
+W2608827939,20,able violate bell,0.5954
+W3127974375,1,control superconducting qubit,0.8863
+W3127974375,2,superconducting qubit devices,0.8681
+W3127974375,3,devices qubit superconductivity,0.8673
+W3127974375,4,qubit superconductivity fabrication,0.8649
+W3127974375,5,fabrication control superconducting,0.8354
+W3127974375,6,phase qubit control,0.8241
+W3127974375,7,superconductivity fabrication phase,0.8231
+W3127974375,8,fabrication phase qubit,0.822
+W3127974375,9,qubit control management,0.8213
+W3127974375,10,superconducting,0.7933
+W3127974375,11,management physics optoelectronics,0.7852
+W3127974375,12,quantum medicine,0.7603
+W3127974375,13,nanotechnology materials,0.7602
+W3127974375,14,materials science computer,0.729
+W3127974375,15,medicine artificial,0.7054
+W3127974375,16,fabrication phase,0.701
+W3127974375,17,control management physics,0.7009
+W3127974375,18,phase,0.6989
+W3127974375,19,alternative medicine pathology,0.5858
+W3151894461,1,quantum cloning derive,0.8098
+W3151894461,2,multicopy quantum state,0.8004
+W3151894461,3,probabilistic quantum cloning,0.7952
+W3151894461,4,quantum state discrimination,0.7858
+W3151894461,5,identical quantum state,0.7771
+W3151894461,6,testing probabilistic quantum,0.7748
+W3151894461,7,quantum measurement hypothesis,0.7715
+W3151894461,8,discrimination exploring quantum,0.7602
+W3151894461,9,strategies collective measurements,0.7043
+W3151894461,10,copies infinite regardless,0.7006
+W3151894461,11,state determined,0.6766
+W3151894461,12,problem multicopy,0.6663
+W3151894461,13,js limit furthermore,0.6616
+W3151894461,14,cloning derive upper,0.6581
+W3151894461,15,cloning present,0.6557
+W3151894461,16,success probabilities,0.655
+W3151894461,17,unambiguous discrimination oud,0.6438
+W3151894461,18,measurement hypothesis unknown,0.642
+W3151894461,19,state discrimination exploring,0.6302
+W3151894461,20,med oud,0.5799
+W2006560057,1,color ghost imaging,0.8985
+W2006560057,2,ghost imaging enhanced,0.8591
+W2006560057,3,ghost imaging,0.8501
+W2006560057,4,color ghost,0.8225
+W2006560057,5,greater imaging amplification,0.806
+W2006560057,6,imaging amplification,0.7961
+W2006560057,7,imaging enhanced resolving,0.7906
+W2006560057,8,means greater imaging,0.777
+W2006560057,9,ghost,0.7635
+W2006560057,10,resolving power,0.7563
+W2006560057,11,classical imaging,0.7529
+W2006560057,12,field view means,0.7441
+W2006560057,13,greater field,0.7245
+W2006560057,14,view means greater,0.7051
+W2006560057,15,study color,0.7011
+W2006560057,16,enhanced,0.684
+W2006560057,17,compared classical,0.6794
+W2006560057,18,power means greater,0.6672
+W2006560057,19,article reports experimental,0.662
+W2006560057,20,amplification compared classical,0.6467
+W2912955673,1,reversible ternary multiplier,0.7902
+W2912955673,2,ternary adder quantum,0.7674
+W2912955673,3,ternary circuit design,0.7532
+W2912955673,4,gates qutrit muthukrishnan,0.7491
+W2912955673,5,adder quantum cost,0.7439
+W2912955673,6,multiplier circuit attempted,0.7169
+W2912955673,7,realize proposed circuits,0.7056
+W2912955673,8,proposed construct reversible,0.697
+W2912955673,9,digit ternary numbers,0.6885
+W2912955673,10,circuit multiplication unsigned,0.6848
+W2912955673,11,logic application,0.683
+W2912955673,12,shift gates,0.6803
+W2912955673,13,application quantum computer,0.6688
+W2912955673,14,alu circuit optimization,0.6624
+W2912955673,15,technologies associated nanotechnology,0.6613
+W2912955673,16,efficient processor paper,0.6144
+W2912955673,17,termed tppg,0.5919
+W2912955673,18,inputs garbage outputs,0.585
+W2912955673,19,cost number,0.585
+W2912955673,20,product generation proposed,0.5157
+W2023675295,1,circuits linear nearest,0.851
+W2023675295,2,neighbor architectures,0.8389
+W2023675295,3,quantum matching,0.8307
+W2023675295,4,neighbors algorithm electronic,0.8107
+W2023675295,5,engineering quantum mechanics,0.805
+W2023675295,6,nearest,0.8
+W2023675295,7,quantum gate flow,0.7991
+W2023675295,8,electrical circuits theoretical,0.7946
+W2023675295,9,circuit qubit,0.7945
+W2023675295,10,flow algorithm topology,0.7803
+W2023675295,11,synthesis quantum,0.776
+W2023675295,12,matching statistics,0.7724
+W2023675295,13,design,0.7633
+W2023675295,14,embedded geometry,0.7552
+W2023675295,15,computer science,0.7544
+W2023675295,16,combinatorics,0.729
+W2023675295,17,error correction,0.7267
+W2023675295,18,mathematics design flow,0.7125
+W2023675295,19,electronic circuit computer,0.7004
+W2023675295,20,engineering artificial,0.6928
+W3099483219,1,topological quantum algorithms,0.7992
+W3099483219,2,single qubit,0.7789
+W3099483219,3,large scale qc,0.7542
+W3099483219,4,surface codes,0.7531
+W3099483219,5,coecke topological,0.7462
+W3099483219,6,highly entangled cluster,0.7435
+W3099483219,7,computing model,0.7409
+W3099483219,8,state model qc,0.7316
+W3099483219,9,created forming defects,0.7262
+W3099483219,10,compiler language,0.7247
+W3099483219,11,high level languages,0.7222
+W3099483219,12,cluster,0.7181
+W3099483219,13,design analysis topological,0.7172
+W3099483219,14,physical,0.7165
+W3099483219,15,operations quickly prohibitively,0.7104
+W3099483219,16,patterns measurement computer,0.7086
+W3099483219,17,graphical language enables,0.7003
+W3099483219,18,apply category theoretic,0.6999
+W3099483219,19,noisy imperfect hardware,0.6859
+W3099483219,20,qc way allowing,0.6771
+W2887587130,1,gate multi resonator,0.8349
+W2887587130,2,multi resonator circuit,0.8178
+W2887587130,3,quantum computer resonator,0.8146
+W2887587130,4,resonator physics controlled,0.8111
+W2887587130,5,qubit controlled phase,0.8109
+W2887587130,6,target qubit controlled,0.7936
+W2887587130,7,resonator circuit qed,0.7923
+W2887587130,8,phase gate multi,0.7897
+W2887587130,9,controlled phase gate,0.7879
+W2887587130,10,computer resonator,0.7613
+W2887587130,11,physics controlled gate,0.7516
+W2887587130,12,quantum gate,0.7508
+W2887587130,13,circuit qed,0.7213
+W2887587130,14,physics controlled,0.717
+W2887587130,15,controlled phase,0.7168
+W2887587130,16,controlled gate computer,0.6887
+W2887587130,17,quantum mechanics,0.6858
+W2887587130,18,phase matter optoelectronics,0.683
+W2887587130,19,multi target,0.6735
+W2887587130,20,science phase matter,0.6698
+W4382323488,1,pqc blockchain based,0.7938
+W4382323488,2,post quantum security,0.7746
+W4382323488,3,fl blockchain vulnerable,0.7739
+W4382323488,4,signature scheme xmss,0.7561
+W4382323488,5,combine stateless signature,0.746
+W4382323488,6,stateful hash based,0.7279
+W4382323488,7,computers quantum algorithms,0.7112
+W4382323488,8,standard cryptography based,0.6979
+W4382323488,9,verifiable random function,0.6897
+W4382323488,10,enhancing security performance,0.6491
+W4382323488,11,pqc systems,0.6482
+W4382323488,12,approach utilizing verifiable,0.6465
+W4382323488,13,scheme like dilithium,0.6432
+W4382323488,14,critical quantum,0.6411
+W4382323488,15,approach device role,0.6172
+W4382323488,16,rsa,0.6093
+W4382323488,17,based formulaic approach,0.5789
+W4382323488,18,address performance aspect,0.5692
+W4382323488,19,vulnerable implementation,0.5555
+W4382323488,20,like dilithium falcon,0.4056
+W4308471012,1,quantum magnetometer dc,0.8248
+W4308471012,2,applied diamond magnetometer,0.8156
+W4308471012,3,limited dc magnetometry,0.8102
+W4308471012,4,dc magnetic,0.7653
+W4308471012,5,dc fields demonstrating,0.7603
+W4308471012,6,sensing dc,0.7581
+W4308471012,7,magnetic fields exceeds,0.74
+W4308471012,8,demonstrate quantum sensing,0.74
+W4308471012,9,dependence magnetic sensitivity,0.7321
+W4308471012,10,diamond rotating periods,0.7235
+W4308471012,11,converts dc field,0.6987
+W4308471012,12,use nitrogen vacancy,0.6814
+W4308471012,13,ast limited dc,0.6788
+W4308471012,14,spin coherence time,0.6772
+W4308471012,15,sensor results definitively,0.6722
+W4308471012,16,dc field preserves,0.6658
+W4308471012,17,magnetometer ensuremath gg,0.6608
+W4308471012,18,speed method converts,0.5863
+W4308471012,19,vacancy centers,0.5706
+W4308471012,20,demonstrating sensitivity ensuremath,0.5311
+W2755062554,1,single photon spectral,0.8413
+W2755062554,2,temporal spectral modes,0.8236
+W2755062554,3,heralded single photons,0.8211
+W2755062554,4,state light single,0.8202
+W2755062554,5,spectral state,0.8189
+W2755062554,6,modes light provide,0.8169
+W2755062554,7,characterize pulse mode,0.8072
+W2755062554,8,emerging optical,0.7917
+W2755062554,9,ultrafast metrology single,0.7899
+W2755062554,10,quantum technologies demonstrate,0.787
+W2755062554,11,melds techniques ultrafast,0.7826
+W2755062554,12,light provide fundamental,0.7694
+W2755062554,13,nature quantum systems,0.7676
+W2755062554,14,mode structure heralded,0.7604
+W2755062554,15,photon level play,0.7538
+W2755062554,16,demonstrate optical reference,0.7339
+W2755062554,17,temporal,0.7253
+W2755062554,18,encoding methods precisely,0.7246
+W2755062554,19,precisely characterize,0.701
+W2755062554,20,systems offer,0.6539
+W4321021502,1,useless qubit channel,0.8678
+W4321021502,2,quantum channels strange,0.8627
+W4321021502,3,private classical capacity,0.8095
+W4321021502,4,channel coincide explicitly,0.8081
+W4321021502,5,spin alignment conjecture,0.7906
+W4321021502,6,transmitting quantum,0.7904
+W4321021502,7,exotic quantum,0.7825
+W4321021502,8,channels manner unknown,0.7737
+W4321021502,9,finally generalize qutrit,0.7607
+W4321021502,10,dimensional single,0.7606
+W4321021502,11,channel intuitively obtained,0.7538
+W4321021502,12,degradable channel completely,0.7521
+W4321021502,13,capacities key,0.7505
+W4321021502,14,superadditivity transmitting,0.7304
+W4321021502,15,information quantities,0.7232
+W4321021502,16,channels strange behavior,0.7144
+W4321021502,17,phys rev lett,0.7055
+W4321021502,18,degradable,0.6732
+W4321021502,19,assisting,0.6114
+W4321021502,20,family focus,0.5848
+W3126502110,1,quantum logic dynamic,0.9161
+W3126502110,2,science quantum logic,0.9007
+W3126502110,3,quantum logic,0.8977
+W3126502110,4,operational quantum logic,0.8911
+W3126502110,5,logic quantum artificial,0.8903
+W3126502110,6,science quantum,0.8777
+W3126502110,7,operational quantum,0.8763
+W3126502110,8,physics quantum computer,0.8736
+W3126502110,9,quantum artificial intelligence,0.8652
+W3126502110,10,computer quantum mechanics,0.8646
+W3126502110,11,logic dynamic perspective,0.8431
+W3126502110,12,logic,0.8393
+W3126502110,13,physics,0.8317
+W3126502110,14,logic dynamic,0.8289
+W3126502110,15,intelligence physics,0.8077
+W3126502110,16,operational,0.7863
+W3126502110,17,dynamic,0.7843
+W3126502110,18,graphical computer science,0.7499
+W2345093786,1,superdense coding quantum,0.8817
+W2345093786,2,quantum information technologies,0.8805
+W2345093786,3,quantum information qubit,0.8774
+W2345093786,4,science quantum channel,0.8729
+W2345093786,5,coding quantum information,0.8691
+W2345093786,6,information qubit physics,0.8646
+W2345093786,7,optics quantum network,0.8607
+W2345093786,8,quantum technology focus,0.852
+W2345093786,9,quantum teleportation,0.851
+W2345093786,10,principles methods quantum,0.8283
+W2345093786,11,open quantum,0.8228
+W2345093786,12,superdense coding,0.8147
+W2345093786,13,entanglement,0.8064
+W2345093786,14,information technologies,0.7802
+W2345093786,15,mechanics open,0.7651
+W2345093786,16,technology focus optics,0.7352
+W2345093786,17,focus,0.7127
+W2345093786,18,processing computer,0.701
+W3202251847,1,error correction quantum,0.9485
+W3202251847,2,quantum error correction,0.9446
+W3202251847,3,qubit quantum error,0.9438
+W3202251847,4,correction qubit quantum,0.942
+W3202251847,5,quantum error,0.939
+W3202251847,6,correction quantum,0.9288
+W3202251847,7,error correction qubit,0.926
+W3202251847,8,correction qubit,0.9131
+W3202251847,9,correction quantum physics,0.9113
+W3202251847,10,quantum mechanics computer,0.9063
+W3202251847,11,qubit quantum,0.9004
+W3202251847,12,quantum computer,0.899
+W3202251847,13,computer science quantum,0.8944
+W3202251847,14,physics quantum mechanics,0.8832
+W3202251847,15,qubit,0.8801
+W3202251847,16,quantum,0.8679
+W3202251847,17,error correction,0.8649
+W3202251847,18,error,0.8384
+W3202251847,19,mechanics computer,0.799
+W3202251847,20,computer science,0.7739
+W1797017151,1,quantum polynomial time,0.7905
+W1797017151,2,logarithmproblem points elliptic,0.7895
+W1797017151,3,logarithmproblem,0.7384
+W1797017151,4,executable linear nearest,0.7276
+W1797017151,5,representing elliptic curve,0.7261
+W1797017151,6,finite fields andby,0.7249
+W1797017151,7,algorithmsby constructing efficient,0.723
+W1797017151,8,neighbor,0.6994
+W1797017151,9,lnn architecture m2,0.6979
+W1797017151,10,points using,0.6909
+W1797017151,11,previous bound ofo,0.6899
+W1797017151,12,curves gf 2m,0.6896
+W1797017151,13,depth,0.6795
+W1797017151,14,assuming architectural restrictions,0.669
+W1797017151,15,efficient circuit multiplying,0.6677
+W1797017151,16,proposed implementation,0.6674
+W1797017151,17,time algorithm,0.6668
+W1797017151,18,derived assuming,0.6616
+W1797017151,19,solves,0.6552
+W1797017151,20,using technique based,0.5912
+W4294624803,1,cluster state quantum,0.8185
+W4294624803,2,quantum computation requires,0.8117
+W4294624803,3,measurement based quantum,0.8042
+W4294624803,4,state quantum resource,0.797
+W4294624803,5,computation generation entangled,0.7699
+W4294624803,6,quantum resource prior,0.7636
+W4294624803,7,requires generation cluster,0.7447
+W4294624803,8,measurement based,0.7201
+W4294624803,9,qed scheme 30,0.7187
+W4294624803,10,cavity qed,0.7186
+W4294624803,11,state difficult schemes,0.7132
+W4294624803,12,cluster depth scheme,0.7071
+W4294624803,13,grid size,0.7021
+W4294624803,14,topologies including,0.693
+W4294624803,15,computing,0.692
+W4294624803,16,cell topological error,0.6883
+W4294624803,17,applied various architectures,0.682
+W4294624803,18,including 3d structures,0.6746
+W4294624803,19,universal resource,0.6527
+W4294624803,20,prior starting,0.614
+W2937832299,1,multipartite quantum systems,0.8395
+W2937832299,2,detect multipartite entanglement,0.8018
+W2937832299,3,quantum computing systems,0.7879
+W2937832299,4,number controllable qubits,0.7862
+W2937832299,5,quantum entropy graph,0.7829
+W2937832299,6,graph states,0.7817
+W2937832299,7,detection benchmark multipartite,0.7789
+W2937832299,8,entanglement intactness number,0.7594
+W2937832299,9,state basis information,0.7404
+W2937832299,10,schmidt coefficient quantum,0.7374
+W2937832299,11,equals chromatic number,0.7319
+W2937832299,12,family efficient witness,0.7308
+W2937832299,13,prepared multipartite,0.728
+W2937832299,14,subsystems partitions,0.7251
+W2937832299,15,horne zeilinger state,0.6904
+W2937832299,16,computing systems implementations,0.6773
+W2937832299,17,optimization problem involved,0.669
+W2937832299,18,number local measurements,0.6627
+W2937832299,19,structure detection benchmark,0.6566
+W2937832299,20,reality evaluation multipartite,0.6138
+W4256378374,1,qubits qubit superposition,0.951
+W4256378374,2,qubit superposition principle,0.9477
+W4256378374,3,principle quantum computer,0.9413
+W4256378374,4,qubit superposition,0.9393
+W4256378374,5,qubits qubit,0.9356
+W4256378374,6,quantum information computer,0.9303
+W4256378374,7,computer science quantum,0.9279
+W4256378374,8,science quantum error,0.9229
+W4256378374,9,quantum information,0.9226
+W4256378374,10,quantum error,0.9146
+W4256378374,11,quantum mechanics,0.9137
+W4256378374,12,principle quantum,0.9071
+W4256378374,13,error correction quantum,0.8943
+W4256378374,14,correction quantum mechanics,0.8916
+W4256378374,15,mechanics physics,0.8609
+W4256378374,16,superposition,0.8336
+W4256378374,17,information computer science,0.8145
+W4256378374,18,error correction,0.8049
+W2801312224,1,quantum cloning,0.8275
+W2801312224,2,quantum cloning enables,0.8249
+W2801312224,3,estimation quantum cloning,0.7911
+W2801312224,4,problems quantum state,0.7804
+W2801312224,5,game,0.7751
+W2801312224,6,present game theoretic,0.7676
+W2801312224,7,present game,0.7566
+W2801312224,8,cloning enables,0.7549
+W2801312224,9,state,0.7486
+W2801312224,10,focus universal machines,0.7394
+W2801312224,11,cloning enables focus,0.7354
+W2801312224,12,estimation quantum,0.7271
+W2801312224,13,cloning,0.7196
+W2801312224,14,theoretic perspective problems,0.714
+W2801312224,15,success employed previous,0.7128
+W2801312224,16,previous,0.6995
+W2801312224,17,fact,0.6962
+W2801312224,18,enables,0.6779
+W2801312224,19,present,0.6669
+W2801312224,20,works fact legitimite,0.6398
+W2528154059,1,quantum key exchange,0.8444
+W2528154059,2,cryptography quantum public,0.8294
+W2528154059,3,physics quantum mechanics,0.8261
+W2528154059,4,number generation quantum,0.8259
+W2528154059,5,key exchange byte,0.8233
+W2528154059,6,post quantum,0.809
+W2528154059,7,science cryptosystem,0.8069
+W2528154059,8,key,0.8038
+W2528154059,9,learning errors quantum,0.8023
+W2528154059,10,exchange computer science,0.7827
+W2528154059,11,lock key exchange,0.7809
+W2528154059,12,parallel computing random,0.777
+W2528154059,13,science pseudorandom number,0.7751
+W2528154059,14,byte learning,0.7743
+W2528154059,15,parallel,0.7735
+W2528154059,16,algorithm encryption operating,0.7702
+W2528154059,17,operating physics quantum,0.7659
+W2528154059,18,theoretical computer,0.7594
+W2528154059,19,speeding lwe,0.7499
+W2528154059,20,distribution post,0.7424
+W2266170715,1,spin qubits resonator,0.8321
+W2266170715,2,dot spin qubits,0.8258
+W2266170715,3,qubits eliminate collective,0.772
+W2266170715,4,controllable interqubit,0.7613
+W2266170715,5,qubit transition frequencies,0.7477
+W2266170715,6,dfs encoded qubits,0.7468
+W2266170715,7,computing spin,0.7443
+W2266170715,8,robust quantum computing,0.7379
+W2266170715,9,gates decoherence free,0.7116
+W2266170715,10,achieved adjusting qubit,0.7061
+W2266170715,11,free subspaces dfss,0.6935
+W2266170715,12,resonator assisted interaction,0.6786
+W2266170715,13,gate fidelities enhanced,0.6563
+W2266170715,14,collective noise effects,0.6401
+W2266170715,15,construct set logic,0.6354
+W2266170715,16,couplings achieved,0.6352
+W2266170715,17,assisted interaction controllable,0.6195
+W2266170715,18,dot,0.6039
+W2266170715,19,transition frequencies,0.6011
+W2266170715,20,present,0.5545
+W2017829915,1,ant colony optimization,0.8187
+W2017829915,2,vehicle routing,0.8035
+W2017829915,3,solving vehicle routing,0.803
+W2017829915,4,algorithm solving vehicle,0.7917
+W2017829915,5,routing problem proposed,0.7813
+W2017829915,6,colony optimization quantum,0.7792
+W2017829915,7,hybrid algorithm solving,0.7741
+W2017829915,8,solving vehicle,0.76
+W2017829915,9,based combination ant,0.7441
+W2017829915,10,improve search capability,0.7386
+W2017829915,11,best solution,0.7323
+W2017829915,12,vehicle,0.73
+W2017829915,13,states search,0.7192
+W2017829915,14,solution quantum,0.7027
+W2017829915,15,proposed based,0.6969
+W2017829915,16,walk,0.6869
+W2017829915,17,capability algorithm,0.6706
+W2017829915,18,numerical,0.6622
+W2017829915,19,advantage principles,0.6459
+W2017829915,20,tested verified,0.6303
+W4319453500,1,large scale superconducting,0.7959
+W4319453500,2,interconnects link quantum,0.7855
+W4319453500,3,qubits fabricated single,0.7668
+W4319453500,4,loss interconnects,0.7404
+W4319453500,5,chip impedance,0.7187
+W4319453500,6,inter module qubit,0.7164
+W4319453500,7,assembled larger architecture,0.7071
+W4319453500,8,interconnects based pure,0.7022
+W4319453500,9,transformers featuring quality,0.7007
+W4319453500,10,aluminium coaxial cables,0.6984
+W4319453500,11,modular systems,0.6853
+W4319453500,12,single crystal,0.6776
+W4319453500,13,low loss,0.6557
+W4319453500,14,single crystal sapphire,0.6544
+W4319453500,15,create maximally entangled,0.6296
+W4319453500,16,computing solution build,0.6231
+W4319453500,17,substrate use,0.6201
+W4319453500,18,performance processor create,0.6174
+W4319453500,19,ghz state exhibits,0.6147
+W4319453500,20,transfer bell state,0.5835
+W2577727915,1,free dynamics qubits,0.8015
+W2577727915,2,tolerant stabilizer circuits,0.7871
+W2577727915,3,stabilizer circuits compared,0.7809
+W2577727915,4,fault tolerant stabilizer,0.769
+W2577727915,5,qubits explicitly application,0.7386
+W2577727915,6,quantum channels provide,0.7356
+W2577727915,7,working quantum circuits,0.7322
+W2577727915,8,worse number qubits,0.721
+W2577727915,9,logical error rates,0.7156
+W2577727915,10,equivalent ignoring quantum,0.7122
+W2577727915,11,circuits pauli twirling,0.7083
+W2577727915,12,leads low logical,0.6988
+W2577727915,13,rates fault,0.6938
+W2577727915,14,approximation leads,0.6933
+W2577727915,15,circuits compared,0.6682
+W2577727915,16,performance modeling noise,0.6616
+W2577727915,17,used error,0.656
+W2577727915,18,pta performance,0.6201
+W2577727915,19,argument,0.6005
+W2577727915,20,model working,0.5929
+W1974986541,1,quantum secret sharing,0.7731
+W1974986541,2,single mode fiber,0.7294
+W1974986541,3,systems furthermore polarization,0.7293
+W1974986541,4,polarization insensitive phase,0.7241
+W1974986541,5,single photon,0.7036
+W1974986541,6,qss protocol scheme,0.6952
+W1974986541,7,using single qss,0.6865
+W1974986541,8,km single mode,0.6747
+W1974986541,9,design way parties,0.6704
+W1974986541,10,fiber,0.6685
+W1974986541,11,compensation birefringence high,0.666
+W1974986541,12,encoding party,0.653
+W1974986541,13,protocol scheme automatically,0.6486
+W1974986541,14,provides perfect,0.6332
+W1974986541,15,fiber network using,0.6324
+W1974986541,16,visibility stability measurements,0.6284
+W1974986541,17,phase encoding,0.6163
+W1974986541,18,network using single,0.6024
+W1974986541,19,realized using,0.5908
+W1974986541,20,modulators realized using,0.555
+W4319653623,1,qubit rydberg gate,0.8088
+W4319653623,2,conventional qubit blockade,0.7715
+W4319653623,3,rydberg atoms subject,0.7637
+W4319653623,4,robustness qubit rydberg,0.7511
+W4319653623,5,quantum computation neutral,0.699
+W4319653623,6,scheme rydberg,0.6947
+W4319653623,7,atom respectively improve,0.6888
+W4319653623,8,control atom target,0.6835
+W4319653623,9,decrease gate fidelity,0.6738
+W4319653623,10,blockade gate numerical,0.6688
+W4319653623,11,motion induced dephasing,0.6553
+W4319653623,12,adiabatic geometric operations,0.6523
+W4319653623,13,designed pulses resulting,0.6275
+W4319653623,14,current state,0.6104
+W4319653623,15,imperfection excitation induced,0.6093
+W4319653623,16,utilizing hybrid robust,0.5877
+W4319653623,17,processes utilizing hybrid,0.5813
+W4319653623,18,leakage errors decrease,0.5792
+W4319653623,19,rabi control,0.549
+W4319653623,20,interaction imperfection,0.4945

@@ -1,0 +1,10 @@
+In the last few years, generative AI has become a revolutionary technology
+impacting every corner of science and industry, including quantum computing. As
+quantum computers continue to mature, they will integrate with supercomputers to
+solve some of the hardest problems in the world. Quantum computers are extremely
+complex and both their design and operation face numerous physics and engineering
+challenges. Fortunately, the combination of AI and supercomputing hardware is well
+suited to address many of these challenges and is already beginning to accelerate
+progress across the quantum ecosystem. This chapter will survey some key AI
+for quantum applications being explored and discuss their implicationsfor quantum
+strategy.

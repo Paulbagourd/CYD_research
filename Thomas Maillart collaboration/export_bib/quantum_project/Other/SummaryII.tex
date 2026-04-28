@@ -1,0 +1,30 @@
+\Extrachap{Summary Part II}
+
+
+Part II of the book explored the evolving landscape of quantum communication technologies and their impact on secure information exchange. This part covered various aspects of quantum communication, including the threats posed by quantum computers to current encryption systems, Quantum Random Number Generators (QRNG), quantum key distribution (QKD), and post-quantum cryptography (PQC). It also examined enterprise readiness for the quantum era and perspectives on the ongoing QKD versus PQC debate.
+
+Quantum Random Number Generators (QRNGs) were identified as playing a crucial role in generating secure cryptographic keys by producing truly random numbers based on quantum phenomena - unlike classical methods, which rely on deterministic algorithms. The use of QRNGs was recognized for enhancing encryption strength and eliminating vulnerabilities associated with predictable random number generation. The discussion highlighted that commercially available QRNG devices were increasingly being integrated into cybersecurity frameworks. However, it was also noted that QRNGs faced limitations related to cost, complexity, and the requirement for specialized hardware, all of which hindered broader adoption. Future developments were expected to focus on improving accessibility and embedding QRNGs into everyday devices, thereby enabling scalable, quantum-safe security.
+
+The ongoing debate between Post-Quantum Cryptography (PQC) and Quantum Key Distribution (QKD) centered on their respective strengths and limitations (see the detailed comparison in the following table). PQC was regarded as a practical solution that could be integrated with existing infrastructure, making it more scalable for widespread adoption. However, it was noted that PQC relies on assumptions regarding the computational hardness of certain mathematical problems - assumptions that could potentially be undermined by unexpected advances in quantum computing. In contrast, QKD was argued to offer unconditional security based on the laws of quantum mechanics, but posed greater challenges in terms of scalability due to infrastructure requirements, high costs, and technical complexities. QKD also required specialized hardware and secure communication channels, which limited its practicality. Emerging trends suggested a complementary approach, in which hybrid systems combine QKD for high-security use cases with PQC for broader applications, offering a pragmatic pathway toward quantum-safe communication.
+
+\begin{table}[!ht]
+\centering
+\caption{Comparison between PQC and QKD.}
+\begin{tabular}{|p{3cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Aspect} & \textbf{PQC} & \textbf{QKD} \\ \hline
+\textbf{Security} & Computational:No 100\% guarantee of reliability & Physics-based:No-cloning theorem of quantum mechanics ensures complete security \\ \hline
+\textbf{Implementation} & Software-based solution on classical hardware & Hardware-based solution requiring specialized quantum devices \\ \hline
+\textbf{Communication Media} & Compatible with any digital media (e.g., wires, radio waves, optical, etc.) & Only compatible with optical media (e.g., fiber optics or free-space optical) \\ \hline
+\textbf{Cost} & Low:Can be implemented on existing infrastructure & High:Requires new quantum hardware and infrastructure \\ \hline
+\textbf{Repeater Compatibility} & Compatible with current digital repeater technology & Requires new quantum repeaters, posing additional security risks \\ \hline
+\textbf{Mobile Device Compatibility} & Fully compatible with existing mobile networks & Limited:Requires line-of-sight nodes (e.g., satellite, microwave links) \\ \hline
+\textbf{Digital Signature Compatibility} & Variations of standards are being developed & None:Not compatible with existing digital signature standards \\ \hline
+\end{tabular}
+
+\end{table}
+
+
+The emergence of space-based quantum communication was presented as a promising avenue for overcoming the limitations of terrestrial QKD systems. It outlined how satellite-based QKD enables the establishment of global secure communication networks by bypassing the distance constraints inherent to fiber-optic systems. The successful demonstration of the Micius satellite by China highlighted the feasibility of this approach and initiated international collaborations aimed at developing space-based quantum communication infrastructure. Nevertheless, the discussion acknowledged key challenges, including high costs, technical complexity, and the need to ensure system robustness against environmental factors. Future trends were expected to focus on enhancing the scalability and resilience of these systems, integrating them with terrestrial networks, and exploring novel quantum technologies to support secure communication in space. 
+
+%Part II demonstrated the advancement of quantum communication technologies in response to emerging security threats from quantum computing. While traditional encryption remained vulnerable, QKD and PQC were presented as promising quantum-safe alternatives. It highlighted growing efforts to adopt these technologies across various sectors, while also acknowledging key limitations that hinder widespread deployment. Hybrid systems combining classical and quantum methods emerged as a practical path forward, with quantum communication expected to play a vital role in securing digital information in the quantum era.

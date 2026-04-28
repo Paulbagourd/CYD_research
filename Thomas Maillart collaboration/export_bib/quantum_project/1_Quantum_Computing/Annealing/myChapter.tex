@@ -1,0 +1,132 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% %% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \documentclass[graybox]{svmult}
+% %
+% %% choose options for [] as required from the list
+% %% in the Reference Guide
+% %
+% \usepackage{mathptmx}       % selects Times Roman as basic font
+% \usepackage{helvet}         % selects Helvetica as sans-serif font
+% \usepackage{courier}        % selects Courier as typewriter font
+% \usepackage{type1cm}        % activate if the above 3 fonts are
+%                              % not available on your system
+% %
+% \usepackage{makeidx}         % allows index generation
+% \usepackage{graphicx}        % standard LaTeX graphics tool
+% %                             % when including figure files
+% \usepackage{multicol}        % used for the two-column index
+% \usepackage[bottom]{footmisc}% places footnotes at page bottom
+% %
+% %% see the list of further useful packages
+% %% in the Reference Guide
+% %
+% %\makeindex             % used for the subject index
+% %                       % please use the style svind.ist with
+% %                       % your makeindex program
+% %
+% %%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% \begin{document}
+\title{Quantum Annealing}
+% Use \titlerunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+\author{Michael Tsesmelis}
+% Use \authorrunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+
+% First Author
+\institute{{Michael Tsesmelis} \at{Centre for Quantum Technologies - National University of Singapore, Singapore}, \email{michael.tsesmelis@u.nus.edu}}
+
+
+\maketitle
+
+
+\begin{abstract}
+{Quantum annealing is a quantum optimization approach designed to solve complex problems that require finding the optimal solution among a vast number of choices. These problems are often difficult or impossible for classical computers to handle efficiently. This chapter examines the role of quantum annealing in addressing such challenges, showcasing its potential through existing applications and discussing the opportunities and limitations of these systems. It also presents a strategic roadmap for applying quantum annealing technologies in the defence sector, highlighting their importance and potential for solving intricate optimization tasks.}
+\end{abstract}
+
+%Quantum annealing is a proposed method to solve combinatorial optimisation problems which are intractable for classical computers. This chapter describes existing applications of quantum annealers and explains the current opportunities and challenges of using these systems to solve diverse optimisation problems. Finally, a roadmap for the strategic implementation of quantum annealing technologies in the defense sector is presented.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Your text goes here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\section{Introduction}
+Optimization problems appear in wide-ranging fields such as physics and finance. In the defence sector specifically, optimization is mostly being investigated as a means to improve logistics, supply chain efficiency, and mission planning. The parameter space of modern optimization problems are intractable even for high-performance computers, and most research in classical optimization looks at speeding up the optimization process by trying out new heuristics\footnote{Heuristic methods are fast problem-solving algorithms, which usually converge to an approximate instead of the optimal solution.} and solution-converging algorithms. Quantum optimization on the other hand attempts to solve different classes of optimization problems by leveraging the new hardware and computing paradigms that are quantum superposition, entanglement and tunneling. 
+
+Optimization algorithms explore the solution space of a problem and in doing so attempt to find the solution that maximizes or minimizes an objective function \citeAnnealing{symons_practitioners_2023}. The solution space is characterized by a set of parameters that an optimizer tunes iteratively until a solution is found. In classical optimization, many different approaches exist to solve a problem exactly for a global solution or partially for a local solution. Quantum optimization is being explored as a method to solve optimization problems of type $NP$-hard - non-deterministic polynomial hard\footnote{Optimization problems of type non-deterministic polynomial time (NP) are difficult to solve but easy to verify. An example thereof would be an optimization process to search a delivery route shorter than some distance $D$. For a given solution, it is usually easy to verify whether the total distance is lower or higher than $D$. A problem of type NP-hard, on the other hand, is difficult to verify as well. Is the same delivery route optimal? Answering this would require comparing all possible solutions.} \citeAnnealing{symons_practitioners_2023, abbas_quantum_2023}. Two major paradigms exist to solve such optimization problems on quantum hardware: quantum annealing and variational quantum circuits \citeAnnealing{symons_practitioners_2023}. The first is a physics-based approach to quantum optimization which relies on natural quantum processes to solve the problem. The second uses mathematical optimization principles to sequentially tune the parameters of a quantum system according to some given rules. Both approaches are being explored as efficient solvers of $NP$-hard problems, and it is yet unclear whether one of the two methods will prove definitively superior to the other. %In this chapter, we will focus on quantum annealing. For more information on variational quantum circuits, please refer to Chapter \ref{IBM_Chapter}. 
+
+
+%\section{Analysis: Quantum Annealing}
+\section{Analysis}
+
+\subsection{Theory}
+
+Quantum annealing is the preferred method for combinatorial optimization, where an optimization protocol must select the optimal set amongst a list of allowed, discrete parameters. The typical example is the traveling salesman problem, in which a salesman is tasked with optimizing his route to different cities while minimizing the total travel distance. Here, the cities represent a discrete set of possible destinations. Quantum annealing often works in conjunction with a classical computer, such as a high-performance computer, which pre- or postprocesses part of the optimization problem before delegating subtasks to the quantum processing unit. The classical processor is often tasked with deciding on the next set of parameters that is encoded into the quantum processing unit.
+
+The quantum processing unit in quantum annealing operates based on principles derived from adiabatic quantum computing \citeAnnealing{perdomo-ortiz_study_2011, hauke_perspectives_2020}. To understand adiabatic quantum computing, we must first present a fundamental law of physics. Physical systems always tend to the lowest possible energy state; an apple detaching itself from a branch will fall to the ground, where its gravitational potential energy is lowest. The physical description of the system's behavior is encoded within a mathematical formalism called a Hamiltonian (i.e., a mathematical operator representing the total energy of the system), and the system configuration with the lowest energy associated with that Hamiltonian is called the ground state. 
+
+Adiabatic quantum computing initializes a quantum system made up of many qubits in the ground state of an easy-to-solve Hamiltonian $H_0$. This Hamiltonian does not usually bear any relation to the optimization problem that needs solving, which is encoded in a second, target Hamiltonian $H_t$. By slowly tuning the electromagnetic fields in the hardware, the initial Hamiltonian $H_0$ can be updated. Every new Hamiltonian usually has associated with it a different ground state of the qubit system, and as the Hamiltonian of the system evolves, so does its ground state. The whole process relies on quantum tunneling, which helps the system find a lower energy state by probabilistically tunneling its way through areas of high energy to arrive at areas of lower energy (see explanation in Fig. \ref{fig:tunneling})\footnote{This tunneling effect occurs naturally at the quantum mechanical level of the physical qubits and does not cost the hardware any additional operations.}. By slowly evolving the Hamiltonian from the initial Hamiltonian $H_0$ to the target Hamiltonian $H_t$, the ground state of the qubit system converges to the ground state of the target Hamiltonian; this final ground state is the solution to the original optimization problem \citeAnnealing{symons_practitioners_2023, perdomo-ortiz_study_2011}. Quantum annealing broadly mimics this process and relaxes some constraints to allow for the practical implementation of adiabatic quantum computing on quantum hardware. 
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=1.0\textwidth]{1_Quantum_Computing/Annealing/figures/tunneling.png}
+    \caption{Every Hamiltonian has an associated energy landscape, which maps all possible solutions of the problem to their corresponding energies. For a given Hamiltonian and energy landscape, the aim is to find the solution that minimizes the energy, also called the global minimum. Without external intervention, quantum systems can transition from a local minimum to an improved/global minimum by tunneling through hills of higher energy.}
+    \label{fig:tunneling}
+\end{figure}
+
+\subsection{Hardware and Applications}
+The most popular commercial quantum annealing platform is D-Wave's Advantage system, which comprises over 5,000 qubits and boasts a qubit connectivity of 15, allowing each qubit to couple to 15 neighboring qubits \citeAnnealing{hauke_perspectives_2020, nath_review_2021}. D-Wave's computers rely on superconducting qubits to encode the problem. Other platforms exist that try to mimic the physics of quantum annealing, including Fujitsu's Digital Annealer and Hitachi's CMOS Annealing Machine. These systems, however, rely on classical computing technology to solve combinatorial problems and, therefore, cannot be classified as quantum computers per se. 
+
+
+Some notable scientific and engineering optimization problems solved with quantum annealing deal with condensed matter physics \citeAnnealing{king_scaling_2021}, protein design \citeAnnealing{irback_using_2024}, quantum chemistry \citeAnnealing{babbush_adiabatic_2014} and electronic circuit fault diagnosis \citeAnnealing{perdomo-ortiz_readiness_2019}. Moreover, as quantum machine learning gains popularity on gate-based quantum computers, there has been a growing effort to implement machine learning algorithms on quantum annealers. For instance, machine learning classifiers have been implemented on quantum annealers to solve problems in particle physics and biology \citeAnnealing{mott_solving_2017, li_quantum_2018}. Several studies have also explored image recognition algorithms on quantum annealers \citeAnnealing{nath_review_2021}. Finally, combinatorial optimization plays a central role in the management sciences as a way to optimize constrained resource-management problems. Thus, several attempts at solving resource-constrained combinatorial problems have been implemented on quantum annealers, including power network optimization \citeAnnealing{morstyn_annealing-based_2023}, logistics \citeAnnealing{weinberg_supply_2023} and job scheduling \citeAnnealing{perez_armas_solving_2024}.
+
+
+\subsection{Challenges}
+
+While numerous studies have explored current applications of quantum annealing, they have yet to demonstrate a definitive advantage or speedup over all possible classical algorithms. These investigations typically rely on small-scale quantum algorithm implementations, quantum computer simulation tools and mathematical analyses to determine whether the time and resources required to solve a problem scale differently for quantum annealers and classical algorithms. An example of this difference in scaling is depicted in Fig. \ref{fig:complexity}. Some studies have shown that quantum annealing is competitive with some of the preferred classical solvers for a given problem \citeAnnealing{king_scaling_2021, quinton_quantum_2024, king_benchmarking_2015, albash_demonstration_2018}, though these findings do not consider the possibility that the classical solvers are suboptimal and their performance could be improved as well. It is thus too early to tell whether quantum annealing solvers will offer provable and considerable speedups over their classical variants \citeAnnealing{symons_practitioners_2023}. 
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\textwidth]{1_Quantum_Computing/Annealing/figures/complexity.png}
+    \caption{Many optimization problems require exponentially growing time to solve on a classical computer. Some quantum algorithms (not related to quantum annealing) theoretically promise polynomial scaling of time required to solve such problems~\protect\citeAnnealing{abbas_challenges_2024}. Above are plotted both an exponential function $e^N$ and a polynomial function $N^2$, where $N$ is the problem size. Their curves only separate at larger problem sizes, therefore a polynomially-scaling quantum algorithm only becomes useful for problems of large size $N$.}
+    \label{fig:complexity}
+\end{figure}
+
+To improve the performance of quantum annealers and run large-scale problems where the separation in performance between quantum annealers and classical solvers would be made apparent if it exists, significant hardware improvements must be engineered. Remaining hardware imperfections continue to introduce noise into the quantum state of the qubit system, which hinders the convergence to optimal solutions~\citeAnnealing{mott_solving_2017}. The short coherence time of the superconducting qubits also limits the size of the problems that can be tested \citeAnnealing{hauke_perspectives_2020}. 
+
+Most combinatorial tasks also require all-to-all qubit connectivity, in which we want all possible combinations of the discrete parameter space to be allowed in the search for an optimal solution. If the traveling salesman were located in some city, full connectivity means all cities can be possible destinations in the next leg of his travels. Qubit connectivity is limited in current systems, however \citeAnnealing{hauke_perspectives_2020, perez_armas_solving_2024}. Researchers resort to different solutions to get around this problem. One possibility is to break down the full parameter space into subsets that fit into current hardware. The quantum processing unit then iteratively solves the problem for each subset before generating a solution in the original full parameter space. Embedding methods are another solution to the qubit connectivity problem \citeAnnealing{hauke_perspectives_2020}. To connect two disconnected qubits, we encode one logical qubit in several physical qubits, such that we create a continuous chain between the two disconnected qubits at the endpoints. This chain allows for interaction between the two distant qubits, with the trade-off that the physical qubits forming the chain are no longer available to represent independent quantum states, as they are collectively used to encode the logical qubit.
+
+ One final significant challenge facing quantum annealing is the growing evidence that, as the parameter space expands, the evolution of the qubit system from one ground state to another requires increasingly longer evolution times \citeAnnealing{hauke_perspectives_2020, abbas_challenges_2024}. The time to reach the target Hamiltonian thus grows, erasing the quantum advantage relative to classical computers \citeAnnealing{abbas_challenges_2024, das_colloquium_2008}. If we consider the traveling salesman problem again to illustrate this point, we would therefore say that if the number of cities grows too large, quantum annealing might not find the optimal solution in a reasonable amount of time. This possible hurdle will only be confirmed once large-scale combinatorial problems are accessible to quantum annealers.
+
+
+\section{Outlook for the defence industry}
+Applications of combinatorial optimization in the defence industry often involve the analysis of paths in a graph. For instance, \citeAnnealing{kannon_aircraft_2015} considers the problem of finding the optimal refueling stops for military aircraft. Another paper \citeAnnealing{squires_military_2015} considers the maintenance workload problem, wherein parts or vehicles in need of repair must be assigned to different repair facilities in order to minimize the turnover time and operating cost. These examples show that optimization can play a crucial role in military decision-making. These classical optimization problems, however, have not yet been mapped to their quantum computing counterparts. Perhaps a more pertinent example, \citeAnnealing{venkatesh_quantum_2024} uses a quantum annealer to optimize satellite constellations. The aim here is to minimize the overhead cost and latency of a communication link across a cluster of satellites.
+
+One important consideration in determining the value of quantum annealing for the defence industry is the scale of the optimization parameter space. It is well supported that quantum computers, if they ever do display significant speed-ups over classical computers, will only do so at large problem sizes, where the exponential and polynomial cost curves separate (see Fig. \ref{fig:complexity}). This critical size is potentially larger than the current network size of many standing armies; the maintenance workload problem remains solvable on a classical computer if there are only a few repair facilities and thus a restricted problem size. Possible applications would, therefore, have to be carefully selected. Examples include: route planning, where the cost of traveling on difficult terrain could be encoded in the Hamiltonian; supply-logistics planning for many small and separated units, wherein one supply vehicle is tasked with delivering supplies to as many units as possible in one supply run; and optimal target selection, where the most crucial nodes in a network can be targeted according to certain priorities, again encoded into the Hamiltonian. 
+
+
+%\subsection{Implementations (if relevant)}
+%\subsection{Variation and Recommendation (if relevant)}
+\section{Conclusion}
+Although several possible quantum optimization use cases have emerged in recent years, the current era of quantum computing is one of research and development. Based on current findings, several combinatorial optimization tasks have been successfully carried out on the current generation of quantum annealers, but few are relevant to the defence industry. Also, current evidence does not yet support the fact that quantum annealers are better at solving optimization problems than classical solvers. As a possible roadmap for the defence industry's strategy in quantum annealing, an important first step would be to identify key optimization problems that are intractable on classical computers but could theoretically be solved on quantum annealers. A further step could try to encode such problems into a Hamiltonian and run a restricted-size version of the original task on a cloud-accessible quantum annealer to test the feasibility of the idea. If future quantum annealers deliver improved performance, these combinatorial optimization problems could then be scaled up to find solutions to problems that were previously intractable on classical computers.
+
+\section*{About the Author}
+Michael Tsesmelis earned a Master's Degree in Applied Computational Science and Engineering in 2023 from Imperial College London. He previously worked as a researcher in Technology Monitoring at CYD Campus, a Quantum Computer Scientist at CERN, and a cybersecurity software developer for the Swiss
+Armed Forces. Currently, he is pursuing a PhD in Quantum Physics at the Centre for Quantum Technologies of the National University of Singapore. His past work focused on measuring security development in IT and identifying future cyber defence technologies through text mining. His current research focuses on quantum photonic chips, quantum chemistry and theoretical quantum physics.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyleAnnealing{unsrt}
+\bibliographyAnnealing{1_Quantum_Computing/Annealing/myChapter_ref}
+
+%% to cite use: ~\cite{}
+

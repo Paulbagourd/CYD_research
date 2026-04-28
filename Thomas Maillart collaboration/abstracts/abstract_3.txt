@@ -1,0 +1,5 @@
+Neutral-atom quantum computers are an emerging platform for scalable
+quantum computation. This review outlines the fundamental principles, current tech-
+nologies, and potential future directions of neutral-atom quantum computing. It
+also highlights key trends and challenges in the field, offering recommendations to
+strengthen the global quantum ecosystem.

@@ -1,0 +1,10 @@
+Cryptographic processes rely on randomness to ensure secure encryption
+by generating unpredictable keys and patterns, thereby preventing attackers from
+guessing them. This chapter explores various methods for generating randomness,
+with a focus on Quantum Random Number Generators (QRNGs), which are con-
+sidered the most secure option for cryptographic implementations. QRNGs leverage
+the inherent unpredictability of quantum phenomena and are being explored for a
+variety of use cases, from small devices to large-scale servers, with the potential to
+enhance security in diverse systems. However, their broader adoption faces limita-
+tions, such as cost, scalability, and integration challenges, which must be addressed
+for widespread practical implementation.

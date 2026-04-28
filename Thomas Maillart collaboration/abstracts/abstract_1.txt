@@ -1,0 +1,15 @@
+Superconducting qubits are multi-level micro-fabricated artificial atoms
+based on superconducting materials. They are mainly operated in the low microwave
+frequency range (2-8 GHz) and require to be cooled below 20 mK to maintain
+quantum coherence. They enable precise engineering of transition frequencies and
+coupling strengths, facilitating advancements in quantum information processing
+and light-matter interactions. The field has evolved from early devices, characterized
+by short coherence times, to modern architectures with improved noise resilience,
+scalability, and fidelity. Better performances have been achieved through innova-
+tions in materials, fabrication, control electronics and circuit design, enabling qubits
+with millisecond coherence times and gate fidelities exceeding 99.9%. However,
+challenges remain in mitigating two-level system defects, scaling devices, and ad-
+dressing the cryogenic and infrastructure needs of larger quantum processing units.
+Current research focuses on modular and scalable architectures, error correction, and
+application. The field’s progress highlights the potential for superconducting qubits
+to drive advancements in quantum computation.

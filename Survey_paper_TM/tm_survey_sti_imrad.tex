@@ -1,0 +1,175 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\title{What Exactly Is Being Operationalized in Technology Monitoring?\\A Structured Review of Constructs, Indicators, and Validation}
+\author{Paul Bagourd and Julian Jang-Jaccard}
+\date{}
+
+\begin{document}
+\maketitle
+\onehalfspacing
+
+\begin{abstract}
+Technology monitoring studies frequently claim to detect emergence, convergence, readiness, or weak signals, but operational definitions vary substantially across papers. This study asks: what is actually being operationalized when such claims are made? We analyze a focused corpus of 24 papers selected from a broader review set, coding each paper on construct definition, indicator design, task formulation, validation logic, reproducibility conditions, and decision interface. Results show that most studies emphasize emergence and classification objectives, while formal readiness and governance diagnostics remain less frequent. We also find that validation practices are dominated by retrospective protocols and that reproducibility is often partial. The paper contributes an explicit coding method and an evidence-based map of operationalization patterns to improve comparability and decision relevance.
+\end{abstract}
+
+\section{Introduction}
+Technology monitoring has shifted from expert-only scanning to machine-learning pipelines that combine bibliometrics, patents, web traces, and graph analytics. This shift improved scale and speed, but comparability remains weak. Studies may all claim to detect ``emergence'' while relying on different targets, indicators, and validation protocols, which makes performance claims difficult to interpret across contexts \cite{dolamic2024automated,liang2021combining,yang2024emergingindex,sternfeld2025semantic}.
+
+The key issue is methodological alignment. Data source choices constrain feature construction; feature construction constrains target definition; target definition constrains model and evaluation; evaluation constrains practical decision use. When these links are misaligned, strong metrics may still produce weak policy or strategic value.
+
+This paper addresses the following research question:
+\begin{quote}
+\textit{What exactly is being operationalized when technology monitoring studies claim to detect emergence, convergence, readiness, or weak signals?}
+\end{quote}
+
+The contribution is empirical and methodological: we provide a structured coding approach and report descriptive results on how constructs, tasks, validation, and reproducibility are operationalized in current literature.
+
+\section{Data and Method}
+\noindent In this paper, a \emph{construct} refers to the concept being measured (for example, emergence, convergence, readiness, or weak signal), while indicators are the observable variables used to operationalize that concept.
+
+\subsection{Corpus construction}
+We started from the broader review corpus used in our ongoing technology-monitoring survey and retained 24 focal studies that explicitly define a monitoring objective and provide an operational pipeline. The retained set covers five objective families: early emergence detection, classification/mapping, convergence/transfer, readiness assessment, and governance-oriented system diagnosis.
+
+Representative studies include indicator-based emergence scoring \cite{dolamic2024automated}, sequence-based emergence prediction \cite{liang2021combining,yang2024emergingindex}, weak-signal mining \cite{ebadi2023weak}, graph-based convergence and diffusion forecasting \cite{krenn2023forecastai,ren2025forecasting,franco2025semantic,maillart2026conceptual,sternfeld2025semantic,tavazzi2025encryption}, classification and mapping pipelines \cite{haghighian2022patentnet,solanki2024attentionxml,torres2019trendnets,daim2024cybertech,benz2025mapping,schmitt2025quality}, cross-domain transfer approaches \cite{liu2024evolutionpaths,kaegi2025webmine}, readiness guidance \cite{gao2020tra}, and governance/CAS diagnostics \cite{utrecht2025innovation,rodriguez2025roots,leydesdorff2003mutual}.
+
+\subsection{Coding framework}
+Each paper was coded on six fields:
+\begin{enumerate}
+\item Construct definition: emergence, convergence, readiness, weak signal, transfer, or governance diagnosis.
+\item Indicator design: variables used (for example growth, novelty, citation influence, proximity, centrality).
+\item Task formulation: score/ranking, regression/forecasting, classification, link prediction, or qualitative system diagnosis.
+\item Validation logic: retrospective forecast, temporal holdout, expert validation, triangulation, or descriptive interpretation.
+\item Reproducibility conditions: open, partial, restricted, or unclear access to data/preprocessing/code.
+\item Decision interface: how outputs are used (alerts, watchlists, maps, dashboards, policy diagnostics).
+\end{enumerate}
+
+\subsection{Analysis procedure}
+We performed descriptive synthesis in three steps. First, we produced frequency counts by construct family and task type. Second, we examined cross-tabs between construct and validation logic. Third, we compared reproducibility profiles across task families.
+
+The goal is not to rank papers by quality, but to map operationalization patterns and identify recurring alignment gaps between model performance and decision relevance.
+
+\subsection{Alignment chain}
+We represent technology monitoring as an alignment chain:
+\begin{center}
+Data $\rightarrow$ Features $\rightarrow$ Targets $\rightarrow$ Modeling and inference $\rightarrow$ Evaluation $\rightarrow$ Decision support.
+\end{center}
+Each link can be technically correct in isolation while still being incompatible with adjacent links. For example, a target can be mathematically well defined but weakly connected to policy-relevant action. Similarly, a high-performing predictor can exploit persistence effects rather than detect meaningful novelty.
+
+\section{Area of use}
+To exemplify the framing of this paper, we derive a non-exhaustive list of areas of use. This section summarizes the main monitoring goals and links each goal to representative operationalizations in the literature.
+
+\subsection{Early identification of emerging technologies}
+Early identification aims to detect nascent technologies before clear mainstream visibility. Typical weak signals include lexical novelty, abrupt growth in publication or patent activity, new links between previously separated concepts, and shifts in public attention. Existing work operationalizes this objective through composite emergence scores and temporal prediction pipelines \cite{dolamic2024automated,hong2025lateral,ghaemmaghami20xx,yang2024emergingindex,liang2021combining,ebadi2023weak}. Graph-based work extends this by forecasting future concept links or diffusion pathways \cite{krenn2023forecastai,ren2025forecasting,franco2025semantic,maillart2026conceptual}.
+
+\subsection{Classification and mapping}
+Classification keeps large corpora consistently indexed so trends are comparable over time. In practice, this includes multi-label patent and scholarly tagging in large taxonomies \cite{haghighian2022patentnet,solanki2024attentionxml}. Mapping complements classification by producing interpretable representations of field structure and thematic evolution, using co-word, co-citation, and semantic-topic approaches \cite{torres2019trendnets,daim2024cybertech,benz2025mapping}. Portfolio-quality monitoring is a related strand that emphasizes indicator frameworks over raw volume counting \cite{schmitt2025quality}.
+
+\subsection{Convergence and cross-domain transfer}
+Convergence monitoring tracks whether domains move closer through shared concepts, citations, collaborations, or semantic relations \cite{sternfeld2025semantic,tavazzi2025encryption}. Cross-domain transfer focuses on lagged movement of knowledge across channels, especially from science to patents and from formal outputs to broader science--industry interactions \cite{liu2024evolutionpaths,kaegi2025webmine}. These tasks are central when the decision problem concerns pathway formation rather than isolated growth.
+
+\subsection{Readiness and societal assessment}
+Readiness assessment estimates lifecycle stage and deployment maturity, often grounded in TRL-style evidence protocols \cite{gao2020tra}. Societal assessment shifts from prediction of single outcomes to diagnosis of alignment with missions, governance capacity, and broader public-value constraints. In this mode, monitoring outputs function as decision support artifacts rather than standalone forecasts.
+
+\subsection{Governance and CAS perspectives}
+Governance-oriented and complex adaptive systems perspectives provide an interpretive layer for understanding why monitoring indicators evolve as they do. These studies emphasize co-adaptation among researchers, institutions, funders, and policy, and interpret observed trends as outcomes of multi-level selection dynamics \cite{utrecht2025innovation,rodriguez2025roots}. Triple Helix diagnostics further formalize coordination patterns among university, industry, and government actors \cite{leydesdorff2003mutual}.
+
+This section is methodologically relevant because it grounds the coding framework in concrete monitoring problems. In other words, it makes explicit what kinds of claims the reviewed pipelines are trying to support before we compare constructs, indicators, validation logic, and reproducibility in the Results section.
+
+\section{Results}
+\subsection{Distribution of monitored constructs}
+Table~\ref{tab:constructs} shows the construct distribution in the focal corpus. Emergence-oriented and classification/mapping studies account for most papers, while readiness and governance-focused studies remain less represented.
+
+\begin{table}[htbp]
+\centering
+\caption{Distribution of construct families in the focal corpus (N=24)}
+\label{tab:constructs}
+\begin{tabular}{l c}
+\toprule
+Construct family & Papers (n) \\
+\midrule
+Early emergence / weak signals & 10 \\
+Classification and mapping & 6 \\
+Convergence and cross-domain transfer & 4 \\
+Readiness assessment & 1 \\
+Governance / CAS / Triple Helix diagnosis & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Task formulations and targets}
+Most emergence studies operationalize the construct as either (i) a composite score from novelty/growth/impact indicators or (ii) near-term trend forecasting of indicator trajectories \cite{dolamic2024automated,liang2021combining,yang2024emergingindex}. Convergence and transfer studies are more likely to use relational targets such as future links, proximity change, or pathway lag \cite{sternfeld2025semantic,tavazzi2025encryption,liu2024evolutionpaths}. Classification/mapping studies prioritize stable topic assignment and interpretable field structure \cite{haghighian2022patentnet,solanki2024attentionxml,torres2019trendnets,benz2025mapping}.
+
+\subsection{Validation patterns}
+Validation logic is dominated by retrospective protocols (time-slice backtesting and historical replay), with fewer papers using explicit expert-grounded triangulation. Governance and CAS studies provide explanatory system interpretations but typically do not frame results as predictive tests \cite{utrecht2025innovation,rodriguez2025roots}.
+
+A recurrent pattern is construct--validation mismatch: papers claiming ``emergence'' often validate with short-horizon persistence metrics, which tests momentum more directly than novelty.
+
+\subsection{Reproducibility and decision interface}
+Reproducibility is mixed. Open bibliometric and patent sources support partial replication in several studies, but operational details (query versions, preprocessing scripts, label rules) are not always fully documented. Outputs are most often consumed as watchlists, ranked alerts, topic maps, and convergence dashboards; direct policy diagnostics are less frequent but conceptually clearer in governance-oriented work \cite{leydesdorff2003mutual,utrecht2025innovation}.
+
+\section{Discussion}
+The results indicate that operationalization differences, more than model family differences, explain much of the apparent heterogeneity in reported performance. The same label (for example, ``emergence detection'') can refer to different targets: threshold crossing, score ranking, or trend continuation. This creates comparability problems and may overstate transferability of results across domains.
+
+For methodological rigor, three implications follow.
+\begin{enumerate}
+\item Construct claims should be tied to explicit target semantics. If the target is future volume growth, the claim should be trend forecasting unless novelty is operationalized separately.
+\item Validation should match decision context. Horizon-scanning, portfolio monitoring, and readiness assessment have different error costs and therefore require different evaluation protocols.
+\item Reproducibility should be treated as part of validity. Data openness alone is insufficient without transparent preprocessing and indicator construction.
+\end{enumerate}
+
+These findings also clarify the role of governance/CAS approaches: they should not be judged by predictive metrics alone, but by explanatory adequacy for institutional decision contexts.
+
+\section{Conclusion}
+This study answered the question of what is being operationalized in technology-monitoring claims by applying a structured coding method to a focal literature corpus. We found that current work concentrates on emergence and mapping tasks, relies heavily on retrospective validation, and shows uneven reproducibility reporting. The main methodological conclusion is that operational alignment across construct definition, indicator design, validation logic, and decision interface is necessary for credible and comparable claims. Future work should prioritize explicit target semantics and decision-aligned evaluation protocols.
+
+\section*{Open Science Practices}
+This paper is a structured literature analysis. No new proprietary dataset was created. The coding dimensions and analytical procedure are explicitly reported so the approach can be reproduced on other corpora. Reproducibility of the reviewed literature remains constrained by heterogeneous data access and uneven preprocessing transparency; this is reported as a finding rather than treated as an external limitation.
+
+\section*{Acknowledgments}
+No additional acknowledgments are reported in this version.
+
+\section*{Author Contributions}
+Paul Bagourd: conceptualization, methodology, analysis, writing---original draft, writing---review and editing. Julian Jang-Jaccard: supervision, conceptualization, writing---review and editing.
+
+\section*{Competing Interests}
+The authors declare no competing interests.
+
+\section*{Funding Information}
+No specific external funding is declared for this manuscript.
+
+\begin{thebibliography}{00}
+\bibitem{dolamic2024automated} L.~Dolamic, J.~Jang-Jaccard, A.~Mermoud, and V.~Lenders, ``Automated identification of emerging technologies: Open data approach,'' in \emph{Joint Workshop of EEKE 2024 and AI+Informetrics}, 2024.
+\bibitem{yang2024emergingindex} Z.~Yang \textit{et al.}, ``A deep learning-based method for predicting the emerging degree of research topics using emerging index,'' \emph{Scientometrics}, vol.~129, pp.~4021--4042, 2024.
+\bibitem{liang2021combining} Z.~Liang, J.~Mao, K.~Lu, Z.~Ba, and G.~Li, ``Combining deep neural network and bibliometric indicator for emerging research topic prediction,'' \emph{Inf. Process. Manag.}, vol.~58, 2021.
+\bibitem{krenn2023forecastai} M.~Krenn \textit{et al.}, ``Forecasting the future of artificial intelligence with machine learning-based link prediction in an exponentially growing knowledge network,'' 2023.
+\bibitem{ren2025forecasting} X.~Gu and M.~Krenn, ``Forecasting high-impact research topics via machine learning on evolving knowledge graphs,'' 2025.
+\bibitem{franco2025semantic} M.~Krenn and A.~Zeilinger, ``Predicting Research Trends with Semantic and Neural Networks with an application in Quantum Physics,'' 2025.
+\bibitem{maillart2026conceptual} T.~Maillart, T.~Chataing, J.~Jang-Jaccard, D.~Dosu, P.~Bagourd, and A.~Mermoud, ``Forecasting conceptual diffusion in science,'' 2026.
+\bibitem{sternfeld2025semantic} A.~Sternfeld, A.~Kucharavy, D.~P. David, A.~Mermoud, J.~Jang-Jaccard, and N.~Monnet, ``Monitoring transformative technological convergence through semantic entity triple graphs,'' 2025.
+\bibitem{tavazzi2025encryption} A.~Tavazzi, D.~Percia~David, J.~Jang-Jaccard, and A.~Mermoud, ``Measuring technological convergence in encryption technologies with proximity indices,'' 2025.
+\bibitem{liu2024evolutionpaths} P.~Liu, W.~Zhou, L.~Feng, J.~Wang, and K.-Y.~Lin, ``Mapping and comparing the technology evolution paths of scientific papers and patents: an integrated approach for forecasting technology trends,'' \emph{Scientometrics}, vol.~129, pp.~1975--2005, 2024.
+\bibitem{kaegi2025webmine} A.~Kaegi, C.~Storz, T.~ten Brink, and N.~Zou, ``Web mining science--industry linkages: extending typologies and rethinking knowledge transfer,'' \emph{Scientometrics}, 2025.
+\bibitem{haghighian2022patentnet} A.~H.~Roudsari, J.~Afshar, W.~Lee, and S.~Lee, ``PatentNet: multi-label classification of patent documents using deep learning based language understanding,'' \emph{Scientometrics}, vol.~127, pp.~207--231, 2022.
+\bibitem{solanki2024attentionxml} B.~Solanki, N.~Ostapuk, L.~Dolamic, A.~Mermoud, and P.~Cudr{\'e}-Mauroux, ``AttentionXML vs LLMs: an empirical evaluation of extreme multi-label classification techniques,'' in \emph{IEEE BigData}, 2024.
+\bibitem{torres2019trendnets} M.~Katsurai and S.~Ono, ``TrendNets: mapping emerging research trends from dynamic co-word networks via sparse representation,'' \emph{Scientometrics}, vol.~121, pp.~1583--1598, 2019.
+\bibitem{daim2024cybertech} T.~Daim, H.~Yalcin, and A.~Mermoud, ``Monitoring cybersecurity technology through the years: a technology mining approach through bibliometrics and patent analysis,'' \emph{J. Cyber Security Technology}, 2024.
+\bibitem{benz2025mapping} P.~Benz, C.~Pradier, D.~Kozlowski, N.~S. Shokida, and V.~Larivi{\`e}re, ``Mapping the unseen in practice: comparing LDA and BERTopic for navigating topic spaces,'' 2025.
+\bibitem{schmitt2025quality} V.~J. Schmitt \textit{et al.}, ``Disentangling patent quality: using a large language model for patent-quality monitoring,'' \emph{Scientometrics}, 2025.
+\bibitem{hong2025lateral} Z.~Guo, M.~Lu, and J.~Han, ``Temporal Graph Attention Network for Spatio-Temporal Feature Extraction in Research Topic Trend Prediction,'' 2025.
+\bibitem{ghaemmaghami20xx} A.~Ghaemmaghami, A.~Schiffauerova, and A.~Ebadi, ``Detecting Emerging Technologies in Artificial Intelligence Scientific Ecosystem Using an Indicator-based Model,'' n.d.
+\bibitem{ebadi2023weak} A.~Ebadi, A.~Auger, and Y.~Gauthier, ``Detecting emerging technologies and their evolution using deep learning and weak signal analysis,'' 2023.
+\bibitem{gao2020tra} U.S. Government Accountability Office, ``Technology Readiness Assessment Guide: Best Practices for Evaluating the Readiness of Technology for Use in Acquisition Programs and Projects,'' GAO-20-48G, 2020.
+\bibitem{utrecht2025innovation} G.~Heimeriks, ``Governing science as a complex adaptive system,'' 2025.
+\bibitem{rodriguez2025roots} S.~Burmaoglu, O.~Sartenaer, A.~Porter, and M.~Li, ``Analysing the theoretical roots of technology emergence: an evolutionary perspective,'' 2025.
+\bibitem{leydesdorff2003mutual} L.~Leydesdorff, ``The mutual information of university--industry--government relations: An indicator of the Triple Helix dynamics,'' \emph{Scientometrics}, vol.~58, no.~2, pp.~445--467, 2003.
+\end{thebibliography}
+
+\end{document}

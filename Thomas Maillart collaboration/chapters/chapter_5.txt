@@ -1,0 +1,401 @@
+5.1 Introduction
+The occurrence of errors in quantum computer operation hampers their usefulness.
+Errors arise because of the interaction of the qubits on which the information is
+encoded with the environment - they have various microscopic reasons and effects,
+from microscopic defects in materials at fabrication to the tiniest wobbles in the
+control pulses of the device operation, and cannot be removed completely, as they go
+down to fundamental reasons. All these factors are collectively referred to as noise,
+from a physics perspective, and depending on the qubit architecture one source
+may contribute more than others, such as qubit crosstalk, decoherence time, qubit
+lifetime, etc. Developing better quantum computers, with low noise hardware, is of
+Nathan Shammah
+Unitary Foundation, San Francisco, CA, USA, e-mail: nathan@unitary.foundation
+45
+46
+Nathan Shammah
+paramount importance, but it has been shown not to be sufficient, since, eventually,
+errors accumulate and, just like in normal computer operations, these errors need
+to be controlled and corrected with some protocols to reliably execute the logical
+operations that, concatenated, compose different algorithms.
+To some extent, one could summarize the issue saying that the key problem lies
+in the hardware - but can the software help solve it? One promising solution has
+been found with the development of protocols for quantum error correction (QEC).
+These algorithms are entailed with detecting, during the program run, whether
+noise-induced errors are occurring, and they correct their effect on the fly, exploiting
+some physical properties that also emerge at the information processing level on
+the so-called logical qubits. Below some noise thresholds, QEC algorithms improve
+the error budget balance as the size of the quantum chip increases. However, these
+protocols require additional qubits to operate and very low noise level to start from
+in order to be applied to quantum algorithms and remove errors at scale and have
+only recently started to be explored in small to medium scale experiments.
+Quantum error mitigation (QEM) [1] is an umbrella term adopted to describe
+various techniques that aim at reducing the impact of errors in quantum computing
+without the active feedback correction of QEC. Indeed, QEM is compared to QEC as
+an alternative set of techniques to mitigate, rather than actively protect or effectively
+remove at scale, the effect of this noise on quantum information processing. QEM is
+mainly applied to quantum computing, although extensions have been proposed for
+other applications, from quantum simulation to quantum sensing. QEM as a distinct
+field has emerged in the past 10 years in quantum computing, although several
+ideas and even full-fledged techniques have been widely adopted for a long time,
+generally with other names, or used by slightly different communities, such as in
+quantum optics, or with elements coming from the classical world, such as in signal
+processing.
+It is important to note that besides QEM, other error control strategies are em-
+ployed when a program is compiled into lower-level machine-readable code, using
+information on how the noise affects the quantum chip.
+An important debate has ensued on the fundamental limitations of QEM strategies,
+that is, what can be said of their overhead and effectiveness for given amounts of
+noise. Indeed, mitigating errors has a cost, and the save in qubit overhead from QEC
+comes at the cost of increased sampling cost - since you need to run more and more
+quantum programs - which in the worst case can nullify the benefit of running a
+quantum algorithm in the first place. Some boundaries have even been rigorously
+proved theoretically [2]. Some of the limits found for QEM are even broader and
+affect the advantage that variational quantum algorithms can produce and the topic
+is under active research. Still, QEM provides a platform for ideas to test and verify
+how to reduce the impact of errors in quantum computers with strategies that can
+be applied today and in the near future, and also to reduce overheads of QEC codes
+themselves. Prof. John Preskill from Caltech has recently argued, in a keynote speech
+at the 2024 Q2B conference in Silicon Valley, how QEM and error control strategies
+will keep being employed together with QEC algorithms as we transition from the
+5 Quantum Error Control and Mitigation Strategies
+47
+early noisy-intermediate-scale quantum computing regime (NISQ) up to that below
+the million error-free operations with QEC.
+This regime is valuable for many scientific explorations, with an emphasis on
+those relying on quantum simulation, in which easy-to-use QEM techniques can
+help resolve fuzzy results. Moreover, exploring the response to noise in the structure
+of quantum programs is of paramount importance in the discovery of new quantum
+codes that exhibit resilience to noise due to intrinsic properties that are encoded in
+their operation and practical compilation.
+5.1.1 Definition
+While QEM has emerged as a distinct field of research quite recently, it benefits from
+knowhow coming from well established fields and areas of expertise in quantum
+physics and technology, which include the theory of open quantum systems (and
+quantum noise and quantum optics), variational quantum algorithms, optimal control
+theory and quantum control, quantum characterization verification and validation,
+and quantum error correction.
+A more general terminology for error control management accounts for strictly
+QEM techniques as well as techniques that are more closely inherent to the noise-
+aware compilation of programs on quantum processing units (or quantum chips).
+These umbrella terms can also comprise quantum control, which refers to the capa-
+bility of controlling the operation of qubits, at the pulse level, in ways that take into
+account the unwanted effects of the environment. Hence, quantum optimal control
+acts closer to the quantum chip, at the level of pulses with pulse shaping and can
+include feedback loops, and borrows concepts and strategies from optimal control
+theory, sometimes readapting existing algorithms to the quantum technology case.
+This is the case, for example, notably, for the Krotov method, initially devised to
+control spaceship landing on the Moon in the 1950s, which is used in quantum
+computing for pulse shaping of qubit control so that gates are optimized.
+In the following, we refer to QEM in broad terms, including also the adjacent
+error control strategies also referred to as error suppression [3]. QEM can be divided
+into two main steps:
+• The first step consists of changing the original program into different ones.
+• The second step consists of an analysis, or extrapolation, of the results of each
+program.
+Each quantum error mitigation can be mapped to this schema, and each technique
+is different in the way it compiles the programs (first step) and in the way it post-
+processes the noisy results (second step). In general, we can imagine the first step in
+QEM as learning the noise landscape. By sending different programs to the quantum
+computer, which should bring similar results, one is able to test how such results
+are different. The second step consists of extrapolating the best guess for the zero-
+noise (or lower-noise) result, based on the collection of the different noisy results.
+48
+Nathan Shammah
+These two steps are decoupled and do not require an active feedback loop as in
+QEC, where real-time error decoding is needed. Indeed, the first step can be seen
+as a quantum sampling step, while the second one can borrow purely classical (as
+in non-quantum-specific) methods from a large toolbox of statistical techniques for
+inference and extrapolation.
+5.2 Analysis
+The most active centers for the academic research on error control expertise have
+been Germany, the USA, the UK and Australia, with startups including Q-CTRL
+(Australia) and Qruise (Germany). For QEM, the USA, UK, and Japan stand out,
+and specifically entities like IBM, Google, Oxford University, NTT, LANL, and
+the Unitary Foundation, while startups include QEDMA (Israel) and Algorithmiq
+(Finland).
+Since error control strategies and QEM are comprised of a variety of independent
+techniques, we list the main ones (or main families) here, briefly explaining the
+working principles and analyzing some of their key points. Readers who are not
+interested in technical information can simply skip to the next section.
+Zero Noise Extrapolation (ZNE). This is the most popular technique in QEM in
+terms of adoption. The technique has first been proposed in two independent papers
+in 2017 [4, 5]. The first most evident application in an experiment, on a supercon-
+ducting quantum chip, has been obtained in 2019 [6] by IBM on two qubits, paving
+the way to increased interest in the wider QEM field. It is notable that the follow-up
+work on quantum utility by IBM and collaborators published in 2024 [7], remains
+a milestone from the QEM perspective, as it expands its reach to 127 qubits and
+thousands of gates. A field study on ion and superconducting architectures accessed
+from the cloud has been performed in Ref. [8], showing overall improvements for
+the use of ZNE even with no or minor knowledge of the noise model of the specific
+quantum chip.
+In essence, ZNE works as follows: Based on the realization that operating the
+quantum chip without noise is not possible for the user, it tries to learn how to
+extrapolate the value for the zero-noise result by operating it at different noise
+intensities. When the original program is run on the quantum chip, one obtains a
+result that is affected by an error, due to the base level of the noise. It is possible to
+scale, i.e., increase, the noise to which the qubits are exposed. This is counterintuitive,
+but is the key ingredient to obtaining more data points at different levels of noise.
+This noise scaling can be done by adjusting the control pulses operating the qubit
+operations on the quantum chip and making them last longer. This gives the user
+a result that is twice as noisy or three times as noisy, and so a zero-noise result
+can be extrapolated. Crucially, all the values for less than the base noise, including
+zero noise, are not accessible directly, and need to be extrapolated. Moreover, there
+is no theoretical guarantee that the fit obtained from values at one or greater noise
+5 Quantum Error Control and Mitigation Strategies
+49
+will apply to lower values of noise. There could be a phase transition or the initial
+value could be so noisy that the extrapolation is not meaningful, so this method is
+effective when the magnitude of the noise is small enough not to already spoil the
+sampled values completely. Knowledge of the noise sources affecting the device,
+both qualitatively and quantitatively is not per-se required to apply ZNE but ends up
+being crucial to avoid the intrinsic bias in the extrapolation of the error-free value
+giving wrong results.
+Despite the limitations, ZNE is possibly the most widely explored QEM tech-
+nique to date, due to its ease of implementation. To overcome limitations, it has been
+hybridized in various ways, including by applying its key concept of noise scaling to
+QEC, exploring how to scale noise for logical qubits, as well as hybridizing it with
+probabilistic components to limit the bias.
+Probabilistic error cancellation (PEC). The main idea behind PEC [5] is as follows:
+In order to make an estimate of the correct expectation value, we can reconstruct,
+or extrapolate, the zero-noise result by learning how the actual gates operated on
+the quantum chip differ from the ideal, noiseless gates. Indeed, in PEC one learns
+information about the noise landscape of the quantum chip by intentionally mod-
+ifying the original program to programs that have some probabilistically injected
+differences or randomization in the gate parameters. PEC is different from ZNE for
+it reconstructs the ideal gates with an unbiased estimation, which eventually, with
+enough measurements, guarantees correct results, although this comes at a sampling
+cost that can make it impractical to apply PEC for any relevant computations in a
+straightforward way. As the learning of noise affecting the quantum gates is particu-
+larly quantum computationally expensive, as it scales exponentially with the number
+of qubits, proposals have been made to reduce the overhead by hybridizing it with
+ZNE and performing less demanding noise characterization methods [9].
+Dynamical decoupling and optimized control.
+The key idea behind dynami-
+cal decoupling is that a qubit that is kept idle can be more prone to decohere [10]. In
+a quantum program, not all qubits are actively rotated at all times. Thus, these idle
+windows can expose a given program to more noise from the environment. This basic
+concept has been extended to apply to pulse shaping and decoupling among qubits
+whose control signals may interfere with each other. The art of effectively applying
+dynamical decoupling is often very closely related to knowledge about the specific
+hardware characteristics of the quantum chip and its operation. Other techniques
+based on this kind of noise-aware compilation have been developed, such as gate
+twirling, and are used in conjunction with other QEM or QEC algorithms, and can
+take the name of error suppression.
+Learning-based simulation methods. There is a family of QEM methods that
+generally works with learning the response to noise of the quantum program, by
+simulating a different, but similar, set of programs classically and then applying
+the information gained on that set to the actual quantum program to be run on the
+quantum chip. Such methods generally rely on the fact that quantum circuits con-
+50
+Nathan Shammah
+taining only, or mostly only, the so-called Clifford gates are efficiently simulatable
+on a classical computer and can be used as a training set to learn to correct the noise
+in the original quantum program. These methods have also been employed with the
+help of machine learning, neural networks, and usage of classical ways to approxi-
+mately simulate parts of the quantum computation, including with high performance
+computing and theoretical approximation methods.
+Symmetry-based methods. There is a full set of QEM methods that exploit the
+expected symmetries in the structure of the algorithm and/or of the final quantum
+state to be measured in order to remove. To its lowest degree of complexity, this
+approach can consist of a post-selection of bitstrings, sequences of 0s and 1s, of
+a quantum computation, based on a symmetry that the final sequence is supposed
+to have, even if the actual disposition of 0 and 1s in the bitstring is unknown. The
+measurements that do not preserve such parity are hence discarded.
+These kinds of measurement-based QEM or post-selection processes can be
+made more complex, generally at the cost of adding additional ancillary qubits.
+The underlying assumptions are similar to the working principles of quantum error-
+correcting codes, in which a bit flip or other error is detected by a change in the
+symmetry or parity of that portion of the quantum chip. In these QEM methods, which
+are different from QEC, there is no active correction, but rather a projection.This
+family of methods includes techniques known as quantum subspace expansion and
+virtual distillation.
+Other methods. It is also worth noting that QEM is a very active field of research
+and new approaches keep surfacing, each with a possible new ingredient or take on
+the basic task. In general, each technique can be described in terms of the two parts
+outlined in the Definition section.
+5.2.1 Maturity
+QEM has a low-to-moderate maturity, having coalesced as a field only in the past 10
+years, with a fast incubation time before being tested in experiments. As outlined,
+general concepts predate the field definition by several decades, in specific instances.
+In fields related to error control like quantum optimal control, the maturity is higher
+as the concepts, borrowing results and numerical methods from standard optimal
+control theory, predate QEM by several decades.
+Somewhatsiloedenvironmentsofspecificknow-how existinresearchlaboratories
+or industrial players, especially on the experimental side, for specific quantum chip
+architectures. The field, especially on the theory side, is bolstering with new ideas.
+As we progressively move from the noisy intermediate-scale quantum computing era
+(NISQ) to a time where small or medium-sized QEC codes can be run on quantum
+chips, harnessing QEM to reduce the qubit and code distance budget could become
+an important factor to determine the actual capability in performing quantum chip
+experiments.
+5 Quantum Error Control and Mitigation Strategies
+51
+5.2.2 Trends
+Current trends in QEM include:
+• Hybridization of QEC with QEM. While QEM is generally presented as
+an alternative approach to QEC, the two frameworks can be hybridized. In
+fact, QEM subroutines can be used to reduce QEC’s overhead. In this way, an
+effectively approximate QEC algorithm can be designed, such as reducing the
+qubit resources for the gates required in QEC or by performing ZNE in the
+logical qubit space , rather than in the physical noise space.
+• Stacking of multiple QEM techniques together. Some quantum error miti-
+gation techniques and error control strategies can be stacked together, or hy-
+bridized. This is the case, for example, of dynamical decoupling can, in general,
+be added to other techniques, as well as together with QEC, as in the most recent
+Google experiment with the Willow quantum chip [11]. Other examples include
+combining ZNE with readout error mitigation.
+• Co-development with hardware architectures and noise models. QEM can
+get much further if one knows the main source of errors. That is, if there is an
+accurate noise model for the quantum processing unit that runs the algorithm.
+For example, ZNE can work even without knowledge of the underlying noise
+mechanism, but it can be much more effective if the noise model is known.
+Studies have shown that frequency-dependent or time-dependent noise, which is
+less trivial than uncorrelated (white) noise, can be more effectively counteracted
+with one or another choice of strategies in ZNE. Moreover, one could even select
+the most appropriate QEM technique based on the properties of the hardware,
+or even make hardware design choices based on estimates of the algorithm (or
+algorithmic family) to run on the quantum chip. For this reason, in the design
+stack for quantum hardware, open-source tools and shared facilities could be
+used [12] to accelerate experimentation and sharing of promising results (or
+dead ends).
+• Integration of error control and QEM into compilation stack. The quantum
+computing software ecosystem relies on open-source, as a global community
+uses, provides feedback, tests, maintains and contributes to open source projects.
+This is the case for compilers and it is also the case for QEM features, be they
+standalone or integrated in compilers or software development kits (SDKs).
+Mitiq [13] is the most popular tool and provides a large collection of QEM
+techniques, all available at the gate level to enhance cross-platform compatibility
+with both different SDKs and different quantum chips as back-ends. Another
+specific toolkit is Qermit , while major SDKs like Qiskit contain some specific
+QEM capabilities. On the other hand, QEM is being developed also in closed-
+source toolkits and closer to the quantum chip, such as with proprietary software
+as provided by specialized startups like Australian Q-CTRL or Israeli Qedma, or
+directly integrated by quantum hardware providers themselves at the low level
+of the stack. Quantum compilers need to be able to adopt, either internally or
+integrating with specific QEM and error control management tools, in order to
+52
+Nathan Shammah
+really get the best out of a quantum chip performance or algorithmic synthesis.
+Further integration with high performance computing infrastructure is needed
+together with resource estimation of the related compilation stack [14]. Open
+source and transparent error control operations and QEM techniques on cloud-
+accessible quantum chips from providers are particularly valuable to QEM and
+QEC researchers, who need low-level control to test how tinkering with different
+new solutions has an impact on their computations.
+• Benchmarks. The role of benchmarks in quantum computing (and quantum
+technology in general) is of paramount importance, since the field is progress-
+ing only as fast as it can demonstrate. In the context of quantum computing
+benchmarks, it is important to discern between quantum chip benchmarks, fo-
+cusing on properties of the hardware and benchmarks that take into account the
+use of QEM also for inference - which can and should be tested too, but high-
+lighting their usage. For this reason, open-source methods are to be preferable in
+QEM benchmarking. In order to evaluate the best strategies, some of the impor-
+tant elements to consider include a standardized and transparent benchmarking
+of the whole compilation chain, a definition of hardware-related specifics for
+compilers, and the inclusion of noise characterization information to adapt QEM
+and compilation passes. Some first studies for QEM benchmarking have been
+performed but we are still far from a wide adoption of common practices from
+the field, which should be accelerated instead.
+• Integration with noise characterization. QEM techniques can really increase
+the impact they have in cases in which the noise model of the system is known.
+Generally, there are many contributing factors to noise in quantum chips and
+their budget is carefully studied to mitigate the impact also with hardware choices
+- from gapped quantum chips for superconducting circuit chips prone to limit
+the disruption of cosmic rays, to other classical sources of noise in control
+pulses. Understanding the error budget and thus characterizing noise efficiently
+becomes an important step to obtain better results when applying QEM, from
+choosing which technique is best suited to controlling the free parameters of its
+implementation.
+In addition to the current trends in the field, this author identifies the following
+areas as promising avenues for research and development, which may not yet have
+been sufficiently explored:
+• QEM beyond qubit systems. There are only a few examples of QEM methods
+explored in practice beyond qubit systems, such as for qudits, adapted for bosonic
+systems, or explored in photonics-based quantum computing platforms. In the
+case of bosonic qubits, this is due to the fact that QEC is somewhat implemented
+at the single qubit level, with so-called cat qubits or autonomous QEC.
+• QEM beyond quantum computing. There are only a few initial studies on the
+use of QEM beyond quantum computing, used to enhance the signal-to-noise
+ratio in quantum sensing and quantum communication. This seems a promising
+area of development.
+5 Quantum Error Control and Mitigation Strategies
+53
+5.3 Recommendations
+Quantum computing research and quantum science, in general, have seen significant
+advancements globally, with numerous countries boasting vibrant scientific and
+technological communities active across various domains.
+Key centers of activity include leading academic institutions with dedicated quan-
+tum research centers, often populated by researchers working in quantum error
+mitigation (QEM) and related fields. Experimental contributions to QEC demon-
+strations and error control management from labs specializing in superconducting
+circuit qubits and trapped ions, for example, highlight the importance of experi-
+mental validation. Research groups focusing on quantum noise, variational quantum
+algorithms, and neural network-based quantum systems are driving advancements
+in these areas, alongside a growing emphasis on quantum software development.
+Industrial research centers also play a pivotal role, with major companies con-
+ducting research on quantum hardware and software. Seminal results in QEM hy-
+bridization and the development of core quantum software platforms are examples of
+how these institutions contribute to the ecosystem. Companies specializing in supply
+chain technologies for quantum devices further support the integration of theoretical
+and experimental research.
+Error control and QEM strategies require validation on quantum hardware. Access
+to a diverse array of hardware architectures, coupled with a breadth of experimental
+and theoretical expertise, is a significant advantage for fostering innovation. Stream-
+lining cloud-based access to quantum hardware for researchers, whether through
+credits from existing providers or by bringing new hardware online, could enhance
+collaboration and broaden the reach of quantum research. Open access initiatives
+could benefit the global scientific community, much like the initiatives seen at the
+Open Quantum Institute, which emphasizes inclusivity and societal impact in quan-
+tum technology development.
+The growing focus on benchmarking presents another key opportunity. Indepen-
+dent verification and benchmarking of quantum computing technologies, including
+the impact of QEM techniques and resource estimation tools, could build trust and
+advance the field. Neutral and collaborative frameworks for benchmarking could
+further strengthen international cooperation.
+The open-source software community also plays a critical role in advancing quan-
+tum computing. Open-source projects amplify the impact of research by distribut-
+ing tools and infrastructure widely across the industry. As QEM and error control
+strategies increasingly integrate into the quantum computing compilation stack, sup-
+porting open-source initiatives through workshops, hackathons, and maintenance
+funding can foster collaboration, scrutiny, and iterative improvements.
+From a technology transfer perspective, the tasks involved in error control and
+QEM are highly interdisciplinary but also require focused development. Industrial
+environments and startups are particularly suited to streamline processes and accel-
+erate research and development. Co-design centers for application-specific problems
+can catalyze impactful outcomes, especially when aligned with mature industrial
+players targeting real-world applications.
+54
+Nathan Shammah
+Finally, QEM is inherently interdisciplinary, often benefiting from insights and
+techniques repurposed from adjacent fields. Continued funding for basic research
+is essential, empowering investigators with independent research ideas to explore
+novel concepts that drive innovation.
+By adopting these strategies, the global quantum ecosystem can further advance
+QEM and error control strategies, ensuring a collaborative, open, and application-
+oriented future for quantum computing.
+5.4 Conclusion
+Quantum error mitigation and adjacent error control strategies beyond pure QEC are
+a relatively new fields of research that have found quick application in experiments,
+with important input both from academic groups and in the quantum industry.
+It is important that this field provides a playground to test ideas with input and
+collaboration across industry and academia - as well as some healthy competition.
+One of the most important features of QEM may indeed be the fact that it has
+brought two research communities closer for a true crosspollination for the faster
+advancement (or at least understanding) of quantum computing in the presence of
+noise. These two communities are those of quantum computing experts, including
+quantum error correction experts, and that of quantum noise experts, generally
+coming from quantum optics and the theory of open quantum systems. Here, "open"
+refers to systems that are subject to external influences in their dynamics, resulting
+in noise and, consequently, errors. Over a relatively short period of time, this newly
+minted community has learned to borrow existing knowledge to distill creative ideas
+and practical results even beyond what may have seemed initially quite saturated
+areas of knowledge, such as quantum optics theory. In the current landscape, both
+in pure research and industry, one approach cannot ignore the other anymore. Noise
+models need validation and adherence to hardware characteristics, even when the
+ultimate goal is correcting errors with QEC approaches.
+While useful quantum computing may still be quite far away for general ap-
+plications, our collective understanding of how to operate these new machines is
+benefiting from the learning obtained from QEM and other error control strategies.
+Scientific discovery is already benefiting from the use of these techniques, such as
+in quantum dynamics simulations that can shed light on new phenomena in physics,
+chemistry and biology.

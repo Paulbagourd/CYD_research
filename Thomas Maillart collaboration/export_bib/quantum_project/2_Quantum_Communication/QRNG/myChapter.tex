@@ -1,0 +1,253 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\documentclass[graybox]{svmult}
+%
+%% choose options for [] as required from the list
+%% in the Reference Guide
+%
+% \usepackage{mathptmx}       % selects Times Roman as basic font
+% \usepackage{helvet}         % selects Helvetica as sans-serif font
+% \usepackage{courier}        % selects Courier as typewriter font
+% \usepackage{type1cm}        % activate if the above 3 fonts are
+%                              % not available on your system
+% %
+% \usepackage{makeidx}         % allows index generation
+% \usepackage{graphicx}        % standard LaTeX graphics tool
+% %                             % when including figure files
+% \usepackage{multicol}        % used for the two-column index
+% \usepackage[bottom]{footmisc}% places footnotes at page bottom
+% \usepackage{tabularx}
+% %
+% %% see the list of further useful packages
+% %% in the Reference Guide
+% %
+% %\makeindex             % used for the subject index
+% %                       % please use the style svind.ist with
+% %                       % your makeindex program
+% %
+% %%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% \begin{document}
+
+\title{Quantum Random Number Generators (QRNG)}
+% Use \titlerunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+\author{Bruno Huttner and Gilles Trachsel}
+% Use \authorrunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+
+% First Author
+\institute{
+{Bruno Huttner} \at{ID Quantique, Geneva , Switzerland}, \email{bruno.huttner@idquantique.com}
+\and{Gilles Trachsel} \at{QuintessenceLabs, Geneva, Switzerland}, \email{gilles.trachsel@bluewin.ch}}
+\maketitle
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Your text goes here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{abstract}
+%Cryptographic processes require randomness to ensure secure encryption by making keys and patterns unpredictable, preventing attackers from guessing them and safeguarding data. This chapter presents the various methods, which can be used to generate randomness. The most secure method for cryptographic implementations is to use Quantum Random Number Generators (QRNGs). QRNGs can now be used for various applications, from small devices to large servers. 
+{Cryptographic processes rely on randomness to ensure secure encryption by generating unpredictable keys and patterns, thereby preventing attackers from guessing them. This chapter explores various methods for generating randomness, with a focus on Quantum Random Number Generators (QRNGs), which are considered the most secure option for cryptographic implementations. QRNGs leverage the inherent unpredictability of quantum phenomena and are being explored for a variety of use cases, from small devices to large-scale servers, with the potential to enhance security in diverse systems. However, their broader adoption faces limitations, such as cost, scalability, and integration challenges, which must be addressed for widespread practical implementation.}
+\end{abstract}
+
+\section{The Importance of Randomness in Data Security}
+
+Random numbers are the building blocks of cryptography and data security. 
+Cybersecurity starts with strong encryption keys. Being secure today and quantum-safe tomorrow, means protecting data with keys that are as strong as possible. 
+Given the extent to which random numbers are used to secure our data, it will come as no surprise that the performance and characteristics of random number generators have a strong
+impact on security. To put it simply, attackers don’t crack encryption, they steal or guess keys. Therefore, the strength of random numbers has an immense impact on overall security. 
+Poor quality or insufficient quantity of random numbers can increase the risk of a breach and data loss and reduce security to well below its designed level, making the overall system
+vulnerable.
+
+Indeed, many real-world security issues have resulted from poor random number generators. Some examples are given below:
+\begin{itemize}
+\item In Taiwan, weak random numbers used for the nation’s digital ID system enabled attackers to carry out identity theft \citeQRNG{Flaw_Taiwan}. 
+\item Public keys generated in the RSA security protocol were based on improperly generated random numbers, allowing simple factoring of keys, and therefore, access to the
+protected data \citeQRNG{Flaw_RSA}.
+\item In 2013, the RSA crypto library was discovered to have a backdoor in its PRNG, believed to allow the NSA to access those numbers to aid in decrypting protected data \citeQRNG{Flaw_NSA}. 
+\item The Java platform still relies on a linear congruential generator (LCG) for its PRNG, long known to be of low quality \citeQRNG{Flaw_Java}.
+\item Weak random numbers, along with a weakness in the authentication protocol, allowed any key in a cryptographic RFID system to be found in a matter of seconds \citeQRNG{Flaw_RFID}.
+\end{itemize}
+This list is not exhaustive—there are many more similar examples—but it shows that poor quality random numbers present issues ranging from obvious and known to unnoticed and
+unknown.
+
+Unfortunately, generating good randomness is not so easy. This stems from the fact that our classical world is deterministic. The evolution of a physical system with known initial conditions can, in principle, be entirely determined. Quantum systems are different. Measurement of a quantum system gives random results. This is the basis for \textit{Quantum Random Number Generators} (QRNGs). Today, QRNGs based on different quantum systems are available for practical applications. QRNG chips offer low cost and small form factors and can be integrated into most computing devices. High-end QRNGs with faster rates can be integrated as appliances into data centers, for example, to enhance the security of cloud applications. Thanks to QRNGs, good randomness can  now be implemented. 
+
+\section{Analysis}
+
+\subsection{Entropy and Randomness}
+Although often used interchangeably, the two notions of entropy and randomness are not identical. These concepts can be made more precise by using the NIST Special Publication (SP) 800-90 series of Recommendations \citeQRNG{NIST_SP800_90A, NIST_SP800_90B, NIST_SP800_90C}. A \textit{Random Number Generator} (RNG) or \textit{Random Bit Generator} (RBG)\footnote{An RBG generates a string of bits, zeros and ones only, while an RNG generates a string of numbers. However, since the transition from RBG to RNG is a well-defined mathematical process, both will be used interchangeably in this article.} is usually made of two parts, an entropy source and a \textit{Deterministic Random Bit Generator} (DRBG), which processes the entropy and provides random numbers. In some specific instances, where full entropy is required, the DRBG may be omitted and replaced by an entropy extraction scheme. This will be discussed in Section \ref{full_entropy}. In all cases, the entropy source is a physical system, which either generates entropy itself or collects it from external noise. 
+Since physical systems cannot be perfect, the entropy generated by such systems cannot be perfect either. This is measured by the value of the entropy per bit of the generator. A perfect system should produce one bit of entropy per bit. An imperfect one will produce less than one bit of entropy per bit. 
+Fortunately, if the entropy per bit is known, it can still be used as the input of the DRBG. The requirement is that the total entropy of the string exceeds the amount of input entropy required by the DRBG. Therefore, if the entropy source does not have perfect entropy, but still has a known entropy per bit, it is sufficient to use a longer string as the input of the DRBG. The requirements for the entropy source are described in the NIST SP 800-90B recommendation \citeQRNG{NIST_SP800_90B}.
+ 
+
+\subsection{Methods for Entropy Generation}
+\label{entropy_generation}
+
+\subsubsection{External noise}
+One method to generate entropy is to rely on external noise. The entropy source captures a signal, which is deemed to be random. For example, one can extract randomness from small movements of the mouse of a computer, from timing of user-generated processes, or even from a signal coming from faraway stars. This method is quite limited in the entropy rate and relies on the availability and quality of this noise, which cannot be guaranteed. It cannot be used in isolated locations, where no external connection is available. Evaluating the entropy per bit of the source, as required by the DRBG, is usually difficult to assess. In addition, if the same noise is available to others, it cannot be used for cryptographic purposes, which require secrecy of the source. For example, the NIST broadcasts an entropy beacon with guaranteed perfect entropy \citeQRNG{NIST_entropy_beacon}. It is clearly specified that this source should not be used for cryptographic purposes. As a result of the above, an external entropy source should only be used in special circumstances.
+
+\subsubsection{Chaotic processes}
+A second method is to use a classical chaotic process. A chaotic system is a deterministic system, which is very sensitive to initial conditions, so that, even when the initial state is known well, the systems will quickly evolve into a state, which is impossible to predict. Many such systems have been used as entropy sources, from so-called lava lamps \citeQRNG{LavaRand} to electronic oscillators. There are two limitations to these chaotic systems. One, the state of the system at time \(t\)+1  results from the evolution of the same system at time \(t\), so there is always a logical link between two successive outputs. They cannot be truly independent as required for genuine entropy generation.  Two, new mathematical methods such as machine learning and possibly the quantum computer will improve the previsions on the evolution of a chaotic system. For example, improved models enable better precision in weather forecasts, which is a chaotic system. The same may apply to the different chaotic systems used to provide entropy. The evolution of a chaotic system may not look so random after these improvements. All the above make the evaluation of the entropy per bit difficult. The quality of the entropy will also diminish with time, as technology evolves.  
+
+\subsubsection{Quantum systems}
+The third method, based on quantum systems is the easiest to analyze theoretically. This comes from the fact that quantum mechanics is a non-deterministic theory. A quantum system can be prepared in a perfectly well-characterized state, with no uncertainty. However, under suitably chosen conditions, measuring this state produces a random result. At least theoretically, there is absolutely no link between the result of a measurement on one quantum system, and the result of the measurement of the consecutive one. This verifies the independence requirement on successive measurements by design. In addition, the theory provides a good estimate of the entropy per bit for each system. Imperfections in the system and in the design can be analyzed in detail and taken into account in the estimation of the value of the entropy per bit. The physical processes at play in the underlying physical model are simpler compared to classical entropy sources based on complicated processes believed to be too difficult to model and predict. The simpler design may also lead to increased resistance to tampering and higher quality of initial entropy before extraction.
+
+Although quantum entropy sources were initially considered as more complex and harder to implement than other types of entropy sources, this is now changing. Complete QRNG chips, which include the entropy source and the DRBG, are available commercially. They have a small enough form factor to be integrated into most IoT devices. Their power consumption can even be lower than for RNGs based on classical entropy sources. 
+
+\subsubsection{Full entropy}
+\label{full_entropy}
+In some instances, such as the generation of the keys in quantum key distribution, or when the RNG is used by many users, as in large data centers, it is necessary to have a full entropy source. This means that the entropy has to be perfect: one bit of entropy per bit of the string. In this case, one has to implement an entropy extraction scheme. This is a computation which receives the bit strings generated by the entropy source with known entropy per bit and processes them to get shorter but almost perfect entropy strings. The cost is that the final rate of the entropy source is lower than the initial rate. The source generates fewer bits, but they are of higher quality. This type of source can be built from chaotic processes, but is best obtained from quantum systems.
+
+\subsection{From Entropy Source to Random Number Generators}
+
+The combination of an entropy source, which is a physical system, and of a DRBG, which is a deterministic algorithm, is necessary to create an RBG. The requirements for the construction of the DRBG are described by the NIST SP 800-90A recommendation \citeQRNG{NIST_SP800_90A}. The entropy source provides the necessary entropy input for the DRBG. The DRBG generates the strings of random bits, which can then be processed to provide random numbers. The way to build the complete random number generator from these two components is described in the NIST SP 800-90C recommendation~\citeQRNG{NIST_SP800_90C}.\\
+
+% \begin{table}
+%     \caption{The different types of Random Number Generators}   
+%     \begin{tabular}{|>{\centering\arraybackslash}p{0.22\linewidth}|>{\centering\arraybackslash}p{0.25\linewidth}|>{\centering\arraybackslash}p{0.25\linewidth}|>{\centering\arraybackslash}p{0.22\linewidth}|} \hline 
+%          Method&  Description&  Pros\&Cons& Entropy\\ \hline 
+%          Pseudo-Random Number Generator (PRNG)&  Uses algorithms to generate random numbers from a short random seed or entropy source.
+%          &  + Capable of high throughputs  \newline
+%             - Attacker can derive random number from knowledge of the seed
+%           & Based on the seed or entropy source renewal\\ \hline 
+%          Hardware/True Random Number Generator (TRNG)&  Measures a physical phenomenon expected to be random&  + Can deliver high-quality random \newline
+%  - Rate-limited until enough entropy is sampled to meet the demand& Dependant on physical source\\ \hline 
+%          Quantum Random Number Generator (QRNG)&  Provides randomness from quantum effects&  + Full entropy, throughput depending on form factor; instant delivery of high-quality random for all crypto keys \newline
+% - Specialized hardware& Full entropy\\ \hline 
+
+
+    
+%     \end{tabular}
+%     \label{table_RNG_types}
+% \end{table}
+
+\begin{table}[h]
+    \caption{The different types of Random Number Generators.}
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|>{\centering\arraybackslash}p{0.20\textwidth}|>{\centering\arraybackslash}p{0.25\textwidth}|>{\centering\arraybackslash}p{0.29\textwidth}|>{\centering\arraybackslash}p{0.20\textwidth}|}
+        \hline
+        \textbf{Method} & \textbf{Description} & \textbf{Pros \& Cons} & \textbf{Entropy} \\ \hline
+        Pseudo-Random Number Generator (PRNG) & Uses algorithms to generate random numbers from a short random seed or entropy source. & 
+        + Capable of high throughputs \newline
+        - Attacker can derive random number from knowledge of the seed & 
+        Based on the seed or entropy source renewal \\ \hline
+        Hardware/True Random Number Generator (TRNG) & Measures a physical phenomenon expected to be random & 
+        + Can deliver high-quality random \newline
+        - Rate-limited until enough entropy is sampled to meet the demand & 
+        Dependant on physical source \\ \hline
+        Quantum Random Number Generator (QRNG) & Provides randomness from quantum effects & 
+        + Full entropy, throughput depending on form factor; instant delivery of high-quality random for all crypto keys \newline
+        - Specialized hardware & 
+        Full entropy \\ \hline
+    \end{tabular}
+    \label{table_RNG_types}
+\end{table}
+
+
+
+
+The different types of RNGs are described in Table \ref{table_RNG_types}. The most widely used random number generators are pseudo-random number generators (PRNGs), which rely on mathematical algorithms and the presence of a secure seed. Carefully designed PRNGs pass statistical randomness tests and, therefore, provide good randomness. However,  they are fundamentally predictable and deterministic once the seed is known. The security of a PRNG used for cryptographic applications depends entirely on the quality and the security of the seed. Therefore, it is very important to combine the PRNG with a solid seeding mechanism based on a good entropy source, which renews the seed regularly. The possible entropy sources have been discussed in \ref{entropy_generation}. A limitation of such RNGs is that the random numbers are derived from a single seed at a time. For security reasons, they cannot be shared by different users but should be restricted to single-user applications, such as a PC, smartphone or IoT device.
+
+A second type of random number generator is capable of producing random numbers directly from an entropy source. This is known as a true random number generator (TRNG). The random processes in TRNGs usually refer to classical physical processes like thermal noise, atmospheric turbulence, or internally generated chaotic processes \citeQRNG{quantum_generation}. Even though these TRNGs can generate large amounts of entropy, the fundamental physics behind these classical processes is still deterministic. The unpredictability comes from the complexity of the physical system, whose evolution is hard to predict or simulate.
+
+Thanks to the inherent random nature of quantum mechanics, quantum random number generators (QRNGs) can, in principle, yield true random numbers which are mathematically unpredictable and nondeterministic. Compared to other quantum technologies, QRNGs are usually simpler and more mature and are ready to be implemented to solve real-life challenges.
+
+The main features that set QRNGs apart from traditional TRNGs are the following:
+\begin{itemize}
+    \item They rely on quantum features to generate new, physically fundamental randomness. This is in stark contrast to traditional TRNGs, which are based on unknown, but, in principle, knowable information implicitly pre-existent in a physical device, a kind of information that could even be potentially implanted.
+    \item Certification and validation are helped by the relatively simple physics and simple randomness-generation processes that are at the basis of QRNGs.
+    \item The entropy source can be high-quality, meaning that the entropy generated requires a minimum amount of post-processing to produce perfect random numbers.
+\end{itemize}
+
+
+
+\subsection{Standards and Testing}
+
+Perfect random number generators must produce “unlikely” sequences of random numbers at exactly the right average rate. Since these events may happen very infrequently, a large amount of data is necessary before any test can be run. Therefore, detecting flaws in RNGs based on their output is complex. Statistical tests, such as Diehard, ENT, and Rabbit, have been the dominant method of validating the randomness of RNGs. The NIST has standardized a series of statistical tests in a document \citeQRNG{NIST_SP800_22_randomness_tests}: “A Statistical Test Suite for Random and Pseudorandom Number Generators for Cryptographic Applications”, known as SP800-22. 
+
+Unfortunately, although this testing suite was designed to push weak generators to an unambiguous failure, passing these statistical tests is not sufficient for cryptographic applications. Some RNGs can easily pass these tests but offer no security at all. There are two main components required to build trust in the output of an RNG:
+
+\begin{itemize}
+    \item Testing the randomness of the sequences that it produces through these statistical tests
+    \item Knowing and validating the process through which those sequences are produced
+\end{itemize}
+
+% \begin{minipage}{0.9\textwidth}
+% \begin{center}  
+% \\ 
+% - AND - \\
+% Knowing and validating the process through which those sequences are produced.  
+% \end{center}
+% \end{minipage} 
+% \end{center}
+
+Both components are essential. As explained above, the first deals with the quality of the random sequences that can be ascertained by checking output sequences through a suite of tests and handling the RNG as a black box, that is, without caring about the inner workings of the RNG. The second ensures that the inner workings of the RNG are designed to provide security. The construction of RNGs is described the NIST series of Special Publications, 800-90A (Deterministic Random Bit Generators), 800-90B (Entropy Sources Used for Random Bit Generators) and 800-90C (Recommendation for Random Bit Generator Constructions).   
+
+Furthermore, NIST has also developed the so-called Cryptographic Module Validation Program (CMVP). Random number generation being so central to cryptography, the CMVP makes use of an entropy source that has been evaluated according to the NIST Entropy Source Validation (ESV) program requirement (SP 800-90B) \citeQRNG{NIST_SP800_90B}. The CMVP requires that all FIPS 140-2 and FIPS 140-3 module validation submissions include documentation justifying conformance to SP 800-90B, if applicable. Parties developing cryptographic solutions used by the US government will have to be certified according to the CMVP program of NIST and therefore use an ESV certified RNG.
+
+
+\subsection{Trends}
+
+The development of quantum computers has brought new threats to cryptography and on cybersecurity. As far as randomness is concerned, there are two different aspects. One, the need for randomness is quantitatively higher with the newly developed \textit{Post-Quantum Cryptography} (PQC) algorithms than with current public-key cryptosystems. For example, while current cryptosystems, such as RSA, which are based on factorization, need two large random primes, lattice-based PQC requires generating large random matrices. In addition, with most PQC algorithms, the keys are longer, which, in turn, rely on more randomness. Faster, good quality RNGs are a must. Two, the quantum computer and new machine learning techniques may improve the predictions of the trajectories of chaotic systems, thus reducing the security of chaos-based RNGs. Since QRNGs are not based on mathematical analysis, they will remain immune to this issue. Today, RNGs, which are used in devices with long lifetimes, such as automotive, critical infrastructures, or satellites should be based on quantum sources.
+
+One interesting aspect of randomness is that mixing different sources can only improve the randomness. One example suffices. Adding a random string to a completely deterministic string, say a string built from ones only, still gives a random string where all zeros become ones. Therefore, one should not rely on a single entropy source, which may become compromised. Instead, it is preferable to mix entropy from different sources, if possible based on different technologies. Many computing devices include an entropy source in the processor. Adding a quantum entropy source ensures improved randomness, which will remain valid in the long run. Replacing an entropy source does not make much sense. Adding an extra entropy source improves the security. 
+
+Today, QRNGs rely on a precise characterization of the device in order to know the quality of the entropy generated and to be able to apply the correct processing. A unique aspect of quantum is that it is possible to reduce this need for characterization. A \textit{Measurement Device Independent} (MDI) QRNG is a QRNG where the user controls the source, but can give the measurement part to an adversary, while being assured of the quality of the entropy \citeQRNG{MDI_Exp}. This is achieved by switching between different inputs. Any attempt by the adversary to deviate from the agreed protocol or any imperfection in the measurement devices will be discovered by the user. As long as these attempts or these imperfections are suitably small, the user can still extract good random numbers. The ultimate security, where the users can give the whole QRNG device to an adversary is the \textit{Device Independent} (DI) QRNG~\citeQRNG{DI_Colbeck}. In DI-QRNG, two independent users provide some classical input, typically bits, to a potential adversary, who is in charge of generating pure random numbers, according to an agreed upon process. The two users only need to examine and process the data provided by the adversary to check whether they followed the protocol, or if there were deviations, which could be due to imperfect devices or true cheating attempts. An added bonus of this scheme is that the freshness of the random numbers can be assured. The adversary could not pretend to perform the measurements, while only giving pre-recorded data. Technically, to assess the scheme, the users will calculate if a Bell inequality is verified. As for MDI-QRNG, small enough deviations can be corrected and good random numbers can be extracted. The situation is similar to the case of \textit{Quantum Key Distribution} (QKD). In MDI-QRNG, DI-QRNG or QKD, it is not possible to prevent an adversary from attacking the systems. However, attacks can either be corrected, if they are weak enough - this covers mostly imperfections in the devices -, or discovered, to allow the protocol to abort before causing damage to the crypto function. Both MDI-QRNG and DI-QRNG have been implemented experimentally \citeQRNG{MDI_Exp, DI_Exp}, but still at an academic level. In addition, the higher the security, the lower the QRNG rate. Both systems are unsuitable for practical applications yet. They will become so once the technology evolves and will provide the highest level of security.
+
+% Implementing Quantum Random Number Generators (QRNGs) in practical applications faces other challenges. Cost and complexity remain significant barriers, as QRNGs often require specialized quantum hardware, such as photodetectors and optical components, which can be expensive and difficult to integrate into existing systems. Scalability is another hurdle, particularly for deploying QRNGs in consumer devices or large-scale infrastructure, as size, energy consumption, and manufacturing constraints can limit their adoption. Reliability and environmental sensitivity, such as susceptibility to temperature fluctuations, vibrations, and electromagnetic interference, can affect the stability and performance of QRNGs in diverse conditions. Additionally, achieving high throughput to meet the demands of modern cryptographic applications can be challenging, particularly in high-speed environments. Integration with existing software, hardware, and cryptographic protocols often requires significant development effort, while the lack of universal standards and certification processes complicates interoperability and security assurance. 
+
+ Implementing QRNGs in practical applications still faces some challenges. The main hurdle is that they require specialized quantum hardware, such as photodetectors and optical components, which can be expensive and difficult to integrate into existing systems. This has been mostly solved for QRNG chips, which may soon be integrated directly into computer chips. For high throughput systems, which are required for large-scale data centers and high-speed environments, distributed systems or larger appliances are available. In addition, although there are a growing number of QRNG companies and solutions available, they are still relatively limited in comparison to traditional random number generators. A solid ecosystem must be developed. Finally, integration with existing software, hardware, and cryptographic protocols may require a significant development effort, and the initiative toward universal standards and certification processes is still ongoing.
+
+\section{Implementations and Use Cases}
+
+QRNGs have two major implementations. Small form-factor, low power QRNG chips are integrated inside small information-processing devices with single users. Larger QRNG appliances, with high rates, are preferred for datacenter applications, with large number of different users.
+
+The small chips have found applications in Samsung smartphones \citeQRNG{Quantum_phone}, Thales hardware security modules \citeQRNG{Thales_HSM}, Hitachi encryption cards \citeQRNG{Hitachi_card}, and many others. Within the Eagle program of the \textit{European Space Agency} (ESA), a customized chip has been tested for space applications \citeQRNG{Eagle_1}. Satellites will soon be able to use QRNGs to improve the security of data transmissions. Indeed, any information processing system would benefit from adding a QRNG to its existing entropy generation devices. 
+
+In data centers and for Entropy-as-a-Service (EaaS) infrastructure, there is a need for much higher rates of randomness. A server can have to deal with thousands of processes in parallel, each requiring randomness. Today, QRNGs appliances with bandwidth in the GHz regions are available, which will be enough for this type of application \citeQRNG{Quintessence, quintessenceapi3}.  
+
+QRNGs are the ideal solution in many scenarios or circumstances because of their fundamental properties. This is particularly true in those cases where any potential practical downsides related to speed, size, or cost can be overlooked because of substantial gains. What kinds of threat scenarios and use cases might already seriously benefit from the properties of QRNGs? Experts’ opinions indicate the following ones as best fit for QRNGs:
+\begin{itemize}
+    \item Those protecting high-value assets and critical systems. This may include confidential information to be shared in encrypted form or authentication for access to strategic applications and databases, at the military, governmental, or enterprise level, particularly in the financial sector.
+    \item In terms of security, integrated QRNG could help to overcome faulty private key generation in smartcards or cryptographic modules, which need to generate the keys internally. Secure device keying during manufacturing (e.g., IoT, automotive, consumer electronics), especially for products expected to be in use for a long time.
+    \item In cryptography, high-value keying material for cryptographic functions (e.g., military applications, certifying authority key generation using HSMs). Keying for health-related data to be stored for decades.
+    \item The security claim of QKD devices requires information-theoretically secure random numbers. There is no way to validate this assumption without physical, certifiable randomness.
+    \item Those where the ability to ensure the random nature of the numbers generated is paramount to guarantee fairness and to establish or maintain trust.
+\end{itemize}
+
+
+\section{Final Recommendations for End-users}
+
+\begin{enumerate}
+    \item Carefully consider where your random numbers are coming from. Random numbers are critically important to cybersecurity systems; simply put, if someone can discover the random numbers, then they will be able to compute the security keys protecting your data. Random numbers are most likely coming from your operating system, unless you are specifically asking for them from something else. While the Operating System may be good at collecting randomness from various hardware components and system events around it, all of the places from which the OS would source randomness are virtualized when you move to the cloud, and security assumptions made by the OS designers may no longer hold true.
+
+    \item Consider RNG exhaustion. Some implementations of traditional RNGs can temporarily run out of entropy and, depending on the implementation, may tell the requesting application using an error message. If the error is ignored by the application, then the application may mistakenly use non-random numbers for critical operations.
+
+    \item Consider upgrading to a QRNG for instantly improving your current security posture and also when upgrading to Post-Quantum Cryptography. For better quantum-computing resistance, QRNGs offer higher-quality random numbers than PRNGs; they also offer improved ease of verification or certification and real-time health checks with respect to traditional TRNGs. Given the effort to be spent in moving to a quantum-safe solution, it is reasonable to strengthen the source of randomness used at the same time, choosing one of the highest possible quality and reliability. There is the expectation that the QRNG take-up will increase considerably in the next 10 years. Quantum Random Number Generators, although relatively new emerging tools, are mature and proven. They are now commercially available from various vendors, in different form factors, from System-on-Chip (SoC), to high-end appliances and Cloud-based services. They should be given proper consideration for the added value and unique properties they offer, particularly for products and services that are required to protect high-value critical assets for a long time. Despite some limitations, QRNGs offer unparalleled security and represent a significant step forward in the quest for enhanced data security solutions, today and tomorrow.
+\end{enumerate} 
+
+%\subsection{Implementations (if relevant)}
+%\subsection{Variation and Recommendation (if relevant)}
+\section{Conclusion}
+%QRNGs have become practical commercial systems. They can either be integrated in information processing devices or used in appliances in large datacenters. Due to technology advances and computing progress, such as machine learning, the security of other types of RNGs is becoming questionable. QRNGs are immune to these threats. Adding a QRNG to existing cybersecurity infrastructures can only improve the security, at reasonable cost.
+QRNGs are increasingly being explored as practical commercial systems, with potential applications ranging from integration into information processing devices to use in appliances within large data centers. With advancements in technology and computing, such as machine learning, the security of traditional RNGs is being re-evaluated, raising concerns about their robustness. QRNGs, leveraging the inherent unpredictability of quantum phenomena, are designed to address these vulnerabilities. While adding a QRNG to existing cybersecurity infrastructures may enhance security, its feasibility and cost-effectiveness depend on the specific application and system requirements. However, barriers such as the cost of specialized hardware, scalability challenges, and integration complexities still limit their broader adoption.
+
+
+\section*{About the Authors}
+
+Bruno Huttner is the Director of Strategic Quantum Initiatives, and a quantum key distribution Expert at ID Quantique. He is also the co-chairman of the Quantum-Safe Security Working Group (QSS WG) organized by the Cloud Security Alliance. Bruno joined ID Quantique in 2014, participating in business development and product management in the Quantum Security division. He then started the space programs, aiming at developing quantum key distribution globally, using satellites. Bruno is an engineer (Ecole Centrale Paris) and a physicist (PhD from the Technion, Israel Institute of Technology). 
+\\
+\\
+As Vice President at QuintessenceLabs, Gilles Trachsel is responsible for managing all business development activities for the company across the EMEA theatre and India, working with governments and commercial organizations worldwide to secure the post-quantum computing future. Before joining QuintessenceLabs, Gilles worked at ID Quantique for 6 years, holding various functions and responsibilities and gaining a solid expertise in quantum cryptography and QRNG, with major successful worldwide market introductions for both technologies. Previously, Gilles spent more than 10 years at Juniper Networks Ltd., being responsible for the product and solutions marketing for the whole enterprise portfolio throughout the EMEA region and being also in charge of the Advanced Technologies division, covering Eastern and South-Eastern Europe. Prior to this, Gilles held several EMEA and Asia Pacific positions with Peribit Networks (successful US startup), U.S. Robotics and 3Com. Gilles is an engineer, holding a master's degree in telecommunication.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyleQRNG{unsrt}
+\bibliographyQRNG{2_Quantum_Communication/QRNG/myChapter_ref}

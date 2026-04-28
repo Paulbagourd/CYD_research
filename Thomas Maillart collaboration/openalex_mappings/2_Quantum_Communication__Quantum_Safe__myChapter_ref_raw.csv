@@ -1,0 +1,8 @@
+bibkey,openalex_id,matched_by,display_name,doi,arxiv_id,source
+Rainbow,https://openalex.org/W4312438667,title,Breaking Rainbow Takes a Weekend on a Laptop,https://doi.org/10.1007/978-3-031-15979-4_16,,export_bib\bib_exports\2_Quantum_Communication__Quantum_Safe__myChapter_ref.bib
+QKD_review,https://openalex.org/W3172410590,title,Chip-based quantum key distribution,https://doi.org/10.1007/s43673-021-00017-0,,export_bib\bib_exports\2_Quantum_Communication__Quantum_Safe__myChapter_ref.bib
+HBS,https://openalex.org/W2994955154,title,Recommendation for Stateful Hash-Based Signature Schemes,https://doi.org/10.6028/nist.sp.800-208,,export_bib\bib_exports\2_Quantum_Communication__Quantum_Safe__myChapter_ref.bib
+SLH_DSA,https://openalex.org/W4385819550,title,Stateless Hash-Based Digital Signature Standard,https://doi.org/10.6028/nist.fips.205.ipd,,export_bib\bib_exports\2_Quantum_Communication__Quantum_Safe__myChapter_ref.bib
+ML_DSA,https://openalex.org/W4385819523,title,Module-Lattice-Based Digital Signature Standard,https://doi.org/10.6028/nist.fips.204.ipd,,export_bib\bib_exports\2_Quantum_Communication__Quantum_Safe__myChapter_ref.bib
+qkd_800,https://openalex.org/W4379508048,title,Twin-field quantum key distribution over 830-km fibre,https://doi.org/10.1038/s41566-021-00928-2,,export_bib\bib_exports\2_Quantum_Communication__Quantum_Safe__myChapter_ref.bib
+Network_China,https://openalex.org/W3118428022,doi,"An integrated space-to-ground quantum communication network over 4,600 kilometres",https://doi.org/10.1038/s41586-020-03093-8,,export_bib\bib_exports\2_Quantum_Communication__Quantum_Safe__myChapter_ref.bib

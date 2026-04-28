@@ -1,0 +1,549 @@
+12.1 Introduction
+Recent advancements have led to the development of quantum computers, which pose
+a potential threat to many of the encryption algorithms currently in use. In response,
+Quantum Key Distribution (QKD) has emerged as a promising technology for secure
+communication, leveraging the principles of quantum mechanics rather than relying
+on assumptions about an adversary’s computational power. Global efforts are under-
+way to connect individual QKD links into larger testbed networks, paving the way
+Seyit Camtepe
+CSIRO, Canberra, Australia, e-mail: Seyit.Camtepe@data61.csiro.au
+Sebastian Kish
+CSIRO, Canberra, Australia, e-mail: Sebastian.Kish@data61.csiro.au
+Josef Pieprzyk
+Institute of Computer Science - Polish Academy of Sciences, Warsaw, Poland
+CSIRO, Canberra, Australia, e-mail: Josef.Pieprzyk@data61.csiro.au
+121
+122
+Sebastian Kish, Josef Pieprzyk and Seyit Camtepe
+toward practical and commercially viable solutions. Countries such as China and
+Japan are making significant progress in advancing QKD technology through large-
+scale research and development initiatives, while Switzerland has distinguished itself
+in commercializing QKD. However, its implementations remain limited by scalabil-
+ity, as it is suitable for relatively short distances, and cost-effectiveness, as it requires
+dedicated point-to-point links. Overcoming these challenges presents an opportunity
+for international collaboration between industry and governments to shape the future
+of secure communications.
+12.1.1 Challenges and Opportunities
+Quantum computers will soon threaten secure data traffic, necessitating new crypto-
+graphic methods. Current cryptography relies on symmetric encryption (e.g., AES)
+and public-key encryption, with the latter often used to distribute symmetric keys.
+While symmetric encryption is less vulnerable, Grover’s algorithm weakens AES-
+256 to a 128-bit security level. However, public-key methods like RSA are signifi-
+cantly more at risk due to Shor’s algorithm, which provides an exponential speedup
+for breaking these systems. This highlights the need for quantum-safe solutions,
+such as Quantum Key Distribution (QKD), which leverages quantum mechanics
+to securely exchange symmetric keys and detect eavesdropping, making it immune
+to quantum and classical computational advances. Unlike post-quantum cryptog-
+raphy (PQC), which relies on unproven assumptions about mathematical problem
+hardness, QKD provides a future-proof solution, mitigating the risk of “store now, de-
+crypt later” attacks and ensuring long-term data confidentiality without dependency
+on computational assumptions.
+12.1.2 Definition of QKD
+All QKD protocols are executed by two parties, Alice and Bob, as depicted in Fig.
+12.1. Their goal is to establish a common and secret key K. An adversary, Eve, is
+assumed to have access to the communication channels they use. Alice and Bob are
+connected by both unidirectional quantum and bidirectional classical channels. The
+quantum channel can be optical fiber or alternatively free space, which is able to
+transmit photons. The classical channel is assumed to be authenticated, i.e., a receiver
+is able to verify if a message comes from an alleged sender. It can be implemented by
+appending a digital signature or message authentication code (MAC) to the message.
+A key management system (KMS) is used to manage keys that can also function as
+a standard based key scheduler for shared randomness. QKD’s security is rooted in
+two fundamental principles of quantum mechanics: the no-cloning theorem and the
+quantum uncertainty principle.
+12 Trends in Quantum Key Distribution (QKD)
+123
+Alice
+Bob
+Quantum Channel
+Classical Channel
+KA
+KB
+Shared Key KA = KB = K
+Encryptor
+Encryptor
+KMS
+KMS
+QKD
+KMS Link
+Encrypted Message
+Message
+Message
+Fig. 12.1: Quantum Key Distribution (QKD) system.
+The no-cloning theorem states that it is impossible to create an exact copy of
+an arbitrary unknown quantum state. This principle underpins the security of QKD
+because it prevents an eavesdropper like Eve from intercepting photons sent by Alice
+to Bob and duplicating them to avoid detection. Any attempt by Eve to measure
+or clone the quantum states will inevitably disturb them, introducing detectable
+anomalies.
+Additionally, the quantum uncertainty principle ensures that certain pairs of prop-
+erties (e.g., position and momentum, or orthogonal polarization states) cannot be
+simultaneously measured with perfect accuracy. In the context of QKD, if Eve at-
+tempts to intercept and measure the quantum states sent by Alice, her actions will
+disturb the states in a way that introduces errors in the key generation process. Bob
+can detect these disturbances by comparing a subset of their measurement results
+with Alice’s through an authenticated public channel. If the error rate exceeds a pre-
+defined threshold, Alice and Bob know the communication has been compromised
+and can discard the affected key.
+Through this process, Alice and Bob can ensure that their key is secure, even
+in the presence of a potential eavesdropper, provided they have an authenticated
+communication channel for exchanging classical information.
+124
+Sebastian Kish, Josef Pieprzyk and Seyit Camtepe
+12.2 Maturity of QKD Technology
+12.2.1 QKD Systems
+The development of QKD systems has reached a level of technical maturity, with mul-
+tiple vendors producing commercially available products tailored for various applica-
+tions. Companies like ID Quantique, Toshiba, QuintessenceLabs, and LuxQuanta are
+leading efforts to commercialize QKD, offering solutions that integrate seamlessly
+into existing communication infrastructures. These vendors provide systems based
+on diverse protocols, such as decoy-state BB84, Gaussian-modulated CV-QKD, and
+Coherent One-Way QKD, each optimized for different use cases, as summarized in
+Table 12.1.
+Table 12.1: QKD protocol security, implementation maturity, and vendors.
+Protocol
+Aspect
+Current
+Future
+Out-
+look
+Vendors
+Decoy-State (includes
+BB84)
+Protocol Security
+Proven∗
+Stable∗
+ID Quantique, Toshiba,
+ThinkQuantum
+Implementation
+Maturity
+Promising∗
+Mature∗
+Gaussian-Modulated
+CV-QKD
+Protocol Security
+Proven∗
+Stable∗
+QuintessenceLabs,
+LuxQuanta
+Implementation
+Maturity
+Improving∗
+Mature∗
+Discrete-Modulated
+CV-QKD (e.g., QPSK)
+Protocol Security
+Developing+
+Promising∗
+Huawei, AIT
+Implementation
+Maturity
+Moderate+
+Improving∗
+Coherent One-Way
+Protocol Security
+Developing+
+Promising∗
+ID Quantique, QNu Labs
+Implementation
+Maturity
+Moderate+
+Improving∗
+Entanglement-Based
+Protocols (e.g., E91)
+Protocol Security
+Proven∗
+Stable∗
+S-Fifteen, Toshiba, ID
+Quantique
+Implementation
+Maturity
+Challenging§
+Developing+
+Twin-Field QKD
+Protocol Security
+Promising∗
+Advancing∗
+Toshiba demo (not yet
+available)
+Implementation
+Maturity
+Challenging§
+Developing+
+∗Technology is developed, +Technology is not yet fully developed but is progressing, §Technology
+is considered fundamentally or practically difficult to develop.
+Over the past two decades, advancements in single-photon sources and detec-
+tion technologies have significantly reduced costs, making QKD more accessible.
+In particular, the development and widespread adoption of avalanche photodiodes
+(APDs) for the decoy-state QKD protocol have eliminated the reliance on costly su-
+perconducting nanowire single-photon detectors (SNSPDs), which require cryogenic
+cooling. For example, Toshiba’s proprietary T12 protocol leverages APDs and other
+cost-effective single-photon technologies to achieve key distribution over distances
+of up to 150 km [1]. These innovations are crucial in reducing the cost barriers
+associated with QKD systems, enabling their deployment in more affordable and
+scalable configurations.
+12 Trends in Quantum Key Distribution (QKD)
+125
+Other approaches to reduce costs and enhance compatibility with existing
+optical communication systems include Continuous-Variable QKD (CV-QKD).
+QuintessenceLabs Inc., an Australian company, has released a product based on
+the GG02 protocol and heterodyne detection. These protocols, while less expensive
+compared to discrete-variable QKD systems, are limited in range due to phase-
+locking noise. Similarly, LuxQuanta has introduced a CV-QKD system available
+through the AWS Marketplace, demonstrating growing commercial interest in this
+cost-effective approach to quantum-secure communication.
+To further reduce production costs, ID Quantique has developed a product based
+on the Coherent One-Way QKD protocol. Although this protocol currently lacks a
+fully proven information-theoretic security proof, it leverages off-the-shelf compo-
+nents to provide a more practical and scalable solution. Such advancements make
+quantum communication systems increasingly accessible to a broader range of users,
+particularly for enterprise applications.
+These QKD protocol developments, as summarized in Table 12.1, illustrate the
+ongoing progress in making QKD systems more affordable, scalable, and adaptable
+to existing communication infrastructure, driving broader adoption across industries.
+12.2.2 QKD Activities and Testbeds
+QKD activities have advanced significantly, transitioning from purely experimen-
+tal setups to more sophisticated testbeds and early-stage deployments. Some of the
+most notable QKD initiatives demonstrating significant progress are shown in Ta-
+ble 12.2. A notable example is the SwissQuantum testbed in Geneva, launched in
+2008. Spanning approximately 20 kilometers, it connected multiple nodes, includ-
+ing corporate offices and data centers, serving as a robust platform for evaluating
+QKD technology [4]. Such projects highlight the potential for integrating QKD into
+modern communication systems and pave the way for broader adoption.
+The Madrid Quantum Communication Infrastructure (MadQCI) demonstrates
+significant progress in QKD by integrating quantum communication channels with
+classical channels for data transmission and network control, managed dynamically
+through Software-Defined Networking (SDN) [2]. Its architecture includes a Local
+Key Management System (LKMS) that collects, stores, and manages keys from
+QKD modules, enabling real-time network monitoring and dynamic reconfiguration.
+By addressing challenges in hybrid network management, MadQCI highlights the
+feasibility of scalable QKD systems for real-world applications.
+In South Korea, SK Telecom, in partnership with ID Quantique, has developed one
+of the most advanced QKD testbeds globally, deploying QKD systems over the past
+five years to connect 48 government organizations [3]. This testbed secures critical
+communications for government, financial institutions, and enterprises, showcasing
+the scalability of quantum-safe solutions. Additionally, QKD services have been
+successfully deployed at Equinix’s SL1 data center, offering enterprise clients a
+126
+Sebastian Kish, Josef Pieprzyk and Seyit Camtepe
+Table 12.2: QKD activities and testbeds worldwide.
+QKD Activity
+Region
+Year
+Commis-
+sioned
+Key Features
+Maturity Number
+of
+Nodes
+Covered
+Dis-
+tance
+Use
+SwissQuantum
+QKD Network
+Switzerland 2008
+A notable testbed in Geneva deployed by
+ID Quantique, a pioneer of commercial-
+izing QKD and quantum encryption. Net-
+work included 2 Gbps channel fibre and
+IPSec encryptors.
+High
+3
+20
+Research
+MadQCI
+Spain
+2021
+Integrated with commercial telecom net-
+works; compatible with IPsec encryption
+devices; utilizes ID Quantique, Toshiba,
+AIT & Huawei QKD systems [2]
+High
+10
+200 km Commercial
+SDN architecture implemented
+SK Telecom
+South Korea 2019
+Nationwide deployment for government
+organizations; subscription-based QKD
+service for enterprises; employs ID Quan-
+tique’s QKD systems [3]
+High
+15
+150 km Commercial
+SDN-based
+control
+of
+heterogeneous
+QKD networks
+Singapore QKD Singapore
+2020
+Integrated into national infrastructure for
+secure communication; positioned as a re-
+gional hub for quantum security; collabo-
+rates with ID Quantique
+High
+8
+100 km Commercial
+EuroQCI
+EU
+2023
+Developing a quantum network across 27
+member states; focus on security for criti-
+cal infrastructures; involves multiple ven-
+dors including Toshiba and ID Quantique,
+cross-border space links, intra-city and
+inter-city fibre links
+High
+2−10
+10-1000
+km
+Research
+PSNC
+QKD
+Link
+Poland
+2022
+380 km intercity QKD link within PI-
+ONIER network; includes international
+QKD links with the Czech Republic; uti-
+lizes ID Quantique’s systems
+High
+5
+380 km Research
+Cambridge QKD UK
+2023
+Operates on dense wavelength division
+multiplexing (DWDM) networks; demon-
+strates high-bandwidth quantum commu-
+nication; vendor information not specified
+High
+3
+25 km
+Research
+DARPA
+Quan-
+tum Network
+USA
+2004
+Integrated with Internet technologies; used
+QKD-derived keys for IPsec; one of the
+first QKD networks deployed; utilized pro-
+prietary QKD systems
+High
+3
+50 km
+Research
+Bristol Quantum
+Network
+UK
+2020
+QKD provided over 5GUK test network
+using specially developed Open Source
+software, also trusted-node free quantum
+network; University of Bristol
+High
+4-8
+13 km
+Research
+Tokyo
+QKD
+Network
+Japan
+2010
+Multi-node testbed on NICT’s JGN-X
+open fiber network; collaborative research
+platform for universities and industry; in-
+volved multiple vendors
+Medium
+7
+300 km Research
+CSIRO Testbed
+Australia
+2024
+Laboratory-based QKD research environ-
+ment; focuses on experimental validation
+and development; employs Quintessence-
+Labs’ QKD system
+Low
+2
+20 km
+Research
+subscription-based model that reduces upfront costs, demonstrating the practicality
+of large-scale QKD implementations.
+12 Trends in Quantum Key Distribution (QKD)
+127
+Singapore has also made significant strides in quantum communication by build-
+ing a comprehensive QKD testbed in collaboration with ID Quantique. As part of
+its nationwide quantum security initiative, Singapore has deployed QKD technology
+to secure its sensitive government and enterprise communications, positioning itself
+as a leader in quantum-safe communication in Asia. This effort integrates QKD
+into the broader national infrastructure, demonstrating its commitment to securing
+critical communications against future quantum threats. With these developments,
+Singapore is poised to be a hub for quantum innovation in the region.
+The European Union’s EuroQCI initiative is building a secure quantum communi-
+cation infrastructure across all 27 EU Member States to enhance security for critical
+infrastructures and government institutions. As part of this effort, Poland has been
+advancing its QKD activities through the Poznań Supercomputing and Networking
+Center (PSNC) in collaboration with ID Quantique, establishing a 380 km intercity
+QKD link between Poznań and Warsaw within the PIONIER network, and creat-
+ing the first international QKD link with Czech institutions between Cieszyn and
+Ostrava. These efforts position Poland as a key contributor to EuroQCI, integrating
+quantum technologies into secure communication testbeds.
+These efforts in South Korea and Singapore, alongside initiatives in Europe
+with EuroQCI and MadQCI, underscore the global momentum toward quantum-
+safe communication. They highlight the potential of QKD to transition from isolated
+demonstrations to integral components of national and enterprise-level cybersecurity
+strategies.
+12.3 Trends and Innovations of QKD
+QKD is rapidly advancing through theoretical and practical innovations, offering
+information-theoretic security based on quantum mechanics. While foundational
+protocols like BB84 and decoy-state QKD have established security proofs, newer
+protocols often lack complete analyses, particularly under real-world conditions
+with finite datasets. Research is focused on addressing these gaps to ensure practical
+security.
+There are additional challenges, as outlined in the following bullet points, that
+continue to hinder the large-scale deployment of QKD technology. For each chal-
+lenge, we provide an overview, assess its severity in impacting the advancement of
+QKD, and offer a time estimate for its potential resolution.
+• Implementation Security
+QKD’s theoretical promise of ‘unconditional security’ can be compromised in
+real-worldimplementations duetohardwareimperfections. Thesevulnerabilities
+have been exploited in various side-channel attacks and/or quantum hacking,
+such as photon-number-splitting (PNS) attacks, detector blinding, and time-shift
+attacks [5].
+128
+Sebastian Kish, Josef Pieprzyk and Seyit Camtepe
+Severity:Medium.Whilevulnerabilitiesexist,countermeasureslikemeasurement-
+device-independent QKD (MDI-QKD) and (semi-) device-independent QKD
+are advancing rapidly and already offer solutions for mitigating these risks.
+Timeline for Resolution: Short to medium term (3–7 years). Many counter-
+measures are being standardized and are expected to integrate seamlessly into
+commercial systems soon.
+• Limited Role as a Cryptographic Solution
+QKD is often criticized for being a partial solution, as it generates keying material
+but does not inherently provide source authentication. The authentication of
+the QKD transmission source typically relies on pre-placed symmetric keys or
+asymmetric cryptography [6], which limits its standalone utility.
+Emerging quantum technologies, such as Quantum Digital Signatures (QDS) and
+Quantum-Secure Identifiers (QSIs), leverage quantum principles to address this
+limitation. Hybrid solutions combining QKD with post-quantum cryptography
+(PQC), such as lattice-based cryptographic algorithms, are also gaining traction
+as a practical approach for robust security.
+Severity: Medium. Current cryptographic tools and emerging technologies pro-
+vide adequate solutions, making this a manageable challenge.
+Timeline for Resolution: Short term (1–3 years) for hybrid solutions; longer term
+(5–10 years) for full reliance on quantum-based authentication technologies like
+QDS and QSIs.
+• Key Extraction Efficiency
+Efficiently extracting secret keys from raw quantum measurement data is critical
+for real-time operation. The bottleneck in error reconciliation, especially under
+noisy conditions or high-loss scenarios, has been a challenge. However, mod-
+ern low-leakage error correction codes and advanced reconciliation techniques
+already perform well, with minimal delays in key generation.
+Severity: Low. While not ideal in all scenarios, backlogged keys can be stored
+and processed without compromising security.
+Timeline for Resolution: Very short term (1–2 years). Existing solutions are al-
+ready effective and are continuously improving with incremental advancements
+in algorithms and hardware acceleration.
+• Cost and Scalability
+The cost of deploying QKD infrastructure, particularly for discrete-variable
+(DV-QKD) systems, remains a barrier due to the specialized hardware required.
+Continuous-variable (CV-QKD) systems, which are more cost-effective and
+compatible with standard telecom components, face limitations in range and
+noise tolerance.
+Severity: Medium. Cost and scalability are challenges, but innovative approaches
+such as Quantum Safe-as-a-Service (QaaS) models and hybrid networks are
+helping reduce deployment costs.
+Timeline for Resolution: Medium term (3–5 years). Market competition and ad-
+vancements in off-the-shelf components are expected to make QKD increasingly
+affordable and scalable.
+• Standardization and Interoperability
+12 Trends in Quantum Key Distribution (QKD)
+129
+The lack of standardized protocols and evaluation criteria poses a barrier to
+widespread adoption. However, organizations like ETSI, ISO, and ITU are ac-
+tively developing global standards.
+Severity: Medium. Progress is steady, with global collaboration ensuring cross-
+vendor compatibility.
+Timeline for Resolution: Short to medium term (3–5 years). Certification frame-
+works are maturing rapidly and will soon establish clear interoperability guide-
+lines.
+• Integration with Classical Systems
+Integrating QKD with existing cryptographic frameworks and networks intro-
+duces complexity. However, hybrid systems combining QKD with classical
+encryption methods are showing promise.
+Severity: Low. Integration challenges are manageable with existing technology
+and ongoing developments in hybrid systems.
+Timeline for Resolution: Short term (2–3 years). Active development and testing
+are already underway.
+• Quantum Repeaters and Long-Distance Communication
+Transmission losses and the absence of practical quantum repeaters limit the
+achievable distance of QKD without trusted nodes. However, significant ad-
+vancements in quantum memory and entanglement distribution are being made.
+Severity: Medium. While a challenge for global-scale QKD networks, near-term
+applications can rely on trusted nodes.
+Timeline for Resolution: Medium to long term (5–10 years). Progress in quantum
+repeaters and satellite-based QKD is accelerating, making this a solvable issue
+within the next decade.
+• Comparison with Post-Quantum Cryptography (PQC)
+While PQC provides an alternative to QKD for quantum-safe communication, it
+relies on computational assumptions. QKD offers the advantage of information-
+theoretic security based on physical principles.
+Severity: Low. PQC and QKD are complementary rather than competing tech-
+nologies.
+Timeline for Resolution: Short term (1–2 years). Hybrid systems integrating
+QKD and PQC already provide practical and robust solutions.
+Due to these trends, many countries and defence organizations prefer to monitor
+QKD’s development and adopt it selectively or incrementally as the technology
+matures and its cost-effectiveness improves.
+12.3.1 Vision and Future Outlook
+Current QKD developments reflect the dual narrative of QKD’s transformative po-
+tential and the challenges limiting its scalability. Technological advancements in
+integrated photonics, cost-effective avalanche photodiodes, and continuous-variable
+130
+Sebastian Kish, Josef Pieprzyk and Seyit Camtepe
+QKD systems are driving down costs, making scalable implementations more fea-
+sible [7]. Distance limitations are being addressed through satellite-based QKD,
+exemplified by China’s Micius satellite enabling intercontinental secure communi-
+cation, and the development of quantum repeaters to extend transmission ranges
+further [8, 9]. Integration with classical cryptographic systems combines QKD’s
+information-theoretic security with traditional authentication and session manage-
+ment, ensuring compatibility with existing infrastructures. Government agencies,
+such as the UK’s NCSC and the USA’s NSA, emphasize the need for cost-benefit
+analyses given QKD’s high costs and scalability constraints, advocating for a cau-
+tious approach. In parallel, initiatives like NIST’s PQC standardization focus on
+scalable cryptographic alternatives. Despite this, private sectors, including finance,
+telecommunications, and technology, increasingly recognize QKD’s value. For in-
+stance, JPMorgan Chase has secured financial networks using QKD, BT has de-
+ployed quantum-secure industrial networks, and Toshiba has implemented QKD for
+healthcare data protection. These examples underscore QKD’s growing adoption in
+mission-critical applications as a complementary strategy to PQC.
+12.4 Recommendations
+Advancing QKD as a potential technology for quantum-secure communication re-
+quires addressing key challenges such as implementation security, scalability, and in-
+teroperability. Establishing national and regional QKD testbeds could help integrate
+advanced protocols with existing systems, enabling real-world testing and contribut-
+ing to standardization efforts. Research into quantum repeaters and satellite-based
+QKD is needed to address distance limitations, and international collaborations
+could play a role in accelerating progress. Public-private partnerships may help
+reduce costs, making QKD more accessible for broader use in enterprise and gov-
+ernment applications. Additionally, workforce development through education and
+training programs will be important for building expertise in quantum technologies.
+Active engagement in global standardization efforts, such as those by ETSI and ISO,
+can further support interoperability and promote adoption. These combined efforts
+could help position QKD as a promising tool for addressing evolving cybersecurity
+challenges.
+12.5 Conclusion
+Quantum Key Distribution (QKD) has the potential to become a foundational tech-
+nology for securing communications in the quantum era, offering strong information-
+theoretic security. While challenges remain in scalability, cost, and integration
+with classical systems, ongoing global investments highlight its strategic signifi-
+cance. Through targeted research, innovation, and collaboration between industry
+12 Trends in Quantum Key Distribution (QKD)
+131
+and academia, countries and organizations can advance the adoption of QKD. By
+addressing these key challenges and promoting international cooperation, QKD
+could play a significant role in the future cybersecurity landscape, providing robust
+protection against emerging quantum threats.

@@ -1,0 +1,293 @@
+ %%%%%%%%%%%%%%%%%%%%%%%% editor.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for the contributions of a "contributed volume"
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[graybox, envcountchap]{svmult}  
+
+% choose options for [] as required from the list
+% in the Reference Guide
+
+%\usepackage{type1cm}        % activate if the above 3 fonts are 
+                             % not available on your system
+\usepackage{morewrites}      % needed for pdfLaTex
+\usepackage{makeidx}         % allows index generation
+\usepackage{graphicx}        % standard LaTeX graphics tool
+                             % when including figure files
+\usepackage{multicol}        % used for the two-column index
+\usepackage[bottom]{footmisc}% places footnotes at page bottom
+\usepackage{newtxtext}
+\usepackage{newtxmath} 
+\usepackage{amsmath,amsfonts,dsfont}
+
+
+%\usepackage[varvw]{newtxmath}       % selects Times Roman as basic font
+
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{multirow}        % Needed for \multirow{}{}{}
+\let\Bbbk\relax
+
+
+\usepackage[resetlabels]{multibib}
+\usepackage{adjustbox}
+
+\usepackage{hyperref}
+
+\usepackage{xurl} % Added to cut correctly the urls
+\newcommand{\quotes}[1]{``#1''} % Needed for chapter Insurance Outlook
+\usepackage{booktabs}  % Needed for chapter Insurance Outlook
+\usepackage{adjustbox} % Needed for chapter Insurance Outlook
+
+\usepackage{subcaption} % Needed for chapter phishing and social engineering
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{csquotes}
+\usepackage{comment}
+\usepackage{soul}
+%\usepackage{amssymb} % Needed for chapter Conversational Agents
+\usepackage{pifont}% http://ctan.org/pkg/pifont Needed for chapter Conversational Agents
+\newcommand{\cmark}{\ding{51}}%  Needed for chapter Conversational Agents
+\newcommand{\xmark}{\ding{55}}%  Needed for chapter Conversational Agents
+
+\usepackage{float} % Needed for chapter Refining Technological Monitoring Approaches: A Semantic Proximity Analysis of Large Language Model Technologies
+\usepackage{array} % Needed for chapter Refining Technological Monitoring Approaches: A Semantic Proximity Analysis of Large Language Model Technologies
+
+% \usepackage{lineno} % To put line numbers in the document.
+ 
+\usepackage{mdframed}
+
+
+\usepackage{mathtools}
+
+\usepackage{listings,xcolor}
+% Custom package for code highlighting for Chapter LLM Controls Execution Flow Hijacking
+
+\usepackage{multirow}
+\usepackage{hhline}
+\usepackage{array}
+\usepackage{multirow,colortbl}
+\newcommand{\PreserveBackslash}[1]{\let\temp=\\#1\let\\=\temp}
+\newcolumntype{C}[1]{>{\PreserveBackslash\centering}p{#1}}
+\newcolumntype{R}[1]{>{\PreserveBackslash\raggedleft}p{#1}}
+\newcolumntype{L}[1]{>{\PreserveBackslash\raggedright}p{#1}}
+\makeatletter
+\newcommand{\thickhline}{%
+	\noalign {\ifnum 0=`}\fi \hrule height 1pt
+	\futurelet \reserved@a \@xhline
+}
+\newcolumntype{"}{@{\hskip\tabcolsep\vrule width 1pt\hskip\tabcolsep}}
+\makeatother
+\captionsetup[table]{justification=justified, singlelinecheck=false}
+\captionsetup[figure]{justification=justified, singlelinecheck=false}
+%
+%% choose options for [] as required from the list
+%% in the Reference Guide
+%
+\usepackage{wrapfig}
+\usepackage{mathptmx}       % selects Times Roman as basic font
+\usepackage{helvet}         % selects Helvetica as sans-serif font
+\usepackage{courier}        % selects Courier as typewriter font
+\usepackage{type1cm}        % activate if the above 3 fonts are
+
+%                             % when including figure files
+\usepackage{multicol}        % used for the two-column index
+\usepackage[bottom]{footmisc}% places footnotes at page bottom
+
+\usepackage{float}
+
+\usepackage{amssymb}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{epsfig}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{xspace}
+\usepackage{threeparttable}
+\usepackage{comment}
+\usepackage{multicol}
+\usepackage{physics}
+\usepackage{esvect}
+\usepackage{framed}
+\usepackage{tikz}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+
+
+
+%tikz
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+\tikzstyle{box} = [rectangle, minimum width=3cm, minimum height=1.5cm, text centered, draw=black, fill=blue!20]
+\tikzstyle{channel} = [thick,->,>=stealth]
+\tikzstyle{classical} = [thick,<->,>=stealth]
+\tikzstyle{encryptor} = [rectangle, minimum width=2cm, minimum height=1cm, text centered, draw=black, fill=gray!20]
+\tikzstyle{kms} = [rectangle, minimum width=2cm, minimum height=1cm, text centered, draw=black, fill=red!20]
+\tikzstyle{message} = [rectangle, minimum width=1cm, minimum height=1cm, text centered, draw=black, fill=yellow!20]
+\tikzstyle{qkd_system} = [ellipse, draw=black, dashed, fill=orange!20, minimum width=10cm, minimum height=5cm]
+
+\usepackage{tikz}
+\usetikzlibrary{decorations,snakes,decorations.markings,positioning,shadows.blur,calc,knots,shapes.misc,shadows,shapes.symbols}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepgfplotslibrary{fillbetween}
+
+\usepackage{adjustbox}
+\usepackage{comment}
+%\newcommand{\quotes}[1]{``#1''}%added a new command to avoid the raw quotation marks
+
+%\newcites allows custom cites command for each chapter
+%introduction
+% \newcites{Introduction}{References}
+
+
+
+%Quantum Computing
+\newcites{Benchmark}{References}
+\newcites{SuperconductingQubits}{References}
+\newcites{TrappedIon}{References}
+\newcites{NeutralAtom}{References}
+\newcites{Spin}{References}
+\newcites{Error}{References}
+\newcites{Control}{References}
+\newcites{Optimization}{References}
+\newcites{Annealing}{References}
+\newcites{QML}{References}
+\newcites{AIQuantum}{References}
+
+%Quantum Communication
+\newcites{Threats}{References}
+\newcites{QRNG}{References}
+\newcites{QKD}{References}
+\newcites{QuantumSafe}{References}
+\newcites{PQCDefence}{References}
+\newcites{PQCAcademia}{References}
+\newcites{PQCvsQKD}{References}
+\newcites{SpaceQuantum}{References}
+
+%Quantum Technology Ecosystem Analysis
+\newcites{GlobalStrategies}{References}
+\newcites{Investment}{References}
+% \newcites{GitHub}{References}
+% \newcites{NewsTrend}{References}
+\newcites{Qtrend}{References}
+\newcites{Bibliometric}{References}
+\newcites{Ecosystem}{References}
+\newcites{Pharma}{References}
+
+%Appendix
+\newcites{SpecificitiesofSwissOperationalEnvironment}{References}
+
+\setcounter{tocdepth}{0}
+
+% see the list of further useful packages in the Reference Guide
+
+%\makeindex             % used for the subject index
+                       % please use the style svind.ist with
+                       % your makeindex program
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\frontmatter%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{titlepage}
+
+\title{Quantum Technologies}
+
+\subtitle{Trends and Implications for Cyber Defence}
+
+\author{Julian Jang-Jaccard \and Philippe Caroff \and \\ Evan Blezinger \and Valentin Mulder \and \\ Alain Mermoud  \and Vincent Lenders }
+
+\institute{Julian Jang-Jaccard \at Cyber-Defence Campus, \email{julian.jang-jaccard@ar.admin.ch} 
+\and Evan Blezinger \at Cyber-Defence Campus, \email{evan.blezinger@ar.admin.ch}
+\and Valentin Mulder \at Cyber-Defence Campus, \email{valentin.mulder@ar.admin.ch}
+\and Alain Mermoud \at Cyber-Defence Campus, \email{alain.mermoud@ar.admin.ch}
+\and Vincent Lenders \at Cyber-Defence Campus, \email{vincent.lenders@ar.admin.ch}
+\and Philippe Caroff \at EPFL, \email{philippe.caroff@epfl.ch}}
+
+\end{titlepage}
+
+
+\setcounter{page}{5}
+\include{Other/foreword}
+\include{Other/foreword1}
+%\include{Other/contriblist}
+%\include{Other/dedication}
+\include{Other/preface}
+\include{Other/acknowledgement}
+
+%\include{Other/acronym}
+
+\tableofcontents
+\include{Other/glossary}
+\mainmatter%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% To put line numbers in the document
+% \linenumbers
+
+
+\include{Editor/part1}
+\include{1_Quantum_Computing/Superconducting_Qubits/myChapter}
+\include{1_Quantum_Computing/Trapped_Ion/myChapter}
+\include{1_Quantum_Computing/Neutral_Atom/myChapter}
+\include{1_Quantum_Computing/Semiconductor_Spin/myChapter}
+\include{1_Quantum_Computing/ErrorControl/myChapter}
+%\include{1_Quantum_Computing/Benchmark/myChapter}
+%\include{1_Quantum_Computing/QuantumControl/myChapter}
+\include{1_Quantum_Computing/Optimization/myChapter}
+\include{1_Quantum_Computing/Annealing/myChapter}
+\include{1_Quantum_Computing/QML/myChapter}
+\include{1_Quantum_Computing/AI_Quantum/myChapter}
+%\include{1_Quantum_Computing/Summary_QComputing/myChapter}
+\include{Other/Summary}
+
+
+\include{Editor/part2}
+\include{2_Quantum_Communication/Threats_Encryption/myChapter}
+\include{2_Quantum_Communication/QRNG/myChapter}
+\include{2_Quantum_Communication/QKD/myChapter}
+\include{2_Quantum_Communication/Quantum_Safe/myChapter}
+\include{2_Quantum_Communication/PQC_Academia/myChapter}
+\include{2_Quantum_Communication/PQC_Defence/myChapter}
+\include{2_Quantum_Communication/PQC_Vs_QKD/myChapter}
+\include{2_Quantum_Communication/Space_Quantum/myChapter}
+% \include{2_Quantum_Communication/Summary_QCommunication/myChapter}
+\include{Other/SummaryII}
+
+
+\include{Editor/part3}
+\include{3_Quantum_Tech_Ecosystem_Analysis/Global_Strategies/myChapter}
+\include{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/myChapter}
+%\include{3_Quantum_Tech_Ecosystem_Analysis/GitHub_Trends/myChapter}
+%\include{3_Quantum_Tech_Ecosystem_Analysis/Newspaper_Trends/myChapter}
+\include{3_Quantum_Tech_Ecosystem_Analysis/Quantum_Trends/myChapter}
+\include{3_Quantum_Tech_Ecosystem_Analysis/Bibliometric/myChapter}
+% \include{3_Quantum_Tech_Ecosystem_Analysis/QML_Pharma/myChapter}
+\include{3_Quantum_Tech_Ecosystem_Analysis/Quantum_Ecosystem/myChapter}
+\include{Other/SummaryIII}
+ 
+\include{Editor/part4}
+
+
+
+\backmatter%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\include{6_Appendix/Specificities_of_swiss_operational_environment/specificities_of_swiss_operational_environment}
+
+% \include{Other/acknowledgement}
+%\include{Other/appendix}
+%\include{Other/glossary}
+% \printindex
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}
+

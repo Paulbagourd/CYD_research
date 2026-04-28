@@ -1,0 +1,6 @@
+bibkey,openalex_id,matched_by,display_name,doi,arxiv_id,source
+NIST-PQC,https://openalex.org/W4396928036,title,Post-Quantum Cryptography,https://doi.org/10.1007/978-3-662-69007-9_12,,export_bib\bib_exports\2_Quantum_Communication__PQC_Academia__myChapter_ref.bib
+NIST-SEC,https://openalex.org/W4406256927,title,Security Evaluation Criteria,https://doi.org/10.1007/978-3-030-71522-9_224,,export_bib\bib_exports\2_Quantum_Communication__PQC_Academia__myChapter_ref.bib
+NIST-lightweight,https://openalex.org/W4312225702,doi,Status report on the final round of the NIST lightweight cryptography standardization process,https://doi.org/10.6028/nist.ir.8454,,export_bib\bib_exports\2_Quantum_Communication__PQC_Academia__myChapter_ref.bib
+BNS19,https://openalex.org/W2951744129,doi,Quantum Security Analysis of AES,https://doi.org/10.13154/tosc.v2019.i2.55-93,,export_bib\bib_exports\2_Quantum_Communication__PQC_Academia__myChapter_ref.bib
+ENISA,https://openalex.org/W3185288957,title,Post-Quantum Cryptography: Current state and quantum mitigation,https://doi.org/10.2824/92307,,export_bib\bib_exports\2_Quantum_Communication__PQC_Academia__myChapter_ref.bib

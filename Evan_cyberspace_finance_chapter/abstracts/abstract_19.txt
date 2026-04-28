@@ -1,0 +1,14 @@
+This chapter explores the ongoing substantial financial investments re-
+quired for developing and commercializing quantum computing technology. Given
+the field’s high uncertainty and long-term potential, investments are crucial for
+advancing breakthroughs in cryptography, materials science, and complex system
+simulations. The chapter examines the rise of quantum computing funding from the
+private equity and venture capital standpoints, highlighting key players like IBM and
+Google and emerging firms such as Rigetti and IonQ. It provides a detailed analy-
+sis of private funding trends, valuations, and geographic distribution, underscoring
+the sector’s growth despite market volatility and regional concentration challenges.
+It also focuses on the discrepancies in funding allocation and performance among
+startups and the significant role of established companies like Microsoft, Google,
+and IBM in shaping the industry. Looking ahead, the chapter emphasizes the need
+for innovative financial models to assess investment returns, considering the nascent
+nature of quantum technology and the scarcity of financial data from private firms.

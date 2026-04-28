@@ -1,0 +1,213 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \documentclass[graybox]{svmult}
+% %
+% %% choose options for [] as required from the list
+% %% in the Reference Guide
+% %
+% \usepackage{mathptmx}       % selects Times Roman as basic font
+% \usepackage{helvet}         % selects Helvetica as sans-serif font
+% \usepackage{courier}        % selects Courier as typewriter font
+% \usepackage{type1cm}        % activate if the above 3 fonts are
+%                              % not available on your system
+% %
+% \usepackage{makeidx}         % allows index generation
+% \usepackage{graphicx}        % standard LaTeX graphics tool
+% %                             % when including figure files
+% \usepackage{multicol}        % used for the two-column index
+% \usepackage[bottom]{footmisc}% places footnotes at page bottom
+% \usepackage{pdflscape}       % for landscape page
+% %
+%% see the list of further useful packages
+%% in the Reference Guide
+%
+%\makeindex             % used for the subject index
+%                       % please use the style svind.ist with
+%                       % your makeindex program
+%
+%%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+
+
+\title{Quantum Optimization}
+% Use \titlerunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+\author{Daniel J.~Egger, Heike Riel, Stefan Woerner and Christa Zoufal}
+\authorrunning{Egger, Riel, Woerner, and Zoufal} 
+
+\institute{
+{Daniel J.~Egger} \at{IBM Quantum - IBM Research Europe, Zurich, Switzerland}, \email{deg@zurich.ibm.com}
+\and{Heike Riel} \at{IBM Quantum - IBM Research Europe, Zurich, Switzerland}, \email{hei@zurich.ibm.com}
+\and{Stefan Woerner} \at{IBM Quantum - IBM Research Europe, Zurich, Switzerland}, \email{wor@zurich.ibm.com}
+\and{Christa Zoufal} \at{IBM Quantum - IBM Research Europe, Zurich, Switzerland}, \email{ouf@zurich.ibm.com}
+}
+
+\maketitle
+\label{IBM_Chapter}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Your text goes here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{abstract}
+{  % leads to weird formatting without that
+Quantum computing is a new computational paradigm with the prospect of outperforming classical computing on many tasks. Optimization is frequently mentioned as a promising area for achieving a quantum advantage, i.e., solving a problem faster, more accurately, or more efficiently than classical computers. This chapter gives a brief summary of the potential benefits, the state-of-the-art, and recommends possible directions to further progress.}
+\end{abstract}
+
+
+\section{Introduction}
+
+%%%General relevance of optimization and research on improvements%%%
+Optimization problems arise in almost every industry and scientific discipline, e.g., finance, logistics and supply chain management, manufacturing, material design and biology, just to name a few. 
+However, for many optimization problems it is known that it generally requires a runtime that scales exponentially in the problem size to find a provably optimal solution. While for some problem instances, approximations or heuristics may provide good solutions quickly, there are many other problems that remain challenging with significant room for improvement.
+Thus, enhancing state-of-the-art optimization algorithms to deliver solutions of better quality, with shorter runtimes, or at reduced cost can have a huge impact. 
+
+%%%%Potential of QC for optimization%%%%
+Optimization has been identified early as a potential application area for quantum computers \citeOptimization{abbas2023quantumoptimizationpotentialchallenges}. 
+Algorithms like Grover Search \citeOptimization{grover1996fastquantummechanicalalgorithm} and Quantum Adiabatic Annealing \citeOptimization{kadowaki1998quantum, farhi2000quantumAdiabatic} theoretically offer (up to) a quadratic speed-up over brute force search for combinatorial optimization. 
+Depending on the problem, various alternative classical approaches exist that are superior to brute force search. Nevertheless, quantum algorithms sometimes can be used as algorithmic sub-routines, which may allow them to achieve an overall quadratic speed-up compared to the classical state-of-the-art \citeOptimization{shaydulin2023evidence}. However, they typically require fault-tolerant error-corrected quantum computers due to the depth of the required quantum circuits\footnote{Quantum circuits, similar to classical logical circuits, describe programs executable by a quantum computer. Quantum circuits are composed of qubits as well as the gates that are applied to them. The depth of a quantum circuit reflects the number of gates that have to be applied sequentially, i.e., that cannot be applied in parallel.}. Further, a quadratic speed-up over an algorithm with an exponential runtime still implies an exponential runtime. 
+
+%%%%Theoretical research%%%%
+In general, i.e., including the \textit{worst-case}, we do not expect more than quadratic quantum speedups for $\textbf{NP}$-hard problems\footnote{$\textbf{NP}$ stands for \emph{non-deterministic polynomial time} and refers to the complexity class of problems that in general require an exponential runtime to solve on a classical computer. $\textbf{NP}$-hard problems are the hardest problems in that class, since all other problems in $\textbf{NP}$ can be translated into those problems with only polynomial overhead. Many combinatorial optimization problems turn out to be $\textbf{NP}$-hard. In contrast, the complexity class $\textbf{P}$ for \emph{polynomial time} includes all problems that can be efficiently solved on a classical computer. It is widely believed that $\textbf{P} \neq \textbf{NP}$.}. However, there is hope for better performance and larger quantum advantage for \textit{specific} problem instances. For example, the famous Shor’s algorithm for factoring large numbers \citeOptimization{shor_1994_factoring}, which can also be translated into optimization problems \citeOptimization{pirnay2023inprinciple, szegedy2022quantum}, implies that quantum algorithms can achieve even an exponential speedup for special instances of problem classes, although such optimization problem instances are unlikely to occur in practice.
+In addition, most complexity theoretic results apply only to the \textit{worst-case}. If we consider the \textit{average-case} instead, the situation is much less clear, and is the topic of ongoing theoretical research.
+
+%%%%Approximations%%%%
+The previous discussion considers algorithms that result in a provably optimal solution. In contrast, approximation algorithms provide solutions that might not be optimal but that come with an a priori performance guarantee, i.e., a guaranteed approximation ratio. 
+Here, quantum computers can achieve the same guarantees in a shorter time or better guarantees than the best known classical approximation \citeOptimization{jordan2024optimizationdecodedquantuminterferometry}.
+
+%%%%Heuristics%%%%
+In practical applications of classical combinatorial optimization, we mostly rely on heuristics, i.e., algorithms without any theoretical a priori performance guarantees that may work well for many problem instances but not for all. 
+Algorithms can be heuristic by nature, such as simulated annealing, or they can be more structured algorithms, such as branch-and-bound-and-cut algorithms that are terminated before convergence to provable optimality \citeOptimization{abbas2023quantumoptimizationpotentialchallenges}.
+
+These heuristics are developed and tested at scale on complex problem instances, which allows to build intuition on what works well and what does not and to further improve them.
+While quantum computing offers opportunities to develop new heuristics that may outperform classical ones in some cases, testing them at scale is still difficult due to the limited availability of reliable large-scale quantum hardware. Recently, the first quantum computing experiments have been performed for system sizes that are beyond exact classical simulation capabilities \citeOptimization{Kim2023, anand2023classical}. 
+This marks the beginning of the era of \emph{quantum utility} where using real quantum computers helps to advance science on the path toward a practically relevant quantum advantage. While these quantum computers may not yet provide a quantum advantage for the considered problem - since alternative approaches may still outperform quantum algorithms - they enable the testing of heuristics for interesting problems. Quantum utility allows to augment theoretical pen-and-paper research by empirical trial-and-error research to advance our understanding and accelerate the progress toward quantum advantage.
+
+%%%%Overview%%%%
+%This chapter analyzes the current state-of-the-art, level of maturity and trends in quantum optimization, and provides recommendations for Switzerland to act and contribute to this development. 
+
+
+\section{Analysis}
+
+In this section, we analyze the current maturity of quantum optimization as well as its current trends. We first discuss the maturity of quantum hardware and put it in relation to the state-of-the-art in quantum optimization algorithm development. Then, we dive into current trends in quantum optimization research and the respective opportunities to generate practically relevant quantum advantage.
+
+
+\subsection{Maturity}
+
+Quantum hardware is progressing rapidly.
+A decade ago, state-of-the-art quantum computing hardware featured only a few qubits, typically hosted by university research groups.
+These devices required constant human attention to be calibrated, experiments were manually run by researchers, and devices were inaccessible to the broader community working on theory, algorithms, and applications.
+
+Today, multiple hardware vendors offer quantum computing platforms that are easily accessible through the cloud and have high availability.
+This requires automated qubit calibration protocols to compensate for drifts in the system.
+Furthermore, the scale of quantum computers has drastically increased.
+For example, IBM Quantum offers 156-qubit devices through its cloud platform~\citeOptimization{iqp}.
+The largest single-chip superconducting qubit processor that has been demonstrated is the IBM Quantum Condor device with 1,121 qubits.
+Achieving this scale and going beyond it requires the development of several technologies, including multi-level wiring, packaging and dedicated control and readout electronics\footnote{It refers to the systems and circuits used to measure, process, and convert signals from a device or sensor into a readable format, often for analysis or further processing. In quantum computing, they are used to detect and interpret the quantum states of qubits without disrupting their operation.} - also at cryo-temperature\footnote{It refers to extremely low temperatures, typically below -150°C (123 K), where unique physical properties, such as superconductivity, can occur.}. These technical advances are crucial to scale quantum computing and fabricate components more cost-effectively.
+
+Crucially, qubit count is not the only important metric for quantum computers.
+Indeed, current quantum computers are noisy; each gate has a non-negligible probability of inducing an error.
+For example, in superconducting qubit hardware, these errors are on the order of 0.1\% to 1\% per two-qubit gate~\citeOptimization{iqp}.
+These errors limit the depth of the quantum circuits that can be executed before the errors mask the result.
+Today, though we cannot fully correct the errors appearing, we can apply error mitigation and noise suppression methods.  
+These methods do not fully remove the noise and their cost is exponential in the noise strength.
+Therefore, they only extend the reach of noisy hardware.
+For example, simulations based on the Ising model have been reported, utilizing 127 qubits with up to 60 layers of CNOT gates\footnote{A CNOT gate is a two-qubit gate that entangles two qubits by applying a controlled-NOT operation, i.e., it applies a NOT gate to the target qubit conditioned on the state of the control qubit.}~\citeOptimization{Kim2023}.
+
+Quantum utility does not imply a quantum advantage, which is only attained once a quantum computer outperforms all classical methods for a given valuable problem.
+Nevertheless, the quantum utility era will speedup the development and implementation of new quantum heuristics, for example, to tackle combinatorial optimization problems.
+Indeed, being able to faithfully execute circuits on quantum hardware beyond what classical computers can simulate opens the possibility of faster algorithmic progress.
+Here, the Quantum Approximate Optimization Algorithm (QAOA) \citeOptimization{farhi2014qaoa} and its variants have seen a lot of interest in recent years.
+QAOA, in general, is a quantum optimization heuristic for Quadratic Unconstrained Binary Optimization (QUBO). In special cases there are known performance guarantees, which make the QAOA an approximation algorithm. QAOA constructs a problem-specific parametrized quantum circuit, inspired by adiabatic annealing, and leverages classical continuous optimization to find good parameters. 
+The development of such heuristic algorithms is key to advance quantum optimization and many variants of QAOA have been proposed to furhter improve its performance.
+For example, recursive QAOA can produce better approximation ratios than standard QAOA~\citeOptimization{bravyi2020} while warm-start methods increase solution quality and reduce hardware costs~\citeOptimization{egger2021}.
+Another promising direction to explore is to encode multiple decision variables into a single qubit~\citeOptimization{sciorilli2024}.
+Such algorithms must then be executed and benchmarked on hardware and at utility scale~\citeOptimization{abbas2023quantumoptimizationpotentialchallenges}.
+
+Going forward, quantum computing hardware must scale to a size where quantum error correction is possible.
+Indeed, this will allow one to execute extremely deep quantum circuits making it possible to run algorithms such as quantum phase estimation \citeOptimization{nielsen2000} or QAOA with high depth.
+For example, the IBM Quantum Roadmap foresees that the first error-corrected hardware may be available in 2029 with a capability to execute 100 million quantum gates.
+Beyond 2033, the IBM Quantum Roadmap targets error-corrected hardware capable of executing one billion quantum gates.
+Reaching such a scale will only be possible with modular hardware in which individual quantum chips are connected through couplers.
+Crucially, the software stack must continuously evolve to accommodate the increasing size of the hardware.
+For example, circuit compilation into pulse-level payloads must remain efficient as circuit sizes scale.
+
+% % \begin{landscape}
+% \begin{figure}
+%     \centering
+%     \includegraphics[angle=90, width=1\linewidth]{1_Quantum_Computing/Optimization/ibm_roadmaps.jpg}
+%     \caption{
+%     IBM Quantum Development \& Innovation Roadmaps \citeOptimization{IBMQuantumRoadmaps}.
+%     The Innovation Roadmap presents the Hardware and Software innovations required to scale superconducting qubit quantum computers towards error correction. The Development Roadmap shows the number of gates executable by the hardware as time progresses. This requires developments in error mitigation, suppression, and ultimately error correction. Furthermore, the different levels of the software stack, i.e., the Qiskit Runtime Service, the Middleware, and the Platform level must evolve in tandem with the hardware (Credit: IBM).
+%     }
+%     \label{fig:ibm_quantum_roadmap}
+% \end{figure}
+% % \end{landscape}
+
+In summary, quantum computers are not yet capable of outperforming classical hardware on business valuable tasks.
+This is also true for combinatorial optimization where classical heuristics have benefited from decades of research and development.
+However, the hardware and algorithmic progress over the last decade is tremendous and the pace of this advances does not appear to be slowing down.
+
+
+\subsection{Trends}
+
+In the following, we present a short discussion on several trends in quantum optimization.
+They cover identifying practically relevant applications that may profit from quantum optimization, empirical studies and systematic benchmarking to test algorithms on real quantum computers, and theoretical research on limitations and potential of quantum computers for optimization in general and of concrete quantum algorithms more specifically.
+For a more detailed overview of these topics, we refer the interested reader to \citeOptimization{abbas2023quantumoptimizationpotentialchallenges}.
+
+There is an ongoing effort to identify problems that are truly challenging classically, while having the potential of a significant (business) impact in case of finding better solutions or achieving reduced runtimes or cost. 
+While it is not guaranteed that quantum computers can solve such problems, it is a necessary condition to justify the need for a new technology. This requires to find the best classical state-of-the-art solver for a problem, which is not always easy. However, a quantum advantage is only possible if there is no known classical alternative to achieve similar performance.
+
+In addition, we need to identify application-agnostic problems, possibly artificial and hand-crafted, where we can demonstrate the potential of a quantum advantage. This helps to drive the algorithmic research as well as to guide the search for promising applications.
+Since many quantum optimization algorithms are heuristics, a systematic benchmarking of algorithms on real hardware is key.
+Being able to test ideas on real hardware at a scale beyond what can be simulated classically enables us to augment the mostly theoretical algorithmic research with empirical research.
+
+Nevertheless, theoretical research remains important, to understand potential and limitations of concrete quantum algorithms and quantum computing in general, identifying new quantum algorithms, analyzing situations beyond what we can empirically test today.
+
+
+\section{Recommendations}
+
+Quantum optimization provides a field with various opportunities to be analyzed and benchmarked by researchers all over the world in the upcoming years.
+To stay on top of and contribute to these developments, it is essential to have access to quantum hardware and to facilitate quantum research on application areas such as optimization.
+Thus, the number of groups that have the required access and expertise to investigate, test, and benchmark quantum algorithms respectively applications thereof needs to be grown further. 
+Further, it is of great importance to foster collaboration to expand the competence in quantum algorithms and applications.
+Furthermore, quantum optimization research can strongly benefit from the expertise on classical optimization that exists, e.g., at established academic institutes and industrially relevant companies. Collaborating with universities and research organizations can help to identify specific optimization models where a quantum advantage could be achieved. Furthermore, the input from the industry might facilitate identifying optimization problems where a potential quantum advantage could have a practically relevant impact.
+The latter identification is particularly interesting for sectors such as finance and banking \citeOptimization{HermanQuantumComputingFinance23, EggerQuantumFinance20}, insurance \citeOptimization{math11030658, SchulteQuantumComputingInsurance19}, logistics \citeOptimization{AJLM14325, 9505401}, and pharmaceuticals \citeOptimization{RobertProteinFolding21, SantagatiDrugDesign24}. 
+Finally, quantum optimization advantages could also help in the quest of reducing energy usage \citeOptimization{koretsky21, takahashi23, 9863874} or the realization of renewable energy resources \citeOptimization{ShokrianZini2023quantumsimulationof, PhysRevA.106.032428, ClaudioSingletFission23} and, hence, assist in driving sustainable energy transition - a topic of great significance.
+
+
+\section{Conclusion}
+
+In this chapter, we summarized the state-of-the-art in quantum optimization,  current trends, and promising directions.
+Achieving a practically relevant quantum advantage requires a holistic interdisciplinary approach involving academia and industry as well as theoretical and empirical research in addition to systematic benchmarking. 
+Since applications of optimization are found almost everywhere, it is likely that any advantage demonstrated on problems of mostly academic interest, will shortly after also have a practically relevant impact.
+
+\section*{About the Authors}
+%short biography (<100 words)
+
+Dr. Daniel J.~Egger is a Senior Research Scientist in the Quantum Computational Science group at IBM Quantum, IBM Research Europe - Zurich.
+He received his PhD with distinction in Physics from the University of Saarland in 2014.
+In addition, he has a background in financial risk management and a decade of experience in quantum computing.
+He has published seminal work in quantum finance, quantum control, and quantum optimization.
+\\
+\\
+Dr.~Heike Riel is an IBM Fellow and Head of the Science of Quantum and Information Technology Department, IBM Research Europe – Zurich. She is a distinguished scientist aiming at achieving scientific and technological breakthroughs in quantum computing and technologies, physics of artificial intelligence, nanoscience and nanotechnology and exploring new avenues in data processing.
+\\
+\\
+Dr.~Stefan Woerner is a Principal Research Scientist and Manager of the Quantum Computational Science group at IBM Quantum, IBM Research Europe – Zurich. He holds a Doctor of Sciences in Operations Management from ETH Zurich. Stefan is renowned for his work in quantum finance, optimization, and machine learning. He has authored key papers, supervised PhD students, and given invited talks at major conferences and institutions.
+\\
+\\
+Dr.~Christa Zoufal is a quantum applications researcher in the Quantum Computational Science group at IBM Quantum at IBM Research Europe - Zurich. In 2021 she received her PhD in Physics from ETH Zurich for a thesis focused on Generative Quantum Machine Learning. In her current research she focuses on advancing algorithmic and verification methods for quantum machine learning and quantum simulation—both from a theoretical and from an empirical point of view.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyleOptimization{unsrt}
+\bibliographyOptimization{1_Quantum_Computing/Optimization/myChapter_ref}
+
+%% to cite use: ~\cite{}
+

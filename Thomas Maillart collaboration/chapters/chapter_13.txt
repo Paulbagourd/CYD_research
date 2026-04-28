@@ -1,0 +1,279 @@
+13.1 Introduction: The largest crypto migration ever
+It is now well understood that quantum computers will break existing asymmet-
+ric cryptography and require a complete upgrade of the security framework of all
+our communication infrastructure. In the existing cybersecurity infrastructure, most
+solutions are built with the same underlying algorithms. In the quantum era, cyberse-
+curity will require different types of solutions for different applications. There exist
+two types of solutions. One, which will keep the same infrastructure, based on hard
+mathematical problems, is known as Post-Quantum Cryptography (PQC). The new
+quantum-resistant algorithms will replace the current ones, which are not quantum-
+safe. This is the approach pioneered by NIST, which has recently standardized a set
+of algorithms and is pursuing work on several others [1]. These algorithms should
+upgrade the Internet and networks with low to medium security requirements. The
+main drawback of this approach is that long-term security is not fully assured. Both
+classical and quantum resistance are still under study. Suffice it to recall that two
+Bruno Huttner
+ID Quantique, Geneva , Switzerland, e-mail: bruno.huttner@idquantique.com
+133
+134
+Bruno Huttner
+algorithms under consideration were broken on a classical computer [2, 3]. Resis-
+tance against a quantum computer, which has not been studied so thoroughly, is even
+more uncertain. This is why, in addition to PQC, security should be improved by
+applying the same quantum principles, which render the quantum computer so pow-
+erful. Quantum cryptography, or QKD, offers a completely different type of solution,
+based on the properties of quantum mechanics. QKD provides provably secure key
+distribution between two nodes, connected by a quantum channel [4]. The keys are
+then used in symmetric encryption and possibly other cryptographic functions. QKD
+does not address identification and authentication issues, which must be performed
+with either a pres-shared key, which will then be renewed by QKD, or with quantum-
+resistant authentication algorithms,such as a stateful Hash-Based Signature (HBS)
+scheme [5] recommended by NIST or one of the newly standardized schemes, SLH-
+DSA [6] or ML-DSA [7]. In order to provide security over complex networks, QKD
+links should be combined into QKD networks. These networks rely on secure relay
+nodes to distribute secure keys from any point to any point. Hybrid systems, which
+combine QKD and PQC offer defence-in-depth capabilities by combining different
+technologies.
+13.2 Analysis
+This chapter presents the quantum and hybrid answers to the quantum computer
+attacks. Purely algorithmic solutions, such as PQC, are presented in other chapters.
+13.2.1 QKD links
+The core of a QKD link is a quantum channel, which connects two nodes, with an
+optical link, typically an optical fiber or a free-space connection. Since a quantum
+channel cannot be amplified without losing its quantum properties, the distance
+between the two nodes is limited. For fiber-based channels, commercial systems
+reach about 150 kilometers. Experimental systems achieved much longer distances,
+above eight hundred kilometers [8]. With proper telescopes, free space systems can
+link satellites to Optical Ground Stations (OGS) and provide global QKD links [9].
+The quantum channel transfers qubits, which are measured by the users. The basic
+property of quantum mechanics, which provides provable security, is the fact that
+an attempt at eavesdropping represents a quantum measurement, which perturbs
+the state of the qubit and results in transmission errors. This disturbance will be
+discovered during the key processing.
+The establishment of the key consists of several steps.
+Step 1: preparation, exchange, and measurement of the qubits.
+13 Migrating to Quantum Key Distribution
+135
+In the so-called "prepare and measure" protocols, the transmitter, Alice, prepares
+qubits and forwards them to the receiver, Bob, who measures them. The idea behind
+QKD is that any attempt at eavesdropping on the exchange represents a quantum
+measurement of the qubit. This measurement modifies the qubits and will be later
+discovered by Alice and Bob.
+Alternatively, in entanglement-based protocols, a third party, say Charly, prepares
+entangled pairs and forwards one element of each pair to Alice and to Bob. If Charly
+performs his duties as planned, he should obtain no information about the states
+measured by Alice and Bob. However, thanks to entanglement, Charly does not have
+to be trusted. If he tries to cheat and to gather information on the qubits, he cannot
+send fully entangled states. This will be discovered by Alice and Bob, in the same
+way as they will discover an eavesdropper. Therefore, the remaining will be restricted
+to the "prepare and measure" protocol.
+A quantum channel is a physical channel, which has loss. In addition, detection
+of qubits is not perfectly efficient. This means that many of the qubits sent by Alice
+are not detected by Bob. In practice, the detection rate may be as low as one out of
+several hundreds. The following step is therefore a public discussion over a classical
+channel, to discard all the lost qubits and perform key sifting.
+Step 2: public discussion over a classical channel
+The second step for Alice and Bob is to exchange, over a classical channel, which
+of the qubits are detected. There is also a sifting process, whereby they identify
+and discard all the qubits, which were measured in incompatible bases and are not
+correlated. After this stage, Alice and Bob both possess a long string of bits, which,
+in the absence of an eavesdropper, should be identical.
+Step 3: error estimation and reconciliation
+If an eavesdropper is prying into the communication, errors will be introduced.
+In practice, due to errors in the transmission and the possible presence of an eaves-
+dropper, the two strings of bits are never identical. Alice and Bob select some of
+their bits at random and disclose them in order to estimate the error rate. All the
+disclosed bits are obviously discarded. Alice and Bob now use an error correction
+code, which corrects the errors, at the expense of shortening the strings. At the end
+of this step, they share a string of perfectly correlated bits.
+Step 4: privacy amplification
+In order to ensure the highest possible security, Alice and Bob must assume that
+all the errors before error correction were potentially generated by an eavesdrop-
+per. They have to estimate the amount of information, which may have leaked to
+the eavesdropper, as a function of the error rate. Intuitively, it is clear that a zero
+error rate (no disturbance) means that no information was leaked. The higher the
+error rate, the more information, which may have leaked. Transforming this intu-
+136
+Bruno Huttner
+ition into a quantitative value is the domain of quantum security proofs. This is a
+highly complex and protocol-dependent calculation. Complete security proofs, even
+encompassing the statistical analysis needed for finite samples, have been derived
+for several protocols, including the prepare and measure BB84 protocol [4], the
+entanglement based E91 protocol [4] and the Gaussian Modulated Coherent State
+(GMCS) CV-QKD protocol [4]. For certain protocols, some assumptions restricting
+the technology available to the eavesdropper must be accepted.
+Once the link between the error rate and the information leaked is obtained, the
+last step is to reduce the information available to Eve by a classical mathematical
+procedure known as privacy amplification. Alice and Bob lower the final amount of
+information available to Eve to an arbitrarily low value, at the expense of reducing
+the length of the string they have. Typically, the so-called security factor is chosen
+to be 10−9 bits or less known by Eve per bit of the secret key.
+If the error rate is too high, the error correction and privacy amplification pro-
+cedures consume all the bits. In this case, no secure key can be extracted, and the
+procedure aborts. This limit depends on the protocol.
+At the end of the process, Alice and Bob either possess a secret key string, or
+know that the error rate was too high and could not generate a secret key. This is the
+main advantage of QKD: the key string is known to be secret, without relying on
+computational assumptions.
+However, as single optical span is limited in length, QKD links have restricted
+applications. For example, QKD can be applied to secure the link between two
+datacenters, separated by up to 150 kilometers. Linking many users and achieving
+longer distances require QKD networks, which are presented in the next Section.
+13.2.2 Design of a QKD network
+Combining severallinks atsecure relay nodesenables to buildlong-distance networks
+and large networks with complex topologies. An example of a QKD network is
+presented in Fig. 13.1.
+Detailed analysis of a QKD network is similar to the Open Systems Interconnection
+(OSI) model of computer networks [10] and is organized in a number of abstraction
+layers, each with a specific role. This is presented in Fig. 13.2.
+The QKD layer (in gray) is the physical layer, with pairs of QKD devices con-
+nected by optical links. Today, QKD devices always come in pairs, with proprietary
+interfaces for the quantum channel. However, the connections to the Key Manage-
+ment System (KMS) layer are now following a standard interface (red lines), the
+ETSI GS QKD 014 Application Programming Interface (API) [11]. This means that
+the integration of QKD devices from different manufacturers into a single KMS
+is easily achieved. The KMS layer is responsible for key routing, end-to-end key
+distribution and key buffering, to ensure uninterrupted availability of keys. In the
+case of a disruption of a QKD link, the KMS will first use the buffered keys and
+13 Migrating to Quantum Key Distribution
+137
+Fig. 13.1: A QKD network. The QKD backbone connects the major relay nodes and
+the last-mile links connect to end users. In addition to a standard equipment manage-
+ment system, the Quantum-Key Management System (Q-KMS) is responsible for
+managing the QKD-keys and computing the end-to-end keys.
+Fig. 13.2: The different abstraction layers of a QKD network. The grey layer is the
+QKD layer, which represents the physical layer with QKD devices and links. The
+QKD-keys are generated in this layer. The orange layer is the Key Management
+System layer, which manages the QKD-keys and computes the end-to-end keys in
+grey. The end-to-end keys are transmitted to the Secure Application Layer (blue
+layer) for utilization. In this example, the end-to-end keys are used to encrypt secret
+keys (in dark red) generated by a Quantum Random Number Generator (QRNG) in
+Location 1. The encrypted key (in dark blue) is forwarded to Location 2 and decoded
+with the same end-to-end key.
+138
+Bruno Huttner
+then re-route the distribution path to offer seamless redundancy. This redundancy is
+a major requirement for real-world implementation of QKD networks.
+The connection between the KMS layer and the Secure Application Layer mostly
+follows the same ETSI GS QKD 014 API [11], although some classical network
+equipment and encryption manufacturers still prefer to implement their own propri-
+etary interface. The QKD-keys generated by the network can be used in a variety of
+ways.
+• As described in Fig. 13.2 they can be used to encrypt keys generated locally by
+a Quantum Random Number Generator (QRNG).
+• Today, many manufacturers of link encryptors offer the option to add an external
+key to their device. Adding the keys provided by the QKD network immediately
+assures quantum-safe security, with no need to upgrade existing devices.
+• It is also possible to improve security by generating a secret key with the QRNG,
+encrypting it with a NIST-standardized PQC algorithm and re-encrypting with
+a QKD-key. This combines the strengths of QKD and PQC to build a hybrid
+system.
+Although Fig. 13.2 presents a rather simple network, the same layer model can
+be applied to various applications and more complex topologies. Thanks to the
+standardization efforts, independent QKD networks can be combined at gateways
+through common KMS nodes, thus building larger QKD-networks. This is the ap-
+proach adopted for the Euro-QCI network, a pan-european QKD network, which
+is being built in the European Union, financed by the EU and member states [12].
+It is also possible to harness a single QKD layer to build different KMS layers. In
+this case, although the basic infrastructure at the QKD layer is shared by different
+users, each of them keeps complete control over their KMS layer, which means that
+each user manages its own keys without relying on external management. This is
+the approach which has been implemented in the Korean government network [13].
+Different government entities have different KMS layers on a single underlying QKD
+backbone.
+13.2.3 Building a QKD Infrastructure
+The initial investment to build a national or transnational QKD infrastructure can
+be significant. For emerging technologies, Asian governments often initiate the
+development of new infrastructures, which can then be used by the whole community.
+A QKD backbone, which can be initially used by government agencies and later
+linked to many end-users, is a long-term asset, which can be used to provide enhanced
+security for high-value users around the country. This is the model adopted, for
+example, in China [14] and more recently in South Korea [13]. This QKD backbone
+should not replace the PQC transition, but will add a different layer of security,
+in case some of the chosen PQC algorithms are attacked and broken. The QKD
+backbone will be provided by the government or a public entity. Private enterprises
+13 Migrating to Quantum Key Distribution
+139
+will connect to the backbone with a short QKD link. In such networks, where the
+secure relay nodes are controlled by a single entity, which may not be fully trusted by
+all users, security at the relay node has to be addressed. This includes both physical
+security, such as physical protection and access control, and digital security, which
+means restricting access to the keys. This can be achieved through regulation and
+technical solutions, for example splitting keys and sending the key elements through
+different independent channels, or adding a layer of end-to-end encryption.
+A different model has been adopted in Singapore. Two leading telecom opera-
+tors, including Singtel, the main telecom operator in Singapore, are building QKD
+networks and plans to offer Keys as a Service (KaaS) to enterprises [15]. Several cus-
+tomers, especially in the fields of critical infrastructure and banking, have expressed
+interest and plan for register to the service. In terms of hardware, a QKD network
+built by a telco is very similar to the above and consists of a QKD backbone with
+core nodes, linked to edge nodes at the customer premises. However, the ownership
+and management of the whole the network, including the edge nodes are with the
+telco, which offers KaaS to the end customer. Technically, it is possible today to build
+1-to-N QKD links from a core node to many edge nodes, which will lower the cost
+for the end user. The emphasis for this last mile is on low cost and not performance.
+In addition to governments or telecom operators, large enterprises, such as banks,
+utilities, high tech, pharmaceutical and other IP intensive companies have very
+strong security requirements. For example, if IP documents are exchanged within
+the company, confidentiality should be assured for more than ten years. Due to
+the "harvest now, decrypt later" attack, these companies should therefore move to
+quantum-safe now, and provide long term confidentiality. The options are either to
+harness an existing QKD backbone and share infrastructure, as described above, or to
+build their own private network. The second option represents a major investment, but
+would provide complete control over the network. This is in contrast to a government
+or telco network described above where organization and management of the network
+are outsourced. Therefore, a private QKD network could be used in conjunction with
+PQC to offer the highest confidentiality.
+All three models described above have already been implemented or are in the
+process of being implemented in various countries. The hardware part, the QKD
+layer, is very similar for all. The difference lies in the management of the network
+and of the keys. In the enterprise model, there is one single user, who has complete
+control. This model is useful for large entities, who can afford the investment in their
+own QKD backbone. In the government model, the backbone is a shared investment.
+Single users can either manage their end-points, or, if they have multiple end-points,
+build their own KMS layer. Finally, in the telco model, the end users outsource the
+whole process. The telco provides all the equipment and the keys. This should enable
+small to medium businesses to have access to QKD security.
+140
+Bruno Huttner
+13.2.4 QKD for Defence
+Secure communication is paramount for defence applications. For key exchange.
+combining different security layers, like PQC, out-of-band key exchange, and QKD,
+ensures a more resilient structure. PQC is a more flexible solution, which does not
+require a new infrastructure and should be relatively cheap to implement. However,
+due to the uncertainty regarding long-term security, the military may be reluctant
+to trust PQC entirely, especially for strategic networks, where the information ex-
+changed may have a significant long-term value. In fact, even in the pre-quantum
+era, asymmetric cryptography has not always been well-accepted for military appli-
+cations. The use of symmetric keys, either pre-shared or exchanged out-of-band, is
+seen as more secure. This is well-adapted to QKD, which offers an added method for
+the key exchange. A QKD network is primarily a hardware solution and is potentially
+more costly. However, it may be needed for use cases with large amounts of keys that
+need to be exchanged over many sites.
+A QKD network for military applications would be similar to the enterprise
+network described in 13.2.3 and would be fully controlled. An important aspect of
+military communication is the existence of many mobile assets which cannot be
+linked to a fixed network. A military QKD network should, therefore, encompass
+specific edge nodes, better described as key distribution stations. Upon suitable
+authentication, mobile assets should download keys at these stations (like an ATM
+for cash), use them in the field and recharge at any station when the keys are
+depleted. Key recharging could also be performed via short free-space QKD links.
+This model separates key distribution, which can be done in advance with less speed
+requirements, and key usage, which has to be very quick. Two major advantages of
+this symmetric key approach are the low computing power requirement at the mobile
+edge and low latency with respect to public key systems.
+13.3 Conclusion - Recommendations
+In today’s interconnected world, network security is increasingly important. The
+potential emergence of quantum computers poses a significant challenge to existing
+cybersecurity systems, requiring a careful assessment of their impact and a gradual
+overhaul of current infrastructures. This process should begin with evaluating how
+quantum threats might affect specific cybersecurity systems, followed by selecting
+appropriate solutions, such as Post-Quantum Cryptography (PQC) and Quantum
+Key Distribution (QKD), tailored to individual needs.
+Since no single solution fits all scenarios, security frameworks must integrate
+multiple approaches, combining flexibility with a mix of technologies. These hybrid
+systems should be designed to ensure that the failure of one security function does not
+compromise the entire system. PQC can replace algorithms vulnerable to quantum
+attacks, while QKD can provide an additional layer of security wherever feasible.
+13 Migrating to Quantum Key Distribution
+141

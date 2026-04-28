@@ -1,0 +1,280 @@
+17.1 Introduction
+Space science and quantum science represent the farthest frontiers of our under-
+standing, each at opposite ends of the scale spectrum. The former investigates cos-
+mic objects like planets, solar systems, and galaxies, while the latter focuses on
+understanding phenomena present in atomic and subatomic realms. Both scientific
+disciplines have technological derivatives which have driven societal progress that
+has influenced billions of people, and both promise to shape our future [1]. There-
+fore, it is not surprising that space technologies are impacting quantum technologies
+and vice versa.
+For example, quantum communication satellites, like Quantum Experiments at
+Space Scale (QUESS) program with Micius satellite [2, 3], are combining space
+and quantum science to enable secure, long-distance communication. Similarly,
+Davide Venturelli
+Universities Space Research Association (USRA) - Research Institute for Advanced Computer
+Science (RIACS), Washington, DC, USA, e-mail: DVenturelli@usra.edu
+Filip Wudarski
+Universities Space Research Association (USRA) - Research Institute for Advanced Computer
+Science (RIACS), Washington, DC, USA, e-mail: FWudarski@usra.edu
+173
+174
+Davide Venturelli and Filip Wudarski
+quantum sensors [12] are being considered for applications in space exploration,
+offering unprecedented precision in measuring gravitational fields and increasing
+the hope of detecting dark matter [4]. Finally, the field of quantum computing is
+poised to revolutionize computational sciences, which inevitably will have strong
+impact on space exploration, as computational techniques directly and indirectly
+support critical aspects of research, development, preparation and control of each
+space mission. Therefore, space agencies like NASA [5, 6] or ESA [7, 8, 9] invest
+their resources in various quantum programs. Here, we focus on the current state-
+of-the-art in quantum technologies and explore how they are entering the realm of
+space exploration.
+Today, the term “quantum technologies” mostly refers to the second wave of
+technological advancements1 emerging from quantum mechanics, focused on the
+manipulation of quantum systems, ideally without loss of quantum resources like
+superposition or entanglement. This quantum control enables quantum information
+processing, which forms the foundation for quantum computing, communication,
+and sensing. The quantum resources provide capabilities to quantum technologies to
+surpass classical approaches in processing power, precision, and security. However,
+accurately manipulating fragile quantum states to achieve the desired outcomes
+is challenging from both theoretical and engineering perspectives. Experimental
+realization of fully fledged quantum devices requires a sophisticated hardware and
+software stack. Despite significant progress in developing hardware dedicated to
+quantum purposes, further advancements are still required to bring these technologies
+to high technology readiness levels (TRLs). Among the most pressing obstacles are
+noise and scalable systems engineering.
+Despite the relatively early maturity of the second wave of quantum technologies
+(what in quantum computing community was dubbed Noise Intermediate Scale
+Quantum - NISQ - era), existing prototypes are already expected to allow researchers
+and users to develop innovations that will benefit the space ecosystem.
+We will focus on quantum sensing and quantum communication providing a high-
+level overview of their functionality and applications that are relevant to civil space
+science and programs. For a deeper understanding of the theory and concepts related
+to these, we recommend standard textbooks such as [10, 11].
+17.1.1 Quantum Sensing
+Quantum sensing is often described as a method for measuring various physical
+quantities, whether quantum or classical, using quantum objects or states. Quantum
+coherence, and in particular quantum entanglement, serves as a resource for accu-
+rately determining values of physical quantities such as magnetic and electric fields,
+1 The first wave is associated with technologies such as lasers, transistors, or microwave ovens, that
+rely on quantum effects, but do not actively manipulate on a low level. The UK Defence Science and
+Technology Laboratory (DSTL) classifies these technologies into “Quantum 1.0” and “Quantum
+2.0”, respectively.
+17 Quantum Technologies for Space Applications
+175
+rotation, time/frequency, pressure, gravity, and more [12, 13, 14]. Quantum sen-
+sors are exceptionally sensitive, often detecting values that are orders of magnitude
+smaller than those measurable by classical sensors. Fundamentally, the sensitivity
+of these sensors scales proportionally with the inverse of the transduction and re-
+laxation times, and is fundamentally bounded by the Heisenberg limit that is not
+only theoretically reachable, but also more accurate than what one expects from the
+classical theory. Transduction refers to the changes in transition energy of quantum
+states in response to the external parameter of interest, while relaxation time is in-
+trinsically linked to the interaction between the quantum system and its surrounding
+environment, i.e., decoherence noise.
+Quantum sensors are based on controllable quantum states, which can be realized
+in various physical systems, including atomic spins, trapped ions with electronic or
+vibrational states, Rydberg atoms, nuclear spins, superconducting qubits, and even
+muonic spins. Quantum sensors can also use photons, phonons, atoms, or molecules
+for interferometry or optomechanics. These highly sensitive states can be utilized
+in space missions for precise gravitational mapping [14] or vehicle navigation, as
+well as in space-borne Earth observation and climate research. Recently, quantum
+sensing has been developed for radar and LIDAR-like applications [15], pushing the
+boundaries of classical sensitivity and accuracy. Moreover, atomic clocks are utilized
+for accurate time measurements that enable proper functionality of geopositioning
+systems like Global Positioning System, Global Navigation Satellite System, Galileo
+and BeiDou systems.
+Furthermore, quantum sensors have the potential to deepen our fundamental
+understanding of physics by providing data critical for developing and testing new
+theories. In the USA, this opportunity was well recognized in the Decadal Survey for
+the Biological and Physical Science (BPS) Division of NASA as well as investments
+by the Department of Energy as part of the National Quantum Initiative, with notable
+centers such as the Superconducting Quantum Materials and Systems Center at
+Fermilab and the Q-SEnSE NSF Institute leading the way with dedicated programs.
+However, it is important to highlight some of the key challenges in advancing
+quantum sensing technology, particularly its integration into larger systems such
+as autonomous vehicles or satellite networks. This requires not only sophisticated
+control software but also sufficient stability of quantum states, which, in laboratory
+settings, often benefit from frequent recalibration to ensure optimal performance,
+but in space would pose additional obstacles to overcome.
+PNT and Atom Interferometry: Given the above, the prime space application
+of quantum sensing relates to Position Navigation and Timing (PNT) - particularly
+in the areas of accelerometry and gyroscopy - and gravity measurement, includ-
+ing gravimetry, gravity gradiometry. The prime technology that has been explored
+for the above is Atom Interferometry. The International Space Station (ISS) cur-
+rently houses a cutting-edge quantum matter research facility called the Cold Atom
+Laboratory (CAL). Initially launched in 2018, the CAL was upgraded in 2020 to
+support advanced research capabilities, including Light-Pulse Atom Interferome-
+try (LPAI) and experiments with dual atom species. In the near future, the ISS
+will integrate a newly developed Bose-Einstein Condensate Cold Atom Laboratory
+176
+Davide Venturelli and Filip Wudarski
+(BECCAL), which promises to be a fully autonomous, cloud-accessible platform
+for conducting quantum matter experiments in microgravity conditions [16]. NASA
+is currently developing a quantum gravity gradiometer utilizing ultracold quantum
+matter for a low-earth orbit (LEO) mission. This project builds upon the GRACE
+mission, which previously used classical accelerometers to map Earth’s gravity gra-
+dient. The primary objective is to precisely track and monitor mass distribution
+changes caused by various phenomena, including climate change, tidal movements,
+water aquifer fluctuations, and ice cap melting. Traditionally, deploying a special-
+ized atom-interferometer sensor requires a lengthy development process spanning a
+decade or more. The scientific and technological advancement necessitates creating
+physics testbeds to mature relevant technologies and methodologies to a deployable
+standard.
+Machine-Learning for Atom Interferometry: Optical lattice-based sensing
+with cold atoms represents a promising yet still-emerging technology that promises
+to overcome some limitations of LPAI. Despite its relative immaturity, this ap-
+proach already supports the world’s most precise atomic clocks and is driving the
+development of compact, robust inertial and gravitational sensors. The technique in-
+volves preparing and confining atoms within an optical lattice created by intersecting
+counter-propagating laser beams. This method allows for remarkably precise control
+of the lattice potential, which directly translates to precise manipulation of the atom
+ensemble’s momentum states. Unlike traditional atom interferometry, where atoms
+move freely between laser pulses, the Shaken Lattice Interferometry (SLI) approach
+continuously traps atoms within the optical lattice during measurements [17]. The
+technological advantages of SLI are significant. The lattice fields generate trapping
+forces substantially stronger than gravitational forces, rendering the system highly
+resistant to vibrations and rotations. This approach enables sensors that can be
+over ten times more sensitive than traditional interferometry devices while main-
+taining a compact form factor [18]. Moreover, the system’s ability to dynamically
+reconfigure measurement sequences allows for extraordinary flexibility - creating a
+field-programmable quantum sensor capable of measuring various signals including
+acceleration, rotation, gravity, and gravity gradients. These characteristics make SLI
+particularly attractive for applications with strict size, weight, and power constraints,
+such as space-based deployments. Researchers can configure the sensor for specific
+performance requirements, such as large dynamic range, high precision, or real-time
+bias rejection. The technology’s remarkable flexibility and extensibility position op-
+tical lattice-based quantum sensing as a potential cornerstone for emerging quantum
+sensing research and applications.
+However, significant theory scientific challenges remain, particularly concerning
+many-body atomic interactions. While these interactions typically degrade interfer-
+ometer performance, researchers have already demonstrated techniques to utilize
+such interactions for improving system performance, such as achieving momentum
+state squeezing in free-space interferometers.
+Superconducting sensors: A novel promising approach to quantum sensing for
+space applications has been recently put forward: magnetic levitation. The mag-
+netic suspension of diamagnetic and superconducting materials offers compelling
+17 Quantum Technologies for Space Applications
+177
+advantages, notably in reducing experimental noise and creating innovative oppor-
+tunities for integrating levitated objects with solid-state electronic systems. One
+particularly intriguing approach involves developing a quantum levitation platform
+featuring a superconducting sphere interfaced with a superconducting qubit [19].
+This sophisticated experimental configuration enables extraordinarily precise posi-
+tional measurements of the suspended sphere, with significant potential for detecting
+minute forces and interactions at the quantum scale. The broader implications of such
+research extend beyond immediate technological applications, potentially offering
+insights into fundamental physical phenomena, including potential investigations
+related to dark matter detection and gravitational wave measurement techniques.
+Ultimately, the development of advanced inertial sensors would represent a break-
+through in navigation technology. The ambitious goal is to enable autonomous nav-
+igation for extended periods - specifically, maintaining position uncertainty within
+one meter over 100 days - without relying on external references like GPS. Current
+classical sensor technologies fall dramatically short of this target, underperforming
+by four to five orders of magnitude.
+While space applications are very compelling, it should be noted that terrestrial
+deployment of technologies would open unprecedented opportunities for scientific
+and practical applications. Researchers could monitor volcanic activity with ex-
+traordinary detail, detect hidden underground structures like tunnels, and identify
+mineral deposits at depths unreachable by conventional ground-penetrating radar
+techniques. These capabilities would have profound implications for geological re-
+search, resource exploration, and environmental monitoring.
+17.1.2 Quantum Communication for Space
+Quantum communication is a promising field poised to revolutionize secure com-
+munication in response to emerging threats from quantum computing. Historically,
+at the heart of this advancement is Quantum Key Distribution (QKD), which offers
+mathematically proven long-term security (assuming no new fundamental laws of
+physics), in ideal conditions. Traditional QKD was limited to a few hundred kilo-
+meters due to signal loss in fibers or terrestrial free-space. However, satellite-based
+QKD, using low-Earth orbit, extends this range to a global scale, far surpassing
+previous limitations [20, 21].
+Beyond QKD, now the worldwide attention has been primarily on the establish-
+ment of "quantum networking" capabilities, rallying around the far-future concept of
+the "quantum internet" [22]. Deployment of quantum communication and quantum
+internet on scale can provide additional layer of data protection which is increasingly
+important issue for the current digital society. Yet, challenges such as atmospheric
+turbulence, beam diffraction, and background noise remain. In particular, low data
+rates and the influence of the environment that causes decay of entanglement are
+still insufficient to encode secretes on a larger scale. Advanced techniques like high-
+178
+Davide Venturelli and Filip Wudarski
+precision pointing and tracking systems, large telescopes, and filtering mechanisms
+help mitigate these issues. Integrating terrestrial quantum networks with space-based
+quantum communication infrastructure is a key objective, aiming to create a global
+quantum web that connects quantum devices like computers, sensors, and simulators.
+Before arbitrarily scalable connectivity, the first technical goal is to advance
+the maturity of the quantum networking components (e.g., repeaters, entanglement
+swappers, photon sources and detectors, clock synchronization, quantum memories)
+and the second is to demonstrate distributed quantum processing, which is also an
+enabling capability for scalable quantum computing.
+Maturity: Quantum communications rely on clock synchronization that enables
+correct interpretation of incoming signals. Therefore, quantum clock synchroniza-
+tion protocols are developed to introduce not only higher accuracy in time mea-
+surements necessary for accurate signal readings, but also extra layer of security, as
+classical synchronization methods are susceptible to malicious attacks. The quantum
+procedure is based on using entangled pulses between atomic clocks, that through
+entanglement purification operation one can reduce errors [23].
+The development of quantum communication follows several complementary
+paths. Satellite-based communication poses unique engineering challenges, some
+of which are not directly related to core quantum technologies. Meanwhile, the
+quantum components, including repeaters, detectors, fiber optics, and antennas,
+are being developed on the ground with potential for space deployment [24]. In
+parallel with engineering advancements, scientists and policymakers are working on
+standardization and certification protocols to help streamline progress [25].
+Recent advancements in quantum communication signal a growing trend to-
+wards establishing global quantum networks, leveraging space-based infrastructure
+to overcome the limitations of terrestrial fiber-optic channels. By utilizing satel-
+lites, researchers are addressing the challenge of distance and signal degradation
+inherent in fiber-optic systems. This shift towards space-based solutions is further
+underscored by ongoing developments aimed at expanding coverage and enhancing
+reliability.
+The European Commission roadmap [1] for advancing space-based quantum com-
+munication includes significant milestones, such as the SAGA mission, which aims
+to implement satellite-based quantum cryptography (PM-QKD) by 2028 and expand
+to entanglement-based communication (ENT-QKD) by 2035. Alongside technolog-
+ical advancements, standardization and certification efforts are crucial, involving
+collaboration among quantum physicists, cryptography experts, and engineers. Ma-
+jor standardization bodies, like ETSI, ISO or NIST, are actively working on these
+aspects to ensure the security and reliability of quantum cryptographic systems.
+In the USA, agencies such as the National Science Foundation have made signif-
+icant investments, recently establishing a Center for Quantum Networks dedicated
+to architecting future quantum communication infrastructure. Within this context
+of expanding quantum capabilities, NASA’s Space Communications and Navigation
+(SCaN) program has proposed innovative mission concepts for space-based quantum
+communication. These concepts envision satellites capable of transmitting and re-
+ceiving quantum signals between ground stations and potentially between satellites
+17 Quantum Technologies for Space Applications
+179
+themselves. SCaN anticipates that a low-earth orbit (LEO) platform like the Inter-
+national Space Station (ISS) could potentially serve as a critical infrastructure for
+distributing quantum entanglement between ground stations separated by distances
+up to 1,200 kilometers.
+17.2 Conclusion
+Quantum technology holds transformative potential for advancing space science and
+technology. Devices based on quantum mechanics can offer fundamentally higher
+precision, faster computation, and more secure communication. As a result, we are
+already witnessing a global trend of deploying quantum technology in space-related
+programs and their auxiliary fields. However, we are still in the early stages of
+the second wave of quantum technology, and widespread adoption remains a dis-
+tant reality. Nevertheless, coordinated efforts among governments, space agencies,
+academia, and industry are in full swing to accelerate these advancements. These
+multi-institutional collaborations, supported and incentivized by governments, are
+especially crucial for space applications. Additionally, national security concerns
+play a significant role in shaping quantum initiatives worldwide. The pursuit of pow-
+erful quantum computers capable of breaking some of today’s cryptographic codes
+is driving the development of secure quantum communication, which becomes even
+more robust when satellites are involved. Interestingly, the rise of quantum algo-
+rithms offering provable speedups is also pushing the envelope of classical algo-
+rithms, particularly in post-quantum cryptography. This led to the emergence of
+quantum-inspired algorithms, a new class that sometimes offers significant improve-
+ments over previous methods. Meanwhile, institutions such as NIST are releasing
+standards for classical protocols that can withstand attacks from potential quantum
+hackers.
+Noteworthy benefits are expected from quantum sensors and measurements, in
+particular for space applications. Fundamentally, better accuracy offered by quan-
+tum control methods will impact space and aerospace navigation through sensitive
+electric, magnetic and gravitational field mapping. Additionally, deploying quantum
+sensing devices on satellites for monitoring environmental and weather patterns will
+bring us more data with higher resolution, that in conjunction with AI-powered, al-
+gorithmic and QML approaches enable us to build better forecasting and nowcasting
+models.

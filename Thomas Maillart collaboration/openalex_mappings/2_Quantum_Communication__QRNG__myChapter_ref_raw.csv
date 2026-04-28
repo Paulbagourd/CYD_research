@@ -1,0 +1,12 @@
+bibkey,openalex_id,matched_by,display_name,doi,arxiv_id,source
+Flaw_RSA,https://openalex.org/W1802141165,title,"Ron was wrong, Whit is right",,,export_bib\bib_exports\2_Quantum_Communication__QRNG__myChapter_ref.bib
+Flaw_Java,https://openalex.org/W80633386,title,Recovering Private Keys Generated with Weak PRNGs,https://doi.org/10.1007/978-3-642-45239-0_10,,export_bib\bib_exports\2_Quantum_Communication__QRNG__myChapter_ref.bib
+Flaw_RFID,https://openalex.org/W2142351551,title,Reverse-engineering a cryptographic RFID tag,,,export_bib\bib_exports\2_Quantum_Communication__QRNG__myChapter_ref.bib
+NIST_SP800_90A,https://openalex.org/W120141331,title,Recommendation for random number generation using deterministic random bit generators,https://doi.org/10.6028/nist.sp.800-90a,,export_bib\bib_exports\2_Quantum_Communication__QRNG__myChapter_ref.bib
+NIST_SP800_90B,https://openalex.org/W2784781042,title,Recommendation for the entropy sources used for random bit generation,https://doi.org/10.6028/nist.sp.800-90b,,export_bib\bib_exports\2_Quantum_Communication__QRNG__myChapter_ref.bib
+NIST_SP800_90C,https://openalex.org/W2894536116,title,Recommendation for Random Bit Generator (RBG) Constructions,https://doi.org/10.6028/nist.sp.800-90c.3pd,,export_bib\bib_exports\2_Quantum_Communication__QRNG__myChapter_ref.bib
+quantum_generation,https://openalex.org/W2247946197,title,Quantum random number generation,https://doi.org/10.1038/npjqi.2016.21,,export_bib\bib_exports\2_Quantum_Communication__QRNG__myChapter_ref.bib
+NIST_SP800_22_randomness_tests,https://openalex.org/W1517403092,title,A statistical test suite for random and pseudorandom number generators for cryptographic applications,https://doi.org/10.6028/nist.sp.800-22r1a,,export_bib\bib_exports\2_Quantum_Communication__QRNG__myChapter_ref.bib
+MDI_Exp,https://openalex.org/W2567715932,doi,Experimental measurement-device-independent quantum random-number generation,https://doi.org/10.1103/physreva.94.060301,,export_bib\bib_exports\2_Quantum_Communication__QRNG__myChapter_ref.bib
+DI_Colbeck,https://openalex.org/W2567715932,doi,Experimental measurement-device-independent quantum random-number generation,https://doi.org/10.1103/physreva.94.060301,,export_bib\bib_exports\2_Quantum_Communication__QRNG__myChapter_ref.bib
+DI_Exp,https://openalex.org/W2231272853,doi,Device-independent quantum random-number generation,https://doi.org/10.1038/s41586-018-0559-3,,export_bib\bib_exports\2_Quantum_Communication__QRNG__myChapter_ref.bib

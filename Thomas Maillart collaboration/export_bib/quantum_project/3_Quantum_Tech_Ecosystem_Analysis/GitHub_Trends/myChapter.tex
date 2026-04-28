@@ -1,0 +1,148 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \documentclass[graybox]{svmult}
+% %
+% %% choose options for [] as required from the list
+% %% in the Reference Guide
+% %
+% \usepackage{mathptmx}       % selects Times Roman as basic font
+% \usepackage{helvet}         % selects Helvetica as sans-serif font
+% \usepackage{courier}        % selects Courier as typewriter font
+% \usepackage{type1cm}        % activate if the above 3 fonts are
+%                              % not available on your system
+% %
+% \usepackage{makeidx}         % allows index generation
+% \usepackage{graphicx}        % standard LaTeX graphics tool
+% %                             % when including figure files
+% \usepackage{multicol}        % used for the two-column index
+% \usepackage[bottom]{footmisc}% places footnotes at page bottom
+% %
+% %% see the list of further useful packages
+% %% in the Reference Guide
+% %
+% %\makeindex             % used for the subject index
+% %                       % please use the style svind.ist with
+% %                       % your makeindex program
+% %
+% %%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% \begin{document}
+
+\title{Monitoring Development Trends of Quantum Technologies through GitHub Repositories}
+% Use \titlerunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+\author{Thomas Berkane and Julian Jang-Jaccard}
+% Use \authorrunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+
+% First Author
+\institute{{Thomas Berkane} \at{Cyber-Defence Campus, Lausanne, Switzerland}, \email{thomas.berkane@ar.admin.ch}
+\and {Julian Jang-Jaccard} \at{Cyber-Defence Campus, Lausanne, Switzerland}, \email{julian.jang-jaccard@ar.admin.ch}}
+
+\maketitle
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Your text goes here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introduction}
+GitHub can play a crucial role in tracking emerging trends in cybersecurity technologies, given its central position in open-source development and collaboration \citeGitHub{kalliamvakou2014promises}. Hosting a diverse range of real-world projects, the platform offers a firsthand look into the practical implementation of cutting-edge cybersecurity tools and methodologies. This enables cybersecurity professionals to analyze and comprehend the dynamic landscape of security solutions. GitHub's strength lies in its active developer community, where contributors openly share knowledge, exchange ideas, and collaborate on cybersecurity projects \citeGitHub{kalliamvakou2014promises}. Monitoring these projects can keep individuals informed of the latest developments, challenges, and innovative solutions in the cybersecurity domain.
+
+\section{Analysis}
+We conducted a case study to monitor the progress of quantum-related projects within GitHub repositories, aiming to assess GitHub's effectiveness as a source for technology monitoring. As the initial step in our study, we identified 17 quantum topics that we consider crucial to monitor for their trends, as shown in Table \ref{tab:qt_topics}.
+
+\begin{table} [h]
+  \centering
+  \begin{tabular}{|p{3cm}|p{8cm}|}
+    \hline
+    Areas & Topics \\
+    \hline
+    Quantum Computing & Qubits, Quantum Coherence Times, Quantum Gate, Quantum Circuit, Quantum Control Electronics, Quantum Error Correction, Quantum Processor Cooling, Quantum Computations, Quantum Algorithms, Quantum Simulators, Quantum Emulation, Quantum Optimization, Quantum Annealing \\
+    \hline
+    Quantum Communication &  Quantum Entanglement, Quantum Key Distribution, Quantum Cryptography, Quantum Encryption \\
+    \hline
+  \end{tabular}
+  \caption{Quantum Topics.}
+  \label{tab:qt_topics}
+\end{table}
+
+We utilize the GitHub REST API\footnote{https://docs.github.com/en/rest?apiVersion=2022-11-28} to search repositories pushed since January 1, 2023. Our search criteria include the repository name, description, or contents of the README file, focusing on at least one of the 17 identified quantum topics. Our GitHub search script was executed twice, on November 16 and 29, 2023. Across both runs, we identified more than 195 repositories relevant to quantum technologies.
+
+\subsection{Insights Based on Stars}
+In the context of GitHub, the "stars" for a repository represent the number of users who have marked the repository as interesting or noteworthy by clicking the "Star" button \cite{borges2018s}. The sheer quantity of stars becomes an indicator of popularity, reflecting the level of interest and recognition a technology has garnered.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=1\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/GitHub_Trends/img/top_10_by_stars.png}
+  \caption{Top 10 Repositories by Stars.}
+  \label{fig:top_10_by_stars}
+\end{figure}
+
+The results shown in Fig. \ref{fig:top_10_by_stars} display the Top 10 repositories based on the highest number of stars, offering the following insights.
+\begin{itemize}
+
+\item It is evident that a substantial segment of the developer community is presently immersed in acquiring knowledge about the concepts and theories associated with quantum technologies. This observation aligns with speculations from various reports \citeGitHub{gambetta2020ibm, reding2020science, vasconcelos2020quantum} indicating that the majority of quantum technologies are still in an early stage of development. Six of the top 10 repositories (e.g., cv-video-courses, Quantum, awesome-quantum-machine-learning, computer-science-resources, awesome-quantum-computing) are dedicated to providing quantum learning materials.
+\item The developer community demonstrates a keen interest in quantum algorithm and simulation development, as evidenced by the popularity of quantum development kits such as QuantumKatas and qiskit, ranking 2nd and 3rd, respectively.
+\item There is a clear indication of growing interest in the advancement of low-level control for quantum circuit development—a crucial building block to unlock the full potential promised by quantum technologies. This interest is reflected in the popularity of Cirq at the 4th place among the GitHub repositories.
+\end{itemize}
+\subsection{Insights Based on Keywords}
+Each GitHub repository usually contains a README file that serves as an introduction, offering a comprehensive overview of its purpose, features, and usage \citeGitHub{prana2019categorizing}. Analyzing README files within GitHub repositories provides valuable insights from a technology monitoring perspective. By inspecting these files, we can gain insights into the project's objectives, functionalities, and the problems it aims to address. 
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=1\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/GitHub_Trends/img/top_10_keywords_in_readme.png}
+  \caption{Top 10 Keywords in READMEs.}
+  \label{fig:top_10_by_readme}
+\end{figure}
+
+The outcomes in Fig. \ref{fig:top_10_by_readme} offer a concise overview of the Top 10 keywords extracted from README files. This snapshot provides insights into the predominant themes and priorities within the developer community.
+
+\begin{itemize}
+\item The presence of keywords such as "license" signifies a commitment to open-source principles, fostering transparency and collaboration among developers. 
+\item Robust and accessible "documentation" and "example" emerge as key focuses, recognizing the complexity of quantum technologies and the need for clear guidelines to aid developers in understanding and utilizing quantum technologies effectively.
+%\item Keywords like "installation" and "code" underscore an emphasis on user-friendly experiences, suggesting that the quantum computing community prioritizes straightforward setup processes and maintains an active codebase. 
+\item The prevalence of "python" as a keyword reflects the language's central role in quantum development.
+\item The specific focus on "quantum computing" as a keyword reaffirms the dedication of these projects to advancing the field. 
+\end{itemize}
+
+\subsection{Trends}
+We conducted a time-series analysis of repositories exhibiting the highest growth rate in terms of stars.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=1\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/GitHub_Trends/img/top_10_fastest_growing_by_stars.png}
+  \caption{Top 10 Fastest Growing Repositories.}
+  \label{fig:top_10_fastest_growing}
+\end{figure}
+
+Based on the results shown in Fig. \ref{fig:top_10_fastest_growing}, it is evident that an increasing number of quantum projects are emerging, each addressing different aspects of quantum technologies.
+
+\begin{itemize}
+\item As exemplified by catalyst, the project with the highest growth rate, a growing number of projects are anticipated to focus on developing tools capable of compiling and executing both classical and quantum-based computing. This aligns with industry speculations \citeGitHub{krelina2021quantum}, reinforcing the notion that future quantum computing implementations will integrate computing farms alongside classical computers, resulting in a hybrid system.
+\item Customized quantum developments are on the rise in various industries, notably in finance, as demonstrated by quantQ (ranking second in growth rate).
+\item There is a substantial number of ongoing developer projects, like oqs-provider and sphincsplus, dedicated to quantum-safe cryptography (QSC). Solutions for QSC are anticipated to take effect sooner compared to other quantum technologies due to the well-understood vulnerability of current classical cryptography within the community \citeGitHub{reding2020science, krelina2021quantum}. 
+\item Projects related to quantum simulation, as seen in SeQUeNCe and simulated-bifurcation-algorithm, are expected to continue growing, serving as crucial tools to assess the capabilities of quantum technologies.
+\end{itemize}
+
+\section{Recommendation for Switzerland}
+Examining the fastest-growing repositories illustrated in Fig. \ref{fig:top_10_fastest_growing}, we observe an emergence of country-specific quantum projects, such as the Munich Quantum Toolkit (MQT) from the Technical University of Munich (referenced as mqt-ddsim and mqt-qcec in the figure). In addition, there is a noticeable trend of technology companies from certain countries making investments in quantum development, as evidenced by the NVIDIA cuQuantum SDK. These national initiatives are crucial, considering the competitive advantage quantum technologies can offer to nations across various sectors. This is particularly relevant to national security, where quantum technologies contribute to secure communication, cryptography, and intelligence. Considering Switzerland's top global position in innovation, securing the \#1 rank\footnote{https://swissnex.org/app/uploads/sites/8/2023/11/Switzerland-A-Hub-for-Quantum.pdf} alongside renowned research institutions like ETH and EPFL, there is a strong need for increasing Switzerland-specific quantum projects and further investment focus in quantum companies based within the country.
+\section{Conclusion}
+This chapter analyzes GitHub trends in quantum technology development. The star-based analysis suggests early-stage adoption, with top repositories primarily focused on quantum learning materials. Notable interest lies in quantum algorithms and circuit development to unlock technology potential. Keyword-based analysis underscores the need for transparent guidelines given quantum complexity. Python is central to quantum development. Trends indicate growing projects addressing various aspects like integrating classical and quantum computing, quantum-safe cryptography (QSC) solutions, and improving quantum simulation capabilities. The observed growth rate emphasizes the requirement for expanding Switzerland-specific quantum projects and investing more in domestic quantum companies.
+
+\section*{About the Author(s)}
+Thomas Berkhane is a member of the Technology Monitoring Team at the Cyber Defence Campus. He is currently a student at EPFL, where he contributes to the team's efforts in identifying and analyzing emerging technologies.
+
+Evgueni Rousselot is a member of the Technology Monitoring Team at the Cyber Defence Campus. As a student at EPFL, he supports the team’s work in monitoring technological developments relevant to cyber defence.
+
+Dr. Julian Jang-Jaccard began her career as a Research Scientist at CSIRO and later became an Associate Professor at Massey University. Currently, she serves as the Science Lead for the Technology Monitoring Team at the Cyber Defence Campus. Her recent publications include “LLM-Resilient Bibliometrics: Factual Consistency through Entity Triplet Extraction” and “Automated Identification of Emerging Technologies: Open Data.” She obtained a Master’s degree in Information Systems in 2001 and a PhD in Computer Science in 2007, both from the University of Sydney.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyleGitHub{unsrt}
+\bibliographyGitHub{3_Quantum_Tech_Ecosystem_Analysis/GitHub_Trends/myChapter_ref}
+
+%% to cite use: ~\cite{}
+

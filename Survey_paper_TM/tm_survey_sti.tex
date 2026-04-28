@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage[hidelinks]{hyperref}
+
+\title{Insights on Machine-Learning-Enabled Technology Monitoring: Past, Present, Future}
+\author{Paul Bagourd and Julian Jang-Jaccard}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Technology monitoring turns papers, patents, web traces, and market signals into evidence about emergence, convergence, and readiness. Recent work moves beyond static dashboards by combining text representation, temporal forecasting, and graph-based reasoning. It reviews the main monitoring objectives, the data sources and preprocessing choices behind them, and the dominant AI model families used for forecasting, classification, and convergence analysis. It also discusses evaluation, traceability, and reproducibility challenges. The main conclusion is that stronger models help only when data, representation, and decision purpose remain aligned, especially in policy and strategic foresight settings.
+\end{abstract}
+
+\section*{1. Introduction}
+Technology monitoring aims to detect meaningful change in scientific and technological activity early enough for action. In practice, the action can differ widely. A public agency may want to identify a promising research direction before it becomes mainstream. A company may want to map convergence between previously separate technical domains. A policy team may want to know whether public investments are translating into coherent growth, industrial uptake, or readiness for deployment. These questions look different at the decision layer, but they all rely on the same underlying problem: turning large streams of documents and metadata into signals that say something useful about a technology's present state and likely trajectory.
+
+The field has moved through three broad stages. First came expert-led qualitative monitoring, where analysts used interviews, milestone reviews, and narrow document collections to characterize change. Second came bibliometric and patent-based dashboards, where counts, citations, keyword bursts, and co-occurrence networks were used to summarize activity. Those approaches remain useful because they are interpretable, but they are often brittle: they depend strongly on vocabulary choice, they struggle when meaning shifts across contexts, and they rarely generalize across domains. The current stage adds machine learning. Instead of relying only on handcrafted indicators, monitoring systems increasingly learn document representations, temporal dependencies, and relational patterns directly from data. This allows richer signals, but it also raises harder questions about validation, interpretability, and governance.
+
+Across the literature, one design principle appears repeatedly: technology monitoring is a co-dependent system. Source selection, feature construction, modeling, and evaluation cannot be chosen independently. A model trained on publication counts may perform well for short-horizon popularity forecasting but fail at identifying genuinely new topics. A semantic encoder may cluster documents well, yet still be unsuitable for policy dashboards if analysts cannot explain why a topic was flagged. A convergence detector built on relational graphs may surface interesting links, but those links only matter if the temporal granularity and alert threshold match the decision context. Monitoring is therefore not a single prediction task. It is a pipeline in which upstream representation choices shape downstream meaning. 
+
+This concise review condenses the broader literature around three questions. First, what are the main objectives of technology monitoring, and what kinds of evidence do they require? Second, what data sources and preprocessing steps make those objectives operational? Third, which AI models are currently most useful for forecasting, classification, mapping, and convergence analysis? The emphasis is deliberately on modern machine-learning-enabled workflows rather than on older classical text-mining baselines. The aim is not to argue that newer models always dominate, but to clarify where they improve monitoring and where the underlying problem remains unresolved.
+
+\section*{2. Monitoring Objectives and Data Foundations}
+\subsection*{2.1 Objectives}
+Technology monitoring is easier to understand when its objectives are stated explicitly. One major objective is early identification of emerging technologies. Here the task is to detect weak signals before a topic becomes visible through simple volume counts. Weak signals can include unusual growth in papers or patents, sudden diffusion of rare technical phrases, increased public attention, or the first appearance of links between previously separate concepts. Studies such as Dolamic et al. (2024), Ebadi et al. (2023), Yang et al. (2024), and Liang et al. (2021) all operationalize emergence through combinations of novelty, growth, impact, and temporal persistence. The common logic is simple: an emerging technology is not merely popular, but new enough, fast enough, and coherent enough to justify attention.
+
+A second objective is technology classification and mapping. Monitoring systems need stable labels so that trends remain comparable across time. Patent classification work such as PatentNet (Roudsari et al., 2022) and large-scale scholarly tagging work such as Solanki et al. (2024) address this need directly. Once documents are labeled, mapping becomes possible: a field can be represented as clusters, concept neighborhoods, or evolving topical regions. Benz et al. (2025) show that representation choice matters here. Models based on semantic embeddings can reveal finer topical distinctions than frequency-based topic models, which changes the resulting map and the kinds of niches that appear to be emerging.
+
+A third objective is detecting convergence and cross-domain transfer. In many strategic settings, the question is not whether one field is growing, but whether two fields are starting to interact in a way that may produce a new application space. Sternfeld et al. (2025) frame this through semantic triple graphs extracted from papers and patents. Tavazzi et al. (2025) study proximity between encryption subfields. Liu et al. (2024) compare paper and patent topic paths to measure how knowledge moves from science into application. In each case, the monitored object is relational: a link, a bridge, or a lag between streams, not a single isolated document set.
+
+Finally, some monitoring systems are aimed at readiness and governance rather than pure forecasting. Technology readiness assessment connects observed activity to deployment maturity, while governance-oriented work interprets monitoring outputs as traces of institutional coordination, incentives, and adaptation (U.S. Government Accountability Office, 2020; Heimeriks, 2025; Burmaoglu et al., 2025). This matters because many users do not need a model that maximizes predictive accuracy in isolation. They need a system that produces evidence credible enough to support investment timing, mission design, or regulatory planning.
+
+\subsection*{2.2 Data Sources}
+These objectives rely on heterogeneous data. Scholarly papers remain the most common input because they are time-stamped, rich in metadata, and relatively accessible through sources such as OpenAlex, Crossref, Semantic Scholar, PubMed, or discipline-specific repositories. They are useful for identifying conceptual novelty, citation-based influence, and diffusion across authors, institutions, and venues. Patent data play a complementary role. Patents are often interpreted as a later but more application-facing signal because they capture assignees, technical claims, classifications, and prior-art linkages. For monitoring technology transfer or commercialization, patent corpora are often indispensable (Liu et al., 2024; Daim et al., 2024).
+
+Many recent studies also go beyond papers and patents. Market and investment data indicate where firms allocate resources. Web and media sources provide faster but noisier signals of public attention, institutional announcements, and industry activity. Kaegi et al. (2025) use web mining to reveal science--industry ties not visible in co-patenting. Almahmoud et al. (2025) incorporate news, blogs, and advisories in cyber-technology monitoring. These additions broaden coverage, but they also make preprocessing harder because terminology, duplication, and credibility vary widely across sources.
+
+For this reason, data choice is never neutral. Scholarly corpora favor research-stage signals. Patents favor protectable applications. Web data favor immediacy over curation. Investment data favor market-facing firms and regions with good reporting. A monitoring pipeline that claims to detect emergence should therefore specify what kind of emergence it is actually measuring. Otherwise, the system risks mixing incompatible signals and producing rankings that are neither predictive nor interpretable.
+
+\subsection*{2.3 Preprocessing and Representation}
+Before modeling, the raw inputs must be made comparable. Entity resolution is essential: author names, institutions, assignees, and companies often appear under multiple aliases. Duplicate records must be collapsed across sources. Time stamps must be aligned so that filing dates, publication dates, and grant dates are not treated as equivalent. Classification systems such as IPC or CPC may need aggregation before trends can be compared across years. These steps are not glamorous, but they decide whether the downstream model learns actual technological structure or artifacts of inconsistent metadata.
+
+Representation design then determines what the model can see. Some systems work with hand-built indicators such as growth, acceleration, citation impact, centrality, or collaboration breadth (Dolamic et al., 2024; Liang et al., 2021). Others build document embeddings from language models, allowing semantic comparison across papers or patents (Song et al., 2023; Roudsari et al., 2022). A third family constructs relational graphs where nodes represent documents, concepts, technologies, or actors and edges encode co-occurrence, citation, or extracted relations (Krenn et al., 2023; Sternfeld et al., 2025). These graphs are especially useful when the monitoring objective is convergence or knowledge diffusion, because the object of interest is a changing pattern of connections rather than an isolated count.
+
+The idea of an ``emergence score'' illustrates how much interpretation is already built into preprocessing. Dolamic et al. (2024) combine novelty, growth, impact, and coherence into a single ranking score. Such constructions are useful because they make the task operational, but they are not objective measurements of emergence. They are design choices that encode a theory of what emergence should look like. A reliable monitoring system must therefore treat preprocessing not as a technical prelude, but as part of the model itself.
+
+\subsection*{2.4 From Signals to Decisions}
+Another often overlooked layer is the translation from model output to action. A monitoring system rarely ends with a raw score. Instead, it usually produces a ranked watchlist, a top-$K$ alert set, a field map, or a dashboard that analysts consult periodically. That final presentation changes what counts as a good model. A policy team with limited review capacity may prefer a conservative system with fewer alerts but higher precision. A horizon-scanning team may accept more false positives if the cost of missing a disruptive signal is high. An industrial intelligence team may care less about whether a topic is globally emerging than whether it is emerging in one specific geography or competitor network.
+
+This decision layer is why monitoring papers often report multiple metrics without a single universally correct one. Ranking quality, calibration, temporal stability, and explanatory usefulness can matter as much as raw classification accuracy. Daim et al. (2024), for example, emphasize interpretable maps and actor positions because the practical goal is to support domain understanding, not only prediction. More generally, technology monitoring works best when the system makes its decision rule explicit: what is being ranked, over what horizon, at what aggregation level, and for whom. Without that, even a technically strong model can produce outputs that are difficult to use in real strategy processes.
+
+\section*{3. AI Models for Technology Monitoring}
+\subsection*{3.1 Neural Models on Indicator Sequences}
+One common approach uses structured indicators (rather than raw text) and applies neural models to learn how those indicators evolve over time. This approach is attractive when analysts already trust the chosen indicators and want a model that can capture nonlinear interactions or delayed effects without moving to full document-level end-to-end learning.
+
+Feed-forward neural networks are the lightest version of this idea. They read a window of recent indicator values and map it directly to a score or forecast. In technology monitoring, such inputs can include term frequency, growth rate, citation counts, collaboration breadth, or graph-derived features. Liang et al. (2021) use a neural autoregressive baseline on bibliometric indicator windows to test whether short-term topic momentum already contains enough information to predict future popularity. Gu and Krenn (2025) use multilayer perceptrons on engineered graph-temporal features to predict which concept pairs will become high-impact links. These models are simple compared with large language models or graph neural networks, but they remain useful when the feature space is low dimensional and the objective is well defined.
+
+Sequence models extend this approach by learning from longer trajectories. Long Short-Term Memory networks are common because many monitoring targets depend on both slow accumulation and sudden bursts. Yang et al. (2024) forecast an emerging index built from novelty, network size, and impact features. Liang et al. (2021) use LSTMs on multi-year bibliometric indicator sequences to distinguish topics that are merely popular from those that are plausibly emerging. The appeal of these models is that they can retain lagged information without forcing analysts to choose all relevant interactions by hand.
+
+Still, neural forecasting on indicator sequences only works if the indicators are aligned with the real target. If the target mixes novelty and popularity, a model may learn to reward mature but rapidly growing topics. If the indicator windows are too short, the system may mistake noise for acceleration. These limitations are not specific to LSTMs or MLPs; they reflect a broader fact about monitoring: better function approximation cannot rescue a poorly defined monitoring signal.
+
+\subsection*{3.2 Transformer-Based Language Models}
+The most visible change in recent monitoring work is the use of Transformer-based language models. These models make it possible to operate directly on text rather than only on aggregate counts. In monitoring pipelines, that usually means one of three things: document classification, semantic representation, or structured extraction.
+
+For document classification, pretrained language models improve large-scale tagging of papers and patents. Roudsari et al. (2022) show in PatentNet that fine-tuned pretrained encoders outperform earlier CNN and RNN baselines for multi-label patent classification. In scholarly monitoring, Solanki et al. (2024) compare extreme multi-label architectures such as AttentionXML and XR-Transformer with LLM-based alternatives for assigning large OpenAlex taxonomies. This kind of automated tagging matters because monitoring dashboards, topic maps, and trend lines depend on consistent labels.
+
+For semantic representation, BERT-style models support embedding-based clustering and weak-signal discovery. Song et al. (2023) use BERT-derived representations and similarity graphs to cluster nanotechnology patents into emerging topics. Ebadi et al. (2023) use contextual term extraction to identify rare but meaningful phrases in hypersonics research and track their diffusion over time. Benz et al. (2025) compare semantic and frequency-based topic mapping, illustrating that embedding models can reveal narrower and more context-sensitive subfields than count-based topic models.
+
+Large language models add a third capability: structured extraction from heterogeneous text. Schmitt et al. (2025) use GPT-4 to assist a systematic review of patent-quality indicators. Kaegi et al. (2025) use GPT-based extraction in a web-mining pipeline for science--industry links. Sternfeld et al. (2025) use LLM-extracted triples to build time-evolving semantic graphs from papers and patents, enabling direct monitoring of convergence through edge growth and bridging structure. In these examples, the LLM is not the final predictor. It is an upstream representation engine that converts unstructured text into entities, relations, or normalized descriptors that can then be monitored more transparently.
+
+The main benefit of Transformer-based models is semantic sensitivity. They can recognize that two documents discuss the same technology even when they use different vocabulary, and they can separate terms that co-occur often but mean different things in context. The main cost is reduced transparency and heavier dependence on training choices, prompt design, and model drift. For operational monitoring, this means language models are most defensible when paired with downstream structures that analysts can inspect, such as clusters, labels, relation graphs, or explicit scores.
+
+\subsection*{3.3 Graph-Based and Temporal Graph Models}
+Graph representations are central when the monitored signal is fundamentally relational. A concept graph can reveal convergence when two concepts begin to co-occur. A citation graph can reveal diffusion and influence. A paper--patent graph can reveal transfer between science and application. Once the task is framed this way, forecasting becomes a link-prediction or dynamic graph-learning problem rather than a pure text-classification problem.
+
+Krenn et al. (2023) provide a clear example through Science4Cast. They build large temporal concept graphs from AI papers and predict which concept pairs will become linked in the future. The output is directly useful for technology monitoring because new edges correspond to new conceptual combinations, which often signal emerging research directions. Maillart et al. (2026) extend this kind of reasoning to forecast how concept pairs diffuse across fields, separating internal consolidation from broader cross-domain spread. These systems show that a monitoring target can be defined as a future relational event rather than a future count.
+
+Graph Attention Networks and their temporal variants refine this idea by learning which neighbors matter most. Guo et al. (2025) separate temporal modeling from graph attention in research-topic trend prediction, while Xu et al. (2020) introduce TGAT by injecting continuous time directly into the attention mechanism. In practical terms, these models are useful when recent links should matter differently from older ones, or when only a few neighbors carry strong signals of emergence or convergence. Compared with static graph heuristics, temporal attention models can adapt to uneven interaction timing and changing local structure.
+
+Graph-based monitoring is especially powerful because it preserves traceability better than many end-to-end text models. When a system flags a topic pair as promising, analysts can inspect the linking papers, the local neighborhood, and the path of growth in the graph. That is one reason graph methods fit policy and foresight settings well: they turn monitoring outputs into inspectable relational evidence rather than opaque document scores.
+
+\subsection*{3.4 Hybrid Pipelines in Practice}
+In practice, the most effective monitoring systems are often hybrids rather than single-model solutions. A language model may normalize documents into embeddings or extracted entities, a graph layer may connect those entities across time, and a lighter predictor or scoring rule may produce the final alert. Song et al. (2023) follow this logic by turning BERT-derived patent representations into similarity graphs and then topic clusters. Sternfeld et al. (2025) use LLMs upstream for triple extraction but rely on deterministic graph measures downstream for convergence monitoring. Solanki et al. (2024) likewise frame large-scale tagging as a specialized classification problem rather than assuming a general-purpose LLM should handle the full pipeline alone.
+
+This modularity matters for three reasons. First, it improves traceability because intermediate objects such as labels, entities, and edges remain visible. Second, it supports adaptation across domains: an organization can keep the same downstream dashboard logic while swapping the upstream text encoder or source corpus. Third, it is operationally cheaper. Many monitoring teams do not need a single monolithic foundation model running end to end. They need a maintainable workflow in which each component solves a narrower problem and can be audited separately. For STI-oriented monitoring, this hybrid pattern is likely to remain the most practical design.
+
+\subsection*{3.5 Likely Future Approaches}
+Beyond sequence-based and graph-based architectures, an emerging direction is to use more general-purpose systems that combine perception, reasoning, and action. In this framing, agentic and multimodal LLM pipelines are less about a single model class and more about interactive workflows that can gather signals, update state, and support iterative analysis.
+
+Multimodal models can jointly process text, images, audio, and video, which becomes relevant when monitoring expands beyond papers and patents to include demonstrations, operational footage, or open-source video streams. For publication- and patent-centric monitoring, their role is usually indirect, as an upstream sensing or extraction layer that feeds established text and graph analytics.
+
+Agent-based LLM systems add tool use, memory, and closed-loop decision policies, allowing iterative observe--reason--act cycles instead of one-shot predictions. They are promising for adaptive monitoring, but evaluation is still immature relative to standard forecasting setups. A formal direction is to assess agents through cross-entropy game formulations (for example, XentLab), where behavior is measured over interaction traces under explicit objectives rather than judged only by isolated final outputs.
+
+\section*{4. Open Challenges}
+Despite rapid methodological progress, three problems remain central. The first is definitional. ``Emergence,'' ``convergence,'' and even ``technology'' are often treated as if they were fixed labels, but in practice they are operational constructs tied to purpose. A system built for early warning will define success differently from a system built for portfolio management or readiness assessment. Without explicit task definitions, benchmark comparisons can look impressive while measuring different things.
+
+The second problem is evaluation. Many monitoring studies forecast on small samples, use retrospective labels, or risk temporal leakage when feature construction reaches too close to the prediction horizon. A model may appear accurate simply because the target is easy to infer from near-contemporaneous signals. Real monitoring needs evaluation that respects decision timing: what was knowable at the moment of prediction, what horizon mattered, and what kind of error was costly?
+
+The third problem is traceability. Policy and investment settings rarely accept a ranking because a model produced it. Users need reasons they can inspect. That requirement pushes the field toward hybrid designs in which language models extract structure, graph models surface relational evidence, and human analysts interpret the result against institutional context (Heimeriks, 2025; Burmaoglu et al., 2025). In other words, the most useful monitoring systems may not be the most end-to-end ones. They may be the systems that keep enough structure visible for expert judgment to remain part of the loop.
+
+More broadly, data access and reproducibility remain uneven. Commercial databases, restricted APIs, and shifting coverage make it hard to compare results across studies. Domain transfer is also unresolved: a pipeline that works for AI papers may fail for biomedical patents or regional policy data because terminology, publication norms, and commercialization cycles differ. Future work should therefore focus less on claiming universal indicators and more on building modular pipelines whose assumptions are explicit and testable.
+
+\section*{5. Conclusion}
+Technology monitoring is moving from descriptive dashboards toward AI-enabled systems that can classify, forecast, and explain technological change across multiple data streams. The strongest recent contributions do not simply add larger models. They align data, representation, and decision purpose more carefully than earlier work. Neural forecasting helps when indicator trajectories are meaningful. Transformer-based models help when language ambiguity is the main bottleneck. Temporal graph models help when the key signal is a changing relation rather than a count. The field's next step is not only better prediction, but better justification: monitoring systems that are predictive enough to be useful and transparent enough to be trusted.
+
+%TC:ignore
+\section*{Open Science Practices}
+This paper is a literature-based analysis and does not introduce a new proprietary dataset or a closed experimental benchmark. Most examples discussed in the review rely on bibliographic or patent sources that are at least partly open or broadly accessible, such as OpenAlex, Crossref-derived metadata, arXiv, or public patent records, while some studies also depend on subscription databases, institutional access, or platform-specific APIs. Reproducibility in technology monitoring therefore depends not only on model choice but also on transparent reporting of source coverage, query design, preprocessing rules, and release dates. For this conference version, the emphasis is on describing methods and data assumptions clearly enough that the cited workflows can be inspected, compared, and, where source access allows, reproduced or adapted by other researchers.
+
+\section*{Author Contributions}
+Author contribution details should be finalized by the authors before submission. This conference version was prepared jointly by the listed authors.
+
+\section*{Competing Interests}
+The authors declare no competing interests.
+
+\section*{Funding Information}
+No specific funding information is reported in this conference version.
+
+\section*{References}
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+
+Almahmoud, Z., Yoo, P. D., Damiani, E., \& Yeun, C. Y. (2025). Forecasting cyber threats and pertinent mitigation technologies. \textit{Technological Forecasting and Social Change}.
+
+Benz, P., Pradier, C., Kozlowski, D., Shokida, N. S., \& Lariviere, V. (2025). Mapping the unseen in practice: Comparing LDA and BERTopic for navigating topic spaces.
+
+Burmaoglu, S., Sartenaer, O., Porter, A., \& Li, M. (2025). Analysing the theoretical roots of technology emergence: An evolutionary perspective.
+
+Daim, T., Yalcin, H., \& Mermoud, A. (2024). Monitoring cybersecurity technology through the years: A technology mining approach through bibliometrics and patent analysis. \textit{Journal of Cyber Security Technology}.
+
+Dolamic, L., Jang-Jaccard, J., Mermoud, A., \& Lenders, V. (2024). Automated identification of emerging technologies: Open data approach. \textit{Joint Workshop of EEKE 2024 and AI+Informetrics}.
+
+Ebadi, A., Auger, A., \& Gauthier, Y. (2023). Detecting emerging technologies and their evolution using deep learning and weak signal analysis.
+
+Gu, X., \& Krenn, M. (2025). Forecasting high-impact research topics via machine learning on evolving knowledge graphs.
+
+Guo, Z., Lu, M., \& Han, J. (2025). Temporal Graph Attention Network for Spatio-Temporal Feature Extraction in Research Topic Trend Prediction.
+
+Heimeriks, G. (2025). Governing science as a complex adaptive system.
+
+Kaegi, A., Storz, C., ten Brink, T., \& Zou, N. (2025). Web mining science--industry linkages: Extending typologies and rethinking knowledge transfer. \textit{Scientometrics}.
+
+Krenn, M., et al. (2023). Forecasting the future of artificial intelligence with machine learning-based link prediction in an exponentially growing knowledge network.
+
+Liang, Z., Mao, J., Lu, K., Ba, Z., \& Li, G. (2021). Combining deep neural network and bibliometric indicator for emerging research topic prediction. \textit{Information Processing \& Management}, \textit{58}.
+
+Liu, P., Zhou, W., Feng, L., Wang, J., \& Lin, K.-Y. (2024). Mapping and comparing the technology evolution paths of scientific papers and patents: An integrated approach for forecasting technology trends. \textit{Scientometrics}, \textit{129}, 1975--2005.
+
+Maillart, T., Chataing, T., Jang-Jaccard, J., Dosu, D., Bagourd, P., \& Mermoud, A. (2026). Forecasting conceptual diffusion in science. \textit{arXiv} preprint.
+
+Roudsari, A. H., Afshar, J., Lee, W., \& Lee, S. (2022). PatentNet: Multi-label classification of patent documents using deep learning based language understanding. \textit{Scientometrics}, \textit{127}, 207--231.
+
+Schmitt, V. J., et al. (2025). Disentangling patent quality: Using a large language model for patent-quality monitoring. \textit{Scientometrics}.
+
+Solanki, B., Ostapuk, N., Dolamic, L., Mermoud, A., \& Cudre-Mauroux, P. (2024). AttentionXML vs LLMs: An empirical evaluation of extreme multi-label classification techniques. In \textit{IEEE BigData}.
+
+Song, B., Luan, C., \& Liang, D. (2023). Identification of emerging technology topics (ETTs) using BERT-based model and semantic analysis. \textit{Scientometrics}, \textit{128}, 5883--5904.
+
+Sternfeld, A., Kucharavy, A., David, D. P., Mermoud, A., Jang-Jaccard, J., \& Monnet, N. (2025). Monitoring transformative technological convergence through semantic entity triple graphs.
+
+Tavazzi, A., Percia David, D., Jang-Jaccard, J., \& Mermoud, A. (2025). Measuring technological convergence in encryption technologies with proximity indices.
+
+U.S. Government Accountability Office. (2020). \textit{Technology Readiness Assessment Guide: Best Practices for Evaluating the Readiness of Technology for Use in Acquisition Programs and Projects} (GAO-20-48G).
+
+Xu, D., Ruan, C., Korpeoglu, E., Kumar, S., \& Achan, K. (2020). Inductive representation learning on temporal graphs. In \textit{International Conference on Learning Representations (ICLR)}.
+
+Yang, Z., et al. (2024). A deep learning-based method for predicting the emerging degree of research topics using emerging index. \textit{Scientometrics}, \textit{129}, 4021--4042.
+
+\endgroup
+%TC:endignore
+
+\end{document}

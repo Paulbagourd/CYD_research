@@ -1,0 +1,317 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \documentclass[graybox]{svmult}
+% %
+% %% choose options for [] as required from the list
+% %% in the Reference Guide
+% %
+% \usepackage{booktabs}
+% \usepackage{subcaption}
+% \usepackage{todonotes}
+% \usepackage{mathptmx}       % selects Times Roman as basic font
+% \usepackage{helvet}         % selects Helvetica as sans-serif font
+% \usepackage{courier}        % selects Courier as typewriter font
+% \usepackage{type1cm}        % activate if the above 3 fonts are
+%                              % not available on your system
+% %
+% \usepackage{makeidx}         % allows index generation
+% \usepackage{graphicx}        % standard LaTeX graphics tool
+% %                             % when including figure files
+% \usepackage{multicol}        % used for the two-column index
+% \usepackage[bottom]{footmisc}% places footnotes at page bottom
+% % \usepackage{booktabs}
+
+% %
+% %% see the list of further useful packages
+% %% in the Reference Guide
+% %
+% %\makeindex             % used for the subject index
+% %                       % please use the style svind.ist with
+% %                       % your makeindex program
+% %
+% %%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% \begin{document}
+
+\title{Bibliometric Analysis of Convergence of Quantum Technologies}
+% Use \titlerunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+\author{Alexander Sternfeld, Andrei Kucharavy and Dimitri Percia David}
+
+% Use \authorrunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+
+% First Author
+\institute{
+{Alexander Sternfeld}\at{Institute of Entrepreneurship \& Management, HES-SO Valais-Wallis, Sierre, Switzerland}, \email{alexander.sternfeld@hevs.ch}
+\and{Andrei Kucharavy}\at{Institute of Entrepreneurship \& Management, HES-SO Valais-Wallis, Sierre, Switzerland}, \email{andrei.kucharavy@hevs.ch}
+\and{Dimitri Percia David}, \at{Institute of Entrepreneurship \& Management, HES-SO Valais-Wallis, Sierre, Switzerland}, \email{dimitri.perciadavid@hevs.ch}}
+
+\maketitle
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Your text goes here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{abstract}
+{General-purpose methodologies for technological forecasting tend to rely on expert opinions on the state of a technological field. However, such analyses are generally considered incomplete in multidisciplinary fields where a single expert is typically incapable of having a complete overview of the area. To address this, such forecasts are usually augmented with unbiased and quantitative data mining approaches. This chapter aims to provide such an overview, focusing on the convergence potential in the quantum computing field.
+Here, recent advances in generative large language models (LLMs) development are leveraged to perform a bibliometric analysis of scientific literature on quantum computing. The analysis focuses on arXiv preprints, which are considered to be representative of the state-of-the-art in quantum computing research. Semantic triples are extracted from these preprints to represent the factual claims made in the papers. These triples are then analyzed to uncover emerging technological convergences.
+The results indicate an increasing convergence of core quantum computing technologies and computational complexity analysis through quantum circuits, likely indicating a rapid development of architectures dedicated to executing algorithms with a better quantum complexity. Additionally, a general indication of increased research maturity is observed, focusing on the utilization of existing technologies over the last two years.}
+\end{abstract}
+
+
+% The results show that overall, there is an increase in the amount of research related to quantum technologies. It is observed that there are several areas in which there is an increase in the amount of research, specifically \textit{entanglement}, \textit{photons}, and \textit{circuits}. Additionally, new connections between concepts can be observed in the network. To illustrate, there are signals that there is research into quantum computation that is client-oriented. 
+
+\section{Introduction}
+
+As governments and companies rely on accurate technological monitoring for their investment decisions, sound technological forecasts are essential (for an extensive literature review, see ~\citeBibliometric{coccia_technometrics_2005,lee_review_2021,haleem_technology_2019,calleja-sanz_technology_2020}). This need is particularly pronounced in the rapidly evolving field of cybersecurity, where disruptive technologies frequently emerge~\citeBibliometric{david2023measuring}. The short lifecycle of these technologies further complicates the application of conventional forecasting methods to cybersecurity~\citeBibliometric{daim_anticipating_2016}. As a result, cybersecurity-specific technological forecasting heavily relies on algorithmic analysis, notably bibliometrics, to complement expert opinions~\citeBibliometric{dotsika_identifying_2017,meland2021systematic}. 
+% ~\cite{coccia_technometrics_2005,lee_review_2021,haleem_technology_2019,calleja-sanz_technology_2020,daim_anticipating_2016,porter_forecasting_2011,Porter1991ForecastingAM}
+%jaewoo_themes_2014,rezaeian_science_2017,
+
+The recent advent of powerful and widely available LLMs has enabled more advanced and in-depth analyses of cybersecurity research compared to earlier quantitative methods~\citeBibliometric{LLMsRuleTermExtraction2020, CyberUTS2023}. Specifically, natural language processing (NLP) techniques using term embeddings have facilitated the extraction of cybersecurity-specific terms for highly sensitive analyses of emerging technologies. These methods address limitations of previous approaches, such as the weak sensitivity of general-purpose tools like Google Trends, high rates of false positives and negatives in exact term matching due to linguistic ambiguity (e.g., Google N-grams), and delays in reflecting new technologies in ontology-based systems like OpenAlex~\citeBibliometric{Wursch2023LLMsPP}.
+
+Such an improved sensitivity is particularly interesting in the context of short-term forecasting of technological convergence potential. Synergetic convergence of existing technologies resulting in qualitatively new technology has gained attention as a powerful model of technological systems evolution~\citeBibliometric{Dosi1982TechnologicalPA}. Despite being a focus of bibliometrics-based technological forecasting, systematic analyses of convergence potential remained elusive, notably due to the linguistical ambiguity of terms referring to technologies, fluidity of technological definitions, and the fact that early indicators of convergence are rarely the central topic of documents revealing them~\citeBibliometric{Daim2006ForecastingET}.
+
+Here, recent advances in LLMs are leveraged to extract claims about relationships between technologies from complete scientific articles. The focus is put on scientific articles' preprints, which reflect the earliest signals of technological situation change~\citeBibliometric{david2023measuring}. The extracted triples maintain the granularity of technology mentioned as close to the usage. At the same time, further processing through n-gram noun merging enables the investigation of more general trends, at the risk of related concepts merging, leading to an adjustable trade-off. To extract the trends indicative of potential technological convergence, the increase in co-occurrence of technologies mentioned and the evolution in the verbs articulating the technologies are investigated. Finally, technologies are clustered into related groups, to better understand whether an increased co-mention is due to an existing relationship refinement, or potentially disruptive technological convergence.
+
+
+
+% Such a sensitivity is particularly interesting in the context of short-term forcast
+
+
+% One branch of such analyses relies on bibliometrics, which extracts insights from scholarly books and journals~\cite{zhang2020parallel}. For example, Percia David et al. (2023) analyze arXiv pre-prints to evaluate the security development of information technologies~\cite{perciadavid2023}. With the annual volume of published research growing exponentially - reaching approximately 210,000 articles on arXiv alone in 2023 — the need for scalable, automated methods has become increasingly urgent.
+
+% This research builds upon the existing literature by developing an automatic pipeline for the extraction of semantic triples from full-text papers using LLMs. The strength of LLMs lies in their ability to accurately capture contextual information, enabling the extraction of high-quality triples. These extracted triples are then used to construct a semantic network, connecting key quantum technology concepts through edges that represent the relationships identified in the triples. This network facilitates the assessment of quantum technology development and its interconnections over time.
+
+% The chapter begins by explaining the data collection process and triple extraction methodology. This is followed by an analysis of 48,930 papers published between 2020 and 2023, including an interpretation of the resulting semantic network to identify emerging technologies. The chapter concludes by examining changes in the predicates of the triples over time, providing insights into the maturation process of various technologies.
+
+\section{Methodology}
+% In this section, the triple extraction methodology will be elaborated upon. First, the data collection and preprocessing is described. Then, the pipeline for extracting triples using LLMs is elaborated upon. Last, the steps for filtering the triples are outlined. 
+
+\subsection{Data Collection and Preprocessing}
+
+In this work, papers from the open-access archive \textit{arXiv} are considered, for three main reasons. First, in fast-moving fields, recent breakthroughs are often published on preprint servers, given that peer review can take years before a final publication. Second, when submitting a work to arXiv, the authors must declare the domain of their article. Specifically, they can choose from a pre-specified list of categories that are available on arXiv~\citeBibliometric{arXivtaxonomy}. Therefore, when analyzing papers on arXiv, one can choose to study a subset of the available domains and extract terms that are specific to that domain of interest. Finally, arXiv preprints are in the public domain, avoiding copyright concerns, and encouraging article reuse, providing all raw PDF and \LaTeX files for download through a weekly updated Google Cloud Storage Buckets~\citeBibliometric{arxiv_buckets}.
+
+Here, arXiv papers from 12 categories related to quantum technologies are considered. Table \ref{tab:arxiv_cats} shows the categories, alongside their full names. Specifically, all papers between January 2020 and December 2023 are taken into account. The papers are filtered, to keep only those that have the term \textit{quantum} in the abstract or title. This results in a final set of 48,930 papers for the triple extraction.
+
+% \begin{table}[h]
+% \centering
+% \caption{The arXiv categories that are considered for this study, alongside their full names}
+% \label{tab:arxiv_cats}
+% \begin{tabular}{@{}ll@{}}
+% \toprule
+% \textbf{Category}  & \textbf{Full name}                           \\ \midrule
+% cs.CC              & Computational Complexity                     \\
+% cs.CR              & Cryptography and Security                    \\
+% cs.DC              & Distributed, Parallel, and Cluster Computing \\
+% cs.DM              & Discrete Mathematics                         \\
+% cs.DS              & Data Structures and Algorithms               \\
+% cs.ET              & Emerging Technologies                        \\
+% cs.FL              & Formal Languages and Automata Theory         \\
+% cs.IT              & Information Theory                           \\
+% quant-ph           & Quantum Physics                              \\
+% physics.app-ph     & Applied Physics                              \\
+% cond-mat.supr-cond & Superconductivity                            \\
+% cond-mat.quant-gas & Quantum Gases                                \\ \bottomrule
+% \end{tabular}%
+% \end{table}
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{10pt}
+\caption{The arXiv categories that are considered for this study, alongside their full names.}
+\label{tab:arxiv_cats}
+\fontsize{9}{11}\selectfont
+\begin{tabular}{|p{0.25\textwidth}|p{0.65\textwidth}|}
+\hline
+\textbf{Category} & \textbf{Full name} \\
+\hline
+cs.CC & Computational Complexity \\
+\hline
+cs.CR & Cryptography and Security \\
+\hline
+cs.DC & Distributed, Parallel, and Cluster Computing \\
+\hline
+cs.DM & Discrete Mathematics \\
+\hline
+cs.DS & Data Structures and Algorithms \\
+\hline
+cs.ET & Emerging Technologies \\
+\hline
+cs.FL & Formal Languages and Automata Theory \\
+\hline
+cs.IT & Information Theory \\
+\hline
+quant-ph & Quantum Physics \\
+\hline
+physics.app-ph & Applied Physics \\
+\hline
+cond-mat.supr-cond & Superconductivity \\
+\hline
+cond-mat.quant-gas & Quantum Gases \\
+\hline
+\end{tabular}
+\end{table}
+
+
+Before extracting the triples, several pre-processing steps are taken. First, the PDF files are converted to text, using the \verb|PyMuPDF| library in Python~\citeBibliometric{PyMuPDF}. Then, words that are split due to line breaks are merged, and bracketed citations are removed. Last, abbreviations are expanded using the Schwartz-Hearst algorithm~\citeBibliometric{Schwartz2002ASA}. Table~\ref{tab:preprocessing} shows an example of a sentence before and after the preprocessing steps.
+
+% \begin{table}[ht]
+% \caption{Illustration of the preprocessing steps. The parts in bold are altered during preprocessing}
+% \label{tab:preprocessing}
+% \centering
+% \begin{tabular}{@{}ll@{}}
+% \toprule
+% Uncleaned                                                                                                                                            & Preprocessed                                                                                                                                                                                  \\ \midrule
+% \begin{tabular}[c]{@{}l@{}} \textbf{Large Language Models (LLMs)} \\ have \textbf{got- ten} increasingly powerful, \\ \textbf{LLMs} will automate various processes. \end{tabular} & \begin{tabular}[c]{@{}l@{}}\textbf{LLMs} have \textbf{gotten}  \\ increasingly powerful, \textbf{LLMs} \\ will automate various processes.\end{tabular} \\ \bottomrule
+% \end{tabular}%
+% \end{table}
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\caption{Illustration of the preprocessing steps. The parts in bold are altered during preprocessing.}
+\label{tab:preprocessing}
+\fontsize{9}{11}\selectfont
+\begin{tabular}{|p{0.48\textwidth}|p{0.48\textwidth}|}
+\hline
+\textbf{Uncleaned} & \textbf{Preprocessed} \\
+\hline
+\textbf{Large Language Models (LLMs)} & \textbf{LLMs} have \textbf{gotten} \\
+have \textbf{got- ten} increasingly powerful, & increasingly powerful, \textbf{LLMs} \\
+\textbf{LLMs} will automate various processes. & will automate various processes. \\
+\hline
+\end{tabular}
+\end{table}
+
+
+
+\subsection{Triple Extraction}
+
+Semantic triples are the base building blocks for knowledge representation. Standardized by the W3C in 1999, they are most fundamental statements representing knowledge, as a subject–predicate–object relationship. Here, we will refer to subjects and objects as nouns, including compound nouns when multiple words are needed to convey the meaning - such as "quantum computing" as opposed to simply "computing" - and to predicates as verbs.
+
+Previously, semantic triples saw limited success due to the human labor intensity of their extraction, lack of context awareness, and a divergence between the standardized knowledge representation and needs of concrete applications. In bibliometrics, until recently the sole major application was ontologies used for classification.
+
+Our method leverages the LLMs to perform triple extraction that is aware of the context and is constrained to the vocabulary relevant to a specific technology monitoring task. Specifically, we use the \texttt{Meta-Llama-3-8B-Instruct}~\citeBibliometric{Dubey2024TheL3} generative instruction-tuned LLM, with a context length of 8,192 tokens, or about 24 pages. This model is open-weight, which improves the generalizability of the extraction method and allows for perfect replication. Although bigger models exist, their usage would lead to significant costs due to the needed computational resources. 
+
+For the extraction of the triples, few-shot learning is implemented, through a composite prompt to the base model. Specifically, the model is first given three sample texts with manually annotated triples. Then, the model is given a target text of 15 sentences, after which it will generate the corresponding triples.
+
+Although using parameter-efficient fine-tuning of the model was tested to improve the performance, the preliminary results indicated a significant degradation in the quality of extracted triples~\citeBibliometric{Sternfeld2024LLMResilientBF}. Moreover, the advantage of only using few-shot prompting is that there is no need for training data or computational resources to fine-tune the model. Therefore, the extraction method can easily be adapted to new domains. 
+
+\subsection{Qualitative Filtering}
+Before doing a downstream analysis, the triples are filtered based on their specificity. To illustrate, the term \textit{lab} carries less information than the term \textit{quantum}. First, the triples are filtered based on the frequency of the subject and object. All terms that are present in less than five triples in total are considered to be unusable, as the corpus does not contain sufficient information on them. The triples that contain either a subject or object from this group are thus removed.
+
+Second, the triples are filtered to be specific to research, against the Gutenberg book corpus. The Gutenberg book corpus contains a large quantity of general books, and the aim is to keep only those words that are specific to scientific papers. By considering the frequency of words both in the arXiv corpus and in the Gutenberg corpus, those words that are specific to scientific papers are retained.
+
+Last, a filter is applied to keep only the terms that are specific to the target domain. To illustrate, the terms \textit{methodology} and \textit{model} are used across multiple domains, whereas \textit{quantum computing} is more domain-specific. This filtering is achieved by considering the cross-categorical entropy of extracted terms, according to arXiv categories. 
+
+\section{Analysis}
+
+\subsection{Triple extraction} \label{tripextract}
+The triples are extracted from the 48,930 papers and are processed and filtered as described previously. This results in, on average, 51 triples per paper. These triples will be used to do both a quantitative and qualitative analysis for the technology forecasting related to quantum technologies. 
+
+To ensure our method aligns effectively with the conceptual framework of this book, we consulted our internal quantum experts and identified 20 quantum computing topics, each accompanied by a list of associated keywords. For example, the topic Quantum Key is associated with the keywords \{quantum key distribution, key distribution quantum\}.
+%In order for our method to best integrate with the conceptual framework of this book, a keyword list is constructed based on terms extracted by KeyBERT, using the three subfields defined in OpenAlex: Quantum Computing, Quantum Information and Computation, and Quantum Computing and Simulation. %we used a keyword list based on the preliminary analysis by the editors of this book.
+%Specifically, in their preliminary analysis, the editors of this book considered 420,184 papers from OpenAlex between January 1987 and September 2024. The categories from OpenAlex that were considered are \textit{quantum computing}, \textit{quantum information and computation}, and \textit{quantum computing and simulation}. From this corpus, 100,000 papers were sampled and key terms were extracted from the abstracts using KeyBERT. By matching terms based on the Levenshtein distance, similar terms were grouped. This analysis resulted in a list of key terms related to quantum computing and the number of times they appeared in the sample. 
+In this chapter, we focused on the  20 most common topics. 
+
+First, we match the compound nouns in triples to the 20 most common topics, and analyze how the keyword prevalence evolves over time.
+% the presence of the keywords in the triples is analyzed and it is shown how it evolves over time.
+Then, we investigated which compound nouns most often connect to each topic. In fact, a single topic such as "quantum computing" can match to both "quantum computation" and "quantum computer" compound nouns, those nouns are used in different contexts, one corresponding to the concept of technology, and the second to the concrete implementation. They are not used interchangeably and hence have to be treated separately, participating in semantic triples in different domains. Again, the change over time is taken into consideration. Last, a network of compound nouns based on the 20 topics is presented in Fig. \ref{fig:network}. Here, one can see which techniques are most closely connected. Furthermore, a focus is put on those techniques that recently emerged and on those that have declined in popularity.
+
+\subsection{Trends}
+Fig. \ref{fig:heatmap} shows how the popularity of different quantum techniques has evolved over the past four years. In general, there has been an increase or no change in the number of triples extracted related to the top 20 quantum technologies. However, for the topics related to \textit{magnetic fields} there has been a decline in the number of triples extracted in 2023, suggesting a switching focus in research away from classical cold atom traps, such as Bloch et al. (2012)~\citeBibliometric{Bloch2012QuantumSW}. Furthermore, certain keywords are present much more frequently than others, specifically \textit{qubit}, \textit{entanglement}, and \textit{photon}, which is expected for the core concepts in quantum computing.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=1\linewidth]{3_Quantum_Tech_Ecosystem_Analysis/Bibliometric/images/heatmap.png}
+    \caption{Heatmap of the number of papers with triples related to the keyword, scaled by a natural logarithm. For ease of interpretation, the scaled values of 1, 3 and 6 correspond approximately to the absolute values of 3, 20 and 400.}
+    \label{fig:heatmap}
+\end{figure}
+
+Now, the relations between the different quantum concepts are taken into consideration. Fig. \ref{fig:network} shows the key terms and their connections. As described in Section \ref{tripextract}, a preliminary analysis by the editors provides us with lists of similar keywords. The visualized size of a term node and term name on Fig. \ref{fig:network} reflects the number of triples in which it is present, corresponding to its overall prevalence across the papers considered. Red relationships grew in presence in 2022 and 2023, whereas blue relationships became less present in 2022 and 2023.
+
+To analyze the development of quantum technologies over time, the change in relationships is considered. The size of the edges is scaled based on the number of triples connecting the two nodes. Last, the network is clustered based on modularity, and each cluster is given a different color. Each cluster corresponds to technologies frequently co-mentioned together, often describing a single aspect of the field. For instance, the large pink cluster in the center of  Fig. \ref{fig:network} covers the physical aspect of quantum computing, notably \textbf{qubit entanglement}.
+
+The results indicate that in 2022 and 2023 certain concepts gained ground and became more popular. Most notably, there are many new relations around \textit{circuit}, which likely refers to an increasing amount of research into quantum circuits. Interestingly, these new connections bridge the core quantum computation technologies with research on the computational complexity of quantum algorithms, suggesting a potential convergence point. Furthermore, a new connection can be seen between \textit{client} and \textit{quantum computation}. This could be a sign of a commercialization of quantum computing, where client-facing aspects of technology become increasingly important.
+
+The findings also indicate certain relations that are becoming less popular. For example, the relations \textit{(photon, eigenstates)} and \textit{(quantum computer, configuration)}. It should be noted that there can be multiple causes of a relationship becoming less prominent over time. One cause can be an initial surge of research after a breakthrough, followed by slower development. Alternatively, certain research directions may have been surpassed by novel ideas, leading to the eventual disappearance of connections in the network. Overall, the decrease in technological co-mentions is less useful for convergence prediction than the co-mention increase. 
+
+Regarding the clustering structure of the network, it is interesting to observe a clear separation between the core concepts in quantum computation (\textit{qubit}, \textit{entanglement} - lavender), practical aspects (\textit{error correction}, \textit{quantum computation} - pink), theoretical aspects (\textit{complexity}, \textit{oracle}, \textit{ground state}, and \textit{density matrix renormalization group} - orange), and physics aspects (\textit{quantum state}, \textit{free fermion} - blue). One can also observe a diametral opposition between technologies implementing the actual quantum computation, with more classical atomic traps and photonic cubits on one side (\textit{atom}, \textit{photon}, \textit{beamsplitter} - green), along with supporting technologies and supporting technologies (\textit{magnetic field}, \textit{vector potential} - teal), and quantum dot on the other side (\textit{quantum dot}, \textit{couple}, \textit{electron} - yellow). Interestingly, there seems to be somewhat of a confusion in the extracted triples between the \textbf{quantum hall effect}, indeed a focal discussion point for ultra-cold atomic traps, and \textit{spin hall effect}, postulated to exist in semiconductors without a need for a strong magnetic field, making it indeed a crucial technology for a \textit{promising platform} for quantum computing. 
+
+From the point of view of technological convergence bridging different technologies, it seems that quantum circuits are emerging as a bridge between the core concept in quantum technology development and computational complexity operations. We hypothesize this is due to the increase in the research into architectures allowing algorithms with a better computational complexity for tasks of interest.
+
+
+\begin{figure}[ht]
+    \centering
+\includegraphics[width=1\linewidth]{3_Quantum_Tech_Ecosystem_Analysis/Bibliometric/images/network_revised.png}
+    \caption{Subjects and objects connected through triples. The size of each term reflects the number of triples extracted where the subject or object contains the key term or a term that is similar to the key term. If over 70\% of the relations correspond to triples from papers in 2020 or 2021, the edge is colored blue, indicating a waning relations. On the other hand, if over 70\% of the relations correspond to triples from 2022 or 2023, the edge is colored red, corresponding to emerging relations. Black corresponds to the triples where the frequency of relations remained consistent between 2020 and 2023.}
+    \label{fig:network}
+\end{figure}
+
+
+\subsection{Maturity}
+As a last analysis, the predicates in the triples are analyzed. For this purpose, the red edges of the network in Fig. \ref{fig:network} are considered. These relationships have become more prominent between 2020 and 2023, which can be an indication of a growing technology. The triples corresponding to these edges are grouped and split into a group for 2020-2021 and a group for 2022-2023.
+
+Fig. \ref{fig:wordcloud_comparison} illustrates two-word clouds derived from the predicates of these groups. In the earlier triples, the most frequently occurring predicates are \textit{outperform}, \textit{pass}, and \textit{optimize}, suggesting the introduction of novel techniques or the enhancement of existing ones. By contrast, the key predicates from 2022-2023 include \textit{use}, \textit{act}, \textit{produce}, and \textit{need}. These verbs reflect a shift toward the maturation of techniques, indicating their adoption and application in practice.
+
+\begin{figure}[ht!]
+    \centering
+    % First figure
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Bibliometric/images/wordcloud_early.png}
+        \caption{2020-2021.}
+        \label{fig:wordcloud_early}
+    \end{subfigure}
+    % Second figure
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Bibliometric/images/wordcloud_late.png}
+        \caption{2022-2023.}
+        \label{fig:wordcloud_late}
+    \end{subfigure}
+    \caption{Wordclouds for the predicates corresponding to the red edges in Figure~\ref{fig:network}, split up between the first 2 years and the last 2 years of the Jan 2020-Dec 2023 period.}
+    \label{fig:wordcloud_comparison}
+\end{figure}
+
+\section{Conclusion}
+This work demonstrates a novel technology monitoring and convergence forecasting method, that leverages LLMs to extract semantic entity triples from full-text scientific papers, applied to the field of quantum computing. The semantic triples extracted as a structured representation of scientific articles' claims are used to build a network that shows connections between different areas and evolves over time, along with the known relationships between concepts. This graph is used to search for indicators of technological convergence.
+
+Thanks to this approach, three main insights are obtained. First, an overall growth in the volume of research related to quantum technologies is observed. Notable areas of increased focus include \textit{entanglement}, \textit{photons}, and \textit{circuits}. The semantic network indicates a local conceptual linkage providing evidence of growing research into client-oriented quantum computation and suggesting a shift toward practical applications and the commercialization of quantum technologies.
+
+Second, the results indicate a major technological convergence occurring over 2021-23, where quantum circuits are bridging core technologies in quantum computing with the theoretical complexity analysis, suggesting a rapidly developing research into quantum circuits implementing algorithms with improved quantum complexity.
+
+Finally, there are signs of an overall transition in predicates of semantic triples involving technologies of interest towards the utilization of technologies rather than limitation and investigation-oriented ones between 2020 and 2023, suggesting a transition towards applied research in the quantum computing space.
+
+Despite the limited scope of the data - focusing solely on scientific preprints - and the analysis, which examines only direct relationships between terms, the new method presented here proved effective. It identified several trends in quantum computing technology development, notably a potential instance of technological convergence driven by quantum circuits and algorithms that optimize quantum computational capabilities.
+
+
+
+% Identifying areas where technologies converge is essential for technology forecasting, as new possibilities arise when subfields come together. Therefore, the observed focus on client-oriented quantum computation highlights the need to prioritize research at the intersection of quantum systems and practical applications, driving innovations that enable real-world deployment and commercialization of quantum technologies.
+
+% This study opens avenues for future exploration. For instance, integrating additional data sources, such as patents and industrial reports, could provide a more complete view of the technological landscape. Furthermore, when doing technology forecasting with a narrow scope, one can consider extracting triples while prompting the model to focus on specific keywords. This can lead to a more targeted extraction, resulting in a more focused and specific set of triples.
+
+% \section*{Biography}
+
+\section*{About the Authors}
+Alexander Sternfeld is an associate researcher at the Reliable Information Lab, at the Institute of Entrepreneurship and Management (HES-SO Valais-Wallis). In this position, he is currently focusing on developing bibliometric methods for technology monitoring. He has obtained a bachelor in economics and econometrics at the Erasmus University Rotterdam. He then shifted his focus towards machine learning through a Master's in Data Science at EPFL, Lausanne.
+\\
+\\
+Prof. Dr. Andrei Kucharavy is an Assistant Professor at the Informatics Institute of HES-SO Valais-Wallis and the co-director of the HES-SO Gen Learning Center and the Reliable Information Lab. He holds a PhD from the University of Paris-Sorbonne (2017) and is an engineer of EPFL and Ecole Polytechnique (2013).
+\\
+\\
+Dimitri Percia David is an Associate Professor of Data Science \& Econometrics at HES-SO Valais-Wallis and co-head of the Reliable Information Lab, which focuses on applied machine learning, distributed computing, and digital trust. He co-founded the GenLearning Center, researching generative AI safety. He is a former CYD Fellow and postdoc of the University of Geneva, he chaired CRITIS 2021, and has a PhD in Information Systems from HEC Lausanne. Dimitri has over 8 years of experience in commodities trading and worked as a scientific collaborator at ETH Zurich. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyleBibliometric{unsrt}
+\bibliographyBibliometric{3_Quantum_Tech_Ecosystem_Analysis/Bibliometric/myChapter_ref}
+
+%% to cite use: ~\cite{}
+
+

@@ -1,0 +1,278 @@
+16.1 Challenges and opportunities for quantum key distribution
+Recent publications have discussed the usability and current technical limitations
+of quantum cryptography, particularly Quantum Key Distribution (QKD) [1, 2,
+3]. These analyses identify several challenges with QKD in its current state and
+recommend addressing these issues before broader adoption. In this article, we review
+these challenges identified and explore possible ways to overcome the limitations.
+Further insights are available in [4], with additional perspectives provided in earlier
+works (see, for example, [5, 6, 7, 8]).
+In the following, we summarize seven frequently cited challenges associated
+with QKD. Our assessment of whether these limitations are problematic now, in
+the medium-term and long-term future, is summarised in Table 16.1. To avoid
+Renato Renner
+Institute for Theoretical Physics - ETH Zurich, Zurich, Switzerland, e-mail: renner@ethz.ch
+Ramona Wolf
+Department of Physics - University of Siegen, Siegen, Germany, e-mail: ramona.wolf@uni-s
+iegen.de
+163
+164
+Renato Renner and Ramona Wolf
+Table 16.1: Summary of our assessment of whether Challenges 1-7 are problematic
+now, in the medium-term, and long-term future. By “medium-term future” we mean
+the epoch when cheaper optical equipment and quantum repeaters are widely avail-
+able, whereas “long-term future” refers to the era when universal quantum computers
+connected by a quantum network are realised.
+Problematic now
+Problematic medium-term
+Problematic long-term
+Challenge 1
+not within scope of QKD
+Challenge 2
+see Table 16.2
+no
+no
+Challenge 3
+yes
+to some extent
+to some extent
+Challenge 4
+yes
+no
+no
+Challenge 5
+yes
+yes
+no
+Challenge 6
+yes
+no
+no
+Challenge 7
+yes
+yes
+no
+providing specific time frames for the terms “medium-term” and “long-term”, we
+have chosen to define them based on technological milestones: the realization of
+quantum repeaters and a universal quantum computer, respectively. This approach is
+favorable because of the inherent challenge in predicting when these milestones in
+hardware development will be achieved. By adopting this strategy, we aim to offer
+an assessment that remains independent of the pace of this development.
+Challenge 1: Quantum key distribution does not solve the authentication
+problem
+Authentication, whether in classical or quantum systems, always requires either a
+pre-shared secret or a trusted third party (TTP), and addressing this need is generally
+outside the primary scope of QKD.
+That said, the need for authentication does not necessarily compromise the
+information-theoretic security QKD provides. It has been shown that a small initial
+secret (for example, a password) shared by the two parties is sufficient to establish
+information-theoretically secure authentication [9, 10]. Alternatively, if the two par-
+ties can individually establish authentication to a TTP, then the resulting connection
+between them will also be information-theoretically secure.
+Even if the authentication method used in QKD is not information-theoretically
+secure but instead relies on (computationally secure) asymmetric cryptography, QKD
+remains future-proof in the sense that “store now, decrypt later” attacks do not work.
+An attacker would have to hack the authentication procedure in real time to gain
+access to the generated key. Merely storing the messages exchanged and waiting
+for more powerful computers to decrypt them would not be sufficient to obtain the
+16 Perspective on the QKD versus PQC Debate
+165
+time
+probability of
+security breach
+post-quantum
+protocol
+QKD protocol
+RSA
+protocol
+first universal
+quantum
+computer
+algorithmic
+discovery
+evolution of
+hardware
+Fig. 16.1: Protocol security of cryptographic protocols over time. The diagram
+shows schematically the development of the probability that an encryption protocol
+is broken if the adversary has all the computational power in the world as a function
+of time. Classical protocols, including post-quantum ones, which aim to provide
+computational security, are becoming increasingly insecure due to the evolution of
+hardware and algorithmic discoveries. If an efficient quantum algorithm is found to
+break it, which is the case for RSA, the scheme will become insecure once the first
+universal quantum computer is available. On the other hand, the failure probability
+of quantum key distribution always remains the same because it only relies on the
+laws of quantum physics, which don’t change over time.
+key. Once the key generation process is finished, even a complete breach of the
+authentication procedure does not reveal any information on the generated key.
+Challenge 2: Post-quantum cryptography provides a cheaper and
+better-understood alternative to QKD
+To compare the security of QKD and PQC, one has to distinguish between “pro-
+tocol security” and “implementation security” (see Table 16.2). Protocol security
+describes the theoretical security of the abstract protocol: QKD protocols come with
+a mathematical proof that they are information-theoretically secure [11]. Conversely,
+the security of PQC protocols is only as well understood as that of classical com-
+putationally secure schemes. It relies on the assumption that a given mathematical
+problem is “hard” to solve for classical and quantum computers. The crux is that
+evidence for such an assumption is sparse. It depends on how many mathematicians
+or computer scientists have already tried to solve the problem and for how long.
+The list of problems considered “hard” is thus generally shrinking over time (see
+Fig. 16.1). Furthermore, while researchers have decade-long experience regarding
+166
+Renato Renner and Ramona Wolf
+Table 16.2: Comparison of how well protocol security and implementation security
+of post-quantum cryptography (PQC) and quantum key distribution (QKD) are
+understood. Protocol security refers to the abstract protocol. For classical protocols,
+it usually relies on the conjectured hardness of certain mathematical problems, such
+as factoring, which is difficult to quantify. Conversely, in quantum cryptography,
+protocol security relies on physical laws. Implementation security depends on the
+safety of the hardware and software on which the abstract protocols are run, such as
+their robustness against side-channel attacks. Here, classical cryptography currently
+has an advantage compared to quantum cryptography due to the experience acquired
+over many decades, whereas quantum hardware and software engineering is still in
+the early stages.
+now
+medium term
+long term
+PQC
+Protocol security
+bad
+bad
+bad
+Implementation security
+fair
+fair
+fair
+QKD
+Protocol security
+good
+good
+good
+Implementation security
+bad
+increasing
+good
+hard problems for classical computers, quantum computing is relatively young, and
+it is conceivable that novel quantum algorithms for solving problems that were ini-
+tially considered hard will be discovered (as was already the case for the factoring
+problem).
+Conversely, the protocol security of QKD is provable based on the laws of physics.
+It is thus unaffected by algorithmic discoveries or hardware developments. In addi-
+tion, the protocol security can be quantified in terms of a bound on the probability
+that the protocol is broken. The risk profile of QKD protocols is more manageable
+(see Fig. 16.1).
+The situation is a bit different if one considers the security of the actual imple-
+mentation of a protocol. Implementations of PQC can draw on decades of experience
+with classical computers, which has led to a good understanding of potential side-
+channel attacks. On the other hand, the implementation security of QKD is still in the
+exploratory stage. As QKD is a relatively young technology, researchers have only a
+little experience with possible side-channel attacks and countermeasures [12]. Still,
+this understanding will increase in the coming years. Furthermore, in the medium
+and long term future, the issue can be resolved with semi-device-independent and
+fully device-independent QKD, respectively [13, 14].
+Challenge 3: QKD requires special purpose equipment
+The requirement of dedicated and, thus, expensive hardware is indeed one of the
+main reasons why QKD is not widely usable today. Such hardware is anticipated to
+become more accessible as optical communication technology continues to advance.
+16 Perspective on the QKD versus PQC Debate
+167
+However, although the cost of QKD hardware is expected to decrease over time, it is
+likely to remain higher than that of classical communication infrastructure.
+Any cryptographic scheme, classical or quantum, ultimately runs on hardware,
+which may be prone to side-channel attacks. The difficulty of patching flawed hard-
+ware is thus not a problem specific to quantum cryptography. However, since QKD
+comes with a mathematical proof of security, the protocol parameters do not require
+any updates. This is different in computational cryptography, where algorithmic or
+hardware breakthroughs may imply that security parameters, such as the key length
+of RSA [15], need to be adapted.
+Challenge 4: Trusted nodes are needed to overcome signal loss over long
+distances
+At the current state, QKD protocols indeed require trusted intermediate stations to
+achieve longer distances. However, the need for trusted relays is not fundamental
+- quantum repeaters [16, 17, 18] will replace them in the medium-term future.
+Quantum repeaters work coherently on the quantum level and are thus secured by the
+laws of quantum theory in the same way as QKD is secured by these laws. Hence, even
+if they are hacked and controlled by a quantum adversary, security is still guaranteed.
+While this method is well-established in theory, it has yet to be experimentally
+realized. The main obstacle is that a quantum repeater requires quantum memory. The
+storage time of state-of-the-art quantum memories is insufficient to outperform direct
+optical links, despite considerable progress in recent years [19, 20, 21]. However,
+since quantum memories are a crucial part of quantum computers, they are being
+intensively researched on various technology platforms.
+Challenge 5: Securing and validating implementations of QKD protocols
+The gap between theoretical and implementation security is a common challenge
+in cryptography, including classical systems where side-channel attacks remain an
+active area of research. In the relatively young field of quantum communication,
+research into these implementation challenges is still developing, with efforts to
+address such vulnerabilities already underway [12]. One potential approach is (semi-
+)device-independent QKD, which relies on minimal assumptions about the behavior
+of quantum devices, making it more resilient to side-channel attacks. While still
+in its early stages, this technology shows promise as a potential solution to these
+challenges in the long-term future [13, 14].
+Challenge 6: QKD lacks official standards
+To ensure a fair comparison between the security proofs of QKD and PQC, it is
+important to recognize the different types of security guarantees they provide. PQC
+168
+Renato Renner and Ramona Wolf
+algorithms typically offer asymptotic guarantees, which describe security within
+the limits of large computational resources but do not provide precise quantitative
+measures. This is why parameters such as key sizes in classical cryptography often
+require periodic adjustment. In contrast, QKD provides a quantitative security guar-
+antee, specifying the probability of a scheme being compromised, as illustrated in
+Fig. 16.1. Additionally, QKD security proofs incorporate finite-size effects, consid-
+ering the actual number of protocol rounds rather than relying solely on asymptotic
+assumptions. Both approaches have their strengths and limitations, reflecting the
+differing nature of their security models.
+Given these high security standards set for QKD, it is unsurprising that providing
+security proofs - especially for practical protocols - is particularly challenging. De-
+veloping PQC-level (non-quantitative, asymptotic) security proofs for QKD is easier
+and can already be found in the literature [22]. However, there is no fundamental
+obstacle that prevents formulating a quantitative finite-size security proof for practi-
+cally relevant protocols, and the information-theoretic ingredients to such proofs are
+already available.
+Moreover, the need for standards in QKD has been recognized by standardization
+authorities, and there are already attempts to lay the groundwork for such a standard,
+for example by classifying side-channel attacks [12].
+Challenge 7: QKD increases the risk of denial-of-service attacks
+Current implementations of QKD are usually individual point-to-point links. An
+adversary with access to the link may successfully run a denial-of-service attack.
+However, future quantum cryptographic solutions are expected to run on a network
+of quantum connections. Like in classical communication networks, information can
+be rerouted if one of the links fails to function. Once this stage is reached, there will
+be no fundamental difference between classical and quantum cryptography regarding
+their vulnerability to denial-of-service attacks.
+16.2 Conclusion and Recommendations
+The issues highlighted around the use of QKD are significant and impose severe lim-
+itations on the current usability of quantum cryptography. However, it is important
+to note that these limitations are not inherent to quantum cryptography but rather
+due to the early stage of the novel hardware required. Some of these limitations
+can be resolved in the medium-term future with the availability of cheaper and im-
+proved quantum technology (see Table 16.1). Overcoming the remaining limitations,
+though, will require a long-term investment in developing quantum communication
+technology.
+This effort, however, may be justified: Quantum cryptography has the poten-
+tial to offer advantages over classical cryptography. Unlike traditional encryption
+16 Perspective on the QKD versus PQC Debate
+169
+schemes, which require periodic updates to address evolving technological threats,
+quantum cryptography provably provides a higher level of protocol security, in-
+cluding resilience against potential future threats such as quantum computers. Not
+only do quantum cryptographic protocols guarantee secure communication during
+their execution, but they also offer everlasting security: Information communicated
+using quantum cryptography today will remain secure forever, regardless of future
+developments in software and hardware.
+As quantum cryptography is not yet widely available, developing a strategy for
+securing sensitive data in the interim is essential. While standard encryption schemes
+such as RSA can still be used for data with a short shelf life (since universal quantum
+computers are not yet realized), data with a longer lifespan requires protection against
+“store now, decrypt later” attacks. Therefore, a combination of QKD and PQC in
+hybrid schemes currently offers an alternative approach to data encryption (this
+approach was, for example, explored in [23, 24, 8]). A concrete scheme may look as
+follows: A message is first encrypted using a PQC scheme, which may rely on public-
+key infrastructure. In addition, the resulting ciphertext is encrypted using a one-time
+pad, with cryptographic keys generated via QKD. This combination of PQC and
+QKD provides future-proof encryption resistant to attacks from both quantum and
+classical computers. The one-time pad ensures that the encryption remains secure
+even if the PQC scheme is broken in the long-term future. At the same time, the
+PQC encryption guarantees that even an adversary able to exploit flaws in the QKD
+implementation cannot read secret messages in the short or mid-term future. This
+hybrid scheme can be a viable interim solution for the medium-term future, when
+Challenges 2-4 and 6 are (largely) overcome (see Table 16.1).

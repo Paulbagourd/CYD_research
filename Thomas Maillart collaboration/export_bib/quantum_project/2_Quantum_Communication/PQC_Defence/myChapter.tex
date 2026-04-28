@@ -1,0 +1,166 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \documentclass[graybox]{svmult}
+% %
+% %% choose options for [] as required from the list
+% %% in the Reference Guide
+% %
+% \usepackage{mathptmx}       % selects Times Roman as basic font
+% \usepackage{helvet}         % selects Helvetica as sans-serif font
+% \usepackage{courier}        % selects Courier as typewriter font
+% \usepackage{type1cm}        % activate if the above 3 fonts are
+% \usepackage{url}
+
+%                              % not available on your system
+% %
+% \usepackage{makeidx}         % allows index generation
+% \usepackage{graphicx}        % standard LaTeX graphics tool
+% %                             % when including figure files
+% \usepackage{multicol}        % used for the two-column index
+% \usepackage[bottom]{footmisc}% places footnotes at page bottom
+% %
+% %% see the list of further useful packages
+% %% in the Reference Guide
+% %
+% %\makeindex             % used for the subject index
+% %                       % please use the style svind.ist with
+% %                       % your makeindex program
+% %
+% %%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% \begin{document}
+
+\title{Quantum Readiness: Recommendations for Enterprises}
+% Use \titlerunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+\author{Martin Burkhart and Bernhard Tellenbach}
+% Use \authorrunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+
+% Institutions
+\institute{
+{{Martin Burkhart} \at{Cyber-Defence Campus - armasuisse, Zurich, Switzerland}, \email{martin.burkhart@ar.admin.ch}}
+\and{Bernhard Tellenbach} \at{Cyber-Defence Campus - armasuisse, Zurich, Switzerland}, \email{bernhard.tellenbach@ar.admin.ch}
+}
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Your text goes here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{abstract}
+{With the rise of cryptographically-relevant quantum computers on the horizon, companies need to start planning for quantum readiness. The relevant threats and a rough timeline of when they become real must be known. Notably, even encrypted data transmitted today may be at risk if it is stored and decrypted later, once a quantum computer becomes available. A first step on the journey toward quantum-safety is to build a cryptographic inventory and rate data assets according to risks imposed by quantum computers. Among other measures, companies must aim at cryptographic agility - in their networks, their software and their supply chain.}
+\end{abstract}
+
+\section{Introduction}
+Recently, several government agencies and technology companies have published guidelines for establishing quantum readiness in enterprises. For example, the US Cybersecurity and Infrastructure Security Agency (CISA), the National Security Agency (NSA), and the National Institute of Standards and Technology (NIST) published a joint report~\citePQCDefence{CISA2023qr} in August 2023. Also, the Netherland's National Communications Security Agency published a comprehensive handbook for migration to post-quantum cryptography~\citePQCDefence{nl2023migration} and the German Federal Office for Information Security (BSI) published an overview on quantum-safe cryptography~\citePQCDefence{bsi2022qsc}. Microsoft published blog articles~\citePQCDefence{braverman2023microsoft}, pointing companies to a questionnaire and tools that support them in assessing their state with regard to quantum-safe technology.
+The goal of these publications is to inform organizations about the impact of possible future quantum capabilities and to encourage them - especially those operating critical infrastructure - to start planning for migration to post-quantum cryptographic standards.
+
+\section{Threats and Timelines}
+When planning for quantum-safe technologies, companies must be familiar with the general threats posed by quantum computers and a rough timeline for when these threats could become real. 
+
+In general, mainly asymmetric encryption is affected by quantum computers. Symmetric encryption with long enough keys is still considered safe. Depending on the use case, symmetric encryption may therefore be an alternative. For broken encryption algorithms, confidentiality can not be re-assured later on. Hence, a migration to quantum-safe encryption algorithms requires early planning.
+
+For legally binding digital signatures, frequent re-signing is typically required anyway, as several non-quantum risks persist in any case. These include the discovery of insecurities in hash functions (cf. SHA1) or the revocation of certificates used by certificate authorities (CAs). Re-signing documents with quantum-safe algorithms, once they become standardized, provides continuous integrity.
+
+%For details on specific cryptographic methods, please refer to other chapters of this book or external resources, such as the PQC Migration Handbook~\citePQCDefence{nl2023migration}.
+
+
+\subsection{Breaking RSA}
+The day when cryptographically-relevant quantum computers (CRQC) will be available as common-off-the-shelf products or services is still many years in the future. How far exactly - that's a difficult question to answer.
+In the 2023 edition of its quantum threat timeline report~\citePQCDefence{mosca2023quantum}, the Global Risk Institute has surveyed the opinions of 37 international leaders from academia and industry working on several aspects of quantum computing. Particularly interesting is the percentage of experts thinking that it was 50\% or more likely that "RSA-2048 can be broken in 24 hours using a quantum computer" within a certain time period:
+
+% TODO: A nice chart would be better
+\begin{itemize}
+    \item Within 10 years: slightly more than a quarter (10/37) 
+    \item Within 15 years: More than half of the respondents (20/37)
+    \item Within 20 years: More than 80\% of respondents (31/37)
+\end{itemize}
+
+Hence, the majority of quantum experts believe that within 10 to 20 years there will be a tipping point, when the likelihood of breaking RSA becomes large. 
+However, the specific question asked was when a quantum computer would be able to "factorize a 2048-bit number in less than 24 hours." (page 18 in~\citePQCDefence{mosca2023quantum}). That is, the question refers to breaking a single instance of an RSA private key, not breaking RSA on a global scale. Organizations capable of breaking RSA in this manner would have to focus their costly quantum computing powers on a few selected connections. Breaking RSA on a large scale, e.g., reading all encrypted connections routed through an Internet service provider, will still require quantum computation power to increase by several orders of magnitude, which may require years or even decades of further research.
+
+\subsection{Standardization of Post-Quantum Cryptography and Migration}
+So even if it takes another 10-20 years until RSA is broken, we should keep in mind that migrating an IT infrastructure away from classical cryptographic algorithms to use post-quantum cryptography (PQC) requires a long lead time. Moreover, standardization of the first PQC algorithms by NIST has only just ended in August 2024~\citePQCDefence{NIST2024standards} after a period of eight years.
+CRYSTALS-Kyber was selected for encryption and key exchange. CRYSTALS-Dilithium, Sphincs+ and FALCON were selected for digital signatures.
+
+Even though the winners have been announced, these algorithms will continue to be examined. 
+It is quite possible that some will prove to be unsafe upon further scrutiny. Security statements about the new algorithms will become more reliable the longer they are assessed and no weaknesses are found. Thus, the risk of adopting bleeding edge technology early must be carefully balanced against data protection requirements. Until the quantum-safe algorithms have passed the test of time, an interim solution could be to use them in combination with classical methods, e.g., by deploying hybrid (multi-key) encryption and signature schemes. As long as there are no CRQC on the market, such a combination offers safety in the event of failure of the PQC algorithms in the conventional sense.
+
+\subsection{Store Now, Decrypt Later}
+When developing a roadmap for quantum readiness, there is another key consideration to be made: the "shelf-life time"~\citePQCDefence{mosca2023quantum}. The shelf-life time of data covers the time when data needs to be preserved, e.g., to meet regulatory compliance. For example, if a business document is encrypted today and put on the digital shelf for 10 years, as may be required by legislation, it will still sit there in 10 years, being encrypted with today's technology. But what if CRQC emerge in 8 years? That would give attackers the opportunity to break encryption and digital signatures on documents issued today. With signatures, confidentiality is not at stake. Thus, documents can be re-signed with secure algorithms to guarantee integrity. However, adversaries trying to manipulate content will leverage old document versions with legacy signatures. For encryption of a central archive with controlled key management, symmetric algorithms with long enough keys could be used from the beginning, as mainly asymmetric algorithms are impacted by quantum computers.
+
+However, the threat of breaking cryptography in the future applies to all types of data, not just regulated information companies keep on the shelf. Think of e-mails or application traffic sent over corporate networks and the Internet. Powerful adversaries may store encrypted data today, waiting for the day when they will be able to decrypt it using a quantum computer. Hence, if RSA is broken in 15 years and migration to PQC takes 10 years in a company, confidentiality of encrypted data is only guaranteed for 5 years. If that's not acceptable, migration time must be shortened.
+
+As a consequence, companies need to start planning their quantum readiness roadmap today. In the next section, we will discuss elements of such a roadmap.
+
+\section{Recommendations}
+The journey towards quantum readiness involves several steps and considerations. 
+In this section, we summarize recommendations from industry~\citePQCDefence{braverman2023microsoft,safecode2021Agility} and government institutes~\citePQCDefence{CISA2023qr,bsi2022qsc,nl2023migration} and discuss connections to the zero-trust architecture paradigm. 
+First and foremost, an inventory of cryptographic technology has to be established. Based on the criticality of data, the vendor landscape and the use of custom systems, actions for mitigating risks must be planned.
+
+\subsection{Build a Cryptographic Inventory}
+An inventory of quantum-vulnerable cryptographic technology used across a company serves as a map to navigate the quantum readiness journey. This inventory must cover various assets, such as network protocols, IT infrastructure, and OT (operational technology) infrastructure. On-premise deployments and cloud services must be included likewise.
+
+Encryption technology is often encapsulated in software libraries. Third-party libraries cause dependencies on external companies or an open source community. For every piece of software, e.g., third-party libraries used in custom built applications, a commercial off-the-shelf software, or an operating system component, the underlying algorithms should be included in the inventory along with the maintainer of the software. Note that encryption technology is often hidden in the firmware of hardware devices such as IoT (Internet of Things) equipment or industrial control systems. 
+
+Tools may support the discovery process of cryptographic assets. Established IT asset management and discovery practices provide a good starting point. Assets may be enriched with information about cryptographic protocols. Make sure to distinguish between symmetric and asymmetric algorithms, because quantum threats mainly target asymmetric encryption. Tools like CodeQL~\citePQCDefence{CodeQL} are useful for discovering cryptographic vulnerabilities and legacy algorithms in source code. However, tools typically fail to detect everything and must be complemented by other means.
+
+For systems covered by the inventory, the criticality of associated data must be assessed. This should include critical infrastructure protected by access control systems. The criticality of data usually depends on the business value of the data, e.g., determined by the worst case scenario of leaking it to competitors or criminals. Also, the data lifecycle plays an important role: does data require long-term secrecy or will it be obsolete in a month? 
+
+Finally, the inventory should be integrated into established security risk management processes. Risks should be rated with regard to the severity of incidents and the likelihood of these incidents. For instance, the transfer of business-critical data over a public network should be treated with high priority, due to the severity of a corresponding data breach and a relatively high likelihood of an adversary storing the encrypted data today for later decryption. Depending on their rating, risks may be treated by actions, avoided, transferred or simply accepted, if the costs for addressing them are higher than the potential damage.
+
+\subsection{Engage with Technology Vendors}
+Companies are likely to have external dependencies regarding quantum-vulnerable cryptography throughout their entire supply chain. This includes third-party or open source software libraries used in applications developed in-house, cloud services, purchased software solutions, hardware appliances, or industrial control systems. For software maintained by external parties and vendors, it may prove difficult to gather detailed information about employed encryption algorithms. Hence, it is important to engage with the corresponding maintainers and vendors to get the required information. SBOMs (Software Bill of Materials), and if available, CBOMs (Cryptography Bill of Materials) should be requested by vendors for their products and services.
+
+Ask vendors for a post-quantum roadmap and possible migration plans. This communicates a sense of urgency to them and raises the awareness for quantum vulnerabilities in their software. They might need to ask their suppliers to inform them about cryptographic sub-components themselves. Anyhow, solutions to post-quantum threats will need time to find their way through software supply chains. 
+Hence, software inventories must be monitored for an extended period of time, continuously updated with the latest vendor information.
+
+Actions taken towards quantum-safety need to be aligned with the roadmap of key vendors and, at least partly, depend on what the vendors are planning. In the best case,  vendors eliminate vulnerable algorithms from their services and all that's required is a software update. In the worst case, vendors fail to provide convincing post-quantum roadmaps, requiring the replacement of solutions. For future procurements, criteria and questions addressing post-quantum cryptography should be added to RFPs (Request for Proposals). 
+
+\subsection{Update Custom Systems}
+For custom software systems developed in-house, responsibilities of software maintainers reside within the company. That is, source code needs to be analyzed and searched for cryptographic algorithms. Software engineers and project managers require awareness of quantum technology and its impact on security. Depending on the vulnerability, legacy components could be removed, components could be replaced, code may be refactored or workarounds might be devised. If applicable, symmetric instead of asymmetric encryption could be considered for certain use cases. Product owners must integrate high priority issues related to quantum-safety in product roadmaps. Last but not least, endorsement by managers and the executive board is of prime importance to justify costs incurred by mitigation actions. 
+
+Some PQC algorithms are more demanding regarding computational resources~\citePQCDefence{nl2023migration}. Hence, it is important to assess whether current IT infrastructure, especially if it is comprised of older hardware, is capable of running the new PQC components. In case the company's business is based on selling software products and services, clients' questions must be answered and roadmaps must be published. 
+
+\subsection{Cryptographic Agility}
+When migrating from classical to post-quantum cryptography, the concept of crypto-agility becomes very important. Crypto-agility means to be agile with regard to cryptographic primitives, schemes, algorithms, or parameters used~\citePQCDefence{safecode2021Agility}. In crypto-agile systems, changing cryptographic elements is easy and allows for smooth transitions. 
+
+Achieving crypto-agility is not trivial, because changing the cryptographic stack can be a complex and costly endeavor. Moreover, the roles of people and processes interacting with the system might change as well. As an example, think of switching from using a public key infrastructure (PKI) to symmetric encryption. This will have wide-ranging implications regarding key management and trust setups. Components currently only using an insensitive public key may need to handle secret keys in the future, requiring a completely revised system architecture and risk assessments. 
+A powerful way of achieving crypto-agility is the adaption of hybrid (multi-key) encryption and signature schemes. However, this again requires careful system design.
+
+Even though crypto-agility is hard, companies should start investing in it today. Currently, there is still time before CRQCs become available. Adopting crypto-agility now means to be prepared when CRQCs emerge. The unprepared might have to hastily change cryptographic stacks under pressure of looming real-world attacks and public attention. Time pressure will likely cause mistakes, glitches in service availability, and data breaches. Furthermore, investing in crypto-agility pays off even today. Classical cryptographic algorithms are frequently broken by improving classical attacks. In crypto-agile systems, exchanging vulnerable components is easy and safe - before or after the age of quantum computers.
+
+When planning for the procurement of new systems or replacing legacy systems, companies should bring up crypto-agility in vendor RFPs.
+
+\subsection{Zero Trust Architecture}
+As discussed above when pondering the shelf-life time of data, exposure of data encrypted with classical algorithms puts it at risk of being decrypted or stored now and being decrypted later by an adversary controlling a CRQC. The availability of CRQCs and the capabilities of adversaries are typically out of our control. However, data exposure can be controlled, at least to some degree.
+
+Even though that might not be a problem today, it is worthwhile to think about the visibility of encrypted data in a company. How much encrypted data is sent over public networks? How critical is that data? Is there an easy alternative to exposing it to the public? The less encrypted data is accessible, the less it can be stored for future decryption. Adopting a zero trust architecture with separated network fragments could further reduce the visibility of encrypted data. Along the same line of reasoning, rethinking access control to encrypted data may prove beneficial. The less data people see, the less potential to store it.
+
+\section{Conclusion}
+Quantum computers pose the theoretical threat of breaking encryption
+schemes widely used throughout the internet. Most experts think that within 10-20 years, these threats will become relevant to everyday systems, e.g., by being able to break RSA-2048 within 24 hours. Although this event is still a long way off, enterprises should start thinking about a migration to post-quantum cryptography today. This applies in particular to companies that must guarantee the confidentiality of data for long time frames, because attackers can simply store encrypted data today and wait until quantum computers become available to break encryption. 
+
+Companies should start out by building a cryptographic inventory to identify systems with quantum-vulnerable components. From there, external dependencies throughout their supply chain should be addressed with technology vendors, including requirements in the procurement process and developing migration roadmaps for products and services. At the same time, custom systems developed in-house should be screened for vulnerable algorithms. Establishing cryptographic agility will not only ease migration to post quantum cryptography, but also benefit the current security architecture in case of emerging attacks against classic cryptographic schemes. In general, limiting exposure of encrypted data through network fragmentation and zero-trust architectures, may lower the risk of store now, decrypt later attacks. 
+
+Quantum computers and post quantum cryptography are highly dynamic fields in their early stages. Consequently, the journey to post-quantum readiness is not a one-off project but requires longterm threat monitoring, risk assessment and evolution of IT systems.
+
+\section*{About the Authors}
+
+Dr. Martin Burkhart obtained a MSc in Computer Science in 2003 and completed a PhD in Network Security at ETH Zurich in 2011. He has held the position of Head of Product Management for Airlock at Ergon Informatik AG. Currently, he works as a Scientific Project Manager at the Cyber-Defence Campus.
+\\
+\\
+Dr. Bernhard Tellenbach earned a MSc in Electrical Engineering and Information Technology from ETH Zurich in 2005 and completed his PhD in 2012, also at ETH Zurich. He previously worked as a Senior IT Security Consultant at Consecom AG and as a Professor for IT security at ZHAW (Zurich University of Applied Sciences). Currently, he is the President of Swiss Cyber Storm and Head of Cybersecurity at the Cyber-Defence Campus.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystylePQCDefence{unsrt}
+\bibliographyPQCDefence{2_Quantum_Communication/PQC_Defence/myChapter_ref}
+
+%% to cite use: ~\cite{}

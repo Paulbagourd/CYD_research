@@ -1,0 +1,184 @@
+# === OpenAlex → Abstracts → KeyBERT keywords ===
+# pip install -q keybert sentence-transformers pandas requests tqdm
+
+import os, re, time, math, json, csv, sys, random
+import requests
+import pandas as pd
+from tqdm import tqdm
+from concurrent.futures import ThreadPoolExecutor
+from keybert import KeyBERT
+
+# ---------- CONFIG ----------
+INPUT_CSV         = "dated_quantum_computing_subtree_papers.csv"   # Thibaut’s file
+ID_COLS_TRY       = ["paper_id", "openalex_id", "openalex_url"]  # auto-detect
+MAX_WORKERS       = 4                    # Number of parallel threads for fetching
+USE_SAMPLE        = True                 # Set to True to use the sample size below, False to run on the full dataset
+SAMPLE_SIZE       = 200                  # The number of records to sample if USE_SAMPLE is True
+TOP_N             = 20
+NGRAM_RANGE       = (1, 3)
+USE_MMR           = True
+MMR_DIVERSITY     = 0.6
+STOP_WORDS        = "english"
+MAILTO            = "paul.bagourd.ar@gmail.com"  # set yours (helps OpenAlex & rate limits)
+OUT_WIDE          = "openalex_keywords_wide.csv"   # one row per work
+OUT_LONG          = "openalex_keywords_long.csv"   # one row per (work, keyword)
+MODEL_NAME        = "sentence-transformers/allenai-specter"
+
+# ---------- UTIL ----------
+def pick_id_col(df):
+    for c in ID_COLS_TRY:
+        if c in df.columns:
+            return c
+    for c in df.columns:
+        if df[c].astype(str).str.contains(r"(https://openalex\.org/)?W\d+").any():
+            return c
+    raise ValueError("No OpenAlex ID/URL column found. Add a column like 'paper_id' with W… or a full https://openalex.org/W… URL.")
+
+def to_work_id(s):
+    s = str(s).strip()
+    if not s:
+        return None
+    m = re.search(r"(W\d+)", s)
+    return m.group(1) if m else None
+
+def fetch_work(work_id, max_retries=3, base_delay=1.0):
+    url = f"https://api.openalex.org/works/{work_id}"
+    params = {"mailto": MAILTO}
+    for attempt in range(max_retries):
+        try:
+            r = requests.get(url, params=params, timeout=30)
+            if r.status_code == 429:
+                delay = base_delay * (2 ** attempt) + random.uniform(0, 1)
+                # print(f"Rate limit hit for {work_id}. Retrying in {delay:.2f}s...")
+                time.sleep(delay)
+                continue
+            r.raise_for_status()
+            return r.json()
+        except requests.exceptions.RequestException as e:
+            if attempt < max_retries - 1:
+                delay = base_delay * (2 ** attempt)
+                time.sleep(delay)
+            else:
+                # print(f"Failed to fetch {work_id} after multiple retries: {e}")
+                return {"id": work_id, "error": str(e)}
+    return {"id": work_id, "error": "Failed after multiple 429 retries."}
+
+def decode_abstract(abstract_inverted_index):
+    if not abstract_inverted_index:
+        return ""
+    max_pos = -1
+    for positions in abstract_inverted_index.values():
+        if positions:
+            max_pos = max(max_pos, max(positions))
+    if max_pos < 0:
+        return ""
+    arr = [None]*(max_pos+1)
+    for token, positions in abstract_inverted_index.items():
+        for p in positions:
+            arr[p] = token
+    return " ".join([t for t in arr if t is not None])
+
+def fallback_text(work):
+    title = work.get("title") or ""
+    concept_names = " ".join([c.get("display_name","") for c in work.get("concepts", [])])
+    return (title + " " + concept_names).strip()
+
+def main():
+    # ---------- LOAD INPUT ----------
+    print("Loading input file...")
+    df_ids = pd.read_csv(INPUT_CSV)
+    id_col = pick_id_col(df_ids)
+    df_ids["_work_id"] = df_ids[id_col].map(to_work_id)
+    df_ids = df_ids.dropna(subset=["_work_id"]).drop_duplicates(subset=["_work_id"]).reset_index(drop=True)
+    print(f"Found {len(df_ids)} unique work IDs.")
+
+    # ---------- SAMPLE (if requested) ----------
+    if USE_SAMPLE and SAMPLE_SIZE and SAMPLE_SIZE > 0:
+        if SAMPLE_SIZE < len(df_ids):
+            print(f"Sampling {SAMPLE_SIZE} works...")
+            df_ids = df_ids.sample(n=SAMPLE_SIZE, random_state=42)
+        else:
+            print("Sample size is larger than the dataset, using the full dataset.")
+
+    # ---------- FETCH WORKS (MULTI-THREADED) ----------
+    work_ids = df_ids["_work_id"].tolist()
+    works = []
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        results = list(tqdm(executor.map(fetch_work, work_ids), total=len(work_ids), desc="Fetching works"))
+    
+    works = results
+
+    # ---------- PREPARE FOR KEYBERT (BATCH) ----------
+    rows_wide = []
+    rows_long = []
+    valid_works = []
+    texts_to_process = []
+    for work in works:
+        if work is None or "error" in work or "id" not in work:
+            rows_wide.append({
+                "work_id": work.get("id") if work else None, 
+                "status": f"ERROR:{work.get('error', 'Empty response') if work else 'None returned'}",
+                "title": None, "year": None, "cited_by_count": None,
+                "abstract_len": 0, "keywords": ""
+            })
+            continue
+        
+        valid_works.append(work)
+        text = decode_abstract(work.get("abstract_inverted_index"))
+        if not text:
+            text = fallback_text(work)
+        texts_to_process.append(text)
+
+    # ---------- EXTRACT KEYWORDS (BATCH) ----------
+    if texts_to_process:
+        print("Loading KeyBERT model...")
+        kw_model = KeyBERT(model=MODEL_NAME)
+        print(f"Extracting keywords from {len(texts_to_process)} documents in a batch...")
+        try:
+            batch_keywords = kw_model.extract_keywords(
+                texts_to_process,
+                keyphrase_ngram_range=NGRAM_RANGE,
+                stop_words=STOP_WORDS,
+                top_n=TOP_N,
+                use_mmr=USE_MMR,
+                diversity=MMR_DIVERSITY
+            )
+        except Exception as e:
+            print(f"KeyBERT batch processing failed: {e}")
+            batch_keywords = [[] for _ in valid_works]
+    else:
+        print("No valid works to process for keyword extraction.")
+        batch_keywords = []
+
+    # ---------- PROCESS RESULTS ----------
+    print("Processing and saving results...")
+    for i, work in enumerate(valid_works):
+        w = work.get("id").replace("https://openalex.org/", "")
+        title = work.get("title")
+        year  = work.get("publication_year")
+        cits  = work.get("cited_by_count")
+        abstract_len = len(texts_to_process[i].split()) if i < len(texts_to_process) else 0
+        kw = batch_keywords[i] if i < len(batch_keywords) else []
+
+        # Filter out keywords with repeated words
+        kw = [k_tuple for k_tuple in kw if len(k_tuple[0].lower().split()) == len(set(k_tuple[0].lower().split()))]
+
+        kw_pack = ";".join([f"{k}|{round(s,6)}" for k,s in kw])
+        rows_wide.append({
+            "work_id": w, "status": "OK", "title": title, "year": year,
+            "cited_by_count": cits, "abstract_len": abstract_len, "keywords": kw_pack
+        })
+
+        for rank, (k, s) in enumerate(kw, start=1):
+            rows_long.append({
+                "work_id": w, "rank": rank, "keyword": k, "score": float(s)
+            })
+
+    # ---------- WRITE OUTPUT ----------
+    pd.DataFrame(rows_wide).to_csv(OUT_WIDE, index=False)
+    pd.DataFrame(rows_long).to_csv(OUT_LONG, index=False)
+
+    print(f"Done. Wrote {len(rows_wide)} wide rows to {OUT_WIDE} and {len(rows_long)} long rows to {OUT_LONG}.")
+
+if __name__ == "__main__":
+    main()

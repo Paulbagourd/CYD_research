@@ -1,0 +1,10 @@
+The potential future development of quantum computers, which could
+threaten the security of current networks, underscores the importance of planning
+for the transition to quantum-safe solutions. One approach under consideration, and
+the focus of this article, is the development of Quantum Key Distribution (QKD)
+networks, which enable the secure distribution of secret keys between pairs of users
+within the network. At the foundation of a QKD network is a QKD link, which con-
+sists of a single optical connection between two QKD devices. This article explores
+the technology behind QKD links, introduces various models of QKD networks, and
+highlights real-world implementations being pursued by several countries world-
+wide.

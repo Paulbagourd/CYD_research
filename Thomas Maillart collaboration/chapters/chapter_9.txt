@@ -1,0 +1,166 @@
+9.1 Introduction
+The end of 2022 marked a monumental shift in technology and human capability,
+as ChatGPT and other large language models led to a “big bang” moment for
+AI. This transformative moment didn’t arise in isolation; it was the culmination
+of decades of advancements in computing hardware and algorithm development.
+These breakthroughs have enabled machines to quickly process vast amounts of
+data to learn, adapt, and make decisions like humans, with impacts in nearly every
+industry. Yet, there remain fundamentally difficult problems well suited for the unique
+capabilities of quantum computers.
+Despite their apparent differences, an intimate relationship is developing between
+AI and quantum computing. Realizing the benefits of quantum computers is difficult,
+and requires solution to a number of physics and engineering challenges. In the
+near term, the greatest challenge is noise, as quantum devices are susceptible to
+even the slightest environmental disturbances. Long term, development of quantum
+Mark Wolf
+NVIDIA Corp., Santa Clara, CA, USA, e-mail: mawolf@nvidia.com
+87
+88
+Mark Wolf
+processors becomes even more challenging as factors like speed and scalability also
+limit the ability to run highly impactful quantum applications.
+Just as breakthroughs in AI were enabled by decades of computing development,
+breakthroughs in quantum computing will stand on the shoulders of AI [1, 2].
+Following Section highlights a few examples where AI is already demonstrating
+great promise for addressing three of the most central aspects of quantum computing.
+For a comprehensive analysis of this topic, we direct readers to a recent review article
+detailing many more AI for quantum computing use cases [1].
+9.2 Analysis
+Generally speaking, three of the core aspects of quantum computing are: the proces-
+sor, quantum error correction, and algorithms. Each faces its own set of challenges.
+The processor needs to manipulate and measure the qubits with as little noise as pos-
+sible. Quantum error correction routines then need to quickly and repeatedly help
+ameliorate residual errors and ensure the computation avoids corruption. Finally,
+the utility of an algorithm depends on how efficiently it can run given the hardware
+constraints and error correction capabilities.
+To accomplish these goals, fast and reliable execution of many auxiliary tasks
+must happen in concert to overcome bottlenecks posed by the many physics and
+engineering limitations. Many of these tasks are themselves extremely complex and
+span a wide range of scientific disciplines from electrical engineering to applied
+mathematics. However, they do share the common need for abstract decision making
+that is fast and scalable, all quintessential traits of AI.
+The next three sections will briefly discuss how AI can benefit these core aspects
+of quantum computing.
+9.2.1 The Processor
+The goal of a quantum processor is to protect and manipulate qubits in such a way
+that quantum information can be processed without being corrupted by external
+noise sources. Devices with as little noise as possible are crucial for useful quantum
+computing.
+One of the ways device noise is minimized is by carefully ordering and tuning
+how the device components (e.g., lasers) interact with and control the qubits. These
+operations are collectively known as a control sequence. Determining the optimal
+control sequence for a device is challenging and requires consideration of many in-
+terconnected engineering systems and their constraints. As devices scale and include
+more components, determining the optimal control sequence becomes very difficult.
+AI is currently being explored as a tool for determining control sequences and
+maximizing device performance. One example is the work of Ares and coworkers,
+9 Enabling and Accelerating Quantum Computing with AI Supercomputing
+89
+which demonstrates how the large context windows and scalability of transformer
+models make them well suited for controlling complex quantum systems over other
+state of the are approaches [3].
+Quantum computing hardware also requires calibration, which involves many
+iterations of measurements and adjustments before a quantum device can be used.
+AI can help automate calibration procedures, so they are quicker and more reliable.
+Recent work has demonstrated how AI techniques like reinforcement learning can
+can be used to reduce the number of costly experimental repetitions to re-calibrate a
+quantum device [4].
+AI can also help develop quantum computers and reveal patterns hidden in the
+complexities of the quantum mechanics governing the qubits. An example of this is
+work by Saffman and coworkers which realized up to a 56% reduction in single qubit
+readout errors on a neutral atom quantum processor by leveraging a convolutional
+neural network [5].
+9.2.2 Quantum Error Correction
+Even the best quantum processors will have error rates far too high for running
+practical quantum applications, without any corrective measures. Quantum error
+correction is a critical step towards ensuring errors can be detected and fixed before
+a quantum algorithm completes. This is usually accomplished by encoding logical
+qubits as many noisy physical qubits, and repeatedly performing a set of cleverly
+designed operations that allow errors to be decoded and fixed.
+Error correction schemes must be fast. Otherwise, information could be corrupted,
+and the effort moot, or the procedure works but is too slow for time sensitive
+applications. Practical error correction will require tight integration between the
+quantum device and a supercomputer so communication between the devices does
+not violate the strict time constraints [6].
+Developing good error correction codes is an extremely complex math problem.
+AI is being used to help discover new error correction techniques [7] and improve
+the most challenging parts of existing error correction codes like decoding which
+error occurred and how to fix it [8].
+One of the most noteworthy examples of using AI for quantum error correction is
+Google’s AlphaQubit [8]. AlphaQubit is a sophisticated transformer-based AI model
+for decoding surface code errors. It was trained on advanced noise models and re-
+fined using experimental data from Google’s superconducting quantum processor
+and outperformed state-of-the-art decoders. Though AlphaQubit provides great im-
+provements in decoding accuracy, challenges relating to speed and availability of
+training data remain for larger-scale applications.
+90
+Mark Wolf
+9.2.3 Quantum Algorithms
+A quantum algorithm prescribes a set of mathematical operations that inform how
+qubits are physically manipulated to solve problems. Quantum algorithms are rep-
+resented as circuits that depict the operations occurring on each qubit. The goal
+of algorithm design is leveraging the power of quantum mechanics within the con-
+strained resources of the hardware.
+Qubit count is probably the most colloquially discussed limitation, but there are
+other more nuanced considerations. Each step of an algorithm corresponds to some
+physical operations on the device that take time and provide an opportunity for noise
+to enter into the system. Therefore, algorithms need to be carefully designed to
+ensure they can fully realize the benefits of a quantum device, a task where AI has
+already proven helpful in a number of ways.
+There are multiple ways AI can be used to generally improve the performance
+of most algorithms. One example is quantum circuit synthesis[9]. Circuit synthesis
+involves finding ways to implement algorithms with compact circuits that require
+as few operations as possible. Recent work has utilized generative pre-trained trans-
+former models, the same model behind “ChatGPT”, to generate compact quantum
+circuits [10].
+Another example is quantum circuit compilation. The mathematical description
+of a quantum circuit needs to be translated into a set of physical operations that will
+manipulate the physical qubits. Each device is different, so AI can help automate
+compilation [11] to take into consideration factors like the device layout or the time
+and quality of each type of operation.
+One final example that connects quantum algorithms with the processor and error
+correction sections is scheduling. Accelerated quantum supercomputing will require
+many tasks running in concert on a multitude of different processors. Automation
+with AI can help manage how quantum algorithms and their auxiliary operational
+tasks are distributed [12, 13] across multiple QPUs, CPUs, and GPUs, such that
+noise, time, and other important requirements are met.
+9.2.4 Recommendations for National Investment in AI for Quantum
+AI for quantum is fundamental and will likely become a permanent fixture of practical
+accelerated quantum supercomputing. Different quantum hardware or end applica-
+tions might change the specifics of how AI is leveraged, but not its necessity in most
+cases. This fact has consequences for two regimes, one or both nations will likely
+encounter while building a robust quantum computing strategy: operating a quantum
+computer and developing quantum applications.
+Some nations are opting to host their own quantum devices to ensure ”digital
+sovereignty” [14]. This will require a sufficient HPC and accelerated computing
+infrastructure to support the AI and other tasks necessary to operate the devices.
+This can be a de-risking investment as many of the AI for quantum tasks can
+9 Enabling and Accelerating Quantum Computing with AI Supercomputing
+91
+be executed on processors that also support other AI applications already used
+in production today. However, certain time-sensitive tasks, such as quantum error
+correction, might require investment in hardware that is specialized and tightly
+integrated with the quantum device.
+Regardless of where the hardware is hosted, nations will need to develop hybrid
+applications that are optimized for accelerated quantum supercomputers. This sort of
+development will naturally be interdisciplinary as quantum experts, AI practitioners,
+and domain scientists will need to collaborate. Therefore, an open-source develop-
+ment platform that can be programmed with familiar languages and integrates well
+with other popular scientific computing tools is ideal. It should also allow code to
+be written once and run on any quantum computer without the developer needing to
+make changes. Finally, such a platform must also be highly performant with libraries
+optimized for a heterogeneous supercomputing infrastructure to ensure maximum
+utility for hybrid applications.
+9.3 Conclusion
+Quantum computing will be a powerful accelerator for supercomputers and could
+help solve some of the hardest problems in the world. AI is already proving to
+be a powerful enabler of quantum computing, addressing many of the barriers to
+practical quantum computing and serving as an invaluable research tool. As quantum
+computers evolve, AI will likely become a critical and permanent fixture of scalable
+accelerated quantum supercomputers.
+Given the massive national security risk posed by a potential “big bang” moment
+for quantum computing, it is crucial for policymakers to be prepared. Fortunately,
+from a risk management perspective, the research community is making it abun-
+dantly clear that investment in AI supercomputing does not come at the expense of
+quantum investment. Investment in AI supercomputing is an investment in quantum
+computing.

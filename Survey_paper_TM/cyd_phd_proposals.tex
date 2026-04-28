@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\title{CYD PhD Fellowship Research Pre-Proposals (Stage 1)}
+\author{Applicant: [Your Name]}
+\date{January 28, 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Context: From Qualitative Frameworks to Quantitative Monitoring}
+AI-driven cyber-defence and technology monitoring increasingly involve interactive systems, feedback effects, and heterogeneous data streams that cannot be adequately captured by static indicators or one-shot evaluations. Qualitative frameworks such as Complex Adaptive Systems (CAS) and evolutionary perspectives do not provide metrics per se; rather, they specify \emph{which latent dynamics matter} and therefore what must be measured.
+
+\subsubsection{From qualitative lenses to operational monitoring}
+Qualitative frameworks provide interpretive lenses for TM, especially when data are sparse or when the objective is governance-oriented diagnosis rather than pure prediction. However, in AI-driven cyber-defence and technology monitoring, the monitored object is increasingly an \emph{interactive} system operating in feedback with its environment (analysts, adversaries, institutions) and drawing on heterogeneous, time-varying evidence streams. In such settings, static dashboards and one-shot evaluations are structurally limited: they compress dynamics into a few end-point scores and can miss regime shifts, adaptation, and second-order effects.
+
+CAS framing makes this limitation explicit by treating science--innovation ecosystems as feedback systems: institutional incentives shape research agendas, outputs reshape collaborations and policy, and governance adapts in response. This implies that monitoring should be \emph{adaptive and closed-loop}---continuously updating indicators, hypotheses, and collection strategies as the system itself responds. Evolutionary perspectives further motivate this shift by emphasizing variation--selection--retention across levels (inventors, firms, programs), where path dependence and selection pressures determine which trajectories persist. The key point is that variables of interest (e.g., robustness, adaptation, selection pressure, coordination) are typically \emph{latent}: they are system-level properties that are not directly observed in any single data source.
+
+Recent ML-oriented work suggests that these qualitative constructs can now be operationalized. In controlled CAS simulations, supervised models can detect emergent regimes and transfer across perturbed conditions, providing a template for early-warning monitoring of system-level behaviors rather than retrospective reporting. In parallel, configurational information and related synergy measures quantify coordination in Triple Helix settings (technology--organization--geography) by measuring how joint structure reduces uncertainty beyond what each dimension explains alone. Together, these directions motivate a practical design principle for next-generation TM: use qualitative frameworks to define the \emph{right latent variables}, then design AI-enabled pipelines and benchmarks that estimate them from heterogeneous, time-dependent evidence.
+
+This logic directly aligns with CYD priorities on AI-based cyber-defence, benchmarking, CTI, and AI-powered monitoring of EDTs: qualitative CAS/evolutionary lenses specify \emph{what must be measured} in interactive defence and monitoring systems, while modern AI methods provide the means to \emph{measure it at scale} under realistic dynamics and data heterogeneity. \par
+
+\subsection{Motivation}
+
+AI-based cyber-defence systems are rapidly transitioning from research prototypes to operational components of security operations centers (SOCs). Large language models are now used for alert triage, incident summarization, threat intelligence correlation, and decision support, while automated pipelines increasingly assist or replace human analysts in time-critical settings. Despite this operational uptake, evaluation practices remain fragmented. Existing benchmarks are typically task-specific, rely on heterogeneous metrics, and evaluate models in isolation, ignoring the interactive and adversarial nature of real cyber-defence environments. As a result, reported performance often fails to reflect robustness under distribution shift, information leakage, or adversarial manipulation.
+
+This gap is particularly problematic in cyber-defence, where AI systems are embedded in adversarial loops: attackers adapt to deployed models, defenders adjust policies based on AI outputs, and analysts interact with systems through prompts, tools, and partial information. Conventional accuracy-based benchmarks or static test sets cannot capture these dynamics, nor do they provide principled guarantees about information gain versus information loss, robustness degradation, or failure modes under attack.
+
+Recent advances in information-theoretic evaluation offer a way forward. The Xent Games framework developed at XentLab formalizes the evaluation of interactive AI systems using signed cross-entropy as a unifying objective. Rather than scoring isolated outputs, tasks are defined as composable interaction games over model-generated traces, enabling rigorous measurement of robustness, stability, and information efficiency without reliance on auxiliary judge models or subjective preference signals. This proposal leverages this framework to bring theory-grounded, reproducible benchmarking into applied cyber-defence.
+
+By grounding evaluation in information-theoretic principles and explicitly modeling adversarial interaction, this project aims to bridge the gap between abstract LLM benchmarking and operational cyber-defence needs. The result is a unified evaluation methodology that can meaningfully compare AI-based defence systems across tasks, track their behavior under realistic attack scenarios, and support evidence-based deployment decisions within CYD and Swiss cyber-defence more broadly.
+
+\subsection{Motivation}
+
+Cyber-defence technology monitoring is no longer limited to papers, patents, and curated reports. Many of the earliest, most operationally relevant weak signals now appear in \emph{non-textual} channels: product demos, conference talks, lab footage, exercise recordings, vendor webinars, field videos, and audio streams where capabilities are shown before they are formally documented. These sources often contain the first visible evidence of integration, performance constraints, deployment contexts, and human–system interaction patterns—exactly the signals that matter for assessing whether an emerging technology is merely a research direction or is approaching operational readiness. Yet classic scientometric pipelines largely ignore this evidence because it is hard to parse, hard to align over time, and frequently sensitive.
+
+This creates a strategic blind spot for cyber-defence. Text-centric monitoring tends to detect emergence when concepts become publishable and citable; procurement and operational planning, however, depend on whether a capability is being \emph{demonstrated}, \emph{field-tested}, and \emph{integrated}—signals that are disproportionately multimodal. Moreover, multimodal monitoring in cyber contexts must handle strict constraints: recordings may contain identifiable individuals, facility layouts, screens, credentials, or other sensitive cues; naive ingestion can create unacceptable privacy and security risks, making many high-signal sources effectively unusable.
+
+Cavallaro’s research line in multimodal perception (vision + audio), scene understanding, and privacy-aware analysis provides a natural technical foundation to close this gap. The central idea of this proposal is to treat multimodal content not as an unstructured appendage to text analytics, but as a first-class monitoring stream that can be converted into structured, privacy-preserving evidence: entities, activities, interactions, and capability-relevant events extracted from video/audio, then fused with scholarly, patent, standards, and web signals. This enables monitoring systems to detect emerging cyber-defence technologies earlier, distinguish genuine capability from hype, and track how demonstrations evolve into deployable systems.
+
+Finally, the same multimodal stream is essential for TRL-style maturity estimation in cyber-defence. Readiness is not only about volume of publications; it is about repeated demonstrations, integration complexity, operational constraints, and robustness in realistic conditions. By combining text-based indicators with multimodal “proof-of-capability” signals, the project aims to build maturity and lifecycle measures that are both earlier and more decision-relevant—supporting CYD needs for early warning, prioritization, and procurement-aligned forecasting under privacy constraints.
+
+
+
+\newpage
+\section*{Proposal: Information-Theoretic Benchmarking of AI-based Cyber-Defence Systems}
+\textbf{Host Institution / CYD Campus:} EPFL -- CYD Campus (co-supervision)\\
+\textbf{Primary academic anchor:} XentLab (Clement Hongler)\\
+
+\subsection*{Motivation}
+AI-based defence systems (SOC assistants, CTI pipelines, automated response) are increasingly deployed, but evaluation remains fragmented: benchmarks are task-specific, metrics are heterogeneous, and adversarial interaction is rarely formalized. Xent Games (XentLab) provide an information-theoretic framework grounded in signed cross-entropy for evaluating interactive AI systems. This proposal brings those tools into applied cyber-defence to enable principled, reproducible evaluation under adversarial conditions.
+
+\subsection*{Objectives}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Information-theoretic benchmarking:} Define cross-task evaluation protocols for AI defence systems, focusing on robustness, information gain vs. leakage, and stability under distribution shift.
+    \item \textbf{LLM-based SOC evaluation:} Build reproducible tasks for LLM SOC assistants (alert triage, incident summarization, decision support) under prompt injection, deceptive inputs, and partial CTI.
+    \item \textbf{CTI as an interactive game:} Model CTI pipelines as multi-agent games (attacker--defender--analyst) to quantify information efficiency and automation trade-offs.
+\end{enumerate}
+
+\subsection*{Methodology}
+\begin{itemize}[leftmargin=*]
+    \item Formalize defence tasks as interaction games scored by signed cross-entropy.
+    \item Build controlled SOC-style benchmark suites with red-team generated inputs.
+    \item Evaluate robustness curves (performance vs. attack strength) rather than single scores.
+\end{itemize}
+
+\subsection*{Expected Impact}
+\begin{itemize}[leftmargin=*]
+    \item Unified, theory-grounded benchmarks for AI-based defence systems.
+    \item Operational decision support for selecting and deploying AI in Swiss cyber-defence.
+    \item Transfer of XentLab theory into reproducible SOC evaluation practice.
+\end{itemize}
+
+\subsection*{Opportunities for the CYD Priorities}
+Developpement of a framework specifically tied to the Swiss cyber environnement, interpretable benchmarks of agents and suitable decisions based on grounded and scalable set up.
+
+\vspace{1em}
+Mathematically, an AI agent is a policy that induces a probability distribution over interaction traces, and agent capability can be defined as the probability mass assigned to traces that satisfy a formally specified objective.
+Unlike many agent-based evaluation approaches, XentLab does not rely on auxiliary judge models or external preference signals, but instead derives objectives directly from the probabilistic structure of the evaluated model itself.
+“Given a formally specified task, how much probability mass does the model assign to traces that satisfy the objective?”
+Having justified confidence in AI systems requires assurances that they will perform as intended, including when interacting with humans and other systems. The TEVV of traditional legacy systems is not sufficient at providing these assurances.
+
+\newpage
+\section*{Proposal: AI-Powered Technology Monitoring and TRL Forecasting for Cyber-Defence}
+\textbf{Host Institution / CYD Campus:} EPFL -- CYD Campus (co-supervision)\\
+\textbf{Primary academic anchor:} Cavallaro IDIAP lab (Cavallaro-compatible monitoring line)\\
+
+\subsection*{Motivation}
+Cyber-defence technology monitoring increasingly depends on rich, non-textual signals (demos, videos, talks, lab footage, field recordings) that are not captured by classic scientometric pipelines. Cavallaro’s work on multimodal perception (vision + audio), scene understanding, and privacy-aware analysis provides the right technical core to extract weak signals from such sources while respecting operational constraints. This proposal builds a monitoring pipeline that fuses text-based evidence with multimodal perception to detect emerging EDTs, track maturity, and quantify lifecycle stage under privacy-preserving conditions.
+
+\subsection*{Objectives}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Multimodal weak-signal extraction:} Detect events, entities, and interactions from video/audio sources relevant to EDTs.
+    \item \textbf{Cross-modal monitoring graphs:} Fuse multimodal signals with text-based evidence (papers, patents, standards) into temporal knowledge graphs.
+    \item \textbf{TRL-style maturity estimation:} Define lifecycle indicators that combine scientific, industrial, and demonstration signals.
+\end{enumerate}
+
+\subsection*{Methodology}
+\begin{itemize}[leftmargin=*]
+    \item Apply multimodal perception models (vision + audio) to extract entities, activities, and scene dynamics from demos and recordings.
+    \item Build privacy-aware pipelines that reduce exposure of personal or sensitive content while preserving monitoring utility.
+    \item Integrate multimodal and text signals in temporal graphs to track convergence, diffusion, and readiness.
+\end{itemize}
+
+\subsection*{Expected Impact}
+\begin{itemize}[leftmargin=*]
+    \item Early warning indicators that include non-textual evidence of emerging EDTs.
+    \item Data-driven maturity metrics that support adoption, regulation, and procurement.
+    \item A monitoring framework aligned with CYD operational needs and privacy constraints.
+\end{itemize}
+
+\subsection*{Fit with CYD Priorities}
+Cyber defence technology monitoring; AI-powered monitoring and forecasting of EDTs; scientometrics-based analytics; metrics and methodologies for lifecycle and TRL quantification.
+
+\vspace{1em}
+
+\section*{Research Plan (Template for Proposal B)}
+\textit{RESEARCH PLAN - START PAGE COUNT}
+
+\subsection*{1. Research Goals}
+Today's recent progress in language modelling brought a precious tool for technology monitoring methods. A lot of new paradigms emerged using and combining several LLMs architectures or variants, with the same objective of assessing different aspects of technological evolution. In fact, LLMs are very useful when it comes to translate a large variety of articles (that by asumption reflect the scientific forefront) into meaningful and quantifiable signals. However, textual information only carries a narrow aspect of technology evolution. Other aspects such as technology deployment, acceptance in a society, political decisions and economic impact are also essential to understand how technology evolve and are mostly mediated through multimodal media  (news, podcasts, etc).
+
+if langage modelling is relevant for studying scientific knowledge, it might be limited for other aspects of technology evolution such as technology deployment and acceptance in a society, political decisions and economic impact, since those signals are often multimodal  (news, podcasts, etc).
+\newline
+The research goals are to developp AI methods that leverages multimodal signals to build insightful indicators of technology evolution. 
+
+This project advances technology monitoring and early-warning by adding a visual sensing layer to current text-based pipelines. The central goal is to evaluate and validate visual AI methods that interpret diagrams, figures, and charts in scientific documents, and to test whether these signals reveal emerging design patterns and weak signals of innovation earlier than text alone. The work aligns with a multimodal perception agenda: fusing visual, audio, and textual cues to build robust, privacy-aware monitoring capabilities that translate raw sensory input into actionable intelligence for cyber-defence technology intelligence.
+
+\subsection*{2. Literature Review}
+Technology monitoring has relied primarily on textual scientometrics (keywords, abstracts, citations) and graph-based trend analysis. In parallel, visual understanding of scientific figures has advanced in document AI, with concrete benchmarks for chart/plot reasoning such as FigureQA (2017), FigureNet (2018), PlotQA (2019), and ChartQA (2022), covering visual question answering and value extraction from plots and charts. These methods show that visual artifacts contain signals about method variants, evaluation protocols, and emerging design patterns that do not always surface in text. However, visual evidence is rarely used as a monitoring signal in technology intelligence workflows. There is a research gap in (i) systematic capability mapping of visual AI methods for non-textual scientific content, (ii) robust evaluation protocols for weak-signal detection from visual artifacts, and (iii) multimodal fusion strategies that integrate visual evidence with textual and metadata signals under privacy and operational constraints.
+
+\subsection*{3. Research Plan}
+The project is structured in two work packages with clear milestones:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{WP1: Capability map for visual information interpretation.} Survey and benchmark visual AI methods for interpreting diagrams, figures, and charts. Produce a monitoring-oriented decision matrix that ranks methods by robustness to stylistic variation, ability to surface weak signals, and explainability of visual classifications. \textbf{Milestone:} WP1 report and ranked capability map.
+    \item \textbf{WP2: Pilot validation in a monitoring workflow.} Select one high-potential method from WP1 and deploy it in a pilot monitoring pipeline focused on multimodal AI technologies. Process figures and charts to extract weak signals, generate interpretable overlays (e.g., saliency/heat maps), and quantify added value versus text-only baselines. \textbf{Milestone:} validated results set, experimental report, and a publication-ready study.
+\end{itemize}
+
+\subsection*{4. Impact}
+The project expands technology monitoring beyond text by operationalizing visual evidence as a first-class signal, enabling earlier detection of emerging techniques and design shifts in cyber-defence technologies. In data science, it provides validated protocols for multimodal monitoring and explainable visual intelligence. For Swiss cyber-defence, it delivers an early-warning capability that can surface innovation trajectories from demos, figures, and technical reports while remaining aligned with privacy-aware perception principles.
+
+\textit{END PAGE COUNT}
+
+\section*{References}
+Samira Ebrahimi Kahou, Vincent Michalski, Adam Atkinson, Akos Kadar, Adam Trischler, and Yoshua Bengio. ``FigureQA: An Annotated Figure Dataset for Visual Reasoning.'' arXiv:1710.07300, 2017.
+
+Revanth Reddy, Rahul Ramesh, Ameet Deshpande, and Mitesh M. Khapra. ``FigureNet: A Deep Learning Model for Question-Answering on Scientific Plots.'' arXiv:1806.04655, 2018.
+
+Nitesh Methani, Pritha Ganguly, Mitesh M. Khapra, and Pratyush Kumar. ``PlotQA: Reasoning over Scientific Plots.'' arXiv:1909.00997, 2019.
+
+Ahmed Masry, Do Xuan Long, Jia Qing Tan, Shafiq Joty, and Enamul Hoque. ``ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning.'' Findings of ACL 2022.
+
+\end{document}

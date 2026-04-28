@@ -1,0 +1,183 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \documentclass[graybox]{svmult}
+% %
+% %% choose options for [] as required from the list
+% %% in the Reference Guide
+% %
+% \usepackage{mathptmx}       % selects Times Roman as basic font
+% \usepackage{helvet}         % selects Helvetica as sans-serif font
+% \usepackage{courier}        % selects Courier as typewriter font
+% \usepackage{type1cm}        % activate if the above 3 fonts are
+%                              % not available on your system
+% %
+% \usepackage{makeidx}         % allows index generation
+% \usepackage{graphicx}        % standard LaTeX graphics tool
+% %                             % when including figure files
+% \usepackage{multicol}        % used for the two-column index
+% \usepackage[bottom]{footmisc}% places footnotes at page bottom
+% \usepackage{csquotes} % easy quotation marks (\enquote{}}
+% \usepackage{tablefootnote} 
+% \usepackage{upgreek}
+% \usepackage{multirow}
+
+
+% %
+% %% see the list of further useful packages
+% %% in the Reference Guide
+% %
+% %\makeindex             % used for the subject index
+% %                       % please use the style svind.ist with
+% %                       % your makeindex program
+% %
+% %%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% \begin{document}
+
+\title{Trapped-Ion Quantum Computers}
+% Use \titlerunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+\author{Cornelius Hempel}
+% Use \authorrunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+
+% First Author
+\institute{{Cornelius Hempel} \at{ETH Zurich - PSI Quantum Computing Hub, Villigen, Switzerland}, \email{cornelius.hempel@psi.ch}}
+
+\maketitle
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Your text goes here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \begin{abstract} \newline
+% Trapped ion quantum devices are one of the leading candidate architectures to realizing a quantum computer.
+% \end{abstract}
+\begin{abstract}
+{The trapped-ion architecture was the first platform to demonstrate quantum gate operations in 1995 and continues to be a leading candidate for building a fault-tolerant quantum computer. This chapter provides a brief background on common performance metrics and nomenclature, summarizes the state of the art and places them in context within the larger pursuit of error-corrected quantum computers. Current research thrusts in academia and industry are referenced and an example roadmap is examined to show where platform is right now and where it might be headed on the road to realizing a scaled up device.}
+\end{abstract}
+
+\section{Introduction}
+The trapped-ion architecture was the first to demonstrate a physical quantum logic gate operation in 1995~\citeTrappedIon{Monroe:1995}. This milestone came shortly after the first practical blueprint~\citeTrappedIon{Cirac.1995} on how to build such a machine was written, bringing to life what until then had only been a theoretical concept. The linchpin for this development was the excitement surrounding Peter Shor's discovery of his namesake factoring algorithm~\citeTrappedIon{Shor.1994}, and all was made possible by the preceding decade of research on atomic clocks, providing the first ever access to individual quantum objects in the early 1980s. 
+To this day, the trapped-ion architecture continues to show the highest performance, with the lowest error rates among of all quantum computing architectures. However, it operates at slower speeds compared to other platforms and faces nontrivial technological challenges in the scaling-up of system size.
+
+Trapped-ion quantum computers store and manipulate information encoded in individual atoms. The devices remove an electron from each atom, turning them into charged particles known as ions that are trapped in a vacuum using electric fields. Which specific atomic element is chosen for this purpose is determined by its atomic structure, which in turn dictates which lasers and optical elements have to be used and what levels of performance these have to have. The most common choices to encode trapped-ion quantum bits are barium (Ba), calcium (Ca), or ytterbium (Yb). 
+
+Two of the ion's internal atomic energy levels can be used to encode a quantum bit (\textit{qubit}). As the quantum equivalent of a classical bit, which would only take values of 0 \textit{or} 1, a qubit can also allow for superpositions of 0 \textit{and} 1, as well as so-called non-classical correlations known as entanglement with other qubits. To manipulate the quantum state stored within laser (and/or microwave) pulses are used, which are generated by devices that in current-day machines are still located outside the ion trap. Information is retrieved using laser light, which projects the quantum state to classical one that can be read out easily: if the state is 1, the ion emits light when illuminated by the laser; if the state is 0, the ion remains dark. As in all quantum technologies, quantum superpositions (i.e., values between 0 and 1) are extracted from statistics after repeated runs of the same sequence of operations, yielding probabilities for the respective outcomes. 
+
+A unique feature of ion trap quantum computers is their tunable connectivity. Within a given trapped-ion processor region of a size of at most $\sim50$~qubits (i.e., the upper limit for practical reasons) the qubit interactions can be varied between next-neighbor-only and all-to-all, without any change to the hardware. This is possible because the connections between ion qubits are not physical in nature, but rather mediated through their joint motion inside the trapping potential (cf. Newton's cradle), which can be controlled using laser pulses directed at the ion(s). Directly connected to this feature is the ability to natively implement $n$-qubit gates where $n$ is larger than two, again without any hardware changes. This goes significantly beyond the standard paradigm in quantum computing, which holds that single- and two-qubit gates are sufficient for universal computation~\citeTrappedIon{divincenzoTwobitGatesAre1995}. As such, as of now, the practical utility of this feature for algorithms remains underexplored, albeit it is often used to great advantage in analog quantum simulations for scientific exploration run on trapped-ion systems, which already reach beyond what classical computers can access~\citeTrappedIon{daleyPracticalQuantumAdvantage2022}.
+
+\section{Analysis}
+
+\noindent\textbf{Qubits} in trapped-ions can be implemented in different ways using its internal energy levels. Here, the main distinction is between ground-state qubits, where the qubit levels are assigned to states within the lowest atomic energy level, and optical qubits, where a ground-state energy level is combined with a metastable energy level. Metastable states naturally decay (relax) back to the ground state after a certain time. Both encodings have their respective advantages for either storage or operations, and conversions between them are possible, even though not yet commonly used. The most significant difference in terms of qubit manipulation is that in trapped-ion optical qubits the energy splitting between the two qubit levels corresponds to optical frequencies, allowing a single laser beam to manipulate the qubit state of a given ion; for ground-state qubits either microwave frequencies, which cannot be well focused in space, or pairs of laser beams with slight frequency differences can be used for state manipulation. Some elements allow for a specific type of ground-state encoding referred to as hyperfine qubits. These are much less sensitive to external noise, allowing for exceptionally long qubit coherence. \newline
+
+\textbf{Physical qubit uniformity and reliability}: 
+As fundamental building blocks of matter, atoms and, by extension, ions, come at essentially zero cost, are all identical by nature, and can be replenished easily due to the practically infinite supply. This can be an advantage over human-made qubits in terms of reliability and yield, but it also takes away the freedom to design qubits and tailor their properties as desired. If all qubits are identical, concerns over increased cross-talk might arise. However, optical control through laser fields with the option to be combined with deliberate physical displacements of the ions in their trapping potential through shuttling, enables exceptionally low cross-talk between qubits.\newline
+
+\noindent\textbf{Logical qubits} are formed by the combination of multiple physical qubits with an algorithmic recipe called a quantum error correction (QEC) code. There are a large number of quantum error correction codes, which are characterized by the number of physical qubits required to encode a logical qubit and the codes susceptibility to errors, i.e., how many errors can occur before a failure can no longer be recovered. As quantum error correction encodes information across many physical qubits, connectivity between qubits (e.g., next-neighbor-only vs. all-to-all) determines which codes can efficiently and often effectively be implemented. The performance of a quantum error correction code is then determined by the overall time it takes to detect and correct an error, referred to as the cycle time, in contrast to the time bare physical qubits can usefully store quantum information. At an abstract level, this is captured by the logical error rate.
+
+The two most common types of quantum error correction codes today, the surface code~\citeTrappedIon{fowler_surface_2012} and the color code~\citeTrappedIon{bombin_topological_2006}, have been successfully demonstrated on the trapped-ion platform~\citeTrappedIon{Nigg.2014,2021.Egan}. Compared to surface codes,  color codes have more stringent requirements on the physical qubit error rate, i.e., a lower threshold that has to be reached for the code to actually help. However, they require fewer physical qubits and less measurement overhead, making color codes the current quantum error correction code of choice for trapped ions. Very recently, a new type of even more efficient quantum error correction code known as qLDPC has also been demonstrated for the first time~\citeTrappedIon{hong_entangling_2024}, which was made possible by the long-range connectivity available in the trapped-ion architecture. \newline
+
+\noindent \textbf{Coherence times} describe the effective time throughout which the quantum state stored in a qubit can be maintained to a useful degree. They are the fundamental limitation of all physical qubit architectures and are given in the form of two numbers, \textit{T$_1$} and \textit{T$_2$}, referring to the overall lifetime of the quantum state encoding the information, and the time it remains accessible for coherent manipulations, respectively. As trapped-ion qubits are well-isolated quantum systems in a vacuum, they exhibit exceptionally long coherence times (cf. Table ~\ref{tab:metrics} below), which makes them useful for many proof-of-concept experiments on qubits without quantum error correction. In fact, in ground-state qubits, T$_1$ can effectively be infinite; hyperfine ground-state qubits passively reach T$_2$ up to one minute. These coherence properties significantly reduce the resource demand when implementing quantum error correction codes, making them more efficient. %Eventually, a logical qubit should have an effectively infinite coherence time, which requires the quantum error correction cycle time to be much shorter than the physical qubit coherence time(s).
+\newline
+
+\noindent\textbf{Fidelity} quantifies the error rates, more specifically \textit{one minus the error rate} in percent. There are three important measures: (1) the single qubit gate fidelity, which describes how well each qubit can be manipulated on its own, (2) the two-qubit gate fidelity, which describes how well two qubits can interact with one another to create entanglement - the key ingredient of quantum computing - and (3) the read-out fidelity, which describes how well the resulting state of a qubit can be retrieved. In all these metrics, trapped-ion systems perform best, yet there is always a trade-off between the speed of any of these operations and their fidelity. Quoted numbers in the literature or commercial marketing material often tend to give best-case results in small systems, making reliable and holistic benchmarking an important and constantly evolving research area agnostic to the actual choice of quantum computing hardware. \newline
+
+\noindent\textbf{Clock rates} are usually stated based on the duration (or speed) of quantum gate operations, excluding initialization and read-out. Gate operations are slower with trapped-ions than in other architectures because of the strong isolation from their environment. However, there are proof-of-concept experiments that demonstrate faster gate speeds\footnote{Typical two-qubit quantum gate operations take 10-100~$\upmu$s corresponding to a clock rate of 10-100~kHz. However, two-qubit gates with 1.6~$\upmu$s~\citeTrappedIon{Schaefer:2018} and even 200~ps~\citeTrappedIon{Wong-Campos.2017} ($\sim 5$~GHz) have been demonstrated.} can be achieved. Eventually, however, the actual clock speed of a \textit{useful} quantum computer will be entirely determined by the cycle time of the quantum error correction algorithm it runs to maintain a given target error rate or logical qubit fidelity. The execution speed of this added algorithmic layer incorporates the interplay of the above base physical error rates, the code-required number of qubits and measurements per cycle, and the speed of classical electronics generating suitable feedback.\newline
+
+\noindent\textbf{Scaling up to larger system sizes}, while maintaining performance, is a challenging task for any quantum computing architecture. For trapped-ion quantum computers, there are two well established paths for scaling. The first is the quantum charge coupled device (QCCD) architecture~\citeTrappedIon{Kielpinski.2002}, where ions are trapped above the surface of a small microchip in small groups and are moved by electrical signals between designated memory and processing zones. The second approach is based on fiber-optically linked sets of fixed modules with a small number of trapped ions in each~\citeTrappedIon{Monroe.2014}. Here, the modules do not necessarily have to be chip-based, simplifying trap design but introducing the additional challenge of requiring lossy optical links. Each of these approaches is pursued both on the academic and commercial side, and it is unclear which one ultimately scales faster and exhibits lower overhead under reliable error correction.\newline
+
+% \begin{table}
+%     \caption{Summary table of performance metrics of trapped ion systems. Best case and typical values are given where ranges reflect trade-offs between operation speed and fidelity. QEC stands for quantum error correction}    \label{tab:metrics}
+%     \centering
+%     \renewcommand{\arraystretch}{1.1} % Increase row padding
+%     \begin{tabular}{l|c|c}
+%     \hline
+%        Metric & Values & Comment \\       \hline 
+%        \hline
+%        T1 coherence time  & {\begin{tabular}[c]{@{}c@{}}optical: 1~s (Ca), 25~s(Ba) \\ ground-state: infinite\end{tabular}} &\begin{tabular}[d]{@{}c@{}} depending on the encoding \\ and element chosen\end{tabular}\\       \hline
+%        T2 phase coherence time & {\begin{tabular}[c]{@{}c@{}}optical: 100-500 ms  \\ ground-state: 50 s (Ca) \end{tabular}} &{\begin{tabular}[c]{@{}c@{}} values for passive memory; $>1$ hour \\ possible with active stabilization\end{tabular}}  \\      \hline
+%         Single qubit gate fidelity (time) & 99.9999\% (1-12 $\upmu$s) & 99.99\% in commercial systems   \\ \hline
+%         Two qubit gate fidelity (time) & 99.94\% (30-100 $\upmu$s) & 99.9\% in commercial systems  \\ \hline
+%         Number of ion qubits per device & up to 56 & 100s can be stored but not operated\\ \hline
+%         QEC scaling demonstrated & yes & for a range of QEC codes\\ \hline
+%         Real-time QEC with feedback  & yes & the only platform to date\\
+%         \hline
+%         \hline
+% \end{tabular}
+% \end{table}
+
+\begin{table}
+\centering
+\renewcommand{\arraystretch}{1.5}
+\caption{Summary table of performance metrics of trapped ion systems. Best case and typical values are given where ranges reflect trade-offs between operation speed and fidelity. QEC stands for quantum error correction.}
+\label{tab:metrics}
+\fontsize{9}{11}\selectfont
+\begin{tabular}{|p{0.36\textwidth}|p{0.31\textwidth}|p{0.33\textwidth}|}
+\hline
+\textbf{Metric} & \textbf{Values} & \textbf{Comment} \\
+\hline
+T$_1$ coherence time & Optical: 1~s (Ca), 25~s (Ba); Ground-state: infinite & Depending on the encoding and element chosen \\
+\hline
+T$_2$ phase coherence time & Optical: 100-500~ms; Ground-state: 50~s (Ca) & Values for passive memory; $>1$ hour possible with active stabilization \\
+\hline
+Single qubit gate fidelity (time) & 99.9999\% (1-12~\textmu s) & 99.99\% in commercial systems \\
+\hline
+Two qubit gate fidelity (time) & 99.94\% (30-100~\textmu s) & 99.9\% in commercial systems \\
+\hline
+Number of ion qubits per device & Up to 56 & 100s can be stored but not operated \\
+\hline
+QEC scaling demonstrated & Yes & For a range of QEC codes \\
+\hline
+Real-time QEC with feedback & Yes & The only platform to date \\
+\hline
+\end{tabular}
+\end{table}
+
+
+
+\subsection{Maturity}
+With their 40-year history rooted in research on atomic clocks, trapped ions are one of the best-understood and well-characterized systems for the implementation of qubits. Their use as quantum computers in small-scale processors~\citeTrappedIon{Schindler.2013t2f,Debnath.2016} as well as scaling approaches~\citeTrappedIon{Kielpinski.2002,Monroe.2014} have been established for more than a decade. 
+Single- and two-qubit gate times have remained in the range of single to tens of microseconds, and, while proof-of-concept experiments demonstrated that nanosecond~\citeTrappedIon{Schaefer:2018} and even picosecond~\citeTrappedIon{Wong-Campos.2017} speeds can be realized in principle, there is currently little research on increasing gate speeds. Similarly, current system sizes available for universal quantum computing reach up to $\sim 56$ fully connected qubits~\citeTrappedIon{DeCross:2024}. This size, combined with all-to-all connectivity, is sufficient to carry out extensive error correction studies that reached significantly below breakeven (i.e., logical qubit error rate $<$ physical qubit error rate)~\citeTrappedIon{daSilva:2024}, proof-of-concept algorithms on logical qubits~\citeTrappedIon{Mayer.2024}, and implement meaningful scientific (analog) quantum simulation experiments without error correction.
+
+Trapped-ion systems first demonstrated quantum error correction more than a decade ago~\citeTrappedIon{Schindler.2011, Nigg.2014} in the academic context, and cutting-edge research continues today~\citeTrappedIon{2021.Egan, Erhard.2021,Postler.2022} largely driven by US intelligence and defence research agencies (most prominently IARPA). The recent establishment of commercial efforts with large teams of engineers and significant capital expenditure allowed the platform to demonstrate the next milestone: real-time error correction~\citeTrappedIon{Ryan-Anderson:2021}, which did not break even (i.e., logical fidelity $<$ physical fidelity), but was the first demonstration of actually closing the quantum error correction feedback loop on any platform. This is in stark contrast to the prevailing quantum error correction experiments reported in the literature and press - across all architectures, both commercial and academic - where data is recorded and corrections are applied only in post-processing by removing erroneous data. Although this approach already allows one to reach significantly beyond break-even, real-time feedback will be a definitive requirement when performing calculations at scale.
+
+Due to the complexity of the enabling technology that is required to run trapped-ion quantum computers\footnote{Lasers and other advanced optical systems, ultra-high vacuum enclosures and many custom components, which are not readily available commercially}, their adoption is not as widespread in industry nor is the reporting on them. Nevertheless, significant and steady progress is being made and commercial providers such as AQT\footnote{Co-founders are luminaries in the field, including the author of the original blueprint from 1995.} in Austria, ionq\footnote{Venture capital funded, first startup to be publicly listed} and Quantinuum\footnote{Hardware built by Honeywell, which is also the main shareholder} in the US now offer cloud access to their systems either directly or through providers such as Microsoft's Azure or Amazon's Bracket. The differences between the three companies are in their approach to scaling and also in their business model. Quantinuum is pursuing the shuttling-based quantum CCD architecture, while ionq is focused on advancing optically linked modules instead. Both provide a full-stack offering and only complete machines, while the much smaller AQT also offers components for ion trap quantum computers in addition to developing their own devices. More recently, Infineon Technologies, best known for its semiconductor business, is positioning itself as a supplier for ion trap chips. This growing commercial technology base already benefits the research sector and may further accelerate developments in industry. With several more trapped-ion hardware startups\footnote{Oxford Ionics, Universal Quantum, eleQtron, QUDORA, Quantum Art, ZuriQ...} having formed in recent years, one can expect accelerated progress and novel ideas fueled by increasing competition. 
+
+\subsection{Trends}
+Research in trapped-ion quantum computation has largely moved beyond work on improving qubits, gate fidelities, or speeds and follows three main lines: (1) a focus on hardware for scaling up system size, (2) investigations on quantum error correction codes and alternative qubit encoding schemes, and (3) exploring near-term utility for scientific research prior to error correction. In each area, both academic groups and commercial providers are active and complement each other.
+
+Hardware trends include research on the integration and miniaturization of optical components for laser light delivery and detection, the scaling to larger processors with surface ion trap chips in the QCCD approach, and investigations on replacing laser-based gate operations with microwave signals. 
+%Here, the greatest progress so far on the delivery of laser light through ion trap chips has been the demonstration of a high-fidelity two-qubit entangling gate operation in 2020~\cite{mehtaIntegratedOpticalMultiion2020}. The first scaled up 
+
+On the software side, various quantum error correction code families are being tested on high-performance trapped-ion quantum computers. Here, the ability to arbitrarily reconfigure qubit interactions - from all-to-all to next-neighbor only - provides a clear benefit, enabling the direct comparison of codes with significantly different connectivity requirements, without the need for new hardware. In 2024, superconducting qubits provided the strongest evidence yet that the theoretical assumption of error scaling with code size is correct~\citeTrappedIon{acharyaQuantumErrorCorrection2024}. With fewer physical qubits available on the platform, trapped-ion systems do not (yet) pursue size scaling but rather evaluate the impact of lower error rates on quantum error correction codes. 
+
+An example of an industry roadmap\footnote{the only one available in the trapped-ion area at the time of writing} is given in Fig. ~\ref{fig:roadmap}. It reflects the expectation that the base two-qubit quantum gate fidelity will likely not significantly improve over the coming years and shows that progress in the reliability of qubits has to come from quantum error correction and the development of logical qubits. In particular, there is still significant uncertainty in the eventual performance of quantum error correction, corresponding to a factor of $100{,}000$ in error rate. While this might seem problematic, it is actually a reflection of the tremendous progress made in the theory of quantum error correction over the past 3-4 years, which is bringing such vast improvements into the realm of possibility. 
+
+
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.36]{1_Quantum_Computing/Trapped_Ion/quantinuum-roadmap.png}
+    \caption{Roadmap of commercial provider Quantinuum, representative of the overall performance goals that are pursued by the trapped-ion field in general, as well as what can (optimistically) be expected over the comming years.}
+    \label{fig:roadmap}
+\end{figure}
+
+In parallel to these efforts to scale, much of the research on trapped ions today focuses on proof-of-concept science cases with digital quantum computation prior to quantum error correction~\citeTrappedIon{Alexeev.2021} or analog quantum computation, which is generally captured under the term quantum simulation~\citeTrappedIon{Altman.2021}. These latter efforts are likely going to provide at least qualitative insights into currently computationally demanding or even intractable phenomena, yet will not provide the accuracy and resolution that can be expected from future quantum error correction-based systems. 
+
+
+
+\section{Conclusion}
+
+Trapped-Ion quantum computers remain at the forefront of the quest to build an error-corrected, fault-tolerant quantum computer. Although the systems have not yet reached the large qubit numbers found in other modalities, high fidelities, repeatability, and long-range all-to-all connectivity make up for this shortcoming at the current stage. At the same time, the complex technical infrastructure - mainly composed of optical components - required to scale the technology does have a broad range of other application areas both in quantum technologies (e.g., sensing) but also outside. The drive towards miniaturization and integration of components does provide benefits for other applications where visible light is used, such as fluorescence microscopy and metrology. Overall, the technological hurdles on the way to a large-scale quantum computer have been identified and are being worked on in both academia and industry, resulting in steady progress in the field.  
+
+\section*{About the Author}
+Cornelius Hempel leads the Ion Trap Quantum Computation group at the ETH Zürich-PSI Quantum Computing Hub. Prior to its founding in 2021, he was a Senior Research Fellow and Principal Investigator at the University of Sydney’s Quantum Control Laboratory. Cornelius obtained his PhD in Physics in the group of Prof. Rainer Blatt at the University of Innsbruck (Austria) in 2014 and previously obtained Masters and Diplom degrees at the University of Michigan (USA) and Martin Luther University Halle (Germany). 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyleTrappedIon{unsrt}
+\bibliographyTrappedIon{1_Quantum_Computing/Trapped_Ion/myChapter_ref}

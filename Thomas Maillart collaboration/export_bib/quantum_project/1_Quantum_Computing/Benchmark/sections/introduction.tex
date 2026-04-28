@@ -1,0 +1,74 @@
+\section{Introduction} \label{sec:intro}
+%Quantum computing is a nascent technology that may revolutionise digital information processing. For example, a programmable, fault-tolerant, large-scale quantum computer may deliver exponential speedup in many computational tasks of broad scientific and commercial value. 
+
+%The fundamental unit of a quantum computer is the qubit. Similarly to classical bits, its \mf{values at the end of the computation}{outcomes} can be only two, typically labelled with 0 and 1. \mf{During the computation}{Whereas} a classical bit can only be in either the 0 or the 1 \textit{state} \mf{whereas}{} a qubit state is specified by the likelihoods of being in or transitioning between the two outcomes, the \mf{probability}{} \textit{amplitudes} -- a phenomenon called \textit{superposition}. Moreover, these transitions follow the principles of \mf{quantum}{wave} mechanics and show \textit{interference} patterns%~\cite{Eibenberger2013}%
+%. As such, the state of a collection of qubits is defined by their amplitudes deterministically, while each outcome sequence of 0s and 1s, a \textit{bitstring}, can be observed probabilistically, following a distribution prescribed by the amplitudes via the Born rule. A quantum program can be implemented by a sequence of \textit{gates} operating on the qubits -- the gate-based model is the most widespread universal quantum computing blueprint. Depending on the quantum state, the bitstring probability distribution may not be sampled efficiently if emulated with a classical computer: this is an instance of \textit{quantum computational supremacy}, demonstrated by a quantum computer prototype in 2019~\cite{Arute2019}. The word supremacy stresses the ability to efficiently solve problems that would otherwise take classical computers more than the computational power available in the visible universe~\cite{Harrow2017} and is attained by \mf{utilising additional quantum mechanical}{harnessing} resources such as \textit{entanglement} and, which quantum computers can exploit natively.
+
+The envisaged transformative impact of quantum computers is due to their capability of surpassing classical computers' performance at \textit{useful} tasks. Within a wide body of scientific literature, many problems were identified that can be solved more efficiently with quantum algorithms~\cite{Dalzell2023}. Cryptanalysis is one of the most \mf{established}{discussed} topics, as Shor's algorithm~\cite{Shor1997} may compromise well-known public-key security protocols due to its \mf{theoretically proven}{expected} exponential speedup. \mf{The simulation of quantum mechanical physical systems with quantum hardware}{Quantum simulation, both analogue and digital,} is a natural application with an exponential reduction in memory usage and potential exponential speedups~\cite{Daley2022}. Fundamental linear algebra may benefit from exponential speed-ups too, for some problems~\cite{Harrow2009}, with downstream benefits affecting machine learning training and partial differential equation solving, for instance. Unstructured optimisation and Monte Carlo estimation -- used in many computational and industrial modelling domains -- may benefit from polynomial speed-ups thanks to Grover's algorithm~\cite{Grover1996} and its derivative Amplitude Estimation~\cite{Brassard2002}.  The bourgeoning field of variational hybrid quantum-classical algorithms~\cite{Cerezo2021} allowed scientists and industry practitioners to use near-term quantum computers in many fields such as machine learning~\cite{Benedetti2019}, optimisation~\cite{Farhi2014} and chemistry~\cite{Peruzzo2014}; however, the potential advantages are heuristic and require case-by-case analysis.
+
+% \begin{itemize}
+%     \item cryptanalysis
+%     \item digital and analog quantum simulation: ground state determination, excited state, active chemical space
+%     \item optimisation: semidefinite programming, combinatorial heuristics, Grover search of black box databases
+%     \item machine learning: supervised, unsupervised (generative), reinforcement
+%     \item digital classical simulation: pde solvers, Monte Carlo estimation
+% \end{itemize}
+
+Available quantum computers are limited in size and \mf{are}{} plagued by \mf{errors}{intrinsic noise} due to spurious qubit interactions and \mf{approximate}{limited precision in} qubit control~\cite{Preskill2018}. Moreover, each of the many experimental approaches to building qubits, i.e. a \textit{modality}, shows unique characteristics due to differences in the \mf{underlying}{fundamental} physics. 
+
+The \mf{best-know}{most important} quantum computing modalities are\mf{:}{} \textit{superconducting} circuits comprising of microfabricated Josephson junctions, where the circuit degrees of freedom\mf{}{, such as charge, capacitance, and inductance,} can be engineered to realise qubits of various flavours, such as transmons (charge-phase) and fluxoniums (flux-phase)~\cite{Krantz2019}; \textit{trapped ions} \mf{}{in quantum coupled-charge devices}~\cite{Kielpinski2002} using \mf{internal electronic states}{the hyperfine orbital levels of the additional electron}; \textit{neutral atoms} in optical \mf{lattices}{arrays}, where the hyperfine electronic \mf{states}{orbitals}, nuclear spin\mf{and}{, or} Rydberg states can be exploited; \textit{photonics} systems utilising frequency \mf{or}{and} polarisation of individual photons; \textit{silicon spins} from \mf{engineered nanostructures}{nanostructures engineered to either hosting particles or embedding defects that add a spin degree of freedom}. 
+
+Consequently, defining, quantifying, and discussing the performance of existing devices becomes \mf{}{a natural endeavour and is} paramount to improving future hardware generations and progressing rapidly towards useful quantum advantage.
+
+% [Turn the following list into a few phrases, useful to have as it will set the scene for the "maturity section", where I may draw conclusions and condense a few takeaway messages in a table]
+% \begin{itemize}
+%     \item Ions
+%     \begin{itemize}
+%         \item  Quantinuum, IonQ, Universal Quantum, Oxford Ionics, Alpine Quantum Technologies, PlanQC
+%     \end{itemize}
+
+%     \item Neutral Atoms
+%     \begin{itemize}
+%         \item Atom computing
+%         \item QuEra?
+%         \item Pasqal
+%     \end{itemize}
+
+%     \item Superconducting: many "generations" already
+%     \begin{itemize}
+%         \item Transmon (IBM, Rigetti, IQM, Google Quantum AI)
+%         \item Fluxonium (Atlantic Quantum?)
+%         \item OQC
+%         \item QmWare
+%         \item Nord Quantique?
+%         \item Intel
+%         \item (Microsoft?)
+%     \end{itemize}
+
+%     \item Silicon Spins
+%     \begin{itemize}
+%         \item Quantum Motion
+%         \item Diraq
+%         \item Photonic
+%         \item (Intel?)
+%         \item Silicon Quantum Computing
+%     \end{itemize}
+
+%     \item Resonant Cavity Modes - bosonic qubits
+%     \begin{itemize}
+%         \item Amazon AWS
+%         \item Alice and Bob
+%     \end{itemize}
+
+%     \item Photonic
+%     \begin{itemize}
+%         \item PsiQuantum, Xanadu, Quandela, Orca Computing, NuQuantum
+%     \end{itemize}
+
+%     \item Topological
+%     \begin{itemize}
+%         \item Diamond Nitrogen Vacancies (Microsoft, Quantum Brilliance)
+%         \item Non abelions
+%     \end{itemize}
+        
+% \end{itemize}

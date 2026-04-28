@@ -1,0 +1,203 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \documentclass[graybox]{svmult}
+% %
+% %% choose options for [] as required from the list
+% %% in the Reference Guide
+% %
+% \usepackage{mathptmx}       % selects Times Roman as basic font
+% \usepackage{helvet}         % selects Helvetica as sans-serif font
+% \usepackage{courier}        % selects Courier as typewriter font
+% \usepackage{type1cm}        % activate if the above 3 fonts are
+%                              % not available on your system
+% %
+% \usepackage{makeidx}         % allows index generation
+% \usepackage{graphicx}        % standard LaTeX graphics tool
+% %                             % when including figure files
+% \usepackage{multicol}        % used for the two-column index
+% \usepackage[bottom]{footmisc}% places footnotes at page bottom
+% \usepackage{hyperref}
+
+% %% For standalone
+% %\makeatletter
+% %\def\@chapapp{} % Removes the word "Chapter"
+% %\renewcommand\thechapter{} % Removes chapter numbering
+% %\makeatother
+
+% %\makeatletter
+% %\renewcommand\thesection{\arabic{section}} % Sections: 1, 2, 3...
+% %\renewcommand\thesubsection{\thesection.\arabic{subsection}} % Subsections: 1.1, 1.2...
+% %\makeatother
+% %\setcounter{section}{0} % Ensures numbering starts from 1
+% %\setcounter{chapter}{0} % Reset chapter counter
+% %\setcounter{section}{0} % Reset section counter
+
+
+% %
+% %% see the list of further useful packages
+% %% in the Reference Guide
+% %
+% %\makeindex             % used for the subject index
+% %                       % please use the style svind.ist with
+% %                       % your makeindex program
+% %
+% %%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% \begin{document}
+
+%\title{Threats Posed by Quantum Computers to State-of-the-Art Encryption Schemes}
+\title{Quantum Threats}
+% Use \titlerunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+\author{Rajiv Krishnakumar}
+% Use \authorrunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+
+% First Author
+\institute{{Rajiv Krishnakumar} \at{QuantumBasel, Arlesheim, Switzerland \\ Center for Quantum Computing and Quantum Coherence (QC2) - University of Basel, Basel, Switzerland}, \email{rajiv.krishnakumar@quantumbasel.com}}
+\maketitle
+\label{label}
+
+% Remove Chapter influence and fix section numbering
+%\makeatletter
+%\def\@chapapp{} % Removes "Chapter"
+%\renewcommand\thechapter{} % Removes chapter numbering
+%\renewcommand\thesection{\arabic{section}} % Sections: 1, 2, 3...
+%\renewcommand\thesubsection{\thesection.\arabic{subsection}} % Subsections: 1.1, 1.2...
+%\@addtoreset{section}{chapter} % Fix section resets
+%\makeatother
+
+% Enable numbering up to subsections
+%\setcounter{secnumdepth}{2} 
+
+% Reset counters to ensure numbering starts cleanly
+%\setcounter{chapter}{0}
+%\setcounter{section}{0}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Your text goes here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+{With the recent advancements in quantum computing, there is a threat that today's widely used digital encryption schemes will become vulnerable to cryptography-breaking quantum algorithms. In particular, today's most widely used asymmetric encryption schemes will be the most vulnerable. On the other hand it is likely that symmetric encryption and hashing schemes will remain robust even with the advent of powerful quantum computers of the future. In addition, today's quantum computers are not powerful enough to implement the asymmetric cryptography-breaking algorithms; however as quantum computers become more powerful and  more research is put into these quantum algorithms, it is only a matter of years before the most widely used asymmetric encryption schemes of today are no longer secure. Therefore, a global effort being led by the \textit{National Institute of Standards and Technology} (NIST) is underway to tackle this issue. As long as these efforts continue to progress at the current pace %and Switzerland plays its part in it,
+the potential adverse effects of these cryptography-breaking quantum algorithms are likely to be largely mitigated.}
+\end{abstract}
+
+\section{Introduction}
+This chapter discusses how quantum computers are on the path to breaking many widely used systems of encryption that exist today and the current state of how this threat is being tackled. However, before delving into the various encryption-breaking algorithms, it is important to establish the basics of the different types of encryption schemes as well as the expected evolution of quantum computers in the near term such that one is aware of exactly which kinds of encryption schemes are at risk and the expected timeline for them to be broken.
+
+\section{Common Types of Encryption}
+Encryption is the act of taking some information, whether it is physical or digital, and encoding it in such a way that if a third party intercepts a message containing this information, it is very difficult or even impossible for them to interpret the information in any meaningful way. The three most common types of encryption schemes in the digital space are symmetric encryption, asymmetric encryption, and hashing schemes \citeThreats{gonzalez_3_2024}.
+
+\subsection{Symmetric Encryption}
+A symmetric encryption scheme uses a single secret key, shared beforehand by two parties, that is used to both encode and decode any transmitted information between them. A typical example of a symmetric key is a randomly generated string of bits. Today's symmetric keys typically use 128, 192, or 256 bits. Even taking the smallest number of 128 bits, this results in over $3 \times 10^{38}$ different possible keys, a number of combinations that would take even the most powerful supercomputer many times the age of the universe to go through, making it impossible for a third party to decode any intercepted message. This is what makes this method of encryption very secure. However, this way of encryption requires both parties to first share the key through a secure channel before being able to send each other messages. In addition, individual separate keys need to be generated every time a new pair of entities would like to share information using symmetric encryption. Therefore, although symmetric encryption is secure when properly implemented, it is difficult to implement efficiently on global scale. Hence, it is usually used in situations where the information is intended solely for personal use, such as encrypting files on one’s own computer, or when the secret key generated during the scheme is used to create secure static items that do not change after they have been initialized (e.g., in credit cards). Although there exist quantum algorithms that are more efficient than their classical counterparts at trying to break symmetric encryption schemes, it is explained later in this chapter how symmetric encryption schemes will still remain secure even with the advent of powerful quantum computers in the future.
+
+\subsection{Asymmetric Encryption}
+Asymmetric encryption is a form of encryption that uses two types of keys: a public key and a private key. The public key is used to encode messages and, as the name suggests, is made public to everyone. However, a private key that is different from the public key is required to decode these messages, and using the same public key to try to decode them will not work. This means that any party can create a public key to allow people to send them secure messages without worrying about malicious parties using this public key to decrypt these messages. The ability to have separate keys to encrypt and decrypt messages comes from the fact that asymmetric encryption schemes are based on mathematical problems that are easy to solve one-way but difficult to solve in reverse. For example, the most common form of asymmetric encryption known as RSA \citeThreats{Rivest1978}, named after its three inventors Rivest, Shamir and Adleman in 1978\footnote{An equivalent system was developed secretly four years prior by the mathematician Clifford Cooks at the British Government Communications Headquarters (GCHQ). However, that system was only declassified in 1997, hence why the encryption was not named after Cooks.}, is based on finding prime factors of a large integer. If one were to give you two prime numbers $p$ and $q$, finding the answer to $p \times q$ is a very simple task for any computer to do. On the other hand, if one were to give you a large integer and ask for its two prime factors $p$ and $q$, this would take even the most powerful supercomputer many lifetimes of the universe to find, as long as that integer in question is large enough, such as one composed of 2048 bits, which is typical in today's implementations of RSA..
+
+Compared to symmetric keys, asymmetric keys tend to be more complicated to implement and slower to execute due to the large key sizes. However, they are much easier to use at larger scales given that the public key can be shared in an open channel that everyone can have direct access to. This is why most systems on the internet use asymmetric encryption schemes, including website browsing, e-mail systems, mobile text communications, e-banking and any other online systems that require a wide range of people to be able to transfer digital information securely.
+
+Although there exist asymmetric encryption schemes other than RSA, the vast majority of the ones in use today - including RSA, elliptic-curve cryptography \citeThreats{Miller1986,Koblitz1987} and Diffie–Hellman \citeThreats{Diffie1976} - are actually different variations of the same abstract mathematical problem known the \textit{hidden subgroup problem} (HSP). Hence, any method that can break the RSA encryption scheme can be easily adapted to break any of the other schemes based on the HSP. Therefore, the rest of the chapter focuses on the RSA encryption scheme when discussing the breaking of asymmetric encryption schemes using a quantum computer since everything discussed in this context can also be applied to other HSP-based encryption schemes.
+
+\subsection{Hashing}
+Hashing is a scheme used to transform data into a unique serial number of fixed length, similar to how different books, regardless of their length, can be represented by an ISBN number of 13 digits. However, in the case of hashing, it is not possible to retrieve the original information from the hash value, assuming the hashing function is properly implemented. Thus, this encryption scheme, although extremely powerful, is used only for very specific tasks e.g., to store users' passwords without revealing them to the system administrator or as a part of digital signatures creation\footnote{It is important to note here that in digital signature schemes, the hashing is only used to verify the integrity of the data, whereas asymmetric encryption is used to verify the authenticity of it, which makes most current digital signature schemes also vulnerable to cryptographic-breaking quantum algorithms.}. To date, there is no evidence that any computer (classical or quantum) will be able to undermine the security of today's most up-to-date hashing algorithms assuming their proper implementations.
+
+\section{The Timeline to Powerful Quantum Computers}
+Currently, a few different encryption-breaking quantum algorithms exist. However, before discussing them, it is important to have an understanding of the power of the hardware that they will be implemented on, that is, the power of existing and future quantum computers.
+
+In its infancy, the quantum computing industry aimed to demonstrate the ability to build a very basic quantum computer, including creating and controlling a few qubits in a way that allowed for them to interact with each other for a limited amount of time before being measured at the end of those interactions. Having accomplished this task sometime in the late 1990s \citeThreats{Monroe1995,Chuang1998}, another big step was to create more robust versions of these small-qubit quantum computers that could be accessed through the cloud. The first instance of such a machine was made in 2016 \citeThreats{ibmMakesQuantum}. Since then, the quantum hardware industry has been focusing on scaling up quantum computers in terms of computing power (i.e., increasing the number of qubits and decreasing noise) and in terms of accessibility through the cloud. This current era is known as the \textit{noisy intermediate scale quantum} (NISQ) era \citeThreats{Preskill2018}, where we now have a handful of quantum computers accessible through the cloud, each with anywhere between 20 and 200 noisy qubits. This applies primarily to universal gate-based quantum computers, whereas quantum annealers, though they may contain thousands of qubits, represent a more specialized form of quantum computing designed specifically for optimization problems. These computers can perform advanced calculations but are limited in two ways: 1) the size of the input data that can be fed into them is limited due to the limited number of qubits and 2) the number of operations that can be performed sequentially is minimal due to the noise or \textit{decoherence rate} of the qubits. Currently, it is still unknown whether we will find quantum algorithms, whether encryption-breaking or otherwise, that are able to run on NISQ computers that can give us an advantage in speed, accuracy, or energy efficiency over today's classical algorithms that run on CPUs and GPUs in solving practical problems.
+
+However, the NISQ era is only temporary, and the quantum computing community is now working towards the \textit{fault tolerant} (FT) era, where quantum computers will have over a million qubits and can perform many consecutive operations thanks to the implementation of \textit{quantum error correction} protocols. These protocols propose a way to use many additional redundant physical qubits to continuously correct any errors occurring during the computation. Quantum error correction protocols are different from those in classical error correction as the no-cloning theorem prohibits the cloning of an unknown quantum state. The FT era should allow us to run many more complicated quantum algorithms on real hardware, including the famous Shor's algorithm \citeThreats{shor1994polynomial} that can break RSA encryption. The timeline of when FT quantum computers will be readily available is a topic of debate, but there is a general agreement that it will occur sometime within the next 5-25 years.
+
+
+\section{Quantum Algorithms to Break Encryption}
+\label{sec:q_alg_break_encr}
+
+Many quantum algorithms, similar to classical algorithms, work in an iterative way. For example, if one had to create a program to search through a list of $N$ colors and find the row which had the color `orange', the classical algorithm would have to iteratively go through roughly $N$ elements and check if each one matched the word `orange'. However, if we were told in advance that the list was ordered alphabetically, we could create a much faster binary search algorithm that would only have to look through roughly $\log_2(N)$ items before finding the word `orange'. In a similar sense, many quantum algorithms have an iterative structure. They start by putting all their input states into an equal superposition such that each answer, including all the incorrect ones, has an equal probability of being measured. Then, they use a specific set of quantum operations in an iterative way until the probability of measuring the correct answer is very high (e.g., more than 2/3) and the probability of measuring one of the wrong answers is heavily suppressed. The specific set of quantum operations to be implemented iteratively and the number of iterations required to get a sufficiently accurate solution depend on the structure of the problem. Therefore, the way quantum algorithms scale with the size of a problem is use case specific. So, for a given use case, if a quantum algorithm requires many fewer iterations to solve a problem than its most optimal classical counterpart, then it may be said to have achieved a quantum advantage for that problem.
+
+Currently there are several encryption-breaking quantum algorithms that exist that have an advantage over their classical counterparts, leading to a weakening or breaking of different symmetric and asymmetric encryption schemes. 
+
+\subsection{The Robustness of Symmetric Encryption}
+As discussed earlier, symmetric keys are often produced by randomly generating bit-strings. That means that to break a symmetrically encrypted message, the best way is to randomly try different keys until applying one of them happens to make the encrypted information intelligible. Quantum computing can offer an algorithm that technically can reduce the complexity of this combinatorial task. However, since there is no structure to how the key is generated - as long as the implementation faithfully picks it at random - the best speedup that a quantum computer can offer is a quadratic speedup \citeThreats{Bennett1997}. This would mean that even if we take keys of only 128 bits, a quantum computer would still have to perform roughly $2 \times 10^{19}$ iterations of the appropriate set of quantum operations (i.e., roughly the square root of $3 \times 10^{38}$ iterations mentioned earlier), which although technically weakens the symmetric encryption scheme, still requires far too many iterations to run in any practical time frame, even with future quantum computers from the FT era. And even so, one can just double the key size if one really wants to counteract this slight weakening. Therefore, it is unlikely that quantum computers will ever be a real threat to symmetric encryption schemes. 
+
+\subsection{Established Algorithms to Break Asymmetric Encryption}
+For asymmetric encryption schemes, the situation is different. Focusing on RSA, the task of an encryption-breaking algorithm is to find the prime factors of a large $N$-bit (i.e., typically 2048-bit) integer. The state-of-the-art classical algorithm to solve this problem \citeThreats{pomerance1996tale} grows exponentially\footnote{Technically it is slightly sub-exponential but regardless it is not practically usable for large integers.} with $N$, which makes it unusable to solve this problem in any reasonable time frame. However, the famous Shor's algorithm, discovered in 1994 by Peter Shor \citeThreats{shor1994polynomial}, is a quantum algorithm that only grows as roughly $N^2$. This algorithm starts by mapping the prime factors problem onto a corresponding period finding problem before solving the latter with the help of a quantum computer. Still, to fully implement this algorithm to factor a 2048-bit integer, we will need a FT quantum computer. Current estimates suggest that a quantum computer with roughly 6000 error-corrected qubits would be enough to run a version of Shor's algorithm that can break RSA-2048 in several hours \citeThreats{gidney2025factor2048bitrsa}. It should be noted that to have 6000 error-corrected qubits, one would require orders of magnitude more redundant qubits to perform the error correction during the running of the algorithm, which leads to a little under a million required physical qubits in total. Therefore, we cannot implement this algorithm on today's NISQ computers for meaningful key sizes.
+
+A more recent quantum algorithm to break RSA was discovered by Oded Regev in 2023 \citeThreats{regev2023efficient}. In this algorithm, the prime factors problem is mapped onto a lattice finding problem, which is then solved efficiently with the help of a quantum computer. This algorithm slightly decreases the required number of qubits and operations by a small polynomial factor. It is estimated that, in practice, this translates to a reduction in the number of required qubits and operations by a factor of 2-3 when compared to Shor's algorithm, although this is yet to be confirmed with more rigorous resource estimate calculations. However, even if this were confirmed, Regev's algorithm would still require too many resources to be implementable on today's NISQ computers and will likely only have a small effect on the timeline to when an FT quantum computer could implement an RSA-2048-breaking quantum algorithm. In any case, it is useful to keep an eye on the progress of such algorithms due to their potential to shorten the timeline of when quantum computers will be able to break RSA-2048. 
+
+\subsection{Candidate Algorithms to Break Asymmetric Encryption}
+In addition to the two algorithms mentioned in the previous section, there is a variety of other candidate algorithms that attempt to break RSA-2048 efficiently using near-term NISQ computers that range from unlikely to succeed to almost certainly failing. Still, it is useful to discuss these algorithms to be aware of them just in case progress on one of them renders it successful, but also to understand how some of them fail.
+
+These algorithms can be split up into a few groups. The first one is the set of algorithms that are able to find prime factors of integers, but do not do it more efficiently than the most efficient classical algorithm, and therefore will not be able to break RSA-2048 in any reasonable time frame. These include the quantum version of Schnorr's algorithm \citeThreats{yan2022factoring}, the distributed hybrid Shor's algorithm \citeThreats{xiao2023distributed} and algorithms based on today's annealing methodologies \citeThreats{Wang_Wang_Hong_Hu_Pei_2024} which are all shown to scale exponentially with the size of the integer being factored. The second category of these algorithms is when the algorithm attempts to use a variational quantum circuit, where, similar to machine learning algorithms, a parametrized quantum circuit is proposed and iteratively optimized via a cost function until it can factor integers~\citeThreats{Anscheutz2018variational}. Although there is no proof of the way these algorithms scale, there is strong evidence to suggest that as you increase the size of the integer that you want to factor, the number of quantum operations required increases exponentially. Finally, for the last category, there are some quantum algorithms that can be used to compute prime factors of large integers efficiently using NISQ devices, with the caveat that the solution is encoded in quantum states that require an exponential number of read-out measurements to extract to a sufficiently high precision \citeThreats{Biswas2024}. This read-out roadblock is likely to be insurmountable given that it is a well-known roadblock that has been studied extensively in many cases. However, if it were circumvented, it would greatly decrease the timelinefor when quantum computers could break RSA-2048 encryption. 
+
+In addition, the exploration of quantum algorithms could maybe even inadvertently lead to the discovery of efficient classical cryptography-breaking algorithms. Although this is very speculative given the long history of failed attempts at finding such classical algorithms, there may be new ideas arising from the field of quantum algorithms that could be applied to classical algorithms, which slightly increases the chances of the community to find an efficient cryptography-breaking classical algorithm.
+
+\section{Recommendations for Further Actions}
+Although today's quantum computers do not have the ability to break asymmetric encryption, it is still imperative that nations, organizations, and individuals around the world start to take appropriate action to defend against this eventuality. For starters, one cannot predict the exact timeline for when this eventuality will occur, so it is recommended to be prepared for it sooner rather than later. In addition, there are likely already initiatives around the world to ``harvest now, decrypt later". This is when one intercepts encrypted messages, but instead of immediately trying to decrypt them, one stores them while waiting for quantum computers to become powerful enough to decrypt the messages in the future.
+
+It is always a futile endeavor to try and propose blanket solutions or roadmaps given the diversity of situations in which different countries, organizations, and private citizens find themselves in. Therefore, in this section, we will describe the current efforts of the global cybersecurity community to tackle the threat to cybersecurity by quantum computers and then lay out some potential directions that some of the aforementioned entities can take to integrate the threat of quantum computers into their cybersecurity strategies. Our only recommendation is that each entity consider the extent to which they would like to pursue each of these proposed directions based on their individual circumstances.
+
+Currently, there is an ongoing global initiative led by the United States agency of the \textit{National Institute of Standards and Technology} (NIST) to tackle the cybersecurity risks posed by quantum computers. Although this is an evolving process, the overall effort consists of finding new (classical) asymmetric encoding schemes, that are also based on mathematical problems that are easy to solve one-way and difficult to solve in reverse. However, unlike mathematical problems based on the HSP, these new problems should still be difficult to solve in reverse, even with advanced quantum computers. Encryption schemes based on these mathematical problems are known as \textit{post quantum cryptographic} (PQC) schemes. A global competition to find the best new PQC approaches was launched by NIST in 2016, and in 2024, they selected the final encryption standards that are to be used to replace the current ones \citeThreats{noauthor_nist_2024}. The main efforts have now shifted to create guidelines around how to implement these new schemes and disseminate these guidelines, although continuous testing of these new methods and the search for backup schemes are still underway. In addition to PQC schemes, which leverage classical computing to counter the quantum threat, there exists another category of techniques based on quantum communication devices, known as \textit{quantum key distribution} (QKD) schemes. These methods are symmetric encryption schemes, i.e., a scheme in which messages are encoded and decoded with the same key. However, unlike the classical symmetric schemes mentioned in previous sections, QKD methods do not require a secure channel to share the key. This is because the key is generated \textit{and shared} using a quantum protocol that is in theory, mathematically provably secured against any eavesdroppers, unlike PQC schemes where, although there is strong evidence to suggest that they are resistant to known quantum threats, we have no formal mathematical proof of their security for current or future cryptography-breaking quantum algorithms. Nevertheless, QKD requires longer time scales, since it needs a novel hardware infrastructure, and is still very much a field under development. The debate on whether PQC schemes represent the final solution or whether we will eventually need to move to QKD schemes is out of scope for this chapter. In either case, due to the ‘harvest now, decrypt later’ threat, there is a clear need to move to new standards sooner rather than later.
+
+\subsection{Directions for Governments}
+One of the directions governments can take is to keep up-to-date with the global initiative led by NIST to tackle this problem and continually evaluate the recommendations and guidelines that come out of this initiative. They can also choose to participate in shaping the solutions and guidelines to the extent desired based proactively to set the standards for PQC or reactively if they find any issues with any of the solutions or recommendations coming out of this initiative. 
+In addition, another possible action of the government is to ensure that the guidelines are being followed and implemented across entities within the country, which includes government offices, private organizations, and private individuals. This involves four main pillars:
+\begin{enumerate}
+    \item Ensuring that the encryption standards set by the national standards entity are continuously updated in line with the NIST guidelines.
+    \item Ensuring that sections of the guidelines that are appropriate to the different entities are being disseminated to them as when there are major updates
+    \item Monitoring that these entities are performing their recommended actions based on the guidelines 
+    \item Providing assistance in this capacity when required.
+\end{enumerate}
+
+\subsection{Directions for Private and Public Technology Providers}
+Technology providers, whether they work at a fundamental level like developing internet infrastructure or at a more customer-facing level like providing software services to end users, are the entities that are affected most by this change in encryption guidelines. In addition to considering the directions for organizational end users described in the next section, they can also consider constantly monitoring and evaluating the new guidelines when they come out, and bring up any issues they find with the relevant governmental authorities. In parallel, they can already be working on transitioning the encryption schemes present in their products and services to the new PQC ones and be aware of the evolution of these algorithms and their implementations so that they can keep their implementations up-to-date.
+
+\subsection{Directions for Organizational End Users}
+There are two main potential actions for organizational end users. The first one is to ensure that their technology providers are indeed keeping their services up-to-date based on the recommended guidelines as mentioned in the previous section. The second is to perform an inventory of their in-house data encryption to understand which parts of it will be affected by the transition to PQC encryption schemes. For example, a change of encryption scheme in the software that they use can affect the speed of their digital operations. In addition, organizations may be required to update any encryption schemes that affect their local data, either by updating third-party software or by upgrading any in-house software with the new PQC schemes in accordance with the latest implementation guidelines.
+
+\subsection{Directions for Private Individuals}
+For private individuals, assuming that they are not heavily involved in the cryptography world, the only potential action is to be aware of the ongoing changes and occasionally read up on its progress at a high level. Although there are no technical actions to take, it is always important for the general public to be aware of changes that affect the privacy of their information, especially if they feel that public and private organizations are not acting in their best interest.
+
+%\section{Recommendations for Switzerland}
+%Although today's quantum computers do not have the ability to break asymmetric encryption, it is still imperative that Switzerland (along with the rest of the world) starts to take appropriate action to defend against this eventuality. For starters, one cannot predict the exact timeline for when this eventuality will occur, so it is recommended to be prepared for it sooner rather than later. In addition, there are likely already initiatives around the world to ``harvest now, decrypt later". This is when one intercepts encrypted messages, but instead of immediately trying to decrypt them, one stores them while waiting for quantum computers to become powerful enough to decrypt the messages in the future.
+
+%To tackle these risks, there is an ongoing global initiative led by the United States agency of the \textit{National Institute of Standards and Technology} (NIST) in which Swiss entities have an important role to play. Although this is an evolving process, the overall effort consists of finding new (classical) asymmetric encoding schemes, that are also based on mathematical problems that are easy to solve one-way and difficult to solve in reverse. However, unlike mathematical problems based on the HSP, these new problems should still be difficult to solve in reverse even with advanced quantum computers. Encryption schemes based on these mathematical problems are known as \textit{post quantum cryptographic} (PQC) schemes. A global competition to find the best new PQC approaches was launched by NIST in 2016, and in 2024 they selected the final encryption standards that are to be used to replace the current ones \cite{noauthor_nist_2024}. The main efforts have now shifted to create guidelines around how to implement these new schemes and disseminating these guidelines, although continuous testing of these new methods and the search for backup schemes are still underway. In addition to PQC schemes (which leverage classical computing to counter the quantum threat), there exist another category of techniques based on quantum communication devices, known as \textit{quantum key distribution} (QKD) schemes. These methods are symmetric encryption schemes i.e. a scheme in which messages are encoded and decoded with the same key. However unlike the classical symmetric schemes mentioned in previous sections, QKD methods do not require a secure channel to share the key. This is because the key is generated \textit{and shared} using a quantum protocol that is in theory mathematically provably secured against any eavesdroppers, unlike PQC schemes where, although there is strong evidence to suggest that they are resistant to quantum computers, we have no formal mathematical proof of their security. Nevertheless, QKD requires longer time scales, since it needs a novel hardware infrastructure, and is still very much a field under development. The debate on whether PQC schemes represent the final solution or whether we will eventually need to move to QKD schemes is out of scope for this chapter. In either case, due to the ‘harvest now, decrypt later’ threat, there is a clear need to move to new standards sooner rather than later.
+
+%\subsection{Recommendations for the Government}
+%The recommended role for the Swiss government is to keep up-to-date with the global initiative led by NIST to tackle this problem and continually evaluate the recommendations and guidelines that come out of this initiative. Switzerland can also choose to participate in shaping the solutions and guidelines to the extent desired, but unless it finds any issues with any of the solutions or recommendations coming out of this initiative, an active participation in shaping the solutions and guidelines is not necessarily a priority. In addition, it is advised that the government actively participates in ensuring that the guidelines are being followed and implemented across entities within the country, which includes federal and cantonal offices, private organizations and private individuals. This involves four main pillars:
+%\begin{enumerate}
+    %\item Ensuring that the encryption standards set by the Schweizerische Normen-Vereinigung (SNV) are continuously updated in line with the NIST guidelines.
+    %\item Ensuring that sections of the guidelines that are appropriate to the different entities are being disseminated to them as in when there are major updates
+    %\item Monitoring that these entities are performing their recommended actions based on the guidelines 
+    %\item Providing assistance in this capacity when required.
+%\end{enumerate}
+
+%\subsection{Recommendations for Private and Public Technology Providers}
+%Technology providers, whether they work at a fundamental level like developing infrastructure of the internet or at a more customer-facing level like providing software services to end users, are the entities that are affected most by this change in encryption guidelines. In addition to following the recommended actions for organizationl end users described in the next section, they also need to constantly monitor and evaluate the new guidelines when they come out, and bring up any issues they find with the SNV or relevant governmental authorities. In parallel, they ideally should already be working on transitioning the encryption schemes present in their products and services to the new PQC ones and be aware of the evolution of these algorithms and their implementations such that they can keep their implementations up-to-date.
+
+%\subsection{Recommendations for Organizational End Users}
+%There are two main actions for organizational end users. The first one is to ensure that their technology providers are indeed keeping their services up-to-date based on the recommended guidelines as mentioned in the previous section. The second is to perform an inventory of their in-house data encryption to understand which parts of it will be affected by the transition to PQC encryption schemes. For example, a change of encryption scheme in the software that they use can affect the speed of their digital operations. In addition, organizations may be required to update any encryption schemes that affect their local data, either by updating third-party software or by upgrading any in-house software with the new PQC schemes in accordance with the latest implementation guidelines.
+
+%\subsection{Recommendation for Private Individuals}
+%For private individuals, assuming that they are not heavily involved in the cryptography world, the only recommended action is to be aware of the ongoing changes and occasionally read up on its progress at a high level. Although there are no technical actions to take, it is always important for the general public to be aware of changes that affect the privacy of their information, especially in Switzerland where ultimately the people can demand changes through the democratic system if they feel that public and private organizations are not acting in their best interest.
+
+\section{Conclusion}
+Cryptography-breaking quantum algorithms already exist but the hardware to implement them is not yet available. However, it is only a matter of years before quantum computers become powerful enough to be able to implement these algorithms. A global effort being led by NIST is underway to tackle this issue, with a focus on upgrading the asymmetric encryption schemes used around the world today. This focus comes from the fact that asymmetric schemes are the most vulnerable to quantum algorithms, as opposed to symmetric encryption and hashing schemes, which will remain robust even with the advent of advanced quantum computers in the future. As long as the ongoing efforts to tackle this issue continue to progress at the current pace, with the different %Swiss 
+entities playing their part in the effort, the potential adverse effects of these cryptography-breaking quantum algorithms are likely to be largely mitigated.
+
+\section*{About the Author}
+Rajiv Krishnakumar is a quantum algorithms researcher working at QuantumBasel. He has been in the quantum algorithms space for the past 5 years. His current interests are in understanding how quantum computing can help enhance current AI algorithms, in particular investigating quantum enhancements to reservoir computing to solve time series and classification problems. Previously, Rajiv was at Goldman Sachs where he first worked as a data scientist on the trading floor, before transitioning to the R\&D team where he worked as a quantum algorithms researcher on applications of quantum computing for finance use cases. Prior to his career in the private sector, Rajiv obtained his PhD in Applied Physics from Stanford University where he worked on quantum sensors, after which he pursued a brief postdoctoral fellowship on Quantum Technologies joint with Caltech and AT\&T.
+
+% \section*{Acknowledgements}
+% I would like to thank Frederik Flöther for reading over the chapter and providing valuable feedback.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyleThreats{unsrt}
+\bibliographyThreats{2_Quantum_Communication/Threats_Encryption/myChapter_ref}
+
+% %% to cite use: ~\cite{}
+
+% \end{document}

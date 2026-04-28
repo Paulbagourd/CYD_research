@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\title{CYD PhD Fellowship Research Pre-Proposal (Stage 1) -- XentLab}
+\author{Applicant: [Your Name]}
+\date{January 28, 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Context: From Qualitative Frameworks to Quantitative Monitoring}
+AI-driven cyber-defence and technology monitoring call for more advanced evaluation and monitoring frameworks, especially as systems become interactive and data sources more heterogeneous. Complex Adaptive Systems (CAS) framing emphasizes feedback loops between institutions, researchers, and policy, arguing for adaptive monitoring rather than static dashboards. Evolutionary roots perspectives focus on variation--selection--retention across multiple levels (inventors, firms, policy), highlighting selection pressures and path dependence. Recent ML-oriented CAS work shows that emergent behavior can be detected with scalable supervision in simulation settings, while configurational information metrics quantify synergy in Triple Helix systems (geography, technology, organization). Together, these qualitative frameworks offer a strong paradigm for defining latent variables such as robustness, adaptation, selection pressure, and coordination, which can then be operationalized into measurable indicators.
+
+\section*{Proposal: Information-Theoretic Benchmarking of AI-based Cyber-Defence Systems}
+\textbf{Host Institution / CYD Campus:} EPFL -- CYD Campus (co-supervision)\\
+\textbf{Primary academic anchor:} XentLab (Clement Hongler)\\
+
+\subsection*{Motivation}
+AI-based defence systems (SOC assistants, CTI pipelines, automated response) are increasingly deployed, but evaluation remains fragmented: benchmarks are task-specific, metrics are heterogeneous, and adversarial interaction is rarely formalized. Xent Games (XentLab) provide an information-theoretic framework grounded in signed cross-entropy for evaluating interactive AI systems. This proposal brings those tools into applied cyber-defence to enable principled, reproducible evaluation under adversarial conditions.
+
+\subsection*{Objectives}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Information-theoretic benchmarking:} Define cross-task evaluation protocols for AI defence systems, focusing on robustness, information gain vs. leakage, and stability under distribution shift.
+    \item \textbf{LLM-based SOC evaluation:} Build reproducible tasks for LLM SOC assistants (alert triage, incident summarization, decision support) under prompt injection, deceptive inputs, and partial CTI.
+    \item \textbf{CTI as an interactive game:} Model CTI pipelines as multi-agent games (attacker--defender--analyst) to quantify information efficiency and automation trade-offs.
+\end{enumerate}
+
+\subsection*{Methodology}
+\begin{itemize}[leftmargin=*]
+    \item Formalize defence tasks as interaction games scored by signed cross-entropy.
+    \item Build controlled SOC-style benchmark suites with red-team generated inputs.
+    \item Evaluate robustness curves (performance vs. attack strength) rather than single scores.
+\end{itemize}
+
+\subsection*{Expected Impact}
+\begin{itemize}[leftmargin=*]
+    \item Unified, theory-grounded benchmarks for AI-based defence systems.
+    \item Operational decision support for selecting and deploying AI in Swiss cyber-defence.
+    \item Transfer of XentLab theory into reproducible SOC evaluation practice.
+\end{itemize}
+
+\subsection*{Fit with CYD Priorities}
+AI-based defence mechanisms; benchmarking the performance of AI; cyber threat intelligence.
+
+\end{document}

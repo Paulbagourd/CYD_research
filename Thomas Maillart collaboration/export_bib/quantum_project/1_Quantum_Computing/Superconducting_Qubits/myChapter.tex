@@ -1,0 +1,201 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% %% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \documentclass[graybox]{svmult}
+% %
+% %% choose options for [] as required from the list
+% %% in the Reference Guide
+% %
+% \usepackage{mathptmx}       % selects Times Roman as basic font
+% \usepackage{helvet}         % selects Helvetica as sans-serif font
+% \usepackage{courier}        % selects Courier as typewriter font
+% \usepackage{type1cm}        % activate if the above 3 fonts are
+%                              % not available on your system
+% %
+% \usepackage{makeidx}         % allows index generation
+% \usepackage{graphicx}        % standard LaTeX graphics tool
+% %                             % when including figure files
+% \usepackage{multicol}        % used for the two-column index
+% \usepackage[bottom,multiple]{footmisc}% places footnotes at page bottom, allows multiple footnotes side-by-side
+% %
+% %% see the list of further useful packages
+% %% in the Reference Guide
+% %
+% %\makeindex             % used for the subject index
+% %                       % please use the style svind.ist with
+% %                       % your makeindex program
+% %
+% %%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% \begin{document}
+
+\title{Superconducting Qubits}
+% Use \titlerunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+\author{Stefano Poletto and Angela Q.\ Chen}
+% Use \authorrunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+
+% First Author
+\institute{{Stefano Poletto} \at{Rigetti Computing, Berkeley, CA, USA}, \email{stefano@rigetti.com}
+\and {Angela Q.\ Chen} \at{Rigetti Computing, Berkeley, CA, USA}, \email{achen@rigetti.com}}
+
+\maketitle
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Your text goes here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{abstract}
+{Superconducting qubits are multi-level micro-fabricated artificial atoms based on superconducting materials.
+They are mainly operated in the low microwave frequency range (2-8 GHz) and require to be cooled below 20~mK to maintain quantum coherence. 
+They enable precise engineering of transition frequencies and coupling strengths, facilitating advancements in quantum information processing and light-matter interactions.
+The field has evolved from early devices, characterized by short coherence times, to modern architectures with improved noise resilience, scalability, and fidelity.
+Better performances have been achieved through innovations in materials, fabrication, control electronics and circuit design, enabling qubits with millisecond coherence times and gate fidelities exceeding 99.9\%.
+However, challenges remain in mitigating two-level system defects, scaling devices, and addressing the cryogenic and infrastructure needs of larger quantum processing units.
+Current research focuses on modular and scalable architectures, error correction, and application.
+The field's progress highlights the potential for superconducting qubits to drive advancements in quantum computation.}
+\end{abstract}
+
+
+
+\section{Introduction}
+Qubits are the quantum counterpart of the classical bit, and they are defined by two quantum states. However, the field of superconducting qubits encompasses more than the study of these two levels. Instead, it is a broad field involving multi-level artificial atoms fabricated on-chip using superconducting materials and defined through standard microfabrication techniques.
+
+On-chip artificial atoms gained popularity due to the ability to design quantum systems with specific energy levels and coupling strengths.
+This flexibility opened doors for exploring interactions between multiple quantum elements, such as qubit-qubit coupling, or between atoms and propagating electromagnetic fields, known as light-matter interaction, in various regimes.
+Exploration ranges from the dispersive coupling, where the interaction is much smaller than the frequency detuning between the quantum elements, to the ultra-strong regime, where the coupling strength approaches the frequency detuning and can result in highly non-linear effects.
+
+Superconducting artificial atoms are designed to operate in the low microwave spectrum, typically between several hundred  MHz to tens of GHz, with most devices designed to function in the 2-8 GHz range.
+Because there is a wide availability of microwave components in the gigahertz frequency range, including active elements like signal sources and passive components like wiring, the field of superconducting qubits benefits from this frequency spectrum of operation. Furthermore, it is a convenient choice because the on-chip inductances and capacitances needed to reach this frequency range have reasonable size dimensions. 
+To maintain quantum behavior, superconducting artificial atoms must be cooled below 20~mK, minimizing thermal noise and ensuring the system remains in its ground state.
+
+When operated on the first two energy levels, the artificial atom behaves like a two-level system, thus adhering to the strict definition of a \textit{qubit}. Because of the multi-level structure of these artificial atoms, there have been theoretical and experimental works on encoding and processing quantum information using these extra energy levels.
+The terms \textit{qutrit} and \textit{qudit} refer, respectively, to three-level and multi-level systems.
+
+In 1999, the first coherent oscillation in an artificial atom, the Cooper-pair box, was observed~\citeSuperconductingQubits{Nakamura99}, marking a milestone in superconducting quantum device development.
+Due to the system's short lifetime and high noise, the authors of the paper used control pulses with picosecond resolution to detect coherent oscillations between states $|0\rangle$ and $|1\rangle$, with oscillations shorter than 2~ns.
+Over the past 25 years, the field has advanced rapidly.
+Today, coherence time in isolated qubits has approached and surpassed the record value of 1~ms~\citeSuperconductingQubits{Manucharyan23, Mottonen24, Schoelkopf24}, two-qubit gate fidelity exceeds 99.9\%~\citeSuperconductingQubits{doubtransmontc_li2024,fluxonium_gates_WillOliver23}, readout fidelities have reached 99.1\% with 40~ns measurement time~\citeSuperconductingQubits{readout_Nakamura22}, and processors hold hundreds of qubits~\citeSuperconductingQubits{Google24_surface7}.
+
+
+\section{Analysis}
+Achieving today’s performance levels in superconducting qubits has required solving numerous challenges over the past two decades, like enhancing fabrication processes, improving quantum and classical hardware, and developing new manipulation schemes. 
+
+Research continues to focus on advancing these technologies, as superconducting devices remain an active and evolving field. Rather than relying on a single qubit type, diverse architectures are being explored. While the transmon is the most widely used superconducting qubit, promising results are also emerging from fluxonium and other designs.
+
+Today, devices with hundreds of qubits are produced by leading companies and institutions, with many of those devices accessible via cloud services for broad usage. These large devices enable researchers to explore algorithms that harness quantum properties, guiding new strategies toward realizing quantum utility. Although a conclusive demonstration of quantum advantage or utility remains forthcoming, significant progress continues to bring the field closer to that goal.
+
+The following sections delve into the key aspects of superconducting qubit technology, with an overview of current trends and innovations.
+
+\subsection{Definition}
+\subsubsection{Types of superconducting qubits}
+Superconducting qubits are constructed from fundamental components: capacitors, inductors, and nonlinear inductors all made from superconducting materials. The nonlinear inductance is implemented by the Josephson junction (JJ), a thin insulating layer between two superconducting pads. The JJ behaves as an inductor, with its value dependent on the amplitude of the supercurrent passing through it. The specific circuit configuration and values of these three core elements define the type of qubit, and the quantum variable used as qubit base for storing and processing information. In most cases, this quantum variable determines the name of the qubit.
+
+The Cooper-pair box was the first superconducting circuit in which coherent oscillations were observed~\citeSuperconductingQubits{Nakamura99}. This type of qubit consists of a superconducting island connected to a ‘reservoir’ via one or more Josephson junctions. The tunneling of Cooper pairs, a pair of bound electrons, through the JJ is controlled by gate voltages. The qubit's computational states are defined by the number of Cooper pairs on the island. Due to its high sensitivity to charge noise, the Cooper-pair box qubit has a short coherence time, and although it played a pivotal role in advancing the field, it is now rarely used as a qubit.
+
+The phase qubit is another superconducting device that played a foundational role in the development of superconducting qubits~\citeSuperconductingQubits{phaseQubit_steffen2003}. In this device, quantum information is stored in the phase difference across the JJ. The system’s energy profile resembles a tilted washboard, with the inclination and depth of the local minimum defined by the selected capacitance and inductance. The $|0\rangle$ and $|1\rangle$ states correspond to the first two energy levels of a local minima, and coherent transitions between them are controlled by applying microwave pulses to the device. The phase qubit is less sensitive to charge noise than the Cooper-pair box, but it is susceptible to flux noise and critical current noise in the JJ. For many years, the phase qubit was the best-performing superconducting qubit and was central to several landmark discoveries. One such milestone was the observation of interactions between the qubit and two-level systems in the oxide material used in its parallel plate capacitor, a factor that significantly limited coherence and relaxation times. Advances such as cleaner materials, improved surface processing, and the avoidance of lossy materials in parallel plate capacitors can be attributed to these early discoveries.
+
+The flux qubit consists of a superconducting loop typically interrupted by three or more Josephson junctions~\citeSuperconductingQubits{fluxqubit_mooij1999}. The energy profile of the system is controlled by magnetic flux through the loop, and it resembles a symmetrical double well when biased at specific flux values. The two energy states localized in each well correspond to supercurrents circulating in opposite directions in the loop. An externally applied flux is used to adjust the symmetry of the two wells, while the separation between them is defined by the JJ. Under specific design conditions, the states in the left and right wells become hybridized, allowing coherent oscillations. The qubit states are manipulated with microwave pulses to induce the coherent evolution between $|0\rangle$ and $|1\rangle$, while flux pulses are used to control the phase. The flux qubit is particularly sensitive to flux noise, resulting in relatively short coherence times. Various design improvements, such as flux-insensitive operating points and the addition of shunt capacitances, have enhanced the performance of flux qubits over the years.
+
+The transmon qubit is a modification of the original Cooper-pair box~\citeSuperconductingQubits{transmon_koch2007}. With the goal to reduce sensitivity to charge noise, one of the major limitations of the Cooper-pair box, a large shunting capacitance is added in series to the JJ. In its simplest form, the transmon qubit consists of either two superconducting islands connected by a JJ (i.e., the `floating' qubit) or a single island connected to ground by a JJ (i.e., the `grounded' qubit). The large shunting capacitance is implemented with planar in-line structures, which makes the transmon one of the qubits with the biggest footprints. The transmon qubit is typically defined by a high ratio of energy stored in the JJ to that in the shunting capacitance, generally exceeding 50. This high ratio makes the $|0\rangle$ and $|1\rangle$ energy profile nearly flat with respect to charge, making it insensitive to charge fluctuations. The two quantum states are manipulated with microwave pulses, but due to the system's low anharmonicity (i.e., the difference between energy gaps of consecutive levels), careful pulse shaping is required to prevent transitions outside the computational subspace. Due to its simple design, long coherence and relaxation times, and scalability, the transmon is one of the most widely used superconducting qubits.  
+
+Just as the transmon was developed from the charge qubit to reduce charge noise sensitivity, the fluxonium qubit is a modified version of the flux qubit, designed to reduce sensitivity to flux noise~\citeSuperconductingQubits{fluxonium_manucharyan2009}. It consists of a superconducting loop with a Josephson Junction and a large inductance, similar in concept to the large capacitance used in the transmon. Since a practical planar inductance with minimal parasitic capacitance would be unfeasibly large, the large inductance is realized using a chain of hundreds of smaller JJs. This extra inductance modifies the energy profile of the flux qubit while preserving its basic operating principles. The fluxonium achieves maximum coherence and relaxation time when biased at half a flux quantum, also known as the sweet spot, where the qubit states correspond to currents circulating in opposite directions. At this sweet spot, the energy gap between the first two levels can be as low as hundreds of MHz, presenting unique challenges for initialization and operation compared to higher-frequency qubits. Nevertheless, specialized techniques and two-qubit gates involving higher-energy states in the GHz range have been successfully employed to achieve high operational fidelities~\citeSuperconductingQubits{fluxonium_Alibaba22, fluxonium_gates_with_TC_22, fluxonium_gates_WillOliver23}.
+
+\subsubsection{Two-level systems}
+Two-level systems (TLS) are quantum objects with only two well-defined energy states. They are typically found in materials and interfaces that make and support the qubit and quantum processors. There is not a unique quantum system that can be identified as TLS but rather a large set of possibilities~\citeSuperconductingQubits{TLS_review_2019}.
+In the field of superconducting qubits, TLS are of significant interest because they can severely impact device performance and, in some cases, render the device unusable.  
+
+TLS can couple with a qubit either directly or indirectly. Direct coupling occurs when the energy gap of the qubit is close to that of the TLS, allowing them to coherently exchange energy. Depending on the TLS dissipation time, this interaction can lead to a coherent oscillation of excitations between qubit and TLS or a decreased dephasing and relaxation time~\citeSuperconductingQubits{TLS_field_spectroscopy_2019}. TLS can also affect the qubit indirectly. One hypothesis is that the spectral environment experienced by the qubit fluctuates due to unstable TLS or interaction between TLS at different energy scales \citeSuperconductingQubits{TLS_poletto2015}. These variations may contribute to both frequency fluctuations and reduced coherence times in the qubit.
+
+Research into TLS remains active because a single strongly coupled TLS at the qubit frequency can render the device unusable, while an ensemble of weekly coupled TLS can degrade the coherence and lifetime of individual qubits.
+
+
+\subsubsection{Gates}
+The states of the qubits on a device are manipulated by enacting single-qubit and two-qubit gates on the qubits. From an algorithm point-of-view, these gates are matrices that perform a state transformation on the qubits in question, such as a rotation when a single-qubit gate is used to excite a qubit from the $|0\rangle$ to $|1\rangle$ state or a SWAP operation when two qubits exchange states. 
+
+From the device's point-of-view, gates consist of pulses that are sent to the qubits that alter the qubit state. Single-qubit gates are performed by applying a microwave pulse at the qubit’s frequency. Two-qubit gates, on the other hand, are more complicated and can be implemented in a variety of ways. There is currently no consensus on the best method for implementing a two-qubit gate as it remains an active area of research in the field. The type of two-qubit gate implementation will impact both the design of the qubit device and also the types of unitaries or native gates that are accessible.
+
+An additional consideration for two-qubit gates is how to couple the qubits. In general, the coupling is set by the capacitances or inductances between the qubits on the device, depending on the type of qubits that are used. This means that superconducting qubits generally interact most strongly with their nearest neighbors and are typically coupled to 2 to 3 other qubits on a planar device, unlike the case for trapped ion devices, which have all-to-all connectivity between qubits. 
+
+In recent years, the field has moved from fixed to tunable qubit-qubit coupling by adding additional elements to the circuit~\citeSuperconductingQubits{TCtheory_yan2018}. This has made it possible to modify the interaction strength between qubits, allowing a high on/off coupling ratio. Using this approach, coupling interactions are turned off during single-qubit gates and increased during two-qubit gates.
+
+\subsubsection{Gate errors}
+Like with other qubit modalities, the gate performance of a superconducting qubit is quantified by its fidelity, or 1 - (gate error). The errors are generally classified as: 
+\begin{itemize}
+    \item Incoherent error: errors coming from the qubit coupling to noise in the environment. The noise can either impact the lifetime of an excited qubit, which is called $T_1$, or the phase information of the qubit, which is related to $T_2$. For superconducting qubits, $T_1$ and $T_2$ are typically on the order of tens to hundreds of microseconds on multi-qubit devices, with a maximum lifetime of 1-ms on isolated qubits~\citeSuperconductingQubits{Manucharyan23, Mottonen24, Schoelkopf24}. Incoherent error can be a limiting factor for superconducting qubit gates, but it can be reduced by decreasing the ratio of the gate time to $T_1$ and $T_2$. 
+    
+    \item Coherent error: errors coming from imprecise control over the qubit states. An example of a coherent error is unintentionally allowing some population of the qubit to leave the computational states $|0\rangle$ and $|1\rangle$ and end up in $|2\rangle$, which is possible if the control pulse is not properly calibrated.  
+\end{itemize}
+
+\subsection{Maturity}
+In the past decade, multiple predictions for the revolutionary impacts of universal quantum computing have been made, including those that would significantly change the cryptography field. However, the physical \textit{quantum processing units} (QPUs) that are essential to these predictions and promises are still in the nascent stages of development, despite the tremendous progress that has been made. To better orient the reader to the current maturity levels of superconducting QPUs and the topics that are at the forefront of researchers’ minds, this section provides an overview of the current state of qubit performance and count, practical uses of QPUs, and infrastructure development in the field of superconducting qubits. 
+
+As part of this discussion, the following are used as approximate delineations between different QPU sizes: small-scale refers to 1-50 qubits, medium-scale refers to 50-100 qubits, and large-scale refers to 100+ qubits.  
+
+\subsubsection{Performance}
+One performance metric that sets superconducting qubits apart from other qubit modalities is the speed of their operations, which can be as low as 20-40 ns. Some advances that have made fast two-qubit gate times easier to access include the introduction of tunable couplers and pulse-shaping techniques. Various protocols and designs have been developed to speed up the reset and readout time of superconducting qubits as well. 
+
+Besides the speed of operation, the performance of a QPU is also determined by the errors incurred by single-qubit and two-qubit gates. These errors come from both coherent errors, which necessitate improved calibration techniques, and incoherent errors, which come from the fact that superconducting qubits have inherently short lifetimes. In the most generous quantum utility algorithms, such as the surface code, it is expected that the threshold on gate errors for a QPU to start being performant is about 1\%~\citeSuperconductingQubits{SurfaceCode_Fowler12}. 
+
+Two-qubit gate fidelity is typically lower than single-qubit gate fidelity since there are more error channels and qubits involved. There is substantial ongoing work into studying different types of two-qubit gates and calibration methods to reduce errors as much as possible. Nowadays, two-qubit gates have reached 99.9\% on small-scale devices~\citeSuperconductingQubits{snz_negirneac2021}. On medium- to large-scale devices, the average two-qubit gate fidelity has been reported to be above 99\%~\citeSuperconductingQubits{supremacy_google2019,Google24_surface7, iqm2024}. A typical fidelity for a single-qubit gate is 99.99\%, though this fidelity can decrease when multiple single-qubit gates are operated at the same time. 
+
+\subsubsection{Qubit count}
+Small-scale QPUs are a test-bed for optimizing and exploring the superconducting qubit system, but increasing the qubit count on devices - a necessity for future algorithms - presents multiple challenges. In particular, geometry constraints can severely limit the number of qubits that can be practically fabricated on a device given the footprint of the qubits, their corresponding circuit elements, and the placement of signal delivery lines. One of the transitions that made it possible to circumvent some of the geometry restrictions was to transition from a two-dimensional device to a three-dimensional assembly~\citeSuperconductingQubits{3d_rosenberg2017}. In this case, qubits and the additional circuit elements are on different layers, which allows for more efficient use of space and signal routing. Three-dimensional assemblies are now routinely used on medium- to large-scale devices. 
+
+Besides geometry constraints, another challenge of scaling up qubit count is the practicality of making these large devices in a reproducible manner. As a result, multiple teams have developed methods to tile up small-scale devices to form a larger device, which is possible if high-quality two-qubit gates can be performed across different devices. This has been demonstrated both on the small-scale~\citeSuperconductingQubits{IMC_Gold, IMC_Field_Chen} and medium- to large-scale%\footnote{Rigetti press release: https://www.globenewswire.com/news-release/2021/12/15/2352647/0/en/Rigetti-Computing-Announces-Next-Generation-40Q-and-80Q-Quantum-Systems.html. Accessed November 2024.}
+\footnote{Rigetti Computing press release: \textit{Rigetti Computing Announces Next-Generation 40Q and 80Q Quantum Systems}. Available at: \url{https://www.globenewswire.com/news-release/2021/12/15/2352647/0/en/Rigetti-Computing-Announces-Next-Generation-40Q-and-80Q-Quantum-Systems.html} (accessed November 2024).}$^{,}$\footnote{IBM press release: \textit{IBM Debuts Next-Generation Quantum Processor IBM Quantum System Two, Extends Roadmap to Advance Era of Quantum Utility}. Available at: \url{https://newsroom.ibm.com/2023-12-04-IBM-Debuts-Next-Generation-Quantum-Processor-IBM-Quantum-System-Two,-Extends-Roadmap-to-Advance-Era-of-Quantum-Utility} (accessed November 2024).} indicating that modular architectures are a viable path for scaling up qubit count. 
+
+% \footnotetext[1]{Rigetti Computing press release: \textit{Rigetti Computing Announces Next-Generation 40Q and 80Q Quantum Systems}. Available at: \url{https://www.globenewswire.com/news-release/2021/12/15/2352647/0/en/Rigetti-Computing-Announces-Next-Generation-40Q-and-80Q-Quantum-Systems.html} (accessed November 2024).}
+% \footnotetext[2]{IBM press release: \textit{IBM Debuts Next-Generation Quantum Processor IBM Quantum System Two, Extends Roadmap to Advance Era of Quantum Utility}. Available at: \url{https://newsroom.ibm.com/2023-12-04-IBM-Debuts-Next-Generation-Quantum-Processor-IBM-Quantum-System-Two,-Extends-Roadmap-to-Advance-Era-of-Quantum-Utility} (accessed November 2024).}
+
+\subsubsection{Applications}
+The performance and size of current QPUs are in a regime where interesting gate-based algorithms are becoming tenable. As a result, medium-sized QPUs were commercialized by various superconducting qubit companies. Today, companies provide access to QPUs with published gate and pulse calibrations for end-users to use on their desired algorithms, with qubit counts ranging from about 10 to 400. In the ideal situation, device end-users can run gate-based operations without being involved in the details of the calibrations and optimizations of the gates being used. Depending on the algorithm, a tight feedback loop between the deployed gate calibrations and the desired algorithm is still beneficial to optimize algorithm performance and calibrate out undesirable errors. 
+
+Another approach taken by research teams is to focus efforts on tailoring multi-qubit device gates and calibrations for specific algorithms, which is necessary when gate sequences become long and multiple gates are operated simultaneously. While this limits the accessibility of the QPUs, tailoring calibrations has resulted in some successful demonstrations of precursors to quantum utility such as quantum supremacy~\citeSuperconductingQubits{supremacy_google2019} and quantum error correction surface code up to distance-7~\citeSuperconductingQubits{Google24_surface7,surface3_krinner2022}.
+
+\subsubsection{Infrastructure}
+The superconducting qubit field has been moving out of the realm of fundamental research efforts as performance continues to improve and qubit devices grow in size. To support this, the infrastructure available to support superconducting qubit research has needed to evolve and mature as well. One notable example of infrastructure development is the increase in the number of fabrication foundries outside of traditional academic lab settings that are dedicated to making superconducting devices. These fabrication foundries reside in various national labs as well as commercial superconducting qubit companies around the world.
+
+Having quantum-dedicated fabrication facilities accelerates the development of large-scale, high-performing QPUs. Though these facilities can borrow from the mature techniques used by the semiconductor industry, the processes and techniques still need to be tailored to superconducting qubits. Fabrication processes that are the subject of ongoing research include ones that impact the prevalence of TLS, superconducting surface and interface cleanliness, robustness of multi-stack and multi-chip assemblies, etc.  
+
+As the number of qubits on devices increases to 100+, superconducting QPU sizes begin to hit a limit due to the space constraints of cryogenic systems, which consists of the dilution fridges that are needed to cool devices to 20 mK as well as the components inside the fridge that deliver microwave and DC signals down to the devices. Currently, standard cryogenic systems are able to support devices with 10-100 qubits. For large-scale QPUs, one research thrust has been to develop cryogenic components with smaller footprints, resulting in commercial offerings of quantum-tailored, compact cables. At the same time, engineering efforts have been invested into developing larger dilution fridges with sufficient cooling power.
+
+\subsection{Trends}
+Although much progress has been made since the first coherent oscillations in a superconducting qubit, the field continues to advance rapidly, with numerous teams and companies now addressing the challenge of scalability and performance. A universal quantum machine may need a million or more qubits, with information encoded and processed by logical qubits rather than physical ones, to solve certain instances of problems of interest~\citeSuperconductingQubits{SurfaceCode_Fowler12,qubitestimate_saadatmand2024}. Significant improvements have been made in error-correction codes over the past decade~\citeSuperconductingQubits{SurfaceCode_Fowler12, LDPC_Brown22, LDPC_Bravyi24}, and further advancements are likely.
+
+The primary difficulty ahead involves scaling up the number of qubits and increasing the performance of the QPUs, both of which will involve research from both the quantum and classical spheres. Below is a non-exhaustive list of project themes aimed at addressing upcoming challenges in scaling and performance.  
+
+\begin{itemize}
+    \item Quality of the qubits: reduce TLS and TLS impacts on qubits; increase coherence times of qubits; develop fabrication methods to accurately target qubit frequencies; improve control over coupling strengths on the QPUs
+    \item Qubit shapes: develop qubit geometries with smaller footprints; innovate qubit design and materials to increase energy density and coupling strength per unit area
+    \item Qubit manipulation schemes: reduce gate times while maintaining high fidelities; develop novel gate schemes for different algorithms
+    \item Readout improvements: enhance mid-circuit measurement capabilities by increasing fidelity and reducing readout time, minimize readout impacts on performance
+    \item Modular QPU architectures: develop robust methods to tile together small chips in a modular method; maintain gate performance across intra-chip edges 
+    \item Multiplexing methods: increase the number of qubits being readout simultaneously (currently limited to fewer than ten qubits); develop methods to control multiple qubits with a single line
+    \item Electronics development: develop quantum-tailored electronics with lower noise; ensure stable electronics performance at scale; enable real-time processing
+    \item Cryogenics fridge capabilities: develop more efficient signal delivery; maintain low temperatures with a large number of cables; develop methods to interconnect multiple quantum processors in separate fridges through optical communication
+\end{itemize}
+
+
+\section{Conclusion}
+Quantum computing represents a paradigm shift in how information is stored and processed, with the potential to revolutionize sectors such as simulations, optimization, cybersecurity, and communications.
+Among the most promising approaches in the field of quantum computing and quantum technologies, superconducting qubits are a leading candidate as they can be engineered to meet specific operational requirements and are compatible with many standard microfabrication techniques.
+
+However, despite rapid advancements, the field faces a significant talent shortage, as current educational programs struggle to meet the growing demand for highly skilled professionals. This highlights the need for universities, institutions, and governments to invest in educational programs and research initiatives to prepare the next generation of scientists and quantum engineers. 
+
+
+\section*{About the Authors}
+Stefano Poletto is a director of quantum engineering at Rigetti Computing. He has worked with superconducting qubits since earning his physics degree from the University of Padua in 2003. Poletto completed his PhD in physics at the University of RomaTre in 2007 and subsequently held research positions at the Karlsruhe Institute of Technology, IBM T.J. Watson Research Center, and QuTech Research Center at the University of Delft prior to joining Rigetti in 2018. His current research is focused on developing next-generation devices and gates for superconducting quantum computers.
+\\
+\\
+Angela Q.\ Chen is a quantum engineer at Rigetti Computing. Her current research is focused on exploring qubit-qubit interactions in superconducting quantum devices. Prior to joining Rigetti, she received a BA in physics from Harvard University and a PhD in condensed matter physics from the University of Illinois, Urbana-Champaign.  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyleSuperconductingQubits{unsrt}
+\bibliographySuperconductingQubits{1_Quantum_Computing/Superconducting_Qubits/myChapter_ref}
+
+%% to cite use: ~\cite{}

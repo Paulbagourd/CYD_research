@@ -1,0 +1,222 @@
+3.1 Introduction
+Quantum computing represents a breakthrough technology that harnesses the prin-
+ciples of quantum mechanics to solve problems far beyond the reach of classical
+computers. Among the many quantum architectures being explored, neutral-atom
+quantum processors have emerged as a highly scalable and versatile platform.
+Neutral atoms, which are manipulated using laser light in optical tweezers or
+lattices, serve as qubits with long coherence times and low error rates. This archi-
+tecture offers advantages over superconducting qubits and trapped ions due to the
+natural scalability of atomic systems and their ability to support various quantum
+simulations and algorithmic tasks.
+First, atoms are nature’s perfect qubits: they are identical, robust, and naturally
+immune to many sources of noise that affect other qubit systems. This intrinsic
+stability leads to lower error rates during computation, making them suitable for
+large-scale quantum processors.
+Additionally, neutral atoms operate at room temperature, avoiding the need for
+complex cryogenic systems required by other quantum computing platforms, like
+superconducting qubits. This significantly reduces the operational overhead and
+allows for more accessible and scalable quantum systems.
+Tommaso Macrì
+QuEra Computing Inc., Boston, MA, USA, e-mail: tmacri@quera.com
+25
+26
+Tommaso Macrì
+Moreover, the use of optical tweezers allows these qubits to be easily reconfig-
+urable, meaning they can be dynamically arranged to optimize problem encoding
+and error correction. This versatility enhances both the system’s scalability and its
+ability to tackle various quantum algorithms,
+By utilizing Rydberg interactions - where neutral atoms are excited to high-energy
+states - the platform facilitates entangling gates between distant qubits, making
+it suitable for implementing quantum algorithms at scale. This architecture has
+already demonstrated promising applications in NISQ devices and beyond, providing
+a pathway to fault-tolerant quantum computing.
+3.2 Analysis
+Neutral-atom quantum computers operate by trapping individual atoms in arrays
+created by optical tweezers. These atoms are used as qubits, where their internal
+states - such as hyperfine levels - encode quantum information. Interactions between
+qubits are mediated through Rydberg excitations, which enable two-qubit gates. The
+advantage of this system lies in its scalability; hundreds or even thousands of qubits
+can be arranged in regular patterns, with precise control over their position and state.
+Neutral-atom platforms have demonstrated significant versatility in both digital
+and analog quantum computing. In digital quantum computing, qubits are used to
+execute algorithms in the form of circuits to be compiled through a set of native
+gates.
+In analog quantum computing, the qubit basis states are encoded in a ground
+state and an excited Rydberg state. The dynamics is then enabled by engineering
+pulses that control the microscopic parameters of the underlying Hamiltonian. This
+versatility positions neutral-atom platforms as key players in both scientific quantum
+simulations and near-term commercial quantum applications.
+One of the most compelling applications of neutral-atom platforms is quantum
+simulation, where these systems are employed to model the behavior of complex
+quantum phenomena that are otherwise intractable on classical computers. Notably,
+they have been used to simulate quantum phases of matter, including spin liquids and
+topological insulators. Through precise control of atomic interactions, researchers
+can probe the physics of strongly correlated systems in ways that remain beyond the
+reach of traditional computational methods.
+Another key capability of neutral-atom systems is their ability to execute quan-
+tum algorithms. Recent advancements in achieving high-fidelity quantum gates have
+expanded their applicability, enabling researchers to explore quantum optimization
+algorithms, quantum chemistry simulations, and other computational tasks that lever-
+age quantum speedups to solve problems more efficiently than classical approaches.
+3 Quantum Computing with Neutral Atoms
+27
+3.3 Maturity
+Neutral-atom quantum processors have emerged as a highly promising architecture
+for scalable quantum computation due to their unique capability to manipulate large
+arrays of qubits with high spatial and temporal precision. Recent advancements by
+leading companies such as QuEra Computing have demonstrated practical imple-
+mentations of neutral-atom systems that surpass the capabilities of classical comput-
+ers in specific tasks. For instance, QuEra’s "Aquila" quantum processor, featuring a
+256-qubit architecture, has shown the potential to perform complex quantum simu-
+lations of materials and tackle optimization problems with real-world applications
+across industries such as finance, logistics, and chemistry [1].
+Despite their scalability advantages, neutral-atom platforms face significant chal-
+lenges in achieving fault tolerance, a critical requirement for large-scale, error-
+corrected quantum computation. Currently, these systems predominantly operate
+within the Noisy Intermediate-Scale Quantum (NISQ) regime, where the presence
+of errors limits the depth and accuracy of computations. Although fault-tolerant
+quantum computing remains many years away, the demonstrated capabilities of
+neutral-atom processors in NISQ applications highlight their growing importance in
+the quantum ecosystem in the short to medium term. These platforms are particu-
+larly well-suited for exploring quantum algorithms and simulations that are otherwise
+infeasible on classical hardware.
+A key factor for advancing neutral-atom quantum processors toward fault-tolerant
+quantum computing is the improvement of gate fidelity. Recent breakthroughs have
+significantly enhanced the fidelity of two-qubit gates, bringing them closer to the
+thresholds required for implementing quantum error correction codes. However,
+achieving the performance levels necessary for fault-tolerant computation will re-
+quire further advancements in both hardware and control algorithms. Techniques
+such as parallel transversal gates, which allow multiple qubits to be manipulated
+simultaneously to boost processing speed, and zoned architectures, which optimize
+qubit connectivity while reducing noise, are currently being explored to address
+these challenges. These innovations are expected to improve both the stability and
+efficiency of neutral-atom quantum processors.
+The development of quantum control systems and supporting software infras-
+tructure is another crucial element in the advancement of neutral-atom platforms.
+Achieving scalable, high-performance quantum processors requires collaboration be-
+tween hardware developers and supply chain partners to drive innovation in several
+key areas. These include the development of precise laser systems for qubit manip-
+ulation, advanced control electronics for delivering accurate pulse sequences, and
+middleware solutions that optimize the performance of quantum algorithms across
+different hardware configurations. Such partnerships are essential to addressing ex-
+isting bottlenecks related to system stability, gate fidelity, and overall computational
+performance. By overcoming these challenges, neutral-atom quantum processors are
+poised to play a critical role in the future of quantum computing.
+28
+Tommaso Macrì
+3.4 Trends
+The future of neutral-atom quantum computing will likely emphasize hybrid
+quantum-classical systems, where quantum processors complement classical high-
+performance computing (HPC) infrastructures. In such models, quantum processors
+handle specialized tasks benefiting from quantum speedup, while classical systems
+manage broader computational workloads. This synergistic approach enables more
+efficient solutions to complex problems that are otherwise intractable for classical
+computers.
+Cloud-based quantum computing services have become a key tool for democra-
+tizing access to quantum processors. Platforms such as AWS Braket, IBM Quantum,
+and Microsoft Azure Quantum provide users with the ability to experiment with
+quantum algorithms without significant investment in hardware. These platforms
+support a range of quantum hardware, including neutral-atom processors, and in-
+tegrate seamlessly with classical computing resources, facilitating the development
+of hybrid algorithms. Notably, QuEra’s Aquila, a 256-qubit analog quantum proces-
+sor, is currently the only neutral-atom quantum system available via cloud services.
+Access through AWS Braket allows users to explore advanced quantum simulations
+and optimization techniques, accelerating innovation across various industries.
+The integration of quantum computing with HPC centers is another critical area
+of focus, allowing quantum processors to act as accelerators for specific tasks within
+classical systems. Countries like Japan and members of the European Union are
+pushing forward with initiatives to embed quantum systems into their supercomput-
+ing infrastructures. The European High-Performance Computing Joint Undertaking
+(EuroHPC JU) initiative aims to enhance Europe’s supercomputing capabilities by
+integrating quantum processors into existing HPC centers to address industrial, scien-
+tific, and societal challenges [2]. Similarly, Pasqal’s delivery of a quantum processor
+to GENCI and IBM’s collaboration with Pasqal on creating quantum-centric su-
+percomputers highlight the growing global momentum toward hybrid architectures
+[3, 4]. Outside of Europe, QuEra Computing has secured a contract with Japan’s
+National Institute of Advanced Industrial Science and Technology (AIST) to deploy
+a neutral-atom quantum computer alongside AIST’s AI-focused supercomputing
+infrastructure, including the AI Bridging Cloud Infrastructure - Quantum (ABCI-
+Q) system, further highlighting the practical potential of integrating classical and
+quantum systems [5].
+Distributed Quantum Computing (DQC) offers a novel approach to overcoming
+scalability limitations by interconnecting smaller quantum processors to work collec-
+tively on larger problems. Neutral-atom systems are particularly well-suited for this
+architecture due to their long coherence times and flexible connectivity. However,
+DQC is still in its early stages, with challenges related to communication overhead,
+error correction, and efficient entanglement generation [6]. Continued research in
+quantum networking, better control of distributed entanglement, and the integration
+of classical systems for coordination will be essential for advancing this paradigm.
+3 Quantum Computing with Neutral Atoms
+29
+Together, these developments point to a future in which neutral-atom quantum
+processors play an important role in hybrid and distributed quantum computing,
+enabling new breakthroughs in scientific research and industrial applications.
+3.5 Recommendations
+Neutral-atom quantum processors are a vital component of the broader quantum
+computing ecosystem, offering unique capabilities that complement other quantum
+platforms and classical high-performance computing (HPC) systems. The develop-
+ment of this ecosystem depends on strong partnerships between national laborato-
+ries, academic institutions, and industry players. Such collaborations are critical to
+driving innovation, creating public policies that foster quantum advancement, and
+ensuring the development of a skilled quantum workforce. As this ecosystem contin-
+ues to evolve, neutral-atom quantum processors are expected to play an increasingly
+important role in hybrid quantum-classical systems.
+Efforts to integrate neutral-atom quantum processors into classical supercomput-
+ing infrastructures are already underway in various regions. These initiatives aim to
+maximize the potential of quantum systems by pairing them with established HPC
+centers to solve complex problems more efficiently. Alongside hardware develop-
+ment, the creation of programs focused on workforce development and broader access
+to quantum technologies is essential to ensure sustainable growth in the quantum
+sector.
+For example, in the UK, the National Quantum Computing Centre (NQCC), in
+partnership with UK Research and Innovation (UKRI), has launched a £30 million
+initiative to support the development of quantum computing testbeds. These testbeds
+aim to accelerate the country’s quantum capabilities by fostering the development
+of prototype quantum computers. Scheduled to be operational by 2025, the testbeds
+will help identify the most promising quantum architectures for various applications
+while addressing bottlenecks in current technology readiness. This initiative involves
+multiple quantum hardware companies, including neutral-atom providers such as
+QuEra Computing and Cold Quanta UK, and aims to drive innovation, create high-
+tech jobs, and boost economic growth.
+In the US, the Quantum Computing User Program (QCUP), led by Oak Ridge Na-
+tional Laboratory (ORNL), offers researchers access to advanced quantum comput-
+ing resources through cloud-based platforms. By the end of 2023, QCUP supported
+over 80 projects and 271 active users, making it one of the most prominent quan-
+tum user programs globally. QCUP enables users to explore quantum algorithms,
+optimize scientific workflows, and experiment with quantum-classical hybrid sys-
+tems by integrating quantum processors with ORNL’s high-performance computing
+capabilities. These programs provide vital opportunities for researchers and indus-
+tries to access cutting-edge quantum technologies without the need for significant
+infrastructure investments.
+30
+Tommaso Macrì
+To further advance the global quantum ecosystem, it is essential to focus on
+key areas such as increasing R&D investment, strengthening industry-academia col-
+laborations, and building comprehensive national strategies. Increased funding for
+research institutions and startups will accelerate innovation and support the trans-
+lation of quantum breakthroughs into practical applications. Partnerships between
+academia and industry are crucial for bridging the gap between research and com-
+mercialization, enabling faster adoption of quantum technologies. Additionally, de-
+veloping a national strategy that integrates neutral-atom quantum processors into
+existing HPC infrastructures will help nations stay competitive in the evolving quan-
+tum landscape.
+By prioritizing investment, collaboration, and infrastructure development, coun-
+tries can accelerate the growth of their quantum ecosystems. These efforts will foster
+a quantum-ready workforce, drive economic growth, and ensure that emerging quan-
+tum technologies continue to play a pivotal role in solving complex global challenges
+across various scientific and industrial domains.
+3.6 Conclusion
+Neutral-atom quantum computers have emerged as a promising platform for scalable
+quantum computing, with notable advancements in recent years. Their ability to
+leverage Rydberg interactions for entanglement, combined with inherent scalability,
+positions them as key players in both near-term and long-term quantum technologies.
+The versatility of neutral atoms in quantum simulations, optimization, and other
+computational tasks opens up a broad range of applications that can drive scientific
+discovery and industrial innovation.
+Despite these advancements, challenges such as gate fidelity and error rates re-
+main significant obstacles. Achieving fault-tolerant quantum computing will require
+continued innovation in hardware, control systems, and error correction techniques.
+Addressing these challenges through increased R&D investment, fostering industry-
+academia collaborations, and developing comprehensive quantum strategies will
+be essential for advancing neutral-atom quantum platforms and realizing their full
+potential across various sectors.

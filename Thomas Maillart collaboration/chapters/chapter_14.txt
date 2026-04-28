@@ -1,0 +1,387 @@
+14.1 Introduction
+14.1.1 Cybersecurity and Cryptography
+Cybersecurity is a broad topic that covers a wide range of attacks by a wide range
+of attackers. Major cybersecurity issues nowadays include ransomware, scams and
+fraud. These topics are out of scope of this chapter.
+The field of cryptography is central to cybersecurity. Cryptography provides tools
+for privacy and authentication in digital systems. It enables many of the systems
+and services that we take for granted in modern life, such as online shopping.
+Many of these systems rely on public key cryptosystems, which are based on hard
+Steven Galbraith
+University of Auckland, Auckland, New Zealand, e-mail: s.galbraith@auckland.ac.nz
+143
+144
+Steven Galbraith
+computational problems in mathematics. Some widely-used examples of systems
+enabled by cryptography include TLS, secure email, private messaging, e-commerce,
+cloud storage and computing, VPN, software and firmware updates, e-voting, Internet
+of Things (IoT), blockchain, etc.
+There are two main forms of cryptography. Symmetric key systems require both
+sender and receiver to hold the same secret key. Asymmetric algorithms, also known
+as public-key algorithms, allow a user to make their encryption key public while
+keeping their decryption key secret. Public key systems enable digital signatures,
+which have major applications such as software updates, digital currencies, and
+smart contracts. Another important application of public key cryptography is to set
+up shared keys using a key exchange or key encapsulation protocol. Each type of
+cryptography has its strengths and weaknesses, and so large-scale systems usually
+use a combination of both approaches.
+The leading symmetric key cryptosystem for most applications is AES. This is
+used to encrypt large volumes of data to ensure data integrity. For example, secure
+internet sessions protect all data sent between client and server by encrypting it using
+AES. The shared key for the secure internet session is set up in a handshake protocol,
+which is built using public-key cryptography.
+The RSA cryptosystem was proposed in the 1970s, almost immediately after the
+invention of public key cryptography. It provides public key encryption and digital
+signatures. It has been very widely used in practice since the 1980s, and especially
+with the rapid growth in the internet through the 1990s and early 2000s. The hardness
+of the integer factoring problem is the basis for RSA encryption and signatures.
+Elliptic curve cryptography (ECC) was proposed in 1985. It fits into the discrete
+logarithm paradigm proposed by Diffie and Hellman, and developed further by
+Elgamal and others. It provides key exchange, public key encryption, and digital
+signatures. For the last 20 years, ECC has been the most popular choice for newly
+built systems. The security of ECC comes from the difficulty of the elliptic curve
+discrete logarithm problem (ECDLP).
+RSA and ECC are used in almost all key exchange, public key encryption, and
+digital signature algorithms today, and ,hence, are the basis of sessions protected by
+internet protocols such as TLS. Hence, our security depends on the difficulty of just
+two computational problems: integer factoring and elliptic curve discrete logarithms.
+These problems have been studied intensively for at least the last 30 years and have
+survived sustained public scrutiny and mathematical analysis.
+14.1.2 Quantum Threat Revisited
+Shor’s algorithm, which requires an appropriately general-purpose quantum com-
+puter, efficiently solves the two problems underlying almost all currently used public
+key crypto, namely integer factoring and elliptic curve discrete logarithms. Hence,
+if large-scale general quantum computers can be built then we immediately lose all
+14 Post-Quantum Cryptography
+145
+security for the current public key cryptosystems that are used to secure a wide range
+of systems.
+For a number of technical reasons, current quantum computers are not powerful
+enough to run Shor’s algorithm on the large numbers needed to break the security
+systems being used today. In short, they cannot process enough data (i.e., they do not
+have enough qubits to store large enough numbers) and they cannot yet accurately
+perform the operations required due to issues of decoherence and error-tolerance
+that need to be solved using error-correction. The challenge for quantum computing,
+at least in the context of breaking cryptography, is to construct a large-scale and
+error-tolerant quantum computer on which Shor’s algorithm can be performed to
+break the public keys currently in use on the internet.
+If a large-scale quantum computer becomes available in 10 to 30 years, what will
+an attacker be able to do? They will be able to read messages sent using secure
+end-to-end encrypted messaging systems. They will be able to spoof webpages and
+hence steal user data without resorting to phishing. They will be able to bypass the
+security checks on software updates, and, hence, install malware on systems without
+having to trick users into clicking a link.
+Most critically, for some government agencies and institutions, an attacker with
+a large-scale and error-tolerant quantum computer will be able to decrypt private
+communications from decades in the past. Suppose an attacker, either today or
+already in the past, intercepts files from your organization that are encrypted using
+public key cryptography, or with secret keys from an RSA or elliptic curve key
+exchange protocol. Are there consequences if those files are decrypted in 20 years
+time? This is known as a “store now and decrypt later” attack.
+A survey and report were conducted in 2019 by Mosca and Piani for the Global
+Risk Institute [1] and was updated in 2023 [2]. In particular, they surveyed a wide
+range of experts to determine estimates for when quantum computers will be a
+“significant threat” to public key cryptography - defined as the ability to factor a
+2048-bit RSA integer in less than one day of computation. In 2019 the majority of
+experts believed the risk to be low (i.e., less than 5 percent) before 2029, though this
+still does not exclude the possibility of a breakthrough. About half of the respondents
+in 2019 considered the risk by 2034 to be at least 50 percent of a significant threat.
+In the 2023 update the majority considered there to be less than 1 percent chance of
+a threat before 2028, but almost half considered it more than five percent likely by
+2033.
+By this measure, a reasonable recommendation would be to migrate to post-
+quantum crypto within the next 10 years (i.e., to be fully migrated by 2035). Given
+the standardization and development cycle for security products, it means we need
+to be acting with urgency now.
+146
+Steven Galbraith
+14.1.3 Post-quantum cryptography
+It has been recognized for the last 10 years that there is an urgent need to develop
+cryptosystems that can be used today on current computing devices and be incorpo-
+rated into existing internet protocols, while at the same time withstand an attacker in
+the future with a quantum computer. Using post-quantum cryptography, we can use
+today’s computers to protect our information against a quantum attacker in the future.
+However, post-quantum cryptography can be less practical and efficient than current
+systems, and the process of migration to using new technology is slow, typically
+5-10 years.
+Post-quantum cryptography is based on mathematical problems that are believed
+to be intractable even for quantum computers. There are five general areas of math-
+ematics that seem to provide plausible candidates for practical post-quantum cryp-
+tosystems.
+1. Lattices.
+This refers to Euclidean lattices (i.e., grids of points in high dimension space).
+Lattices have been a major topic in algorithmic number theory since the 1980s,
+and were suggested for cryptography in the 1990s. In the last 20 years, they have
+received a huge amount of research attention from cryptographers, partly due to
+post-quantum crypto and partly due to other applications in cryptography, such
+as homomorphic encryption. Lattices are a very versatile tool, and can be used
+for key exchange, public key encryption, digital signatures, and more.
+Overall, lattices seem to be the most mature and trusted of the 5 branches of post-
+quantum public key cryptography, and NIST has standardized lattice schemes
+both for key exchange/public key encryption and signatures.
+2. Codes.
+Error correcting codes are widely used to enable reliable electronic communi-
+cations, since physical systems are prone to noise and faults. However, it was
+proposed by McEliece in the late 1970s that one could build cryptosystems from
+error-correcting codes. This concept was not seriously developed for a long time
+due to the large key sizes, until the relevance to post-quantum cryptography
+became understood. Code-based cryptography has become very highly studied
+in the last 10-15 years and is generally thought to be a mature area. There are
+several well-known code-based schemes, but they are often perceived as less
+efficient or less practical than lattice-based systems.
+3. Hashing.
+This refers to a particular method to build digital signatures from cryptographic
+hash functions. It is a mature field that is well trusted. The main drawback is
+that it is only suitable for specific applications and is not a general solution to
+all the challenges of post-quantum security.
+4. Multivariate.
+This refers to problems related to solving systems of polynomial equations
+in a very large number of variables and over a small finite field. While such
+computational problems are definitely believed to be hard in general, multivariate
+14 Post-Quantum Cryptography
+147
+cryptography is not fully trusted as there is a long history of broken schemes.
+However, recently there are some digital signature proposals that are gaining
+greater interest.
+5. Isogeny.
+This is the most recent of the five branches of post-quantum public key cryp-
+tography, and it experienced a major setback in 2022. Currently, isogeny-based
+cryptography is being developed by a number of researchers, but it is not clear
+if it will have major practical applications in the near future.
+It is worth noting that post-quantum cryptosystems are typically less efficient
+than current systems, either in terms of bandwidth/storage or in terms of execution
+time/computing power required, or both. Hence, the migration to post-quantum
+cryptography may cause some inconvenience to some businesses and users [3, 4, 5].
+14.2 Trends
+14.2.1 Standardization
+The US National Institute of Standards and Technology (NIST) launched the Post-
+Quantum Cryptography Standardization process [6] in 2016 with an open call for
+algorithms to be submitted and reviewed in a public competitive process. The goal
+was to standardize and recommend one or more public-key encryption and key-
+establishment algorithms, and one or more digital signature algorithms, for future
+use. The initial round attracted 69 submissions. Similar standardization processes
+are being conducted by other standards bodies internationally.
+After multiple rounds of evaluations, on July 5, 2022, NIST announced the first
+PQC algorithms selected for standardization. CRYSTALS-Kyber was selected as a
+type of public key encryption or key exchange scheme called a Key Encapsulation
+Mechanism (KEM), and CRYSTALS-Dilithium, FALCON, and SPHINCS+ were
+selected as digital signature algorithms. SPHINCS+ is a hash-based signature, and
+the other three are lattice-based cryptosystems. On August 13, 2024 the standards
+were published as Federal Information Processing Standards (FIPS):
+• FIPS 203: This is intended as the primary standard for general encryption. The
+standard is based on the CRYSTALS-Kyber algorithm, and has been renamed
+ML-KEM short for Module-Lattice-Based Key-Encapsulation Mechanism.
+• FIPS 204: This is intended as the primary standard for protecting digital signa-
+tures. The standard uses the CRYSTALS-Dilithium algorithm, which has been
+renamed ML-DSA, short for Module-Lattice-Based Digital Signature Algo-
+rithm.
+• FIPS 205: This is also a digital signature scheme. The standard employs the
+SPHINCS+ algorithm, which has been renamed SLH-DSA, short for Stateless
+Hash-Based Digital Signature Algorithm.
+148
+Steven Galbraith
+The process of standardizing FALCON (or a variant of it) is ongoing at time of
+writing this chapter.
+Many government and industry groups are required or expected to migrate to the
+new protocols as soon as practicable. The schemes are already implemented and
+usable. Indeed, starting from August 2023 the chrome browser has supported the
+X25519Kyber768 hybrid post quantum key exchange for TLS.
+While NIST is a US government agency connected to the NSA, it has a huge
+influence on other international standards. As with previous NIST standards like
+AES and SHA-3, most Western governments are expected to approve the NIST
+standards for their own use. Bodies such as IETF will adopt the NIST standards [5].
+A report by the European Union Agency for Cybersecurity (ENISA) [7] only lists
+algorithms that advanced through the NIST evaluation process. It is also worth
+noting that the design and development teams for the winning systems CRYSTALS-
+Kyber, CRYSTALS-Dilithium, and SPHINCS+ all comprise a majority of European
+researchers. The use of PQC in hybrid mode with trusted classical systems also helps
+to reduce any sovereignty or trust issues.
+By hybrid mode we mean combining two schemes in such a way that the se-
+curity holds even if one of the two schemes is broken. To take one example, the
+X25519Kyber768 hybrid post quantum key exchange for TLS combines both clas-
+sical elliptic curve cryptography and lattice-based post-quantum cryptography. A
+public key for such a hybrid scheme is a pair of public keys: an elliptic curve public
+key and a lattice public key. At a high level, the protocol performs in parallel an
+elliptic curve key exchange protocol and a lattice-based key exchange protocol. At
+the end of the protocol, the shared key is derived from (e.g., by hashing) both the
+shared key produced by the elliptic curve protocol and the shared key produced by
+the lattice-based protocol. Even if one of the schemes is broken, the attacker only
+knows one of the two keys and so cannot deduce the shared key of the hybrid scheme.
+14.3 Analysis
+14.3.1 Comparison between post-quantum cryptography (PQC) and
+quantum key distribution (QKD)
+Quantum key distribution (QKD) is another approach to secure communication.
+It differs from post-quantum cryptography in a number of important ways. Most
+importantly, it requires new hardware, while PQC can be used with current computing
+and networking systems. Further, QKD needs an authenticated classical channel of
+communication, and the only practical way we know to implement this is using
+cryptography. To be secure against a quantum computer, the authenticated classical
+channel will have to be protected using post-quantum cryptography. So QKD is not
+an alternative to PQC, rather PQC is needed to build quantum-secure QKD.
+14 Post-Quantum Cryptography
+149
+Post-quantum cryptography is a much more mature and thoroughly tested tech-
+nology than QKD. As noted in [8], there are no published standards for QKD and
+nor is there a widely accepted evaluation methodology for physical attacks against
+QKD systems. In contrast, standards for post-quantum cryptography are published
+and implementations are already being used daily to protect internet communica-
+tions [3].
+In January 2024, the French Cybersecurity Agency (ANSSI), the German Federal
+Office for Information Security (BSI), the Netherlands National Communications
+Security Agency (NLNCSA), and the Swedish National Communications Security
+Authority issued a Position Paper [8] on Quantum Key Distribution. Their findings
+are clear: “Due to current and inherent limitations, QKD can however currently
+only be used in practice in some niche use cases. For the vast majority of use cases
+where classical key agreement schemes are currently used it is not possible to use
+QKD in practice. Furthermore, QKD is not yet sufficiently mature from a security
+perspective. In light of the urgent need to stop relying only on quantum-vulnerable
+public-key cryptography for key establishment, the clear priorities should therefore
+be the migration to post-quantum cryptography and/or the adoption of symmetric
+keying.”
+The NSA has published [9] an opinion on QKD for real-world systems. To
+quote from this document: “NSA does not recommend the usage of quantum key
+distribution and quantum cryptography for securing the transmission of data in
+National Security Systems (NSS) unless the limitations ... are overcome” and “NSA
+views quantum-resistant (or post-quantum) cryptography as a more cost-effective
+and easily maintained solution than quantum key distribution. For all of these
+reasons, NSA does not support the usage of QKD or QC to protect communications
+in National Security Systems.”
+14.3.2 Post-quantum symmetric key cryptography
+Symmetric key cryptography means ciphers designed for encryption and message
+authentication (MAC) where both sender and receiver share a secret key. Typically,
+the shared secret key is the outcome of a previous key exchange or key transfer
+protocol, based on public key tools. The most widely used symmetric encryption
+scheme is AES, which is a block cipher. Symmetric ciphers are used together with a
+mode of operation to provide appropriate security; the most usual situation is to use
+a mode of operation that provides Authenticated Encryption with Associated Data
+(AEAD).
+Symmetric cryptosystems have an n-bit key; for AES, typical values for n are 128,
+192, and 256. The best classical attacks to determine the secret key used in a given
+session take essentially 2n executions of the encryption algorithm.
+The impact of quantum computers on symmetric key cryptography is a topic of
+debate. In theory, Grover’s algorithm reduces the cost of computing the key from 2n
+operations on a classical computer to 2n2 operations on a quantum computer. Such an
+150
+Steven Galbraith
+attack usually assumes the attacker is provided with a number of message-ciphertext
+pairs m,EKm where m is a message and EKm denotes the encryption function with
+secret key K. To prevent such attacks, a natural strategy would be to double the
+key lengths, for example to use AES with 256-bit keys as a minimum. However,
+this is an oversimplified analysis since the real-world costs of Grover’s algorithm
+do not achieve the full square-root speedup. For example, Table 13 of [10] states
+that Grover’s algorithm reduces the cost to compute an AES-256 key from 2256
+executions of AES to 2192 executions of quantum gates, which is much greater than
+2n2 = 2128.
+There are also several different attack models to be considered. One can con-
+sider a quantum attacker who is given a set of message-ciphertext pairs m,EKm.
+Alternatively, one can consider a quantum attacker in a much stronger model (e.g.,
+the superposition model or quantum chosen-plaintext attack) where the attacker is
+provided with access to a quantum circuit that computes EKm and so can execute this
+circuit on a quantum state that is a superposition of messages. In reality, this latter
+model seems unnecessarily strong and is not usually considered when evaluating the
+security of current real-world systems. For more discussion see [11].
+The paper [12] gives a quantum security analysis of AES. The paper concludes
+that “AES seems a resistant primitive in the post-quantum world as well as in the
+classical one.”
+The NIST document [13] gives further discussion. It says “Grover’s algorithm
+requires a long-running serial computation, which is difficult to implement in prac-
+tice. In a realistic attack, one has to run many smaller instances of the algorithm
+in parallel, which makes the quantum speedup less dramatic”. This is modeled by
+NIST using the “MAXDEPTH” value. The document claims that a quantum attack
+on AES 128/192/256 requires, respectively, at least 293, 2157, 2221 operations respec-
+tively (this is taking MAXDEPTH = 264.) In other words, the quantum attacks are
+not as good as the naive 264, 296, 2128 that would be expected from a square-root
+speedup.
+14.3.3 NIST security levels
+As part of the NIST post-quantum standardization process, submitters were re-
+quested to propose specific schemes and parameters to reach certain security levels.
+The security levels were defined in terms of existing standardized and widely used
+symmetric encryption and hashing primitives. Specifically, the NIST security levels
+were defined as follows [14].
+1. The cost of key search on a block cipher with a 128-bit key (e.g., AES128)
+2. The cost of collision search on a 256-bit hash function (e.g., SHA256/SHA3-
+256)
+3. The cost of key search on a block cipher with a 192-bit key (e.g., AES192)
+4. The cost of collision search on a 384-bit hash function (e.g., SHA384/SHA3-
+384)
+14 Post-Quantum Cryptography
+151
+5. The cost of key search on a block cipher with a 256-bit key (e.g., AES 256)
+In addition, the documents state “Here, computational resources may be measured
+using a variety of different metrics (e.g., number of classical elementary operations,
+quantum circuit size, etc.). In order for a cryptosystem to satisfy one of the above
+security requirements, any attack must require computational resources comparable
+to or greater than the stated threshold, with respect to all metrics that NIST deems
+to be potentially relevant to practical security.”
+There are a number of challenges in deciding whether a claimed set of parameters
+for a post-quantum public-key scheme meets one of these levels.
+The first challenge is actually to understand precisely the quantum costs to perform
+any of the 5 tasks listed above. For example, with level 1 as we have seen it is a
+non-trivial problem to estimate precisely the cost to break AES128 on a quantum
+computer. Indeed, in [10] the authors’ assessment of the quantum security of AES
+showed it was a little easier than originally thought, hence “making it easier for
+submitters to claim a certain quantum security category”.
+14.3.4 Timeline and Challenges for PQC Migration
+The PQC schemes under standardization provide the same interfaces for crypto-
+graphic operations as the current public-key schemes. However, the deployment of
+new PQC schemes is challenging. Regarding performance, PQC schemes often have
+larger ciphertext/signature size, key size, processing time, and/or memory usage than
+ECC [3, 4, 5]. For example, a CRYSTALS-Dilithium signature can be more than one
+or two thousand bytes, compared with tens of bytes for ECC signatures.
+There is also a challenge with the wide variety of PQC schemes being standard-
+ized. For example, should one use lattice schemes, or a code-based scheme and a
+hash-based signature?
+As already mentioned, if one has a system that requires data to remain private for
+a long time then one should consider urgently migrating to post-quantum encryption
+schemes. This is because the development time to bring new tools to market is
+long. As an intermediate step one should use hybrid schemes, which combine both
+pre-quantum and post-quantum crypto.
+The situation with authentication systems is a little different. For many, though not
+all, applications of digital signatures it is acceptable to continue using elliptic curve
+public key signatures until such time as there is a realistic threat that the ECDLP can
+be solved using a quantum computer. An exception to this might be the use of digital
+signatures for firmware updates.
+Government and commercial organisations should be thinking about their security
+needs and risk management, and planning for when they may need to move to
+post-quantum crypto. Organizations need to invest in reviewing their systems. As
+stated in [4] it is “difficult to determine where and with what priority post-quantum
+algorithms will need to replace the current public-key systems. Tools are urgently
+152
+Steven Galbraith
+needed to facilitate the discovery of where and how public-key cryptography is being
+used in existing technology infrastructures”.
+PQC is already supported in a number of products. In 2023 Chrome announced
+support for a Hybrid ECC-lattice encryption scheme, and the Signal end-to-end-
+encrypted messenger app was upgraded to support PQC. In early 2024, the iMessage
+app was upgraded to support PQC.
+14.4 Recommendations
+New cryptanalysis, either using quantum computers or classical computers, can
+happen at any time. Hence, it is necessary for major nation states to maintain expertise
+and capability in cybersecurity. They can do this by supporting fundamental research
+into the mathematics and engineering behind PQC.
+It is also necessary to aim to be agile with cryptography deployed in real-world
+systems, though this is extremely challenging in practice, as current systems rely on
+RSA and ECC and are not very agile.
+Post-quantum schemes should be used in a hybrid mode together with ECC, so
+that as long as at least one cryptosystem is unbroken then the whole scheme remains
+secure.
+The biggest immediate risk is public key encryption and key-agreement schemes.
+An attacker can harvest internet traffic today, and then try to break the systems
+when a quantum computer is built in the future. Hence, depending on the nature
+of the information being protected, it may be necessary to migrate to post-quantum
+cryptography as soon as possible.
+It is recommended that companies and government agencies comply with the
+NIST and/or European standardized systems and to start migrating to post-quantum
+cryptography for data related to national security, health, and for securing critical
+infrastructure. While QKD is an active area of research, it is not suitable for securing
+real-world systems and its use is discouraged for most government and industry
+systems.
+14.5 Conclusion
+Post-quantum cryptography is a mature and standardized technology for protecting
+internet traffic and other online information from an attacker in the future with a
+quantum computer. NIST has published standards for post-quantum key agreements
+and digital signatures. Organizations can start migrating to post-quantum cryptog-
+raphy now, using existing hardware and networks, by combining the NIST schemes
+in hybrid mode with classical schemes such as elliptic curve cryptography.
+14 Post-Quantum Cryptography
+153

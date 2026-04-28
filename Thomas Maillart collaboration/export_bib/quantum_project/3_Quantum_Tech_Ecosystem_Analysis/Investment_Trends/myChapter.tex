@@ -1,0 +1,706 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a contributed volume
+%
+% Use this file as a template for your own input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \documentclass[graybox]{svmult}
+% %
+% %% choose options for [] as required from the list
+% %% in the Reference Guide
+% %
+% %\newcommand\EatDot[1]{}
+% \usepackage{mathptmx}        % selects Times Roman as the basic font
+% \usepackage{helvet}          % selects Helvetica as sans-serif font
+% \usepackage{courier}         % selects Courier as typewriter font
+% \usepackage{type1cm}         % activate if the above 3 fonts are
+%                              % not available on your system
+% \usepackage{makeidx}         % allows index generation
+% \usepackage{graphicx}        % standard LaTeX graphics tool
+% %                            % when including figure files
+% \usepackage{multicol}        % used for the two-column index
+% \usepackage[bottom]{footmisc}% places footnotes at page bottom
+% \usepackage{adjustbox} 
+% \usepackage{newtxtext,newtxmath}
+% \usepackage{comment}
+
+% \newcommand{\quotes}[1]{``#1''}%added a new command to avoid the raw quotation marks
+% %% see the list of further useful packages
+% %% in the Reference Guide
+% %
+% %\makeindex             % used for the subject index
+% %                       % please use the style svind.ist with
+% %                       % your makeindex program
+% %
+% %%%%%%%%%%%%%%%%%%%%%%%% PLEASE do not modify svmult.cls %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% \begin{comment}
+
+% •	In the investment trends section, it would be good to elaborate more on the database. In the Figure description it is stated that the data is from Crunchbase. How reputable is this data source? How complete is the data, what factors can lead to inaccuracies?
+
+% I have added the following paragraph detailing the database: 
+
+% Most of the following analyses use data from Crunchbase. Crunchbase is a database providing access to financial and managerial data on private companies. Its inception in 2007 was by TechCrunch, a US news service focusing on high-tech and startups. It is maintained by Crunchbase Inc. since 2015. This database is now adopted by academics (see, \textit{e.g.}, Besten; 2021) and practitioners~\cite{Besten2021}. It is also used by international organizations such as the OECD (see, \textit{e.g.}, Dalle, Besten, and Menon; 2017)~\cite{DalleBestenMenon2017W}. Crunchbase collects data by combining crowd-sourcing, machine learning, tracking top news publications, in-house processing, and relying on third-party providers. Crunchbase reports private and public investments that target private firms and updates its data daily. 
+
+
+% •	In the Section on geographic locations, you mention that Crunchbase has a representative bias towards the Western world. Are there ways to mitigate or quantify this bias? Are there any other databases out there that can help alleviate this bias?
+
+% Unfortunately, this bias is persistent across other databases to my knowledge (e.g. Pitchbook or local databases). I have added the following footnote:
+
+% \footnote{This bias is persistent across databases, and despite recent improvements, mitigating remains a challenge (see, \textit{e.g.} Te et al.; 2023)~\cite{TeWielandFreyPyatigorskayaSchifferGrabner2023}.}
+
+% •	If I understand correctly, the authors consider no public investments (e.g. government investments). This is no problem, but it would be good to highlight why this choice is taken, and what effects it has on the study/conclusion.
+
+% There may be public investment reported by Crunchbase, but it only targets the private sector. I have additionally mentioned it in the Crunchbase database description. The abstract already mentions the reason why looking at investments targeting private firms is the best proxy for near- to medium-term returns on investment (and thus achievements in the sector).
+
+% •	In Section 13.1, you are talking about multiples regarding funding/valuation. For a reader with no finance background, it is difficult to understand when there is a “discrepancy between valuations and multiples”, and what can cause this. It would be good to ease the reader into what we can infer from these values.
+
+% I have added the following footnote to define the term: \footnote{\textbf{Multiple}: In the context of venture capital, this term refers to the return multiple, indicating how much money an investor will make compared to their initial investment.}
+
+% •	There is only little analysis done on Table 1.2, is there not more to tell on these findings? If not, does the table merit being in the chapter?
+
+% I have detailed the analysis in Section 1.3.2 with the following comment: It highlights the significant dominance of tech giants like Microsoft, Nvidia, and Google, whose market caps far exceed those of other firms. Quantum computing research is being driven by diverse industries, including cloud computing (Microsoft, Google, Amazon), hardware (Intel, Nvidia), and specialized applications (Volkswagen, Toshiba). The table also underscores the role of companies with smaller market capitalizations, such as FormFactor, which focuses on niche areas like cryostat production. This diversity illustrates the broad applicability and interdisciplinary nature of quantum computing. The inclusion of market capitalization figures adds financial context to each company's engagement in the field, offering insights into the scale of their operations and influence in this rapidly evolving industry.
+
+% •	To me, it is not clear how the recommendations for Switzerland follow from the previous findings. The recommendations seem logical, but the link to the previous findings is unclear.
+
+% Indeed, however, these general recommendations all imply investments, and thus, the current sub-sectors in quantum technologies in which this money flows also provide a general indication of where there are funding gaps within these axes.
+
+
+% Methodology
+
+% Specific comments (including typos, formatting issues):
+% •	On page 2, at the bottom, private equity does not have a number (venture capital is 1, post-money valuations is 2)
+
+% Thanks for spotting it, now corrected.
+
+
+
+
+
+
+
+
+% \end{comment}
+
+
+
+% \begin{document}
+
+\title{Investment Trends in Quantum Computing}
+% Use \titlerunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+\author{Loïc Maréchal}
+
+
+
+% Use \authorrunning{Short Title} for an abbreviated version of your contribution title if the original one is too long
+
+
+% First Author
+\institute{{Loïc Maréchal} \at{Institute of Entrepreneurship \& Management - HES-SO Valais-Wallis, Sierre, Switzerland}, \email{loic.ym.marechal@gmail.com}}
+
+\maketitle
+%\label{label}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Your text goes here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{abstract}
+{This chapter explores the ongoing substantial financial investments required for developing and commercializing quantum computing technology. Given the field’s high uncertainty and long-term potential, investments are crucial for advancing breakthroughs in cryptography, materials science, and complex system simulations. The chapter examines the rise of quantum computing funding from the private equity and venture capital standpoints, highlighting key players like IBM and Google and emerging firms such as Rigetti and IonQ. It provides a detailed analysis of private funding trends, valuations, and geographic distribution, underscoring the sector's growth despite market volatility and regional concentration challenges. It also focuses on the discrepancies in funding allocation and performance among startups and the significant role of established companies like Microsoft, Google, and IBM in shaping the industry. Looking ahead, the chapter emphasizes the need for innovative financial models to assess investment returns, considering the nascent nature of quantum technology and the scarcity of financial data from private firms.}
+\end{abstract}
+
+\section{Introduction}
+
+Compared to most other emerging technologies, the massive infrastructure required for the development of quantum computing, along with its high uncertainty in efficiency and maturity horizon, requires heavy and long-term investments. These play a crucial role in determining the success of these initiatives. Quantum computing promises to revolutionize cryptography, materials science, and complex system simulations, driving competition among leading technology firms and research institutions. The increasing media coverage of the latest quantum computing achievements has also almost surely driven the most recent investments, reflecting the high stakes and potential rewards in this emerging field. For instance, IBM's significant budget for quantum research and Google's continued support of its quantum subsidiary, Google Quantum AI, are examples of the substantial funding fueling the quantum computing growth of quantum computing. Other notable companies include Rigetti Computing, IonQ, and D-Wave Systems, which have also attracted significant external funding from venture capital and private equity funds to advance their quantum technologies\footnote{\textbf{Venture capital}: capital investment in a project in which there is a substantial element of risk, typically startups.}$^{,}$\footnote{\textbf{Private equity}: capital investment in companies that are not publicly traded but typically larger than startups.}. The share of financing in the sector has increased sharply over the last five years, mirroring the rising interest and expectations from the public and private sectors.
+%
+Conversely, identifying a clear trend in the private founding of quantum early-stage firms remains challenging due to the nascent nature of the technology and its high entry barriers. Post-money valuations in the quantum computing sector have also sharply risen, highlighting growing investor confidence\footnote{\textbf{Post-money valuations}: a company's value after new capital injections from venture capitalists or angel investors are added to its balance sheet.}. However, this increase is accompanied by significant time and cross-sectional volatility, likely due to uncertainties regarding the practical applications and timelines for quantum computing breakthroughs. This field's distribution of investment amounts shows significant outliers, underscoring the disparity between high-profile investments and the broader landscape. Furthermore, most investors and investees are based in the US and China, indicating a regional concentration of resources and expertise.
+%
+Despite the challenges, the substantial investments and increasing valuations suggest a robust growth trajectory. Continued investment is expected to drive further advancements, but stakeholders must remain aware of the associated risks and uncertainties inherent in pioneering such transformative technology. The following analyses tackle both public and private investments targeting private firms.
+
+\section{Outline of investments}
+\subsection{Investment trends}
+
+Most of the following analyses use data from Crunchbase. Crunchbase is a database providing access to financial and managerial data on private companies. Its inception in 2007 was by TechCrunch, a US news service focusing on high-tech and startups. It is maintained by Crunchbase Inc. since 2015. This database is now adopted by academics (see, \textit{e.g.}, Besten; 2021) and practitioners~\citeInvestment{Besten2021}. It is also used by international organizations such as the OECD (see, \textit{e.g.}, Dalle, Besten, and Menon; 2017)~\citeInvestment{DalleBestenMenon2017W}. Crunchbase collects data by combining crowd-sourcing, machine learning, tracking top news publications, in-house processing, and relying on third-party providers. Crunchbase reports private and public investments that target private firms and updates its data daily.
+
+
+
+% \begin{figure}[H]
+
+% \centering
+% \includegraphics[width=1\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_trend_funding_large2.pdf}
+
+% \includegraphics[width=1\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_trend_pmv_large2.pdf}
+
+
+% \textbf{Funding amount and post-money valuations statistics of quantum computing-related firms}\par\medskip
+
+% \caption{\label{fig:quantum_trends} The top panel depicts the yearly evolution of mean and median funding and total funding directed towards private quantum computing-related firms. The bottom panel depicts the yearly evolution of post-money valuations (when available) made on private and public quantum computing firms. Public firms' post-money valuations are considered once and correspond to the market capitalization available over their IPOs. Quantum computing firms are identified by selecting firms tagged with \textit{Quantum Computing} in the Crunchbase sector classification. The data is from Crunchbase \citeInvestment{Crunchbase2024}, and the period is Q1-2010--Q3-2024}
+% \end{figure}
+
+
+The top panel of Fig. \ref{fig:quantum_trends} reports the yearly evolution of funding rounds from venture capital or private equity targeted firms in quantum computing. The first spike in average and total funding in 2017 also marks the beginning of a regime change in these investments. Between 2016 and 2022, the average funding went from a mere USD 10 million to over USD 40 million. In the meantime, the number of funding rounds increased, along with investee companies, and the total funding increased tenfold, close to USD 1.4 billion in the year 2021. More strikingly, the total funding for 2024 is already close to USD 1.5 billion only for the first half of the year.
+
+The bottom panel depicts the evolution of valuations following the funding rounds, post-money valuations (hereafter, PMVs), when available\footnote{Unlike the public market, where the valuation is continuously observable through the market capitalization, valuations of private firms are scarce and often done after a significant funding round by dedicated analysts. This generates a selection bias towards large firms; however, this is the single metric publicly available regarding their financial performance.}. Before 2020, PMVs of quantum computing-related firms are virtually nonexistent. 2021 shows a first spike of available PMVs, following the massive funding rounds inflow (both in number and size). The interpretation regarding the first half of 2024 PMVs is the same as for funding rounds, with the notable exception that the median PMVs reached USD 100 million for the period, highlighting that not only valuations increase \textit{per se} but also the analysts' willingness to report those of the sector.
+
+
+% \begin{figure}[H]
+
+
+% \includegraphics[width=1\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_distribution_large.pdf}
+
+% \centering
+% \textbf{Natural logarithm funding distribution targeting quantum computing-related firms}\par\medskip
+% \caption{\label{fig:quantum_distr} Distribution of natural logarithm funding amount in private firms tagged with \textit{Quantum Computing}. The data is from Crunchbase \citeInvestment{Crunchbase2024}, and the period is Q1-2010--Q3-2024}
+% \end{figure}
+
+Fig. \ref{fig:quantum_distr} depicts the distribution of the natural logarithm of funding amounts for all funding rounds targeting quantum computing firms\footnote{Since the funding round sizes distribution are heavily right-skewed, it is standard to use this transformation in financial analysis. For ease of interpretation, USD 1, 10, and 100 million correspond to logarithm values of 13.8, 16.1, and 18.4.}. The distribution mode and median are slightly above and below USD 3 million, respectively.
+
+\begin{figure}[H]
+
+\centering
+\includegraphics[width=1.0\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_trend_funding_large2.pdf}
+
+\includegraphics[width=1.0\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_trend_pmv_large2.pdf}
+
+
+\textbf{Funding amount and post-money valuations statistics of quantum computing-related firms}\par\medskip
+
+\caption{\label{fig:quantum_trends} The top panel depicts the yearly evolution of mean and median funding and total funding directed towards private quantum computing-related firms. The bottom panel depicts the yearly evolution of post-money valuations (when available) made on private and public quantum computing firms. Public firms' post-money valuations are considered once and correspond to the market capitalization available over their IPOs. Quantum computing firms are identified by selecting firms tagged with \textit{Quantum Computing} in the Crunchbase sector classification. The data is from Crunchbase \protect\citeInvestment{Crunchbase2024}, and the period is Q1-2010-Q3-2024.}
+\end{figure}
+
+\begin{figure}[H]
+
+
+\includegraphics[width=1\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_distribution_large.pdf}
+
+\centering
+\textbf{Natural logarithm funding distribution targeting quantum computing-related firms}\par\medskip
+\caption{\label{fig:quantum_distr} Distribution of natural logarithm funding amount in private firms tagged with \textit{Quantum Computing}. The data is from Crunchbase \protect\citeInvestment{Crunchbase2024}, and the period is Q1-2010-Q3-2024.}
+\end{figure}
+
+\subsection{Geographic location}
+
+% \begin{figure}[H]
+
+% \hspace{-2cm}
+% \begin{minipage}[b]{0.45\textwidth}
+%     \includegraphics[width=1.6\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_location_funding_large.pdf}
+%   \end{minipage}
+%   %\hfill
+%   \hspace{2cm}
+%   \begin{minipage}[b]{0.45\textwidth}
+%     \includegraphics[width=1.6\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_location_pmv_large.pdf}
+%   \end{minipage}
+  
+% \centering
+% \textbf{Funding amount by geographic location}\par\medskip
+
+% \caption{\label{fig:ai_location} The left (right) panel reports the share of funding amount (post-money valuations) in private firms tagged with \textit{Quantum Computing} by their most important locations. The data is from Crunchbase \citeInvestment{Crunchbase2024}, and the period is Q1-2010--Q3-2024}
+% \end{figure}
+
+
+Fig. \ref{fig:ai_location} reports the share of funding amount (left panel) and PMVs (right panel) for all countries that represent more than 4\% of the total. Unsurprisingly, 48\% of the total funding targets US quantum computing firms, and more than half of recorded PMVs are accounted for in the US. Canadian firms are second in terms of raised amount (12\%); they only account for 6\% of PMVs. In contrast, while Great Britain firms have raised only 10\% of the total quantum computing funding, this translates into 32\% of the PMVs. However, at this stage and for private firms, the data scope is too narrow to infer their relative performance. Finally, Chinese firms only account for 4\% of the total funding and are not even reported in terms of PMVs. Three aspects may explain these counter-intuitive results. First, Crunchbase has a representative bias toward the US and, more generally, the Western world\footnote{This bias is persistent across databases, and despite recent improvements, mitigating remains a challenge (see, \textit{e.g.} Te et al.; 2023)~\citeInvestment{TeWielandFreyPyatigorskayaSchifferGrabner2023}.}. Second, China is more opaque and probably even more in such a strategic field. Third, it is likely that the popular view of the tremendous Chinese investments in quantum computing is mainly done through public investments and/or in national institutions.
+
+ \begin{figure}[H]
+ \hspace{-0.5cm}
+\begin{minipage}[b]{0.45\textwidth}
+     \includegraphics[width=1.2\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_location_funding_large.pdf}
+   \end{minipage}
+   %\hfill
+   \hspace{0.5cm}
+  \begin{minipage}[b]{0.45\textwidth}
+     \includegraphics[width=1.2\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_location_pmv_large.pdf}
+   \end{minipage}
+  
+\centering
+\textbf{Funding amount by geographic location}\par\medskip
+
+\caption{\label{fig:ai_location} The left (right) panel reports the share of funding amount (post-money valuations) in private firms tagged with \textit{Quantum Computing} by their most important locations. The data is from Crunchbase \protect\citeInvestment{Crunchbase2024}, and the period is Q1-2010-Q3-2024.}
+\end{figure}
+
+
+% \begin{figure}[]
+
+% \centering
+% \includegraphics[width=0.7\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_trend_funding_large2.pdf}
+
+% \includegraphics[width=0.7\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_trend_pmv_large2.pdf}
+
+
+% \textbf{Funding amount and post-money valuations statistics of quantum computing-related firms}\par\medskip
+
+% \caption{\label{fig:quantum_trends} The top panel depicts the yearly evolution of mean and median funding and total funding directed towards private quantum computing-related firms. The bottom panel depicts the yearly evolution of post-money valuations (when available) made on private and public quantum computing firms. Public firms' post-money valuations are considered once and correspond to the market capitalization available over their IPOs. Quantum computing firms are identified by selecting firms tagged with \textit{Quantum Computing} in the Crunchbase sector classification. The data is from Crunchbase \protect\citeInvestment{Crunchbase2024}, and the period is Q1-2010--Q3-2024.}
+% \end{figure}
+
+% \noindent bias toward the US and, more generally, the Western world\footnote{This bias is persistent across databases, and despite recent improvements, mitigating remains a challenge (see, \textit{e.g.} Te et al.; 2023)~\citeInvestment{TeWielandFreyPyatigorskayaSchifferGrabner2023}.}. Second, China is more opaque and probably even more in such a strategic field. Third, it is likely that the popular view of the tremendous Chinese investments in quantum computing is mainly done through public investments and/or in national institutions.
+
+% \begin{figure}[H]
+
+
+% \includegraphics[width=1\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_distribution_large.pdf}
+
+% \centering
+% \textbf{Natural logarithm funding distribution targeting quantum computing-related firms}\par\medskip
+% \caption{\label{fig:quantum_distr} Distribution of natural logarithm funding amount in private firms tagged with \textit{Quantum Computing}. The data is from Crunchbase \protect\citeInvestment{Crunchbase2024}, and the period is Q1-2010--Q3-2024}
+% \end{figure}
+
+ \section{Discretionary evidence}
+
+ \subsection{Start-ups and unicorns}
+%  \begin{figure}[H]
+%  \hspace{-0.5cm}
+% \begin{minipage}[b]{0.45\textwidth}
+%      \includegraphics[width=1.2\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_location_funding_large.pdf}
+%    \end{minipage}
+%    %\hfill
+%    \hspace{0.5cm}
+%   \begin{minipage}[b]{0.45\textwidth}
+%      \includegraphics[width=1.2\textwidth]{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/figures/quantum_location_pmv_large.pdf}
+%    \end{minipage}
+  
+% \centering
+% \textbf{Funding amount by geographic location}\par\medskip
+
+% \caption{\label{fig:ai_location} The left (right) panel reports the share of funding amount (post-money valuations) in private firms tagged with \textit{Quantum Computing} by their most important locations. The data is from Crunchbase \protect\citeInvestment{Crunchbase2024}, and the period is Q1-2010--Q3-2024.}
+% \end{figure}
+
+% \begin{table}
+% \caption{\label{quantum_computing_financial_performance} This table reports financial performance metrics for quantum computing firms. \quotes{Total funding} (in USD million) is the total amount raised by the company over Q1-2010--Q3-2024 in their private stage. \quotes{Latest valuation} (in USD million) indicates either the post-money valuation if the company is still private (when available) or the current market capitalization (as of August 14, 2024) if the company had an IPO or a SPAC and is now listed. A listed firm is indicated with the superscript $^*$. \quotes{Multiple} indicates the ratio between the two former values. Source: Crunchbase \protect\citeInvestment{Crunchbase2024}}
+%     \centering
+%     \textbf{Financial performance of quantum computing-related firms}\par\medskip
+%     \begin{adjustbox}{width=\textwidth,center}
+%     \begin{tabular}{lccc}
+%         Company & Total funding (USD million) & Latest valuation (USD million) & Multiple \\ 
+%         \hline
+%         PsiQuantum & $1,280.17$ & $3,150$ & $2.46$ \\ 
+%         IonQ & $432.00$ & $1551^*$ & $3.59$ \\ 
+%         Quantinuum & $325.00$ & $5,300$ & $16.31$ \\ 
+%         Rigetti Computing & $298.45$ & $164^*$ & $0.55$ \\ 
+%         Xanadu & $268.32$ & $1,000$ & $3.73$ \\ 
+%         D-Wave Systems & $267.99$ & $208^*$ & $0.78$ \\ 
+%         IQM Quantum Computers & $249.12$ & $900$ & $3.61$ \\ 
+%         Infleqtion & $195.68$ & $67$ & $0.34$ \\ 
+%         Origin Quantum & $152.71$ & $-$ & $-$ \\ 
+%         Oxford Quantum Circuits & $146.46$ & $-$ & $-$ \\ 
+%         PASQAL & $142.08$ & $-$ & $-$ \\ 
+%         Silicon Quantum Computing & $133.40$ & $-$ & $-$ \\ 
+%         Exohood Labs & $112.00$ & $1,512$ & $13.50$ \\ 
+%         Photonic & $99.34$ & $-$ & $-$ \\ 
+%         InVisage Technologies & $98.00$ & $-$ & $-$ \\ 
+%         Quantum Machines & $93.00$ & $-$ & $-$ \\ 
+%         Terra Quantum & $90.00$ & $53$ & $0.59$ \\ 
+%         Zapata Computing & $82.06$ & $16^*$ & $0.20$ \\ 
+%         Quandela & $73.08$ & $-$ & $-$ \\ 
+%         Cambridge Quantum Computing & $72.80$ & $450$ & $6.18$ \\ 
+%         \hline
+%     \end{tabular}
+%     \end{adjustbox}
+% \end{table}
+
+\begin{table}
+\centering
+\renewcommand{\arraystretch}{1.5}
+\caption{\label{quantum_computing_financial_performance} This table reports financial performance metrics for quantum computing firms. \quotes{Total funding} (in USD million) is the total amount raised by the company over Q1-2010-Q3-2024 in their private stage. \quotes{Latest valuation} (in USD million) indicates either the post-money valuation if the company is still private (when available) or the current market capitalization (as of August 14, 2024) if the company had an IPO or a SPAC and is now listed. A listed firm is indicated with the superscript~$^*$. \quotes{Multiple} indicates the ratio between the two former values. Source: Crunchbase~\protect\citeInvestment{Crunchbase2024}.}
+\begin{adjustbox}{width=\textwidth,center}
+\begin{tabular}{|p{4cm}|>{\centering\arraybackslash}p{3.5cm}|>{\centering\arraybackslash}p{3.5cm}|>{\centering\arraybackslash}p{2cm}|}
+\hline
+\textbf{Company} & \textbf{Total funding (USD million)} & \textbf{Latest valuation (USD million)} & \textbf{Multiple} \\
+\hline
+PsiQuantum & $1,280.17$ & $3,150$ & $2.46$ \\
+\hline
+IonQ & $432.00$ & $1551^*$ & $3.59$ \\
+\hline
+Quantinuum & $325.00$ & $5,300$ & $16.31$ \\
+\hline
+Rigetti Computing & $298.45$ & $164^*$ & $0.55$ \\
+\hline
+Xanadu & $268.32$ & $1,000$ & $3.73$ \\
+\hline
+D-Wave Systems & $267.99$ & $208^*$ & $0.78$ \\
+\hline
+IQM Quantum Computers & $249.12$ & $900$ & $3.61$ \\
+\hline
+Infleqtion & $195.68$ & $67$ & $0.34$ \\
+\hline
+Origin Quantum & $152.71$ & $-$ & $-$ \\
+\hline
+Oxford Quantum Circuits & $146.46$ & $-$ & $-$ \\
+\hline
+PASQAL & $142.08$ & $-$ & $-$ \\
+\hline
+Silicon Quantum Computing & $133.40$ & $-$ & $-$ \\
+\hline
+Exohood Labs & $112.00$ & $1,512$ & $13.50$ \\
+\hline
+Photonic & $99.34$ & $-$ & $-$ \\
+\hline
+InVisage Technologies & $98.00$ & $-$ & $-$ \\
+\hline
+Quantum Machines & $93.00$ & $-$ & $-$ \\
+\hline
+Terra Quantum & $90.00$ & $53$ & $0.59$ \\
+\hline
+Zapata Computing & $82.06$ & $16^*$ & $0.20$ \\
+\hline
+Quandela & $73.08$ & $-$ & $-$ \\
+\hline
+Cambridge Quantum Computing & $72.80$ & $450$ & $6.18$ \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+
+
+
+
+Table \ref{quantum_computing_financial_performance} reports the total amount invested in the top 20 firms entirely dedicated to quantum computing. PsiQuantum vastly dominates the ranking in total funding, with nearly USD 1.3 billion raised since its inception. Yet, the latest valuation available only implies a multiple\footnote{Multiple: In the context of venture capital, this term refers to the return multiple, indicating how much money an investor will make compared to their initial investment.} below 2.5. IonQ ranks second with USD 432 million for a 3.6 multiple. Interestingly, this low multiple is attained while the firm is now listed. Quantinuum, Exhohood Labs, and Cambridge Quantum Computing have the highest multiple, with 16.31, 13.50, and 6.18, respectively. Some firms display large skewness in funding and considerable discrepancies in valuations and multiple. This might support the views of uncertainties attached to the sector as well as significant variations in each firm's specific quantum computing activities.
+
+
+
+\subsection{Public and established companies}
+
+% \begin{table}
+% \caption{\label{quantum_computing_market_capitalization} This table ranks the top listed firms active in the quantum computing sector by their market capitalization and describes their research activity. The market capitalization is recorded as of August 14, 2024. Source: Crunchbase \protect\citeInvestment{Crunchbase2024}}
+%     \centering
+%     \textbf{Top listed firms active in quantum computing}\par\medskip
+%     \begin{adjustbox}{width=1\textwidth,center}
+%         \begin{large}
+%     \begin{tabular}{llc}
+
+%      Company & Research description & Market cap. USD.bn. \\ 
+%     \hline
+%         Microsoft & Azure cloud services and research - research in quantum computing & $3,094$ \\ 
+%         Nvidia & GPU and AI technology branches include quantum computing research & $2,875$ \\ 
+%         Google & Google Quantum AI - research in quantum computing & $1,975$ \\ 
+%         Amazon &  Quantum computing services in AWS - research in quantum computing & $1,783$ \\ 
+%         Samsung & Electronics and semiconductor branches incl. quantum computing research & $378$ \\ 
+%         Alibaba & Quantum computing services are available through its cloud platform. & $189$ \\ 
+%         IBM & Technology and research in quantum computing & $177$ \\ 
+%         Toshiba & Technology and research in quantum computing and cryptography & $167$ \\ 
+%         AT\&T &  Telecommunications branches incl. research in quantum networking & $140$ \\ 
+%         Honeywell &  Quantum computing is part of its aerospace business & $128$ \\ 
+%         Siemens & Quantum computing research for industrial applications & $114$ \\ 
+%         Hitachi & Technology and research initiatives in quantum computing & $107$ \\ 
+%         Intel & Quantum computing hardware development and research & $86$ \\ 
+%         Volkswagen & Automotive research incl. quantum computing for optimization purposes & $44$ \\ 
+%         Fujitsu &  IT and computing branches include quantum computing research & $31$ \\ 
+%         Baidu & AI and technology research divisions include quantum computing research & $29$ \\ 
+%         Hewlett Packard & Technology and research initiatives in quantum computing & $23$ \\ 
+%         Tencent & Technology and research initiatives in quantum computing & $22$ \\ 
+%         FormFactor & Cryostat design and production for quantum computers & $4$ \\ 
+%         \hline
+%     \end{tabular}
+%      \end{large}
+%     \end{adjustbox}
+
+% \end{table}
+
+\begin{table}
+\centering
+\renewcommand{\arraystretch}{1.5}
+\caption{\label{quantum_computing_market_capitalization} This table ranks the top listed firms active in the quantum computing sector by their market capitalization and describes their research activity. The market capitalization is recorded as of August 14, 2024. Source: Crunchbase \protect\citeInvestment{Crunchbase2024}.}
+\textbf{Top listed firms active in quantum computing}\par\medskip
+\begin{adjustbox}{width=\textwidth,center}
+\begin{tabular}{|p{3.5cm}|p{9cm}|>{\centering\arraybackslash}p{3cm}|}
+\hline
+\textbf{Company} & \textbf{Research description} & \textbf{Market cap. (USD billion)} \\
+\hline
+Microsoft & Azure cloud services and research - research in quantum computing & $3,094$ \\
+\hline
+Nvidia & GPU and AI technology branches include quantum computing research & $2,875$ \\
+\hline
+Google & Google Quantum AI - research in quantum computing & $1,975$ \\
+\hline
+Amazon & Quantum computing services in AWS - research in quantum computing & $1,783$ \\
+\hline
+Samsung & Electronics and semiconductor branches incl. quantum computing research & $378$ \\
+\hline
+Alibaba & Quantum computing services are available through its cloud platform. & $189$ \\
+\hline
+IBM & Technology and research in quantum computing & $177$ \\
+\hline
+Toshiba & Technology and research in quantum computing and cryptography & $167$ \\
+\hline
+AT\&T & Telecommunications branches incl. research in quantum networking & $140$ \\
+\hline
+Honeywell & Quantum computing is part of its aerospace business & $128$ \\
+\hline
+Siemens & Quantum computing research for industrial applications & $114$ \\
+\hline
+Hitachi & Technology and research initiatives in quantum computing & $107$ \\
+\hline
+Intel & Quantum computing hardware development and research & $86$ \\
+\hline
+Volkswagen & Automotive research incl. quantum computing for optimization purposes & $44$ \\
+\hline
+Fujitsu & IT and computing branches include quantum computing research & $31$ \\
+\hline
+Baidu & AI and technology research divisions include quantum computing research & $29$ \\
+\hline
+Hewlett Packard & Technology and research initiatives in quantum computing & $23$ \\
+\hline
+Tencent & Technology and research initiatives in quantum computing & $22$ \\
+\hline
+FormFactor & Cryostat design and production for quantum computers & $4$ \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+
+
+It is hard to quantify the internal investments and R\&D budget dedicated to quantum research and applications within established firms. However, the recent breakthroughs they have announced and their facilities support the view of a large amount. Moreover, most of these firms are already in the technology or IT sector and, thus, must be intrinsically innovative. Table \ref{quantum_computing_market_capitalization} reports the list of the top listed companies in this field and their activities in the quantum computing sector. It highlights the significant dominance of tech giants like Microsoft, Nvidia, and Google, whose market caps far exceed those of other firms. Quantum computing research is being driven by diverse industries, including cloud computing (Microsoft, Google, Amazon), hardware (Intel, Nvidia), and specialized applications (Volkswagen, Toshiba). The table also underscores the role of companies with smaller market capitalizations, such as FormFactor, which focuses on niche areas like cryostat production. This diversity illustrates the broad applicability and interdisciplinary nature of quantum computing. The inclusion of market capitalization figures adds financial context to each company's engagement in the field, offering insights into the scale of their operations and influence in this rapidly evolving industry.
+
+
+\section{Future work with financial methods}
+
+Given the novelty of the technology, the long-term horizon of the investments, and the secretive nature of the technology, either from private firms with no financial performance disclosure or from listed firms with budget tied to their overall R\&D, it is hard to infer anything about the financial returns of this sector. In particular, the market lacks maturity for adjusted returns and systematic risk analyses. Instead, once enough successful exits, IPOs in particular, of these firms are observable, and one could use dedicated financial models to estimate these parameters. Such methods include Cochrane (2005) and Burguet et al. (2024) to estimate the financial performance of such investments at the sector level~\citeInvestment{Cochrane2005,BurguetMarechalMermoud2024}. In particular, the latter research uses an ML algorithm to infer all valuations that are often missing in private equity datasets and are even more pronounced in the restricted quantum computing field based on correlated features. It also uses returns computed from investment rounds to exits, accounting for capital dilution, thereby estimating the financial performance with a maximum likelihood function that leverages information from all observable firms at once.
+
+
+\section{Recommendations}
+
+Emerging quantum computing technologies present significant opportunities for countries with a strong foundation in innovation, research, and a robust economic framework. To harness the full potential of this transformative technology, nations should consider adopting key investment strategies:
+
+\begin{itemize}
+    \item Public-private collaboration: establish stronger partnerships between governmental agencies, academic institutions, and the private sector. Leading research institutions can collaborate with domestic firms and global players to drive innovation. Government funding for joint research initiatives and tax incentives for quantum startups can help cultivate a thriving quantum ecosystem.%\newline\\
+
+    \item Targeted venture capital and private equity support: encourage venture capital and private equity firms to diversify their portfolios with investments in quantum computing startups. By providing early-stage financing, a nation can develop its existing quantum startup ecosystem and attract international talent, leveraging the country’s reputation for stability and innovation.%\newline\\
+
+    \item Developing its quantum research hubs: create dedicated research hubs focused on applied quantum technologies in sectors such as finance, healthcare, and cryptography. These hubs could attract foreign investment and position a nation as a leader in specialized applications of quantum computing, with a focus on real-world use cases.%\newline\\
+
+    \item Focus on talent development: building a local talent pool skilled in quantum technologies is essential. A nation should invest in education programs preparing students and professionals for quantum computing careers, focusing on interdisciplinary physics, engineering, and finance skills.%\newline\\
+
+    \item Strategic partnerships: as quantum computing requires massive infrastructure and resources, a nation should strategically partner or develop existing partnerships with global quantum leaders, such as the U.S. and the EU, to share research and technological advancements. This will allow firms to stay competitive and on the cutting edge of quantum developments.%\newline\\    
+\end{itemize}
+
+By aligning policies, investment strategies, and educational initiatives, nations can secure a leading role in the global quantum computing industry. This strategic approach can drive innovation, attract economic benefits, and position them as key players in shaping the future of this groundbreaking technology.
+
+\section{Conclusion}
+
+Quantum computing is poised to transform industries such as cryptography, materials science, and complex system simulations, but its development requires sustained, large-scale investments due to the technology's high uncertainty and long-term horizon. This chapter analyzes the investment landscape in quantum computing, showing how financial backing from private equity, venture capital, and major tech firms has surged over the past decade. Key players like IBM, Google, Rigetti, and IonQ have driven innovation through internal research and external funding.
+
+Investment trends show a sharp rise in funding since 2017, with significant growth in the number and size of financing rounds. Valuations of quantum startups have similarly increased, reflecting rising investor confidence. However, the volatility in post-money valuations and the concentration of investments in the U.S. and China highlight the sector's uncertainties and regional dynamics.
+
+Although the market is still immature, with high variability in startup performance and a lack of reliable financial data from private firms, quantum computing investments appear to be on a robust growth trajectory. Financial support, especially from the public and private sectors, will drive future advancements. In the future, more sophisticated financial models will be necessary to assess the risk and returns associated with investments in this cutting-edge field.
+
+\section*{About the Author}
+Dr. Loïc Maréchal is a researcher at the Institute of Entrepreneurship \& Management (HES-SO Valais-Wallis) and the Cyber-Defence Campus (armasuisse). In this position, he uses financial methods to estimate the costs of cyberattacks and value cybersecurity firms to guide armasuisse's procurement decisions. He has taught finance at the Universities of Neuchâtel and Geneva, ESSEC Business School, and Les Roches. He has over ten years of experience in commodity markets, which includes working on trading desks and academic research, and five years of experience in the financial aspects of cybersecurity. His research includes publications such as \quotes{The New Risk and Return of Venture Capital,} \quotes{TechRank,} and \quotes{Cyber Risk and the Cross-section of Stock Returns.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\bibliographystyleInvestment{unsrt}
+\bibliographyInvestment{3_Quantum_Tech_Ecosystem_Analysis/Investment_Trends/myChapter_ref}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%below the table with all 164 firms identified by crunchbase
+\begin{comment}
+\begin{table}[!htbp] \centering 
+  \caption{} 
+  \label{} 
+\begin{tabular}{@{\extracolsep{5pt}} cccc} 
+\\[-1.8ex]\hline 
+\hline \\[-1.8ex] 
+mat[match(my.aggreg.funding\$uuid.1, mat\$uuid.1), ]\$name.1 & raised\_amount\_usd & top.pmv[match(top.funding\$uuid.1, top.pmv\$uuid.1), 3] & top.funding.pmv[, 3]/top.funding.pmv[, 2] \\ 
+\hline \\[-1.8ex] 
+PsiQuantum & $1,280.17$ & $3,150$ & $2.46$ \\ 
+IonQ & $432$ & $$ & $$ \\ 
+Quantinuum & $325$ & $5,300$ & $16.31$ \\ 
+Rigetti Computing & $298.45$ & $$ & $$ \\ 
+Xanadu & $268.32$ & $1,000$ & $3.73$ \\ 
+D-Wave Systems & $267.99$ & $$ & $$ \\ 
+IQM Quantum Computers & $249.12$ & $900$ & $3.61$ \\ 
+Infleqtion & $195.68$ & $67$ & $0.34$ \\ 
+Origin Quantum & $152.71$ & $$ & $$ \\ 
+Oxford Quantum Circuits & $146.46$ & $$ & $$ \\ 
+PASQAL & $142.08$ & $$ & $$ \\ 
+Silicon Quantum Computing & $133.40$ & $$ & $$ \\ 
+Exohood Labs & $112$ & $1,512$ & $13.50$ \\ 
+Photonic & $99.34$ & $$ & $$ \\ 
+InVisage Technologies & $98$ & $$ & $$ \\ 
+Quantum Machines & $93$ & $$ & $$ \\ 
+Terra Quantum & $90$ & $53.30$ & $0.59$ \\ 
+Zapata Computing & $82.06$ & $$ & $$ \\ 
+Quandela & $73.08$ & $$ & $$ \\ 
+Cambridge Quantum Computing & $72.80$ & $450$ & $6.18$ \\ 
+Q-CTRL & $70.77$ & $$ & $$ \\ 
+PQShield & $63.94$ & $$ & $$ \\ 
+Quantum Delta & $62.78$ & $$ & $$ \\ 
+Classiq Technologies & $61.75$ & $$ & $$ \\ 
+Quantum Motion & $60.65$ & $$ & $$ \\ 
+Alice & Bob & $58.08$ & $$ & $$ \\ 
+Quantum Computing & $57.48$ & $$ & $$ \\ 
+Multiverse Computing & $54.71$ & $108.56$ & $1.98$ \\ 
+planqc & $54.16$ & $$ & $$ \\ 
+Oxford Ionics & $48.70$ & $$ & $$ \\ 
+Diraq & $47.87$ & $$ & $$ \\ 
+QuintessenceLabs & $47.45$ & $$ & $$ \\ 
+Riverlane & $45.68$ & $0.32$ & $0.01$ \\ 
+Quantum Circuits & $44.50$ & $$ & $$ \\ 
+Huayi Quantum & $43.91$ & $247.28$ & $5.63$ \\ 
+QC Ware & $41.39$ & $$ & $$ \\ 
+SeeQC & $38.65$ & $$ & $$ \\ 
+1QBit & $38.16$ & $$ & $$ \\ 
+QXQ Technology & $35.12$ & $$ & $$ \\ 
+Quantum Biosystems & $34.25$ & $$ & $$ \\ 
+Qblox & $33.19$ & $$ & $$ \\ 
+XeedQ & $31.63$ & $$ & $$ \\ 
+Quantum Brilliance & $29.44$ & $$ & $$ \\ 
+Strangeworks & $28$ & $$ & $$ \\ 
+Quantum Source & $27$ & $$ & $$ \\ 
+ISARA Corporation & $26.88$ & $$ & $$ \\ 
+equal1 & $24.90$ & $$ & $$ \\ 
+M Squared Lasers & $23.82$ & $$ & $$ \\ 
+Quantum Xchange & $23.50$ & $$ & $$ \\ 
+Phasecraft & $22.46$ & $$ & $$ \\ 
+Horizon Quantum Computing & $21.29$ & $$ & $$ \\ 
+Quobly & $21.17$ & $$ & $$ \\ 
+UbiQD & $20.74$ & $50.50$ & $2.44$ \\ 
+Algorithmiq & $19.34$ & $$ & $$ \\ 
+SpinQ Technology & $17.88$ & $118.37$ & $6.62$ \\ 
+QANplatform [QAN blockchain platform] & $17.80$ & $$ & $$ \\ 
+eleQtron & $16.30$ & $$ & $$ \\ 
+TuringQ & $15.84$ & $$ & $$ \\ 
+QuantWare & $15.72$ & $$ & $$ \\ 
+ORCA Computing & $15$ & $$ & $$ \\ 
+QuSecure & $14.15$ & $15.05$ & $1.06$ \\ 
+Nu Quantum & $14.04$ & $$ & $$ \\ 
+Kvantify & $13.45$ & $$ & $$ \\ 
+QunaSys & $12.77$ & $$ & $$ \\ 
+Qunnect & $12.46$ & $$ & $$ \\ 
+Agnostiq & $11.93$ & $$ & $$ \\ 
+Atlantic Quantum & $11.80$ & $$ & $$ \\ 
+Post-Quantum & $11.20$ & $$ & $$ \\ 
+Sudershan Industries & $11.00$ & $20$ & $1.82$ \\ 
+Quside & $10.97$ & $$ & $$ \\ 
+PD AeroSpace & $10.89$ & $$ & $$ \\ 
+KETS Quantum Security & $10.86$ & $$ & $$ \\ 
+Wedge Networks Inc. & $10.68$ & $$ & $$ \\ 
+Nanofiber Quantum Technologies & $10.03$ & $$ & $$ \\ 
+Tabor Quantum Solutions & $10$ & $$ & $$ \\ 
+Xen Capital & $9.30$ & $$ & $$ \\ 
+Bleximo & $9$ & $$ & $$ \\ 
+Quantrol Ox & $8.02$ & $$ & $$ \\ 
+EeroQ & $7.25$ & $$ & $$ \\ 
+Great Lakes Crystal Technologies & $7.05$ & $$ & $$ \\ 
+Quantum Technology Sciences & $6.80$ & $$ & $$ \\ 
+Delft Circuits & $6.74$ & $$ & $$ \\ 
+Veridify Security & $6.57$ & $$ & $$ \\ 
+Entropica Labs & $6.53$ & $$ & $$ \\ 
+Aegiq & $6.46$ & $$ & $$ \\ 
+Kido Dynamics & $6.20$ & $$ & $$ \\ 
+QuiX & $5.59$ & $$ & $$ \\ 
+Welinq & $5.44$ & $$ & $$ \\ 
+Quanscient & $4.77$ & $$ & $$ \\ 
+InfinityQ Technology & $4.75$ & $22.95$ & $4.83$ \\ 
+Quantagonia & $4.70$ & $$ & $$ \\ 
+Digital Asset Markets & $4.64$ & $13.14$ & $2.83$ \\ 
+T-Rize Group & $4.54$ & $59.63$ & $13.14$ \\ 
+QxBranch & $4.35$ & $$ & $$ \\ 
+Global Telecom & $4.29$ & $$ & $$ \\ 
+Menten AI & $4.00$ & $$ & $$ \\ 
+Tauria & $3.92$ & $$ & $$ \\ 
+Zero Point Motion & $3.38$ & $$ & $$ \\ 
+Quantistry & $3.28$ & $$ & $$ \\ 
+Quemix & $2.88$ & $$ & $$ \\ 
+GTN & $2.84$ & $$ & $$ \\ 
+Quantum Dice & $2.72$ & $$ & $$ \\ 
+Cortex Fusion Systems & $2.60$ & $$ & $$ \\ 
+Super.tech & $2.56$ & $$ & $$ \\ 
+memQ & $2.55$ & $$ & $$ \\ 
+Qubitekk & $2.41$ & $$ & $$ \\ 
+QSIM Plus & $2.27$ & $$ & $$ \\ 
+Polaris Quantum Biotech & $2.10$ & $$ & $$ \\ 
+EbisBank & $2.09$ & $5.37$ & $2.56$ \\ 
+MITRE Corporation / CVE & $2.05$ & $$ & $$ \\ 
+SemiQon & $2.04$ & $$ & $$ \\ 
+APUtime - Virtual Process Assistant & $2.02$ & $$ & $$ \\ 
+Qindom Inc. & $2$ & $$ & $$ \\ 
+Quantum Resistant Ledger & $2$ & $17$ & $8.50$ \\ 
+Delta g & $1.91$ & $$ & $$ \\ 
+Analog Quantum Circuits & $1.88$ & $$ & $$ \\ 
+BraneCell Systems & $1.80$ & $$ & $$ \\ 
+BosonQ Psi & $1.71$ & $$ & $$ \\ 
+Orange Quantum Systems & $1.61$ & $$ & $$ \\ 
+Coolyuan & $1.58$ & $$ & $$ \\ 
+Resonance & $1.50$ & $$ & $$ \\ 
+Institute for Quantum Computing & $1.50$ & $$ & $$ \\ 
+QbitLogic & $1.50$ & $$ & $$ \\ 
+nextnano GmbH & $1.36$ & $$ & $$ \\ 
+Nion & $1.30$ & $$ & $$ \\ 
+AXOVISION & $1.16$ & $$ & $$ \\ 
+Viqthor & $1.08$ & $$ & $$ \\ 
+QC82 & $0.96$ & $$ & $$ \\ 
+KeyAI & $0.75$ & $8.25$ & $11$ \\ 
+Chelpis Quantum Tech & $0.75$ & $4$ & $5.33$ \\ 
+YIWU MARKET & $0.70$ & $$ & $$ \\ 
+Molecular Quantum Solutions & $0.66$ & $$ & $$ \\ 
+Phaseshift Technologies & $0.58$ & $$ & $$ \\ 
+Quniverse & $0.45$ & $$ & $$ \\ 
+ResQuant & $0.44$ & $2.47$ & $5.62$ \\ 
+ApexQubit & $0.43$ & $$ & $$ \\ 
+High Precision Devices & $0.37$ & $$ & $$ \\ 
+Quantum-South & $0.35$ & $$ & $$ \\ 
+MagiQ Technologies & $0.30$ & $$ & $$ \\ 
+Fermioniq & $0.29$ & $$ & $$ \\ 
+Quantum Flytrap & $0.26$ & $$ & $$ \\ 
+Qbrics, Inc & $0.26$ & $5.10$ & $20$ \\ 
+Quantum Thought & $0.25$ & $8.25$ & $33$ \\ 
+Runa Capital & $0.25$ & $$ & $$ \\ 
+Quarks Interactive & $0.25$ & $$ & $$ \\ 
+Quantastica & $0.22$ & $$ & $$ \\ 
+A-malgam Technologies Inc. & $0.20$ & $8.20$ & $41.00$ \\ 
+finQbit & $0.17$ & $$ & $$ \\ 
+AuroraQ & $0.15$ & $$ & $$ \\ 
+Darwin & $0.12$ & $5.12$ & $42.67$ \\ 
+Quantum One DAO & $0.11$ & $25.00$ & $234.78$ \\ 
+Quantopticon & $0.10$ & $$ & $$ \\ 
+Mimicus & $0.10$ & $$ & $$ \\ 
+Logic Overdrive & $0.10$ & $1.10$ & $11$ \\ 
+CogniFrame Inc & $0.08$ & $$ & $$ \\ 
+QuantumSafe Data Systems & $0.07$ & $$ & $$ \\ 
+Firebird & $0.05$ & $0.29$ & $5.62$ \\ 
+qBraid & $0.03$ & $$ & $$ \\ 
+QILIMANJARO QUANTUM TECH & $0.02$ & $$ & $$ \\ 
+haleez & $0.01$ & $11.07$ & $1,000.95$ \\ 
+Pi Imaging Technology & $0.01$ & $$ & $$ \\ 
+TerraNexum & $0.005$ & $$ & $$ \\ 
+AQRL & $0.002$ & $$ & $$ \\ 
+Transgenia & $0.001$ & $$ & $$ \\ 
+\hline \\[-1.8ex] 
+\end{tabular} 
+\end{table} 
+
+
+
+
+%\section{Investments in quantum computing-related fundamental research, hardware, software, and cryptography}
+
+
+%% to cite use: ~\cite{}
+
+
+https://www.crunchbase.com/category/quantum-computing-2
+
+    
+\end{comment}
