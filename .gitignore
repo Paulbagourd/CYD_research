@@ -1,8 +1,14 @@
 .venv/
 __pycache__/
 *.pyc
+
 .env
 .env.*
 *.key
+secrets.*
+credentials.*
+
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db
